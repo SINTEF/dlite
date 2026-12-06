@@ -47,13 +47,19 @@ RUN \
   tar -Jxvf static-libs-for-embedding-only.tar.xz
 
 
+ARG PY_MINORS="{{ PY_MINORS }}"
+
+COPY pyproject.toml tools/generate_requirements.py /tmp/
+
+# Generate pip requirements files in /tmp from pyproject.toml, using the
+# first Python version in PY_MINORS
+RUN python3.${PY_MINORS%% *} /tmp/generate_requirements.py \
+      --pyproject /tmp/pyproject.toml --outdir /tmp
+
 # Filter out challenging packages from requirements
-COPY requirements*.txt /tmp/
 RUN sed \
     -e '/mongomock/d' \
     -i  /tmp/requirements_dev.txt
-
-ARG PY_MINORS="{{ PY_MINORS }}"
 
 RUN \
   mkdir -p /ci/pip_cache && \

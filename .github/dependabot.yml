@@ -15,13 +15,9 @@ updates:
   labels:
     - CI/CD
 
-# Python dependencies in pyproject.toml and the requirements*.txt files
-# in the root of the repository.  Version ranges are only widened when a
-# new release falls outside them.  All updates are collected in one PR
-# per week.
-# Note that the requirements*.txt files are generated from pyproject.toml.
-# If an update PR leaves them out of sync (the requirements-in-sync test
-# fails), run `python tools/sync_requirements.py` on the PR branch.
+# Python dependencies in pyproject.toml.  Version ranges are only widened
+# when a new release falls outside them.  All updates are collected in one
+# PR per week.
 - package-ecosystem: pip
   directory: "/"
   schedule:

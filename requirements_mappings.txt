@@ -1,7 +1,0 @@
-# This file is generated from pyproject.toml by tools/sync_requirements.py.
-# Do not edit it by hand.  Edit pyproject.toml and rerun the script instead.
-#
-# Generated from: [project.optional-dependencies] mappings
-rdflib>=4.2.1,<8
-tripper>=0.5.6,<0.6
-pint>=0.15,<1

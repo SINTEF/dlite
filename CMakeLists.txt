@@ -653,16 +653,6 @@ if(CPPCHECK)
 endif()
 
 
-# Check that the requirements_*.txt files are generated from the
-# current pyproject.toml.  Needs tomllib (Python 3.11+).
-if(WITH_PYTHON AND Python3_VERSION VERSION_GREATER_EQUAL 3.11)
-  add_test(
-    NAME requirements-in-sync
-    COMMAND ${Python3_EXECUTABLE} ${dlite_SOURCE_DIR}/tools/sync_requirements.py --check
-  )
-endif()
-
-
 # -------------------------------------------
 # Environment for running tests in build tree
 # -------------------------------------------

@@ -93,7 +93,7 @@ The entry points in the docs are:
 Build steps from the repository root:
 
 ```shell
-python -m pip install -r requirements_doc.txt
+python -m pip install --group dev --group doc  # requires pip>=25.1
 cmake -S . -B build -DWITH_DOC=ON
 cmake --build build --target Sphinx
 ```
@@ -104,7 +104,7 @@ Expected output location:
 - Python API index: `build/doc/html/autoapi/index.html`
 
 If `autoapi.extension` cannot be imported, install or re-install the docs
-dependencies from `requirements_doc.txt`.
+dependencies from the `doc` dependency group in `pyproject.toml`.
 
 If Python API pages are missing, ensure that the CMake configuration used to
 build docs has access to either:

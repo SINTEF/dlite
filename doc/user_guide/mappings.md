@@ -128,9 +128,9 @@ how the properties of datamodels correspond to each other.  Combined
 with mapping functions, this allows new instances to be automatically
 instantiated from data described by other datamodels.
 
-Property mappings require the optional dependencies listed in
-`requirements_mappings.txt` in the [DLite repository] (most notably
-[tripper] and [pint]).
+Property mappings require the optional dependencies in the `mappings`
+extra (most notably [tripper] and [pint]).  Install them with
+`pip install DLite-Python[mappings]`.
 
 ### How it works
 
@@ -222,4 +222,3 @@ setting where datamodels and ontologies evolve independently.
 [examples/dehydrogenation]: https://github.com/SINTEF/dlite/tree/master/examples/dehydrogenation
 [Elementary Multiperspective Material Ontology (EMMO)]: https://emmo-repo.github.io/
 [C reference manual]: https://sintef.github.io/dlite/dlite/mapping.html
-[DLite repository]: https://github.com/SINTEF/dlite

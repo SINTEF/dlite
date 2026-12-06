@@ -65,7 +65,7 @@ DLite uses [Sphinx] and [Doxygen] to generate documentation.
 Ubuntu they can be installed with
 
     sudo apt install cppcheck doxygen
-    pip install -r requirements_doc.txt
+    pip install --group doc
 
 
 [git]: https://git-scm.com/

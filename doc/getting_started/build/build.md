@@ -81,13 +81,14 @@ All Python requirements are defined in `pyproject.toml`:
 - The runtime dependencies and the extras (`[mappings]` and `[full]`) under `[project]`.
 - The development requirements as [dependency groups] (`build`, `dev`, `doc` and `wheels`).
 
-The `requirements_*.txt` files are generated from `pyproject.toml`.
-Do not edit them by hand.
-After changing requirements in `pyproject.toml`, regenerate them with
+Install the development requirements with `pip install --group dev`
+(pip>=25.1) or `uv pip install --group dev`.
+If you need plain pip requirements files, e.g. for installing the optional
+dependencies of a DLite built with CMake, generate them with
 
-    python tools/sync_requirements.py
+    python tools/generate_requirements.py
 
-The `requirements-in-sync` test checks that they are up to date.
+See [runtime dependencies] for details.
 
 
 Testing
@@ -111,7 +112,7 @@ Provide the `-DWITH_DOC=YES` option to `cmake` to build the documentation.
 DLite uses [Sphinx] to generate documentation from Python source code.
 Ensure the correct virtual environment is set up and install the requirements
 
-    pip install -r requirements_doc.txt
+    pip install --group doc
 
 If you have [Doxygen] installed, the HTML documentation of the C API should be generated as a part of the build process.
 It can be browsed by opening the following file in your browser:
@@ -182,9 +183,9 @@ Using [Visual Studio Code] (VS Code) it is possible to do development on the sys
 [pymongo]: https://github.com/mongodb/mongo-python-driver
 [mongomock]: https://github.com/mongomock/mongomock
 [pandas]: https://pandas.pydata.org/
-[build dependencies]: https://sintef.github.io/dlite/getting_started/build/build-dependencies.html
-[test dependencies]: https://sintef.github.io/dlite/getting_started/build/build-dependencies.html#testing-optional
-[runtime dependencies]: https://sintef.github.io/dlite/getting_started/build/runtime-dependencies.html
+[build dependencies]: https://sintef.github.io/dlite/getting_started/build/build_dependencies.html
+[test dependencies]: https://sintef.github.io/dlite/getting_started/build/build_dependencies.html#testing-optional
+[runtime dependencies]: https://sintef.github.io/dlite/getting_started/build/runtime_dependencies.html
 [configuration variables]: https://sintef.github.io/dlite/getting_started/build/cmake_variables.html
 [build against Python environment]: https://sintef.github.io/dlite/getting_started/build/build_against_python_env.html
 [build with Visual Studio]: https://sintef.github.io/dlite/getting_started/build/build_with_vs.html

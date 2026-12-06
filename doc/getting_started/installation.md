@@ -85,8 +85,9 @@ uv pip install --group dev
 
 Use the `doc` group to install the additional Python packages needed for
 building the documentation.
-The same requirements are also available as `requirements_*.txt` files in
-the root of the source directory, see [runtime dependencies].
+If you need plain pip requirements files, they can be generated from
+`pyproject.toml` with `python tools/generate_requirements.py`, see
+[runtime dependencies].
 
 
 [Python]: https://www.python.org/

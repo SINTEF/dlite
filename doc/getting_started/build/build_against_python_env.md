@@ -18,8 +18,7 @@ Install Python dependencies to the new virtual environment
 
     workon dlite39
     pip install -U pip
-    pip install -r requirements.txt
-    pip install -r requirements_dev.txt
+    pip install --group dev
 
 Create a new build folder and build DLite against Python 3.9
 

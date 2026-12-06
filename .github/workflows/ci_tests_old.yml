@@ -139,6 +139,9 @@ jobs:
 
       - name: Install Python dependencies
         run: |
+          # Generate requirements files from pyproject.toml
+          python3 tools/generate_requirements.py
+
           # Do not install tripper
           sed -i -e '/tripper/d' requirements_full.txt
 
