@@ -511,6 +511,11 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-platforms">Supported platforms</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notes-for-macos">Notes for macOS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notes-for-mingw">Notes for MinGW</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-for-python-environment">Configure for Python environment</a></li>
 </ul>
@@ -532,12 +537,67 @@ document.write(`
                   
   <section id="build-from-source">
 <h1>Build from source<a class="headerlink" href="#build-from-source" title="Link to this heading">#</a></h1>
-<p>Please install the <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build-dependencies.html">build dependencies</a> you want to compile DLite against before compiling from source.</p>
+<p>Please install the <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build_dependencies.html">build dependencies</a> you want to compile DLite against before compiling from source.</p>
 <p>The source code can be cloned from GitHub</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>git clone https://github.com/SINTEF/DLite.git
 </pre></div>
 </div>
 <p>Please see the separate instructions if you want to <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build_with_vs.html">build with Visual Studio</a>.</p>
+<section id="supported-platforms">
+<h2>Supported platforms<a class="headerlink" href="#supported-platforms" title="Link to this heading">#</a></h2>
+<p>DLite is regularly built and tested on the following platforms:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Compiler / toolchain</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>Fortran</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Linux</p></td>
+<td><p>GCC</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>Main development platform</p></td>
+</tr>
+<tr class="row-odd"><td><p>macOS</p></td>
+<td><p>Apple Clang (+ gfortran)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>Tested on Apple Silicon</p></td>
+</tr>
+<tr class="row-even"><td><p>Windows</p></td>
+<td><p>Visual Studio 2022 (MSVC)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>64-bit only</p></td>
+</tr>
+<tr class="row-odd"><td><p>Windows</p></td>
+<td><p>MinGW (MSYS2 UCRT64)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>No binary wheels are provided</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="notes-for-macos">
+<h3>Notes for macOS<a class="headerlink" href="#notes-for-macos" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Install the build dependencies with <a class="reference external" href="https://brew.sh/">Homebrew</a>, as described in <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build_dependencies.html">build dependencies</a>.</p></li>
+<li><p>DLite libraries and plugins are built with relative rpaths (<code class="docutils literal notranslate"><span class="pre">&#64;loader_path</span></code>), so there is no need to set <code class="docutils literal notranslate"><span class="pre">DYLD_LIBRARY_PATH</span></code> when running DLite from the build or install directory.</p></li>
+<li><p>If CMake picks the wrong Python interpreter (e.g. the system Python instead of the one in your virtual environment), point it to the right one with
+<code class="docutils literal notranslate"><span class="pre">-DPython3_FIND_STRATEGY=LOCATION</span> <span class="pre">-DPython3_ROOT_DIR=$(python3</span> <span class="pre">-c</span> <span class="pre">'import</span> <span class="pre">sys;</span> <span class="pre">print(sys.exec_prefix)')</span></code>.</p></li>
+</ul>
+</section>
+<section id="notes-for-mingw">
+<h3>Notes for MinGW<a class="headerlink" href="#notes-for-mingw" title="Link to this heading">#</a></h3>
+<p>Use the MSYS2 UCRT64 environment and configure with the <code class="docutils literal notranslate"><span class="pre">-G</span> <span class="pre">&quot;MinGW</span> <span class="pre">Makefiles&quot;</span></code> generator.
+Fortran bindings are not supported with MinGW.</p>
+</section>
+</section>
 <section id="configuration">
 <h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h2>
 <p>DLite uses <a class="reference external" href="https://cmake.org/">CMake</a> as build system and supports many platforms.
@@ -569,7 +629,7 @@ cmake --install .
 </section>
 <section id="testing">
 <h2>Testing<a class="headerlink" href="#testing" title="Link to this heading">#</a></h2>
-<p>To test DLite, install the <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build-dependencies.html#testing-optional">test dependencies</a> and run:</p>
+<p>To test DLite, install the <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build_dependencies.html#testing-optional">test dependencies</a> and run:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ctest
 </pre></div>
 </div>
@@ -679,6 +739,11 @@ ctest
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-platforms">Supported platforms</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notes-for-macos">Notes for macOS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notes-for-mingw">Notes for MinGW</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-for-python-environment">Configure for Python environment</a></li>
 </ul>

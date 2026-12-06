@@ -554,8 +554,8 @@ and storage plugins. (see also <a class="reference external" href="https://sinte
 </section>
 <section id="supported-binary-releases">
 <h3>Supported binary releases<a class="headerlink" href="#supported-binary-releases" title="Link to this heading">#</a></h3>
-<p>DLite uses <a class="reference external" href="https://github.com/pypa/cibuildwheel">cibuildwheel</a> for providing binary releases for Linux and
-Windows on various platforms and versions of Python.  The provided
+<p>DLite uses <a class="reference external" href="https://github.com/pypa/cibuildwheel">cibuildwheel</a> for providing binary releases for Linux,
+Windows and macOS on various platforms and versions of Python.  The provided
 wheels are shown in the following table.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -634,6 +634,8 @@ wheels are shown in the following table.</p>
 </tbody>
 </table>
 </div>
+<p>The macOS wheels are built for Apple Silicon (arm64) and require macOS 11.0 or newer.
+On other platforms (e.g. Intel Macs or 32-bit Windows), DLite must be <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build.html">built from source</a>.</p>
 </section>
 </section>
 <section id="development-installation">

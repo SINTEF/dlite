@@ -531,19 +531,26 @@ document.write(`
                   
   <section id="installing-build-dependencies">
 <h1>Installing build dependencies<a class="headerlink" href="#installing-build-dependencies" title="Link to this heading">#</a></h1>
+<p>The examples below show how to install the dependencies on Ubuntu (with <code class="docutils literal notranslate"><span class="pre">apt</span></code>) and on macOS (with <a class="reference external" href="https://brew.sh/">Homebrew</a>).
+For Windows, see <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build_with_vs.html">build with Visual Studio</a>.</p>
 <p>For a basic build, at least the following is required:</p>
 <ul class="simple">
-<li><p>C compiler and standard C development libraries (ex: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">build-essential</span></code>)</p></li>
-<li><p><a class="reference external" href="https://cmake.org/">CMake</a> (ex <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">cmake</span></code>)</p></li>
-<li><p><a class="reference external" href="https://git-scm.com/">git</a> (ex <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">git</span></code>)</p></li>
+<li><p>C compiler and standard C development libraries (Ubuntu: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">build-essential</span></code>, macOS: <code class="docutils literal notranslate"><span class="pre">xcode-select</span> <span class="pre">--install</span></code>)</p></li>
+<li><p><a class="reference external" href="https://cmake.org/">CMake</a> (Ubuntu: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">cmake</span></code>, macOS: <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">cmake</span></code>)</p></li>
+<li><p><a class="reference external" href="https://git-scm.com/">git</a> (Ubuntu: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">git</span></code>, macOS: included in the Xcode Command Line Tools)</p></li>
 </ul>
-<p>For configuring <a class="reference external" href="https://cmake.org/">CMake</a>, the <code class="docutils literal notranslate"><span class="pre">ccmake</span></code> tool is handy.  Install it with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">cmake-curses-gui</span></code>.  Run it as <code class="docutils literal notranslate"><span class="pre">ccmake</span> <span class="pre">.</span></code> from the build directory.</p>
+<p>For configuring <a class="reference external" href="https://cmake.org/">CMake</a>, the <code class="docutils literal notranslate"><span class="pre">ccmake</span></code> tool is handy.  Install it with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">cmake-curses-gui</span></code> on Ubuntu (on macOS it is included in the <code class="docutils literal notranslate"><span class="pre">cmake</span></code> formula).  Run it as <code class="docutils literal notranslate"><span class="pre">ccmake</span> <span class="pre">.</span></code> from the build directory.</p>
 <section id="python-bindings-optional">
 <h2>Python bindings (optional)<a class="headerlink" href="#python-bindings-optional" title="Link to this heading">#</a></h2>
 <p>For Python bindings, you need Python with development libraries, <a class="reference external" href="https://www.swig.org/">SWIG</a> and <a class="reference external" href="https://pypi.org/project/numpy/">NumPy</a> installed.
 The following example shows how to install Python 3.10 on Ubuntu (which currently comes with Python 3.8) together with development libraries:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo add-apt-repository ppa:deadsnakes/ppa -y
 sudo apt install python3.10 python3.10-dev python3.10-distutils swig
+pip install numpy  # you might want to do this from a virtual environemnt
+</pre></div>
+</div>
+<p>On macOS, use a Python from e.g. <a class="reference external" href="https://www.python.org/downloads/macos/">python.org</a> or Homebrew and install SWIG with</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>brew install swig
 pip install numpy  # you might want to do this from a virtual environemnt
 </pre></div>
 </div>
@@ -555,12 +562,18 @@ On Ubuntu, they can be installed with</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt install gfortran
 </pre></div>
 </div>
+<p>On macOS, gfortran is included in the <code class="docutils literal notranslate"><span class="pre">gcc</span></code> formula</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>brew install gcc
+</pre></div>
+</div>
+<p>Fortran bindings are currently not supported on Windows.</p>
 </section>
 <section id="redland-librdf-support-optional">
 <h2>Redland librdf support (optional)<a class="headerlink" href="#redland-librdf-support-optional" title="Link to this heading">#</a></h2>
 <p>Redland <a class="reference external" href="https://librdf.org/">librdf</a> is a set of C libraries providing support for RDF.
 It is currently used by the rdf storage plugin.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt install librdf-dev
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt install librdf-dev    # Ubuntu
+brew install redland           # macOS
 </pre></div>
 </div>
 </section>
@@ -571,6 +584,10 @@ On Ubuntu, they can be installed with</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt install libhdf5-dev
 </pre></div>
 </div>
+<p>On macOS, they can be installed with</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>brew install hdf5
+</pre></div>
+</div>
 </section>
 <section id="testing-optional">
 <h2>Testing (optional)<a class="headerlink" href="#testing-optional" title="Link to this heading">#</a></h2>
@@ -579,6 +596,8 @@ On Ubuntu they can be installed with</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt install cppcheck valgrind
 </pre></div>
 </div>
+<p>On macOS, cppcheck can be installed with <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">cppcheck</span></code>.
+Valgrind is not available for Apple Silicon. Use the address sanitizer (<code class="docutils literal notranslate"><span class="pre">-fsanitize=address</span></code>) of Apple Clang instead.</p>
 </section>
 <section id="debugging-optional">
 <h2>Debugging (optional)<a class="headerlink" href="#debugging-optional" title="Link to this heading">#</a></h2>
@@ -586,16 +605,18 @@ On Ubuntu they can be installed with</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt install gdb
 </pre></div>
 </div>
-<p>See the <a class="reference external" href="https://www.gdbtutorial.com/">GDB Tutorial</a> for more information on how to use GDB.  Some DLite-specific tips can also be found in <a class="reference external" href="https://sintef.github.io/dlite/contributors_guidetips_and_tricks.html#memory-debugging">Memory debugging</a>.</p>
+<p>On macOS, use <a class="reference external" href="https://lldb.llvm.org/">lldb</a>, which is included in the Xcode Command Line Tools.</p>
+<p>See the <a class="reference external" href="https://www.gdbtutorial.com/">GDB Tutorial</a> for more information on how to use GDB.  Some DLite-specific tips can also be found in <a class="reference external" href="https://sintef.github.io/dlite/contributors_guide/tips_and_tricks.html#memory-debugging">Memory debugging</a>.</p>
 </section>
 <section id="building-documentation-optional">
 <h2>Building documentation (optional)<a class="headerlink" href="#building-documentation-optional" title="Link to this heading">#</a></h2>
 <p>DLite uses <a class="reference external" href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="reference external" href="http://www.doxygen.org/">Doxygen</a> to generate documentation.
-Ubuntu they can be installed with</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt install cppcheck doxygen
+On Ubuntu they can be installed with</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt install doxygen
 pip install -r requirements_doc.txt
 </pre></div>
 </div>
+<p>On macOS, use <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">doxygen</span></code> instead of <code class="docutils literal notranslate"><span class="pre">apt</span></code>.</p>
 </section>
 </section>
 

@@ -515,6 +515,12 @@ document.write(`
                   
   <section id="build-with-visual-studio">
 <h1>Build with Visual Studio<a class="headerlink" href="#build-with-visual-studio" title="Link to this heading">#</a></h1>
+<p>DLite is continuously tested with “Visual Studio 17 2022” for 64-bit Windows (x64), configured with</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>cmake -B build . -G "Visual Studio 17 2022" -A x64 -DWITH_FORTRAN=NO
+</pre></div>
+</div>
+<p>The instructions below were written for older Visual Studio versions, but should apply to newer versions as well.
+Fortran bindings are not supported on Windows.</p>
 <ol class="arabic">
 <li><p>Install “Visual Studio 14 2015”, “Visual Studio 15 2017” or “Visual Studio 16 2019” with the
 C/C++ components and cmake.</p>
