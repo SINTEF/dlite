@@ -82,12 +82,28 @@ else:
     raise NotImplementedError(f"Unsupported platform: {platform.system()}")
 
 
-requirements = [
-    line.strip() for line in open(SOURCE_DIR/"requirements.txt", "rt")
-]
-requirements_dev = [
-    line.strip() for line in open(SOURCE_DIR/"requirements_dev.txt", "rt")
-]
+def read_requirements(filename: str) -> list:
+    """Return the requirements listed in `filename` in the source root.
+
+    Comments, blank lines and pip options (like `-r`) are skipped.
+    """
+    reqs = []
+    with open(SOURCE_DIR / filename, "rt", encoding="utf-8") as f:
+        for line in f:
+            line = line.split(" #", 1)[0].strip()
+            if line and not line.startswith(("#", "-")):
+                reqs.append(line)
+    return reqs
+
+
+requirements = read_requirements("requirements.txt")
+requirements_dev = read_requirements("requirements_dev.txt")
+extra_requirements = {
+    "mappings": read_requirements("requirements_mappings.txt"),
+    "full": read_requirements("requirements_full.txt"),
+    "dev": requirements_dev,
+    "doc": read_requirements("requirements_doc.txt"),
+}
 
 
 class CMakeExtension(Extension):
@@ -279,7 +295,7 @@ setup(
     ],
     build_requires=requirements_dev,
     install_requires=requirements,
-    #extras_require=extra_requirements,
+    extras_require=extra_requirements,
     packages=["dlite-python"],
     scripts=[
         str(SOURCE_DIR / "bindings" / "python" / "scripts" / "dlite-validate"),

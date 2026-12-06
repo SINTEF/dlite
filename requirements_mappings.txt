@@ -1,7 +1,7 @@
 # Requirements for property mappings
 rdflib>=4.2.1,<8
-#tripper>=0.3.1,<0.3.2
-tripper @ git+https://github.com/EMMC-ASBL/tripper.git@master
+#tripper @ git+https://github.com/EMMC-ASBL/tripper.git@master
+tripper>=0.5.6,<0.6
 pint>=0.15,<1
 
 
