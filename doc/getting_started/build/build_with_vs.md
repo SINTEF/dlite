@@ -1,5 +1,12 @@
 Build with Visual Studio
 ========================
+DLite is continuously tested with "Visual Studio 17 2022" for 64-bit Windows (x64), configured with
+
+    cmake -B build . -G "Visual Studio 17 2022" -A x64 -DWITH_FORTRAN=NO
+
+The instructions below were written for older Visual Studio versions, but should apply to newer versions as well.
+Fortran bindings are not supported on Windows.
+
 1. Install "Visual Studio 14 2015", "Visual Studio 15 2017" or "Visual Studio 16 2019" with the
    C/C++ components and cmake.
 
