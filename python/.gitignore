@@ -1,8 +1,0 @@
-*~
-
-dist/
-wheelhouse/
-build/
-dlite_python.egg-info/
-DLite_Python.egg-info/
-.eggs

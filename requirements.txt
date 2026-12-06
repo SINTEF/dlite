@@ -1,1 +1,5 @@
-numpy>=1.14.5,<=2.5.4 # Must agree with python/pyproject.toml
+# This file is generated from pyproject.toml by tools/sync_requirements.py.
+# Do not edit it by hand.  Edit pyproject.toml and rerun the script instead.
+#
+# Generated from: [project.dependencies]
+numpy>=1.14.5,<=2.5.4

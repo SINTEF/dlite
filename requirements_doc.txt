@@ -1,4 +1,7 @@
-importlib-metadata==6.8.0; python_version<'3.8'
+# This file is generated from pyproject.toml by tools/sync_requirements.py.
+# Do not edit it by hand.  Edit pyproject.toml and rerun the script instead.
+#
+# Generated from: [dependency-groups] doc
 beautifulsoup4==4.13.4
 breathe==4.35.0
 docutils==0.21.2

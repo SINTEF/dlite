@@ -173,7 +173,6 @@ jobs:
             python3 -m pip install --upgrade pip
             python3 -m pip --version
 
-            python3 -m pip install -c requirements_dev.txt setuptools wheel
 
             # requirements.txt is omitted as only contains numpy.
             # This needs to be and is installed by pacman.
@@ -347,7 +346,7 @@ jobs:
           then
             source venv/bin/activate
           fi
-          python3 -m pip wheel -w dist ./python
+          python3 -m pip wheel --no-deps -w dist .
 
 
       - name: Install Python package and test the installation

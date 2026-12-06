@@ -371,8 +371,8 @@ if(WITH_PYTHON)
   endif()
 
   add_custom_target(wheel
-    COMMAND ${Python3_EXECUTABLE} -m pip wheel -w dist
-        ${dlite_SOURCE_DIR}/python
+    COMMAND ${Python3_EXECUTABLE} -m pip wheel --no-deps -w dist
+        ${dlite_SOURCE_DIR}
     DEPENDS ${dlite}
     COMMENT "Build Python wheels"
   )
@@ -650,6 +650,16 @@ if(CPPCHECK)
       ${dlite_BINARY_DIR}/bindings
       #${dlite_BINARY_DIR}/examples
     )
+endif()
+
+
+# Check that the requirements_*.txt files are generated from the
+# current pyproject.toml.  Needs tomllib (Python 3.11+).
+if(WITH_PYTHON AND Python3_VERSION VERSION_GREATER_EQUAL 3.11)
+  add_test(
+    NAME requirements-in-sync
+    COMMAND ${Python3_EXECUTABLE} ${dlite_SOURCE_DIR}/tools/sync_requirements.py --check
+  )
 endif()
 
 
@@ -1123,4 +1133,33 @@ if(NOT TARGET uninstall)
       -DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}
       -P ${CMAKE_CURRENT_BINARY_DIR}/uninstall.cmake
     )
+endif()
+
+
+# Relocatable Python wheel
+# ------------------------
+# When building a Python wheel with scikit-build-core (see pyproject.toml),
+# the self-contained Python package assembled in the build directory is
+# copied into the wheel.  Append the relative install RPATHs to the
+# build RPATHs, such that the libraries, plugins and tools in the
+# package find each other when the build directory is gone.
+if(SKBUILD)
+  foreach(target
+      dlite dlitepy
+      dlite-plugins-json dlite-plugins-python
+      dlite-plugins-hdf5 dlite-plugins-rdf
+      dlite-codegen dlite-env dlite-getuuid
+    )
+    if(TARGET ${target})
+      get_target_property(build_rpath ${target} BUILD_RPATH)
+      get_target_property(install_rpath ${target} INSTALL_RPATH)
+      if(NOT build_rpath)
+        set(build_rpath "")
+      endif()
+      if(install_rpath)
+        list(APPEND build_rpath ${install_rpath})
+        set_target_properties(${target} PROPERTIES BUILD_RPATH "${build_rpath}")
+      endif()
+    endif()
+  endforeach()
 endif()

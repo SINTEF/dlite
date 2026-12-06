@@ -40,8 +40,7 @@ RUN pip3 install -U pip
 COPY requirements.txt requirements_dev.txt .
 RUN pip3 install -r requirements.txt -r requirements_dev.txt
 
-COPY CMakeLists.txt LICENSE README.md .
-COPY python/pyproject.toml python/setup.py
+COPY CMakeLists.txt LICENSE README.md pyproject.toml .
 COPY bindings bindings
 COPY cmake cmake
 COPY doc doc
