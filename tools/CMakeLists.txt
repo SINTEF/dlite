@@ -1,51 +1,62 @@
 # -*- Mode: cmake -*-
 project(dlite-tools C)
 
-# TODO - It would be preferable to link with the shared libraries.
-# How to do that without breaking the docker build?
+# Whether to build the tools as shared libraries instead of executables.
+#
+# A Python wheel (built with scikit-build-core) can be installed in any
+# Python version >= DLITE_PYTHON_MIN_VERSION.  The tools in the wheel
+# can therefore not be standalone executables embedding a specific
+# Python version.  On Linux and macOS they cannot even be linked as
+# executables, since the wheel does not link against libpython (see
+# DLITE_LINK_PYTHON in the top-level CMakeLists.txt).
+#
+# Instead the tools are built as shared libraries, where `main()` is
+# renamed to `dlite_<tool>_main()`.  They are called within the running
+# interpreter by the console entry points in bindings/python/_tools.py.
+if(WITH_PYTHON AND SKBUILD)
+  set(DLITE_TOOLS_AS_LIBRARIES ON)
+else()
+  set(DLITE_TOOLS_AS_LIBRARIES OFF)
+endif()
 
+set(tools dlite-getuuid dlite-codegen dlite-env)
 
+foreach(tool ${tools})
+  if(DLITE_TOOLS_AS_LIBRARIES)
+    string(REPLACE "-" "_" entry "${tool}_main")
+    add_library(${tool} SHARED ${tool}.c)
+    target_compile_definitions(${tool} PRIVATE main=${entry})
+    # Name the libraries <tool>.so, <tool>.dylib and <tool>.dll
+    set_target_properties(${tool} PROPERTIES
+      PREFIX ""
+      WINDOWS_EXPORT_ALL_SYMBOLS ON
+    )
+    # Link with the shared libraries, such that the tools share the
+    # DLite state with the Python extension module
+    target_link_libraries(${tool}
+      dlite
+      dlite-utils
+    )
+  else()
+    # TODO - It would be preferable to link with the shared libraries.
+    # How to do that without breaking the docker build?
+    add_executable(${tool} ${tool}.c)
+    target_link_libraries(${tool}
+      dlite-static
+      dlite-utils-static
+      ${extra_link_libraries}
+    )
+  endif()
+  target_include_directories(${tool} PRIVATE
+    ${dlite_SOURCE_DIR}/src
+    ${dlite_BINARY_DIR}/src
+  )
+endforeach()
 
-# dlite-getuuid
-add_executable(dlite-getuuid dlite-getuuid.c)
-target_link_libraries(dlite-getuuid
-  dlite-static
-  dlite-utils-static
-  ${extra_link_libraries}
-)
-target_include_directories(dlite-getuuid PRIVATE
-  ${dlite_SOURCE_DIR}/src
-)
-
-
-# dlite-codegen
-add_executable(dlite-codegen dlite-codegen.c)
-target_link_libraries(dlite-codegen
-  dlite-static
-  dlite-utils-static
-  ${extra_link_libraries}
-)
 if(CMAKE_SIZEOF_VOID_P EQUAL 4)
   # Additional link libraries on 32-bit systems
   target_link_libraries(dlite-codegen m -pthread)
 endif()
-target_include_directories(dlite-codegen PRIVATE
-  ${dlite_SOURCE_DIR}/src
-  ${dlite_BINARY_DIR}/src
-)
-
-
-# dlite-env
-add_executable(dlite-env dlite-env.c)
-target_link_libraries(dlite-env
-  dlite-static
-  dlite-utils-static
-  ${extra_link_libraries}
-)
-target_include_directories(dlite-env PRIVATE
-  ${dlite_SOURCE_DIR}/src
-  ${dlite_BINARY_DIR}/src
-)
 
 
 # EXECUTABLE RPATH/ RUNPATH: dlite-getuuid dlite-codegen dlite-env
@@ -90,7 +101,9 @@ endif()
 
 
 # Subdirectories
-add_subdirectory(tests)
+if(NOT DLITE_TOOLS_AS_LIBRARIES)
+  add_subdirectory(tests)
+endif()
 
 
 # Install

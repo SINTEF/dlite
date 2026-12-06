@@ -256,7 +256,7 @@ static DLiteInstance *mapper(const DLiteMappingPlugin *api,
      C instance */
   if (!(pyuuid = PyObject_GetAttrString(outinst, "uuid")))
     FAIL("output instance has no such attribute: uuid");
-  if (!PyUnicode_Check(pyuuid) || !(uuid = PyUnicode_AsUTF8(pyuuid)))
+  if (!PyUnicode_Check(pyuuid) || !(uuid = PyUnicode_AsUTF8AndSize(pyuuid, NULL)))
     FAIL("cannot convert uuid");
   if (!(inst = dlite_instance_get(uuid)))
     FAIL1("no such instance: %s", uuid);
@@ -384,7 +384,7 @@ const DLiteMappingPlugin *get_dlite_mapping_api(void *state, int *iter)
       FAIL2("item %d of attribute 'input_uris' of '%s' is not a string",
             i, classname);
     }
-    input_uris[i] = strdup(PyUnicode_AsUTF8(in_uri));
+    input_uris[i] = strdup(PyUnicode_AsUTF8AndSize(in_uri, NULL));
     Py_DECREF(in_uri);
   }
 
@@ -399,8 +399,8 @@ const DLiteMappingPlugin *get_dlite_mapping_api(void *state, int *iter)
   if (!(api = calloc(1, sizeof(DLiteMappingPlugin))))
     FAILCODE(dliteMemoryError, "allocation failure");
 
-  apiname = strdup(PyUnicode_AsUTF8(name));
-  output_uri = strdup(PyUnicode_AsUTF8(out_uri));
+  apiname = strdup(PyUnicode_AsUTF8AndSize(name, NULL));
+  output_uri = strdup(PyUnicode_AsUTF8AndSize(out_uri, NULL));
 
   api->name = apiname;
   api->freeapi = freeapi;

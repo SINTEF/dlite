@@ -7,10 +7,10 @@
 /* A typemap that allows using pathlib as input to paths */
 %typemap(in) (const char *path) {
   if (PyUnicode_Check($input)) {
-    $1 = (char *)PyUnicode_AsUTF8($input);
+    $1 = (char *)PyUnicode_AsUTF8AndSize($input, NULL);
   } else {
     PyObject *s = PyObject_Str($input);
-    $1 = (char *)PyUnicode_AsUTF8(s);
+    $1 = (char *)PyUnicode_AsUTF8AndSize(s, NULL);
     Py_DECREF(s);
   }
 }

@@ -1,14 +1,11 @@
 /* dlite-plugins-python.c -- a DLite plugin for plugins written in python */
 
-/* Make sure that #-formats for PyObject_CallMethod() uses Py_ssize_t for
-   Python 3.9 and older...
-   See https://docs.python.org/3/c-api/arg.html#strings-and-buffers */
-#define PY_SSIZE_T_CLEAN
 /* Python.h must be included before any standard headers, see
    https://docs.python.org/3/c-api/intro.html#include-files */
 #include "Python.h"
 
 #include <assert.h>
+#include <ctype.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -211,25 +208,20 @@ char *helper(const DLiteStoragePlugin *api)
       FAILCODE1(dliteAttributeError, "cannot access %s.open()", classname);
     if (PyObject_HasAttrString(open, "__doc__")) {
 
-#if PY_VERSION_HEX < 0x030d0000  /* Python < 3.13 */
       // Get de-indented function docstring using inspect.getdoc(open)
       //
-      // Aligns pre-Python 3.13 behaviour with new behaviour which was
-      // implemented into CPython in: https://github.com/python/cpython/pull/106411
+      // Python 3.13 de-indents docstrings at compile time, see
+      // https://github.com/python/cpython/pull/106411
+      // Since DLite is compiled against the limited API, the same binary
+      // may run on older Python versions too, so always use getdoc().
       if (!(inspect = PyImport_ImportModule("inspect")))
         FAILCODE(dliteAttributeError, "cannot import inspect module");
       if (!((getdoc = PyObject_GetAttrString(inspect, "getdoc")) && PyCallable_Check(getdoc)))
         FAILCODE(dliteAttributeError, "cannot access inspect.getdoc() or is not callable as expected");
       if (!(pyopendoc = PyObject_CallFunctionObjArgs(getdoc, open, NULL)))
         FAILCODE1(dliteAttributeError, "cannot call inspect.getdoc() with %s.open", classname);
-#else
-      UNUSED(getdoc);
-      UNUSED(inspect);
-      if (!(pyopendoc = PyObject_GetAttrString(open, "__doc__")))
-        FAILCODE1(dliteAttributeError, "cannot access %s.open.__doc__",
-                  classname);
-#endif
-      if (!(opendoc = PyUnicode_AsUTF8AndSize(pyopendoc, &olen)))
+      if (pyopendoc != Py_None &&
+          !(opendoc = PyUnicode_AsUTF8AndSize(pyopendoc, &olen)))
         FAILCODE1(dliteAttributeError, "cannot read %s.open.__doc__",
                   classname);
     }
@@ -255,10 +247,8 @@ char *helper(const DLiteStoragePlugin *api)
   Py_XDECREF(v);
   Py_XDECREF(pyclassdoc);
   Py_XDECREF(open);
-  #if PY_VERSION_HEX < 0x030d0000  /* Python < 3.13 */
-    Py_XDECREF(getdoc);
-    Py_XDECREF(inspect);
-  #endif
+  Py_XDECREF(getdoc);
+  Py_XDECREF(inspect);
   Py_XDECREF(pyopendoc);
 
   return doc;
@@ -360,21 +350,27 @@ DLiteInstance *memloader(const DLiteStoragePlugin *api,
                          const char *id, const char *options)
 {
   DLiteInstance *inst = NULL;
-  PyObject *v = NULL;
+  PyObject *v = NULL, *bytes = NULL;
   PyObject *class = (PyObject *)api->data;
   const char *classname;
   PyErr_Clear();
   if (!(classname = dlite_pyembed_classname(class)))
     dlite_warnx("cannot get class name for storage plugin '%s'", api->name);
 
-  /* Keep backward compatibility with Python plugins that do not have an
-     `options` argument in their `from_bytes()` method. */
-  if (options)
-    v = PyObject_CallMethod(class, "from_bytes", "y#ss",
-                            (const char *)buf, (Py_ssize_t) size, id, options);
-  else
-    v = PyObject_CallMethod(class, "from_bytes", "y#s",
-                            (const char *)buf, (Py_ssize_t) size, id);
+  /* Create the bytes object explicitly instead of using the "y#" format.
+     The meaning of "#" formats depends on PY_SSIZE_T_CLEAN for Python
+     <= 3.12, which is not reliable when compiled against the limited API
+     with headers from a newer Python version. */
+  if ((bytes = PyBytes_FromStringAndSize((const char *)buf,
+                                         (Py_ssize_t)size))) {
+    /* Keep backward compatibility with Python plugins that do not have an
+       `options` argument in their `from_bytes()` method. */
+    if (options)
+      v = PyObject_CallMethod(class, "from_bytes", "Oss", bytes, id, options);
+    else
+      v = PyObject_CallMethod(class, "from_bytes", "Os", bytes, id);
+    Py_DECREF(bytes);
+  }
 
   if (dlite_pyembed_err_check("calling from_bytes() in Python plugin '%s'",
                               classname)) {
@@ -528,7 +524,7 @@ int iterNext(void *iter, char *buf)
   if (next) {
     if (!PyUnicode_Check(next))
       FAIL1("generator method %s.query() should return a string", i->classname);
-    if (!(uuid = PyUnicode_AsUTF8(next)) || strlen(uuid) != DLITE_UUID_LENGTH)
+    if (!(uuid = PyUnicode_AsUTF8AndSize(next, NULL)) || strlen(uuid) != DLITE_UUID_LENGTH)
       FAIL2("generator method %s.query() should return an UUID, got: '%s'",
             i->classname, uuid);
     memcpy(buf, uuid, DLITE_UUID_LENGTH+1);
@@ -580,7 +576,7 @@ get_dlite_storage_plugin_api(void *state, int *iter)
     name = PyUnicode_FromString(classname);
   if (!PyUnicode_Check(name))
     FAIL1("attribute 'name' (or '__name__') of '%s' is not a string",
-          (char *)PyUnicode_AsUTF8(name));
+          (char *)PyUnicode_AsUTF8AndSize(name, NULL));
 
   if (PyObject_HasAttrString(cls, "open")) {
     open = PyObject_GetAttrString(cls, "open");
@@ -643,7 +639,7 @@ get_dlite_storage_plugin_api(void *state, int *iter)
   if (!(api = calloc(1, sizeof(DLiteStoragePlugin))))
     FAILCODE(dliteMemoryError, "allocation failure");
 
-  api->name = strdup(PyUnicode_AsUTF8(name));
+  api->name = strdup(PyUnicode_AsUTF8AndSize(name, NULL));
   api->freeapi = freeapi;
   api->open = opener;
   api->close = closer;

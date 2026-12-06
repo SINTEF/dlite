@@ -133,6 +133,43 @@ static const ErrorCorrelation *error_correlations(void)
 }
 
 /*
+  Adds the site-packages directories of the virtual environment
+  given by the VIRTUAL_ENV environment variable to sys.path of a
+  newly initialised interpreter.
+
+  An embedded interpreter started with Py_Initialize() derives its
+  prefix from the base Python installation and does not see the
+  packages installed in an activated virtual environment.
+
+  Returns non-zero on error.
+ */
+static int add_venv_site_packages(void)
+{
+  static const char *code =
+    "import os, site, sys, sysconfig\n"
+    "_venv = os.environ.get('VIRTUAL_ENV')\n"
+    "if _venv and os.path.isdir(_venv):\n"
+    "    _vars = {'base': _venv, 'platbase': _venv}\n"
+    "    for _key in ('purelib', 'platlib'):\n"
+    "        _path = sysconfig.get_path(_key, 'venv', vars=_vars)\n"
+    "        if os.path.isdir(_path) and _path not in sys.path:\n"
+    "            site.addsitedir(_path)\n";
+  PyObject *globals=NULL, *result=NULL;
+  if (!getenv("VIRTUAL_ENV")) return 0;
+  if ((globals = PyDict_New()))
+    result = dlite_pyembed_run_string(code, "<dlite-venv>", Py_file_input,
+                                      globals, globals);
+  Py_XDECREF(globals);
+  if (!result) {
+    dlite_pyembed_err(dlitePythonError, "error adding venv site-packages");
+    return 1;
+  }
+  Py_DECREF(result);
+  return 0;
+}
+
+
+/*
   Initialises the embedded Python environment.
 
   From DLite v0.6.0, this function will only initialise an new
@@ -185,82 +222,26 @@ void dlite_pyembed_initialise(void)
 
     if (!Py_IsInitialized() || !dlite_behavior_get("singleInterpreter")) {
       /*
-        Initialise new Python interpreter
+        Initialise new Python interpreter.
 
-        Python 3.8 and later implements the new Python
-        Initialisation Configuration.
+        DLite is compiled against the Python limited API, so that the
+        same binaries can be used with all Python versions it supports.
+        The Python Initialisation Configuration (PyConfig) is not a part
+        of the limited API, so we use plain Py_Initialize().
 
-        More features were added in the following releases,
-        like `config.safe_path`, which was added in Python 3.11
-
-        The old Py_SetProgramName() was deprecated in Python 3.11.
-
-        In DLite, we switch to the new Python Initialisation
-        Configuration from Python 3.11.
+        Py_Initialize() does nothing if Python is already initialised
+        (i.e. if DLite is called from Python).
       */
       PyObject *sys=NULL, *sys_path=NULL, *path=NULL;
-#if PY_VERSION_HEX >= 0x030b0000  /* Python >= 3.11 */
-      /* New Python Initialisation Configuration */
-      PyStatus status;
-      PyConfig config;
-      wchar_t *executable=NULL;
-
-      PyConfig_InitPythonConfig(&config);
-      config.isolated = 0;
-      config.safe_path = 0;
-      config.use_environment = 1;
-      config.user_site_directory = 1;
-
-      /* Set executable if VIRTUAL_ENV environment variable is defined */
-      char *venv = getenv("VIRTUAL_ENV");
-      if (venv) {
-#if defined(__MINGW32__) || defined(__MINGW64__)
-        char *exec = fu_join(venv, "bin", "python.exe", NULL);
-#elif defined(WINDOWS)
-        char *exec = fu_join(venv, "Scripts", "python.exe", NULL);
-#else
-        char *exec = fu_join(venv, "bin", "python", NULL);
-#endif
-        status = PyConfig_SetBytesString(&config, &config.executable, exec);
-        if (PyStatus_Exception(status))
-          FAIL1("failed configuring executable: %s", exec);
-      }
-
-      /* If dlite is called from a python, reparse arguments to avoid
-         that they are stripped off... */
-      if (Py_IsInitialized()) {
-        int argc=0;
-        wchar_t **argv=NULL;
-        Py_GetArgcArgv(&argc, &argv);
-        config.parse_argv = 1;
-        status = PyConfig_SetArgv(&config, argc, argv);
-        if (PyStatus_Exception(status))
-          FAIL("failed configuring pyembed arguments");
-      }
-
-      status = PyConfig_SetBytesString(&config, &config.program_name, "dlite");
-      if (PyStatus_Exception(status))
-        FAIL("failed configuring pyembed program name");
-
-      status = Py_InitializeFromConfig(&config);
-      PyConfig_Clear(&config);
-      if (PyStatus_Exception(status))
-        FAIL("failed clearing pyembed config");
-
-      if (executable) free(executable);
-#else
-      /* Old Initialisation */
-      wchar_t *progname;
+      int new_interpreter = !Py_IsInitialized();
 
       Py_Initialize();
 
-      if (!(progname = Py_DecodeLocale("dlite", NULL))) {
-        dlite_err(1, "allocation/decoding failure");
-        return;
-      }
-      Py_SetProgramName(progname);
-      PyMem_RawFree(progname);
-#endif
+      /* Make packages installed in an activated virtual environment
+         available to a new interpreter */
+      if (new_interpreter && add_venv_site_packages())
+        dlite_warnx("cannot add site-packages of virtual environment: %s",
+                    getenv("VIRTUAL_ENV"));
 
       if (dlite_use_build_root()) {
         if (!(sys = PyImport_ImportModule("sys")))
@@ -305,10 +286,71 @@ const char *dlite_pyembed_classname(PyObject *cls)
   PyObject *name=NULL, *sname=NULL;
   if ((name = PyObject_GetAttrString(cls, "__name__")) &&
       (sname = PyObject_Str(name)))
-    classname = PyUnicode_AsUTF8(sname);
+    classname = PyUnicode_AsUTF8AndSize(sname, NULL);
   Py_XDECREF(name);
   Py_XDECREF(sname);
   return classname;
+}
+
+
+/*
+  Compiles and evaluates Python source code `src`.  Only uses the
+  Python limited API.
+
+  Returns a new reference to the result or NULL on error.
+*/
+PyObject *dlite_pyembed_run_string(const char *src, const char *filename,
+                                   int start, PyObject *globals,
+                                   PyObject *locals)
+{
+  PyObject *code, *result;
+  if (!(code = Py_CompileString(src, filename, start))) return NULL;
+  result = PyEval_EvalCode(code, globals, locals);
+  Py_DECREF(code);
+  return result;
+}
+
+/*
+  Reads and evaluates Python file `path`.  Only uses the Python
+  limited API.
+
+  Returns a new reference to the result or NULL on error.
+*/
+PyObject *dlite_pyembed_run_file(const char *path, const char *filename,
+                                 PyObject *globals, PyObject *locals)
+{
+  PyObject *result=NULL;
+  FILE *fp=NULL;
+  char *src=NULL;
+  long len;
+  size_t n;
+
+  if (!filename) filename = path;
+  if (!(fp = fopen(path, "rb"))) {
+    PyErr_Format(PyExc_OSError, "cannot open Python file: %s", path);
+    goto fail;
+  }
+  if (fseek(fp, 0, SEEK_END) || (len = ftell(fp)) < 0 ||
+      fseek(fp, 0, SEEK_SET)) {
+    PyErr_Format(PyExc_OSError, "cannot determine size of file: %s", path);
+    goto fail;
+  }
+  if (!(src = malloc(len + 1))) {
+    PyErr_NoMemory();
+    goto fail;
+  }
+  n = fread(src, 1, len, fp);
+  if (ferror(fp)) {
+    PyErr_Format(PyExc_OSError, "cannot read Python file: %s", path);
+    goto fail;
+  }
+  src[n] = '\0';
+  result = dlite_pyembed_run_string(src, filename, Py_file_input,
+                                    globals, locals);
+ fail:
+  if (fp) fclose(fp);
+  if (src) free(src);
+  return result;
 }
 
 
@@ -361,8 +403,9 @@ int dlite_pyembed_errmsg(char *errmsg, size_t errlen)
         (sep = PyUnicode_FromString("")) &&
         (str = PyUnicode_Join(val, sep)) &&
         PyUnicode_Check(str) &&
-        PyUnicode_GET_LENGTH(str) > 0)
-      n = PyOS_snprintf(errmsg, errlen, "%s", (char *)PyUnicode_AsUTF8(str));
+        PyUnicode_GetLength(str) > 0)
+      n = PyOS_snprintf(errmsg, errlen, "%s",
+                        PyUnicode_AsUTF8AndSize(str, NULL));
     Py_XDECREF(str);
     Py_XDECREF(sep);
     Py_XDECREF(val);
@@ -380,8 +423,8 @@ int dlite_pyembed_errmsg(char *errmsg, size_t errlen)
         (svalue = PyObject_Str(value)) &&
         PyUnicode_Check(svalue))
       n = PyOS_snprintf(errmsg, errlen, "%s: %s",
-                        (char *)PyUnicode_AsUTF8(sname),
-                        (char *)PyUnicode_AsUTF8(svalue));
+                        (char *)PyUnicode_AsUTF8AndSize(sname, NULL),
+                        (char *)PyUnicode_AsUTF8AndSize(svalue, NULL));
 
     Py_XDECREF(svalue);
     Py_XDECREF(sname);
@@ -508,7 +551,7 @@ void *dlite_pyembed_get_address(const char *symbol)
 
   /* Get C path to _dlite */
   if (!PyUnicode_Check(_dlite_file) ||
-      !(fname = PyUnicode_AsUTF8(_dlite_file)))
+      !(fname = PyUnicode_AsUTF8AndSize(_dlite_file, NULL)))
     FAIL("cannot get C path to dlite extension module");
   if (!(filename = fu_nativepath(fname, NULL, 0, NULL)))
     FAIL1("cannot convert path: '%s'", fname);
@@ -697,9 +740,12 @@ PyObject *dlite_pyembed_load_plugins(FUPaths *paths, PyObject *baseclass,
       int in_failed = (q && *q) ? 1 : 0;  // whether loading path has failed
 
       if (!in_failed) {
+        /* Silently skip files that cannot be opened */
         if ((fp = fopen(path, "r"))) {
-          PyObject *ret = PyRun_File(fp, path, Py_file_input, plugindict,
-                                     plugindict);
+          PyObject *ret;
+          fclose(fp);
+          fp = NULL;
+          ret = dlite_pyembed_run_file(path, NULL, plugindict, plugindict);
           if (!ret) {
             if (failed_paths && failed_len) {
               char **new = strlst_append(*failed_paths, failed_len, path);
@@ -722,8 +768,6 @@ PyObject *dlite_pyembed_load_plugins(FUPaths *paths, PyObject *baseclass,
               errors_pos += m;
           }
           Py_XDECREF(ret);
-          fclose(fp);
-          fp = NULL;
         }
       }
       free(stem);

@@ -47,7 +47,9 @@ PyObject *dlite_python_dliteclass(const char *classname)
   if (snprintf(initcode, sizeof(initcode), "class %s: pass\n", classname) < 0)
     FAILCODE1(dliteSystemError, "cannot create init code for class '%s'",
               classname);
-  if (!(result = PyRun_String(initcode, Py_single_input, dlitedict, dlitedict)))
+  if (!(result = dlite_pyembed_run_string(initcode, "<dlite>",
+                                          Py_file_input, dlitedict,
+                                          dlitedict)))
     FAILCODE1(dlitePythonError, "failure running Python code '%s'", initcode);
   Py_DECREF(result);
   if ((class = PyDict_GetItemString(dlitedict, classname)))
@@ -103,7 +105,7 @@ PyObject *dlite_python_module_dict(void)
 */
 PyObject *dlite_python_module_class(const char *classname)
 {
-  PyObject *dict, *class;
+  PyObject *dict, *class, *result;
   char initcode[96];
 
   if (!(dict = dlite_python_module_dict())) goto fail;
@@ -115,9 +117,11 @@ PyObject *dlite_python_module_class(const char *classname)
   /* Create and inject new class into the dlite module */
   if (snprintf(initcode, sizeof(initcode), "class %s: pass\n", classname) < 0)
     FAIL1("cannot create code for singleton class: %s", classname);
-  if (PyRun_SimpleString(initcode))
+  if (!(result = dlite_pyembed_run_string(initcode, "<dlite>", Py_file_input,
+                                          dict, dict)))
     FAIL1("failure executing code for creating singleton class: '%s'",
           classname);
+  Py_DECREF(result);
   if ((class = PyDict_GetItemString(dict, classname)))
     return class;
 
