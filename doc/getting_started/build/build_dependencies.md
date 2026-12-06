@@ -1,11 +1,14 @@
 Installing build dependencies
 =============================
-For a basic build, at least the following is required:
-- C compiler and standard C development libraries (ex: `sudo apt install build-essential`)
-- [CMake] (ex `sudo apt install cmake`)
-- [git] (ex `sudo apt install git`)
+The examples below show how to install the dependencies on Ubuntu (with `apt`) and on macOS (with [Homebrew]).
+For Windows, see [build with Visual Studio].
 
-For configuring [CMake], the `ccmake` tool is handy.  Install it with `sudo apt install cmake-curses-gui`.  Run it as `ccmake .` from the build directory.
+For a basic build, at least the following is required:
+- C compiler and standard C development libraries (Ubuntu: `sudo apt install build-essential`, macOS: `xcode-select --install`)
+- [CMake] (Ubuntu: `sudo apt install cmake`, macOS: `brew install cmake`)
+- [git] (Ubuntu: `sudo apt install git`, macOS: included in the Xcode Command Line Tools)
+
+For configuring [CMake], the `ccmake` tool is handy.  Install it with `sudo apt install cmake-curses-gui` on Ubuntu (on macOS it is included in the `cmake` formula).  Run it as `ccmake .` from the build directory.
 
 
 Python bindings (optional)
@@ -17,6 +20,11 @@ The following example shows how to install Python 3.10 on Ubuntu (which currentl
     sudo apt install python3.10 python3.10-dev python3.10-distutils swig
     pip install numpy  # you might want to do this from a virtual environemnt
 
+On macOS, use a Python from e.g. [python.org](https://www.python.org/downloads/macos/) or Homebrew and install SWIG with
+
+    brew install swig
+    pip install numpy  # you might want to do this from a virtual environemnt
+
 
 Fortran bindings (optional)
 ---------------------------
@@ -25,13 +33,20 @@ On Ubuntu, they can be installed with
 
     sudo apt install gfortran
 
+On macOS, gfortran is included in the `gcc` formula
+
+    brew install gcc
+
+Fortran bindings are currently not supported on Windows.
+
 
 Redland librdf support (optional)
 ---------------------------------
 Redland [librdf] is a set of C libraries providing support for RDF.
 It is currently used by the rdf storage plugin.
 
-    sudo apt install librdf-dev
+    sudo apt install librdf-dev    # Ubuntu
+    brew install redland           # macOS
 
 
 HDF5 support (optional)
@@ -41,6 +56,10 @@ On Ubuntu, they can be installed with
 
     sudo apt install libhdf5-dev
 
+On macOS, they can be installed with
+
+    brew install hdf5
+
 
 Testing (optional)
 ------------------
@@ -49,6 +68,9 @@ On Ubuntu they can be installed with
 
     sudo apt install cppcheck valgrind
 
+On macOS, cppcheck can be installed with `brew install cppcheck`.
+Valgrind is not available for Apple Silicon. Use the address sanitizer (`-fsanitize=address`) of Apple Clang instead.
+
 
 Debugging (optional)
 --------------------
@@ -56,16 +78,20 @@ Use [gdb] for debugging errors in the C code.  On Ubuntu it can be installed wit
 
     sudo apt install gdb
 
+On macOS, use [lldb], which is included in the Xcode Command Line Tools.
+
 See the [GDB Tutorial] for more information on how to use GDB.  Some DLite-specific tips can also be found in [Memory debugging].
 
 
 Building documentation (optional)
 ---------------------------------
 DLite uses [Sphinx] and [Doxygen] to generate documentation.
-Ubuntu they can be installed with
+On Ubuntu they can be installed with
 
-    sudo apt install cppcheck doxygen
+    sudo apt install doxygen
     pip install --group doc
+
+On macOS, use `brew install doxygen` instead of `apt`.
 
 
 [git]: https://git-scm.com/
@@ -80,4 +106,7 @@ Ubuntu they can be installed with
 [valgrind]: http://valgrind.org/
 [gdb]: https://sourceware.org/gdb/
 [GDB Tutorial]: https://www.gdbtutorial.com/
-[Memory debugging]: https://sintef.github.io/dlite/contributors_guidetips_and_tricks.html#memory-debugging
+[lldb]: https://lldb.llvm.org/
+[Homebrew]: https://brew.sh/
+[build with Visual Studio]: https://sintef.github.io/dlite/getting_started/build/build_with_vs.html
+[Memory debugging]: https://sintef.github.io/dlite/contributors_guide/tips_and_tricks.html#memory-debugging

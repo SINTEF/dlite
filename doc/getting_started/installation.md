@@ -33,8 +33,8 @@ The complete list of extra requirements is as follows:
 
 
 ### Supported binary releases
-DLite uses [cibuildwheel] for providing binary releases for Linux and
-Windows on various platforms and versions of Python.  The provided
+DLite uses [cibuildwheel] for providing binary releases for Linux,
+Windows and macOS on various platforms and versions of Python.  The provided
 wheels are shown in the following table.
 
 | Platform         | Arch   | 3.9 | 3.10 | 3.11 | 3.12 | 3.13 | 3.14 | 3.15 |
@@ -45,6 +45,9 @@ wheels are shown in the following table.
 | [musllinux_1_2]  | i686   | x   | x    | x    |      |      |      |      |
 | windows          | x86_64 | x   | x    | x    | x    | x    | x    | x    |
 | macos-14         | arm64  | x   | x    | x    | x    | x    | x    | x    |
+
+The macOS wheels are built for Apple Silicon (arm64) and require macOS 11.0 or newer.
+On other platforms (e.g. Intel Macs or 32-bit Windows), DLite must be [built from source].
 
 
 Installing from source
@@ -100,6 +103,7 @@ If you need plain pip requirements files, they can be generated from
 [build the Python package]: https://sintef.github.io/dlite/getting_started/build/build.html#building-the-python-package
 [dependency groups]: https://packaging.python.org/en/latest/specifications/dependency-groups/
 [uv]: https://docs.astral.sh/uv/
+[built from source]: https://sintef.github.io/dlite/getting_started/build/build.html
 [cibuildwheel]: https://github.com/pypa/cibuildwheel
 [manylinux2014]: https://github.com/pypa/manylinux?tab=readme-ov-file#manylinux2014-centos-7-based
 [manylinux_2_34]: https://github.com/pypa/manylinux?tab=readme-ov-file#manylinux_2_34-almalinux-9-base

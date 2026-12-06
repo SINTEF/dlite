@@ -7,6 +7,10 @@ On Ubuntu, they can be installed with
 
     sudo apt install python3 gfortran librdf libhdf5
 
+On macOS, they can be installed with [Homebrew]
+
+    brew install python gcc redland hdf5
+
 When DLite is compiled with Python bindings, additional runtime features may be enabled by installing one of more of the following optional Python packages
 - [tripper], used for property mappings
 - [pint], used for units conversion in property mappings
@@ -57,6 +61,7 @@ defined as [dependency groups] and can be installed directly with pip>=25.1:
 
 [uv]: https://docs.astral.sh/uv/
 [dependency groups]: https://packaging.python.org/en/latest/specifications/dependency-groups/
+[Homebrew]: https://brew.sh/
 [tripper]: https://pypi.org/project/tripper/
 [pint]: https://pint.readthedocs.io/en/stable/
 [pydantic]: https://docs.pydantic.dev/
