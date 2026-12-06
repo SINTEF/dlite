@@ -10,6 +10,28 @@ The source code can be cloned from GitHub
 Please see the separate instructions if you want to [build with Visual Studio].
 
 
+Supported platforms
+-------------------
+DLite is regularly built and tested on the following platforms:
+
+| Platform | Compiler / toolchain      | Python | Fortran | Notes                         |
+|----------|---------------------------|--------|---------|-------------------------------|
+| Linux    | GCC                       | yes    | yes     | Main development platform     |
+| macOS    | Apple Clang (+ gfortran)  | yes    | yes     | Tested on Apple Silicon       |
+| Windows  | Visual Studio 2022 (MSVC) | yes    | no      | 64-bit only                   |
+| Windows  | MinGW (MSYS2 UCRT64)      | yes    | no      | No binary wheels are provided |
+
+### Notes for macOS
+- Install the build dependencies with [Homebrew], as described in [build dependencies].
+- DLite libraries and plugins are built with relative rpaths (`@loader_path`), so there is no need to set `DYLD_LIBRARY_PATH` when running DLite from the build or install directory.
+- If CMake picks the wrong Python interpreter (e.g. the system Python instead of the one in your virtual environment), point it to the right one with
+  `-DPython3_FIND_STRATEGY=LOCATION -DPython3_ROOT_DIR=$(python3 -c 'import sys; print(sys.exec_prefix)')`.
+
+### Notes for MinGW
+Use the MSYS2 UCRT64 environment and configure with the `-G "MinGW Makefiles"` generator.
+Fortran bindings are not supported with MinGW.
+
+
 Configuration
 -------------
 DLite uses [CMake] as build system and supports many platforms.
@@ -133,10 +155,11 @@ Using [Visual Studio Code] (VS Code) it is possible to do development on the sys
 [pymongo]: https://github.com/mongodb/mongo-python-driver
 [mongomock]: https://github.com/mongomock/mongomock
 [pandas]: https://pandas.pydata.org/
-[build dependencies]: https://sintef.github.io/dlite/getting_started/build/build-dependencies.html
-[test dependencies]: https://sintef.github.io/dlite/getting_started/build/build-dependencies.html#testing-optional
-[runtime dependencies]: https://sintef.github.io/dlite/getting_started/build/runtime-dependencies.html
+[build dependencies]: https://sintef.github.io/dlite/getting_started/build/build_dependencies.html
+[test dependencies]: https://sintef.github.io/dlite/getting_started/build/build_dependencies.html#testing-optional
+[runtime dependencies]: https://sintef.github.io/dlite/getting_started/build/runtime_dependencies.html
 [configuration variables]: https://sintef.github.io/dlite/getting_started/build/cmake_variables.html
 [build against Python environment]: https://sintef.github.io/dlite/getting_started/build/build_against_python_env.html
 [build with Visual Studio]: https://sintef.github.io/dlite/getting_started/build/build_with_vs.html
 [Memory debugging]: https://sintef.github.io/dlite/contributors_guide/tips_and_tricks.html#memory-debugging
+[Homebrew]: https://brew.sh/

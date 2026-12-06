@@ -50,6 +50,9 @@ This would disable most storage plugins, except for the built-in
 "json", "bson" and "rdf" (when compiled against Redland librdf).
 For alternative installation methods, see the [installation instructions].
 
+Binary wheels are provided for Linux, Windows and macOS (Apple Silicon).
+On other platforms, DLite can be [built from source](https://sintef.github.io/dlite/getting_started/build/build.html).
+
 
 Usage
 -----
