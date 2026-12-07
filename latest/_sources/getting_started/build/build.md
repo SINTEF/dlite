@@ -44,9 +44,9 @@ Create a build directory and configure CMake
 where `[CONFIG_OPTIONS]` are CMake configuration options.
 Configuring CMake is normally done with the `-D` CMake option to specify [configuration variables].
 
-For example, to build against Python 3.10 with HDF5 support, configure with
+For example, to build against Python 3.12 with HDF5 support, configure with
 
-    cmake -DWITH_PYTHON=YES -DPYTHON_VERSION=3.10 -DWITH_HDF5=YES ..
+    cmake -DWITH_PYTHON=YES -DPYTHON_VERSION=3.12 -DWITH_HDF5=YES ..
 
 Please refer to the [CMake documentation] for more options.
 

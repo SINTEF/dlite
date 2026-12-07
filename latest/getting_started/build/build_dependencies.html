@@ -542,10 +542,9 @@ For Windows, see <a class="reference external" href="https://sintef.github.io/dl
 <p>For configuring <a class="reference external" href="https://cmake.org/">CMake</a>, the <code class="docutils literal notranslate"><span class="pre">ccmake</span></code> tool is handy.  Install it with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">cmake-curses-gui</span></code> on Ubuntu (on macOS it is included in the <code class="docutils literal notranslate"><span class="pre">cmake</span></code> formula).  Run it as <code class="docutils literal notranslate"><span class="pre">ccmake</span> <span class="pre">.</span></code> from the build directory.</p>
 <section id="python-bindings-optional">
 <h2>Python bindings (optional)<a class="headerlink" href="#python-bindings-optional" title="Link to this heading">#</a></h2>
-<p>For Python bindings, you need Python with development libraries, <a class="reference external" href="https://www.swig.org/">SWIG</a> and <a class="reference external" href="https://pypi.org/project/numpy/">NumPy</a> installed.
-The following example shows how to install Python 3.10 on Ubuntu (which currently comes with Python 3.8) together with development libraries:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo add-apt-repository ppa:deadsnakes/ppa -y
-sudo apt install python3.10 python3.10-dev python3.10-distutils swig
+<p>For Python bindings, you need Python 3.11 or newer with development libraries, <a class="reference external" href="https://www.swig.org/">SWIG</a> (4.2 or newer) and <a class="reference external" href="https://pypi.org/project/numpy/">NumPy</a> installed.
+On Ubuntu 24.04 (which comes with Python 3.12), they can be installed with</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt install python3-dev python3-venv swig
 pip install numpy  # you might want to do this from a virtual environemnt
 </pre></div>
 </div>

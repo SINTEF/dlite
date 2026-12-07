@@ -559,85 +559,47 @@ For example, with <a class="reference external" href="https://docs.astral.sh/uv/
 <section id="supported-binary-releases">
 <h3>Supported binary releases<a class="headerlink" href="#supported-binary-releases" title="Link to this heading">#</a></h3>
 <p>DLite uses <a class="reference external" href="https://github.com/pypa/cibuildwheel">cibuildwheel</a> for providing binary releases for Linux,
-Windows and macOS on various platforms and versions of Python.  The provided
-wheels are shown in the following table.</p>
+Windows and macOS on various platforms.  DLite is compiled against the
+<a class="reference external" href="https://docs.python.org/3/c-api/stable.html">Python stable ABI</a>, so there is a single wheel for each platform that
+can be used with all Python versions from 3.11 and newer.
+The provided wheels and the Python versions they are tested with are
+shown in the following table.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Platform</p></th>
 <th class="head"><p>Arch</p></th>
-<th class="head"><p>3.9</p></th>
-<th class="head"><p>3.10</p></th>
-<th class="head"><p>3.11</p></th>
-<th class="head"><p>3.12</p></th>
-<th class="head"><p>3.13</p></th>
-<th class="head"><p>3.14</p></th>
-<th class="head"><p>3.15</p></th>
+<th class="head"><p>Tested Python versions</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/pypa/manylinux?tab=readme-ov-file#manylinux_2_34-almalinux-9-base">manylinux_2_34</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/pypa/manylinux?tab=readme-ov-file#manylinux_2_28-almalinux-8-based">manylinux_2_28</a></p></td>
 <td><p>x86_64</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
+<td><p>3.11 - 3.15</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/pypa/manylinux?tab=readme-ov-file#manylinux2014-centos-7-based">manylinux2014</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/pypa/manylinux?tab=readme-ov-file#manylinux_2_28-almalinux-8-based">manylinux_2_28</a></p></td>
 <td><p>i686</p></td>
-<td><p></p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
+<td><p>3.11 - 3.15</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference external" href="https://peps.python.org/pep-0656/">musllinux_1_2</a></p></td>
 <td><p>x86_64</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
+<td><p>3.11, 3.15</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://peps.python.org/pep-0656/">musllinux_1_2</a></p></td>
 <td><p>i686</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
+<td><p>3.11</p></td>
 </tr>
 <tr class="row-even"><td><p>windows</p></td>
 <td><p>x86_64</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
+<td><p>3.11 - 3.15</p></td>
 </tr>
 <tr class="row-odd"><td><p>macos-14</p></td>
 <td><p>arm64</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
-<td><p>x</p></td>
+<td><p>3.11 - 3.15</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>DLite requires Python 3.11 or newer.</p>
 <p>The macOS wheels are built for Apple Silicon (arm64) and require macOS 11.0 or newer.
 On other platforms (e.g. Intel Macs or 32-bit Windows), DLite must be <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build.html">built from source</a>.</p>
 </section>

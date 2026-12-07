@@ -187,7 +187,7 @@ Attributes
 
 .. py:function:: run_file(path, globals=None, locals=None)
 
-   Exposing PyRun_File from the Python C API.
+   Run Python file `path` with the given globals and locals.
 
 
 .. py:data:: exc

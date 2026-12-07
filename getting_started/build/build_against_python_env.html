@@ -522,27 +522,27 @@ Install it with</p>
 export WORKON_HOME=$HOME/.envs  # Put this in your ~/.bash_profile
 </pre></div>
 </div>
-<p>Using <a class="reference external" href="https://virtualenvwrapper.readthedocs.io/en/latest/">VirtualEnvWrapper</a>, you can set up a new virtual environment for compile DLite against Python 3.9, with</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>mkvirtualenv -p /usr/bin/python3.9 dlite39
+<p>Using <a class="reference external" href="https://virtualenvwrapper.readthedocs.io/en/latest/">VirtualEnvWrapper</a>, you can set up a new virtual environment for compile DLite against Python 3.12, with</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>mkvirtualenv -p /usr/bin/python3.12 dlite312
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">-p</span></code> option to <a class="reference external" href="https://virtualenvwrapper.readthedocs.io/en/latest/">VirtualEnvWrapper</a> allows you to select Python interpreter you want to build against.</p>
 <p>Install Python dependencies to the new virtual environment</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>workon dlite39
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>workon dlite312
 pip install -U pip
 pip install --group dev
 </pre></div>
 </div>
-<p>Create a new build folder and build DLite against Python 3.9</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>workon dlite39
-mkdir build-dlite39
-cd build-dlite39
-cmake -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DPython3_FIND_VIRTUALENV=ONLY -DPYTHON_VERSION=3.9 ..
+<p>Create a new build folder and build DLite against Python 3.12</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>workon dlite312
+mkdir build-dlite312
+cd build-dlite312
+cmake -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DPython3_FIND_VIRTUALENV=ONLY -DPYTHON_VERSION=3.12 ..
 cmake --build .
 cmake --install .
 </pre></div>
 </div>
-<p>If the <code class="docutils literal notranslate"><span class="pre">-DPYTHON_VERSION=3.9</span></code> option to CMake is not sufficient to get CMake to compile against the correct libraries, you can make a copy of <code class="docutils literal notranslate"><span class="pre">cmake/build-python3.7.cmake</span></code> and configure CMake with</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">-DPYTHON_VERSION=3.12</span></code> option to CMake is not sufficient to get CMake to compile against the correct libraries, you can make a copy of <code class="docutils literal notranslate"><span class="pre">cmake/build-python3.7.cmake</span></code> and configure CMake with</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>cmake -C ../cmake/build-python3.7.cmake ..
 </pre></div>
 </div>
@@ -551,7 +551,7 @@ This will result in errors when running, for example, <code class="docutils lite
 To address this, DLite patches the virtualenv activate script to set <code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code> when running <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">--install</span> <span class="pre">.</span></code> (see <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/patch_activate.html">patch activate</a> for details).</p>
 <p>To update <code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code> in your current shell, please do</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>deactivate
-workon dlite39
+workon dlite312
 </pre></div>
 </div>
 <p>before running the tests</p>
