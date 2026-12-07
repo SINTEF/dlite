@@ -11,7 +11,7 @@ instances, metadata, collections, etc).
 - **bson**: Plugin for BSON (binary JSON). Requires the pymongo package.
   Requires: bson
 
-- **csv**: Plugin for CSV and Excel files.
+- **csv**: Plugin for CSV and Excel files.  Deprecated, use **table** instead.
   Requires: pandas
 
 - **http**: Plugin for fetching instances with HTTP GET requests.
@@ -33,6 +33,12 @@ instances, metadata, collections, etc).
 
 - **redis**: Plugin for storing/retrieving instances from a Redis database.
   Requires: redis
+
+- **table**: Plugin for tables, like CSV and Excel files.  Each table is
+  represented by an instance with one property per column.  A list of tables
+  is represented by an instance of the http://onto-ns.com/meta/0.1/Tables
+  data model.
+  Requires: tablestack (and openpyxl for Excel)
 
 - **template**: Plugin for serialising instances using a template. Both the
   built-in [format specification mini-language] and [Jinja] are supported.

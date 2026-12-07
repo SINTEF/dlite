@@ -1,0 +1,4 @@
+name,age [year],height (m),member,comment
+Alice,42,1.68,true,first
+Bob,33,1.85,false,
+Carl,,1.72,true,"with, comma"
