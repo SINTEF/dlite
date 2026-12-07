@@ -521,6 +521,10 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-install">Build &amp; install</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-the-python-package">Building the Python package</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-requirements">Python requirements</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing">Testing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-documentation">Build documentation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start-with-visual-studio-code-and-docker">Quick start with Visual Studio Code and Docker</a></li>
@@ -626,6 +630,53 @@ Configuring CMake is normally done with the <code class="docutils literal notran
 cmake --install .
 </pre></div>
 </div>
+</section>
+<section id="building-the-python-package">
+<h2>Building the Python package<a class="headerlink" href="#building-the-python-package" title="Link to this heading">#</a></h2>
+<p>The Python package (DLite-Python) is configured in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> in the
+root of the source directory and built with <a class="reference external" href="https://scikit-build-core.readthedocs.io/">scikit-build-core</a>, which runs
+CMake behind the scenes.
+Hence, you don’t need to configure CMake yourself.  Any standards-compliant
+Python build frontend can be used.  From the root of the source directory:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install .                # build and install into the current environment
+pip wheel --no-deps -w dist .  # build a wheel
+python -m build              # build a source distribution and a wheel
+</pre></div>
+</div>
+<p>or with <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>uv pip install .
+uv build
+</pre></div>
+</div>
+<p>CMake options can be passed with the <code class="docutils literal notranslate"><span class="pre">-C</span></code> (<code class="docutils literal notranslate"><span class="pre">--config-settings</span></code>) option.
+For example, to build with HDF5 support:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install . -Ccmake.define.WITH_HDF5=YES
+</pre></div>
+</div>
+<p>or with the <code class="docutils literal notranslate"><span class="pre">SKBUILD_CMAKE_DEFINE</span></code> environment variable (semicolon-separated).</p>
+<p>By default, the CMake build directory is kept in <code class="docutils literal notranslate"><span class="pre">build-python/&lt;wheel</span> <span class="pre">tag&gt;/</span></code>,
+which makes rebuilds faster.  See the <a class="reference external" href="https://scikit-build-core.readthedocs.io/en/latest/configuration/index.html">scikit-build-core configuration</a>
+for more options.</p>
+<p>Editable installs (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code>) are supported, but since the Python
+package is assembled by CMake, changes to the sources only take effect
+after rerunning the install command (which rebuilds incrementally).
+For day-to-day development of DLite itself, building with CMake and
+running <code class="docutils literal notranslate"><span class="pre">ctest</span></code> as described above is usually more convenient.</p>
+<section id="python-requirements">
+<h3>Python requirements<a class="headerlink" href="#python-requirements" title="Link to this heading">#</a></h3>
+<p>All Python requirements are defined in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
+<ul class="simple">
+<li><p>The runtime dependencies and the extras (<code class="docutils literal notranslate"><span class="pre">[mappings]</span></code> and <code class="docutils literal notranslate"><span class="pre">[full]</span></code>) under <code class="docutils literal notranslate"><span class="pre">[project]</span></code>.</p></li>
+<li><p>The development requirements as <a class="reference external" href="https://packaging.python.org/en/latest/specifications/dependency-groups/">dependency groups</a> (<code class="docutils literal notranslate"><span class="pre">build</span></code>, <code class="docutils literal notranslate"><span class="pre">dev</span></code>, <code class="docutils literal notranslate"><span class="pre">doc</span></code> and <code class="docutils literal notranslate"><span class="pre">wheels</span></code>).</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">requirements_*.txt</span></code> files are generated from <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.
+Do not edit them by hand.
+After changing requirements in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, regenerate them with</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>python tools/sync_requirements.py
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">requirements-in-sync</span></code> test checks that they are up to date.</p>
+</section>
 </section>
 <section id="testing">
 <h2>Testing<a class="headerlink" href="#testing" title="Link to this heading">#</a></h2>
@@ -749,6 +800,10 @@ ctest
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-install">Build &amp; install</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-the-python-package">Building the Python package</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-requirements">Python requirements</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing">Testing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-documentation">Build documentation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start-with-visual-studio-code-and-docker">Quick start with Visual Studio Code and Docker</a></li>

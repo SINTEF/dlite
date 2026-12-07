@@ -612,40 +612,29 @@ $<span class="w"> </span>cmake<span class="w"> </span>-G<span class="w"> </span>
 </pre></div>
 </div>
 </li>
-<li><p>Install the Python package via using ./python/setup.py from sources (legacy)</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conda<span class="w"> </span>create<span class="w"> </span>--name<span class="o">=</span>py38dlite<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.8<span class="w"> </span>numpy
-$<span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>py38dlite
-$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>python
-$<span class="w"> </span>python<span class="w"> </span>setup.py<span class="w"> </span>install
-</pre></div>
-</div>
-</li>
-<li><p>Use pip to install the Python package from sources (Recommended)</p>
-<p>Make sure you have pip &gt;= 21.3 in which in-tree-build is the default.
-For pip &gt; 21.0.1 and &lt; 21.3, you need an additional flag <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">--use-feature=in-tree-build</span> <span class="pre">install</span> <span class="pre">.</span></code></p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conda<span class="w"> </span>create<span class="w"> </span>--name<span class="o">=</span>py38dlite<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.8
-$<span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>py38dlite
+<li><p>Use pip to install the Python package from sources</p>
+<p>The Python package is defined by <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> in the root of the
+source directory.  pip builds DLite with CMake and Visual Studio
+automatically, so steps 4 and 5 are not needed for this.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conda<span class="w"> </span>create<span class="w"> </span>--name<span class="o">=</span>py313dlite<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.13
+$<span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>py313dlite
 $<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
-$<span class="w"> </span>pip<span class="w"> </span>-V<span class="w"> </span><span class="c1"># &gt;= 21.3?</span>
-$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>python
 $<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
 </pre></div>
 </div>
 </li>
 <li><p>Install dlite-python from GitHub sources</p>
-<p>Make sure you have pip &gt;= 21.3 again</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conda<span class="w"> </span>create<span class="w"> </span>--name<span class="o">=</span>py37dlite<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.7
-$<span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>py37dlite
-</pre></div>
-</div>
 <p>Install a specific commit:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/SINTEF/dlite.git@d19e93b7d69f486485e8d6c3468e6bc672d7590d#subdirectory<span class="o">=</span>python
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/SINTEF/dlite.git@&lt;commit&gt;
 </pre></div>
 </div>
 <p>Install a specific tag:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/SINTEF/dlite.git@v0.3.2dev1#subdirectory<span class="o">=</span>python
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/SINTEF/dlite.git@v&lt;version&gt;
 </pre></div>
 </div>
+<p>Note that releases up to v0.5.50 had the Python package in the <code class="docutils literal notranslate"><span class="pre">python</span></code>
+subdirectory and must be installed with <code class="docutils literal notranslate"><span class="pre">#subdirectory=python</span></code> appended
+to the URL.</p>
 </li>
 <li><p>Install dlite-python via a pre-packaged wheel</p>
 <p>Make sure you have pip &gt;= 21.3 again</p>

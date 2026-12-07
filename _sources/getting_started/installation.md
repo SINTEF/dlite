@@ -17,14 +17,19 @@ The bracket `[full]` is optional, but ensures that you install DLite
 together with all optional dependencies needed for additional features
 and storage plugins. (see also [runtime dependencies]).
 
+DLite works with any standards-compliant Python package installer.
+For example, with [uv]:
+
+```shell
+uv pip install DLite-Python[full]
+```
+
 
 ### Extra requirements
 The complete list of extra requirements is as follows:
 
 - [mappings]: Extra requirements needed for property mappings.
 - [full]: All extra runtime requirements, needed by the various storage plugins or features like property mappings.
-- [dev]: Extra requirements needed for development and testing.
-- [doc]: Extra requirements needed for generating documentation.
 
 
 ### Supported binary releases
@@ -45,21 +50,46 @@ The macOS wheels are built for Apple Silicon (arm64) and require macOS 11.0 or n
 On other platforms (e.g. Intel Macs or 32-bit Windows), DLite must be [built from source].
 
 
+Installing from source
+----------------------
+On platforms without a binary release, pip (or uv) will build DLite
+from source.  This requires a C compiler and the [build dependencies].
+To build and install the latest development version directly from GitHub:
+
+```shell
+pip install "DLite-Python[full] @ git+https://github.com/SINTEF/dlite.git"
+```
+
+or from a local clone of the repository:
+
+```shell
+pip install .[full]
+```
+
+See [build the Python package] for more details.
+
+
 Development installation
 ------------------------
 If you to contribute or develop DLite, you should [build from source].
 
-Python dependencies for development can be installed with
+The Python requirements for development are defined as [dependency groups]
+in `pyproject.toml`.  They can be installed with
 
 ```shell
-pip install DLite-Python[dev]
+pip install --group dev   # requires pip>=25.1
 ```
 
-Install additional Python packages for building documentation with
+or with uv
 
 ```shell
-pip install DLite-Python[doc]
+uv pip install --group dev
 ```
+
+Use the `doc` group to install the additional Python packages needed for
+building the documentation.
+The same requirements are also available as `requirements_*.txt` files in
+the root of the source directory, see [runtime dependencies].
 
 
 [Python]: https://www.python.org/
@@ -68,6 +98,10 @@ pip install DLite-Python[doc]
 [librdf]: https://librdf.org/
 [runtime dependencies]: https://sintef.github.io/dlite/getting_started/build/runtime_dependencies.html
 [build from source]: https://sintef.github.io/dlite/getting_started/build/build.html
+[build dependencies]: https://sintef.github.io/dlite/getting_started/build/build_dependencies.html
+[build the Python package]: https://sintef.github.io/dlite/getting_started/build/build.html#building-the-python-package
+[dependency groups]: https://packaging.python.org/en/latest/specifications/dependency-groups/
+[uv]: https://docs.astral.sh/uv/
 [built from source]: https://sintef.github.io/dlite/getting_started/build/build.html
 [cibuildwheel]: https://github.com/pypa/cibuildwheel
 [manylinux2014]: https://github.com/pypa/manylinux?tab=readme-ov-file#manylinux2014-centos-7-based

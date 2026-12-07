@@ -555,13 +555,13 @@ pip install -U pip
 </li>
 <li><p>Build the wheel</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>cd dlite  # root of source directory
-pip install wheel
-pip wheel -w python/dist ./python
+pip wheel --no-deps -w dist .
 </pre></div>
 </div>
+<p>or with uv: <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">build</span> <span class="pre">--wheel</span></code></p>
 </li>
 <li><p>Install the wheel with pip in a newly created environment (the version numbers may differ for your case)</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install python/dist/DLite_Python-0.5.27-cp311-cp311-linux_x86_64.whl
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install dist/dlite_python-0.5.50-cp311-cp311-linux_x86_64.whl
 </pre></div>
 </div>
 </li>

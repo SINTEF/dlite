@@ -516,6 +516,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-binary-releases">Supported binary releases</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-from-source">Installing from source</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#development-installation">Development installation</a></li>
 </ul>
             </nav>
@@ -542,14 +543,17 @@ For a complete list, see <a class="reference external" href="https://sintef.gith
 <p>The bracket <code class="docutils literal notranslate"><span class="pre">[full]</span></code> is optional, but ensures that you install DLite
 together with all optional dependencies needed for additional features
 and storage plugins. (see also <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/runtime_dependencies.html">runtime dependencies</a>).</p>
+<p>DLite works with any standards-compliant Python package installer.
+For example, with <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>DLite-Python<span class="o">[</span>full<span class="o">]</span>
+</pre></div>
+</div>
 <section id="extra-requirements">
 <h3>Extra requirements<a class="headerlink" href="#extra-requirements" title="Link to this heading">#</a></h3>
 <p>The complete list of extra requirements is as follows:</p>
 <ul class="simple">
 <li><p>[mappings]: Extra requirements needed for property mappings.</p></li>
 <li><p>[full]: All extra runtime requirements, needed by the various storage plugins or features like property mappings.</p></li>
-<li><p>[dev]: Extra requirements needed for development and testing.</p></li>
-<li><p>[doc]: Extra requirements needed for generating documentation.</p></li>
 </ul>
 </section>
 <section id="supported-binary-releases">
@@ -638,17 +642,36 @@ wheels are shown in the following table.</p>
 On other platforms (e.g. Intel Macs or 32-bit Windows), DLite must be <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build.html">built from source</a>.</p>
 </section>
 </section>
+<section id="installing-from-source">
+<h2>Installing from source<a class="headerlink" href="#installing-from-source" title="Link to this heading">#</a></h2>
+<p>On platforms without a binary release, pip (or uv) will build DLite
+from source.  This requires a C compiler and the <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build_dependencies.html">build dependencies</a>.
+To build and install the latest development version directly from GitHub:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"DLite-Python[full] @ git+https://github.com/SINTEF/dlite.git"</span>
+</pre></div>
+</div>
+<p>or from a local clone of the repository:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>.<span class="o">[</span>full<span class="o">]</span>
+</pre></div>
+</div>
+<p>See <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build.html#building-the-python-package">build the Python package</a> for more details.</p>
+</section>
 <section id="development-installation">
 <h2>Development installation<a class="headerlink" href="#development-installation" title="Link to this heading">#</a></h2>
 <p>If you to contribute or develop DLite, you should <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build.html">build from source</a>.</p>
-<p>Python dependencies for development can be installed with</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>DLite-Python<span class="o">[</span>dev<span class="o">]</span>
+<p>The Python requirements for development are defined as <a class="reference external" href="https://packaging.python.org/en/latest/specifications/dependency-groups/">dependency groups</a>
+in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.  They can be installed with</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>--group<span class="w"> </span>dev<span class="w">   </span><span class="c1"># requires pip&gt;=25.1</span>
 </pre></div>
 </div>
-<p>Install additional Python packages for building documentation with</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>DLite-Python<span class="o">[</span>doc<span class="o">]</span>
+<p>or with uv</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--group<span class="w"> </span>dev
 </pre></div>
 </div>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">doc</span></code> group to install the additional Python packages needed for
+building the documentation.
+The same requirements are also available as <code class="docutils literal notranslate"><span class="pre">requirements_*.txt</span></code> files in
+the root of the source directory, see <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/runtime_dependencies.html">runtime dependencies</a>.</p>
 </section>
 </section>
 
@@ -702,6 +725,7 @@ On other platforms (e.g. Intel Macs or 32-bit Windows), DLite must be <a class="
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-binary-releases">Supported binary releases</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-from-source">Installing from source</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#development-installation">Development installation</a></li>
 </ul>
   </nav></div>
