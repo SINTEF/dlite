@@ -2,12 +2,14 @@
 # ==========================
 #
 # This file is the single source of truth for the Python package
-# metadata and for all Python requirements.  The requirements_*.txt
-# files in this directory are generated from it with
+# metadata and for all Python requirements.  Install requirements with
 #
-#     python tools/sync_requirements.py
+#     pip install DLite-Python[full]  # optional runtime requirements
+#     pip install --group dev         # development requirements (pip>=25.1)
 #
-# and must not be edited by hand (a test checks that they are in sync).
+# If you need plain pip requirements files, generate them with
+#
+#     python tools/generate_requirements.py
 #
 # The package is built with scikit-build-core, which runs CMake and
 # installs the "python-wheel" CMake component into the wheel.  Any
@@ -122,8 +124,9 @@ Issues = "https://github.com/SINTEF/dlite/issues"
 # Dependency groups (PEP 735) for development.  Install with
 # `pip install --group dev` (pip>=25.1) or `uv pip install --group dev`.
 [dependency-groups]
-# Tools for building DLite with CMake from source
+# Requirements for building DLite with CMake from source
 build = [
+  "numpy>=1.14.5,<=2.5.4",
   "swig==4.3.1",
   "cmake==4.0.2",
 ]

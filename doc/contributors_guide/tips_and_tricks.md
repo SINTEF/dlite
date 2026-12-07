@@ -121,7 +121,7 @@ Debugging tests failing inside docker on GitHub
 
         cd /project
         pip install virtualenv -c /constraints.txt
-        pip install --cache-dir /ci/pip_cache --prefer-binary -r /project/requirements.txt
+        pip install --cache-dir /ci/pip_cache --prefer-binary --group /project/pyproject.toml:build
 
 7. Locate and install the DLite_Python wheel
 

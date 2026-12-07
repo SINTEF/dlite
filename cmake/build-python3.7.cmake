@@ -14,8 +14,9 @@
 #
 #     mkvirtualenv dlite37 -p /usr/bin/python3.7
 #     python3.7 -m pip install -U pip
-#     python3.7 -m pip install -r requirements.txt
-#     python3.7 -m pip install -r requirements_dev.txt
+#     python3.7 tools/generate_requirements.py --outdir /tmp base dev
+#     python3.7 -m pip install -r /tmp/requirements.txt
+#     python3.7 -m pip install -r /tmp/requirements_dev.txt
 #
 # 3. Build dlite
 # --------------

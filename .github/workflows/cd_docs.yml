@@ -57,7 +57,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           pip install --upgrade pip
-          pip install -r requirements.txt -r requirements_doc.txt -r requirements_dev.txt
+          pip install --group dev --group doc
 
       - name: Available version of installed programs
         run: |
