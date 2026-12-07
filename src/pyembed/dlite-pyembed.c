@@ -304,6 +304,22 @@ PyObject *dlite_pyembed_run_string(const char *src, const char *filename,
                                    PyObject *locals)
 {
   PyObject *code, *result;
+
+  /* Like PyRun_String() and PyRun_File(), add `__builtins__` to
+     `globals` if it is missing.  PyEval_EvalCode() doesn't do this,
+     and code run with a fresh globals dict (like the plugin modules)
+     may then fail with KeyError: '__builtins__' (seen with Python 3.15
+     and cryptography 51 when the redis plugin calls Fernet.encrypt()). */
+  if (globals && PyDict_Check(globals)) {
+    PyObject *key = PyUnicode_FromString("__builtins__");
+    int has_builtins = (key) ? PyDict_Contains(globals, key) : -1;
+    if (has_builtins == 0)
+      has_builtins = (PyDict_SetItem(globals, key, PyEval_GetBuiltins()))
+        ? -1 : 1;
+    Py_XDECREF(key);
+    if (has_builtins < 0) return NULL;
+  }
+
   if (!(code = Py_CompileString(src, filename, start))) return NULL;
   result = PyEval_EvalCode(code, globals, locals);
   Py_DECREF(code);

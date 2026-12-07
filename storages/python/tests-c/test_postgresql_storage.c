@@ -1,3 +1,7 @@
+/* Defines pg_location, pg_options and pgtestconf_init().  Must be
+   included first, since it includes Python.h. */
+#include "pgtestconf.h"
+
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -8,9 +12,6 @@
 #include "pyembed/dlite-pyembed-utils.h"
 #include "dlite-storage-plugins.h"
 #include "config-paths.h"
-
-/* Defines pg_location, pg_options and pgtestconf_init() */
-#include "pgtestconf.h"
 
 DLiteStorage *db=NULL;
 
