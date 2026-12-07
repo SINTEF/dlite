@@ -578,16 +578,22 @@ def add_data(
 def get_data(
     ts: Triplestore,
     iri: str,
-) -> "Tuple[dlite.Metadata, List[Triple]]":
-    """Load dataset from triplestore.
+) -> "Tuple[dlite.Instance, List[Triple]]":
+    """Load a data instance from triplestore.
+
+    If the instance is already loaded in DLite, it is returned directly
+    without accessing the triplestore.
 
     Arguments:
         ts: Triplestore to load from.
-        iri: IRI of the dataset to load.
+        iri: IRI of the instance to load.  If `iri` refers to a dataset
+            (datamodel), this function is equivalent to `get_dataset()`.
 
     Returns:
-        A `(meta, mappings)` tuple, where `meta` is a DLite metadata and
-        `mappings` is a list of triples.
+        A `(inst, mappings)` tuple, where `inst` is the DLite instance and
+        `mappings` is a list of triples with the mappings of its datamodel.
+        The mappings are only included if the datamodel was loaded from
+        the triplestore.
     """
     mappings = []
 
@@ -597,12 +603,12 @@ def get_data(
     except dlite.DLiteMissingInstanceError:
         pass
 
-    metairi = ts.value(iri, RDF.type, default=None)
+    # `iri` refers to metadata (a dataset)
+    if ts.has(iri, RDFS.subClassOf, EMMO.Dataset):
+        return get_dataset(ts, iri)
 
+    metairi = ts.value(iri, RDF.type, default=None)
     if not metairi:
-        # `iri` does not correspond to a data instance, check for metadata
-        if ts.has(iri, RDFS.subClassOf, EMMO.Dataset):
-            return get_dataset(ts, iri), mappings
         raise KBError(
             f"Cannot find neither a data instance nor metadata with IRI: {iri}"
         )

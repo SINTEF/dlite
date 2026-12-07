@@ -12,6 +12,7 @@ set(python_examples
   minio_storage
   datamodel_as_rdf
   TEM_data
+  dataset
   )
 endif()
 
