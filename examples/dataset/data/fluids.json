@@ -1,0 +1,26 @@
+{
+  "d8afd119-207a-53ed-bbe1-99827f64c17e":   {
+    "uri": "acetone-measurement",
+    "meta": "http://onto-ns.org/meta/dlite/0.1/FluidData",
+    "dimensions": {
+      "ntimes": 2,
+      "npositions": 4
+    },
+    "properties": {
+      "LJPotential": "OPLS-AA",
+      "TemperatureField": [[18.2, 21.5, 25, 28.7], [19.4, 22.8, 26.1, 30.3]]
+    }
+  },
+  "821483b2-13da-5277-aadc-70fd1142bb39":   {
+    "uri": "water-measurement",
+    "meta": "http://onto-ns.org/meta/dlite/0.1/FluidData",
+    "dimensions": {
+      "ntimes": 2,
+      "npositions": 3
+    },
+    "properties": {
+      "LJPotential": "TIP4P",
+      "TemperatureField": [[20.1, 24.3, 28.2], [22, 26.4, 29.1]]
+    }
+  }
+}
