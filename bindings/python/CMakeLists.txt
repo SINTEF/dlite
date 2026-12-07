@@ -221,6 +221,7 @@ add_custom_command(
   COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}/share/dlite/python-protocol-plugins
   COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}/share/dlite/storages
   COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}/share/dlite/bin
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}/share/dlite/templates
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
     "$<TARGET_FILE:dlite>"
     ${pkgdir}
@@ -252,6 +253,11 @@ add_custom_command(
     -DSOURCE_DIR=${dlite_SOURCE_DIR}/storages/python/python-storage-plugins
     -DDEST_DIR=${pkgdir}/share/dlite/storages
     -DPATTERN="*.json"
+    -P ${dlite_SOURCE_DIR}/cmake/CopyDirectory.cmake
+  COMMAND ${CMAKE_COMMAND}
+    -DSOURCE_DIR=${dlite_SOURCE_DIR}/tools/templates
+    -DDEST_DIR=${pkgdir}/share/dlite/templates
+    -DPATTERN="*.txt"
     -P ${dlite_SOURCE_DIR}/cmake/CopyDirectory.cmake
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
     ${dlite_SOURCE_DIR}/README.md ${dlite_SOURCE_DIR}/LICENSE

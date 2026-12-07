@@ -60,29 +60,31 @@ Debugging tests failing inside docker on GitHub
         workon dlite
         pip install cibuildwheel
 
-3. To list all manylinux images for Python 3.12, do
+3. The wheels are built for the Python stable ABI with the oldest
+   supported Python version (3.11).  To list all manylinux build
+   identifiers for Python 3.11, do
 
         cd dlite  # Root of DLite source directory
-        CIBW_MANYLINUX_X86_64_IMAGE=ghcr.io/sintef/dlite-python-manylinux_2_34_x86_64:latest \
-        CIBW_BUILD=cp312-manylinux_* \
+        CIBW_MANYLINUX_X86_64_IMAGE=ghcr.io/sintef/dlite/manylinux_x86_64:latest \
+        CIBW_BUILD=cp311-manylinux_* \
         python -m cibuildwheel \
         --print-build-identifiers \
         --platform linux \
-        python
+        .
 
    This should write
 
-        cp312-manylinux_x86_64
-        cp312-manylinux_i686
+        cp311-manylinux_x86_64
+        cp311-manylinux_i686
 
-4. Run image.  For example, to run the image `cp312-manylinux_x86_64` do
+4. Run image.  For example, to run the image `cp311-manylinux_x86_64` do
 
-        CIBW_MANYLINUX_X86_64_IMAGE=ghcr.io/sintef/dlite-python-manylinux_2_34_x86_64:latest \
-        CIBW_BUILD=cp312-manylinux_x86* \
+        CIBW_MANYLINUX_X86_64_IMAGE=ghcr.io/sintef/dlite/manylinux_x86_64:latest \
+        CIBW_BUILD=cp311-manylinux_x86* \
         python -m cibuildwheel \
         --output-dir wheelhouse \
         --platform linux \
-        python
+        .
 
    which should run the tests and hopefully fail at the same place as on
    GitHub.
@@ -92,12 +94,12 @@ Debugging tests failing inside docker on GitHub
    the previous command:
 
         CIBW_BEFORE_TEST=cat \
-        CIBW_MANYLINUX_X86_64_IMAGE=ghcr.io/sintef/dlite-python-manylinux_2_34_x86_64:latest \
-        CIBW_BUILD=cp312-manylinux_x86* \
+        CIBW_MANYLINUX_X86_64_IMAGE=ghcr.io/sintef/dlite/manylinux_x86_64:latest \
+        CIBW_BUILD=cp311-manylinux_x86* \
         python -m cibuildwheel \
         --output-dir wheelhouse \
         --platform linux \
-        python
+        .
 
 
 5. Now you can list all active containers with
@@ -125,9 +127,9 @@ Debugging tests failing inside docker on GitHub
 
 7. Locate and install the DLite_Python wheel
 
-        ls /tmp/cibuildwheel/repaired_wheel/DLite_Python-*.whl
+        ls /tmp/cibuildwheel/repaired_wheel/dlite_python-*.whl
 
-        pip install /tmp/cibuildwheel/repaired_wheel/DLite_Python-*.whl
+        pip install /tmp/cibuildwheel/repaired_wheel/dlite_python-*.whl
 
 8. Now we can run the Python tests with
 
@@ -146,12 +148,12 @@ and get its IP with
 You can then rerun `cibuildwheel` with the
 
      CIBW_BUILD_FRONTEND="pip; args: --index-url http://$ip:3141/root/pypi/" \
-     CIBW_MANYLINUX_X86_64_IMAGE=ghcr.io/sintef/dlite-python-manylinux_2_34_x86_64:latest \
-     CIBW_BUILD=cp312-manylinux_x86* \
+     CIBW_MANYLINUX_X86_64_IMAGE=ghcr.io/sintef/dlite/manylinux_x86_64:latest \
+     CIBW_BUILD=cp311-manylinux_x86* \
      python -m cibuildwheel \
      --output-dir wheelhouse \
      --platform linux \
-     python
+     .
 
 
 
