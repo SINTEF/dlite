@@ -1,5 +1,0 @@
-# Wheel building
-cibuildwheel==4.3.5
-
-# Load the other dev requirements
--r  requirements_dev.txt

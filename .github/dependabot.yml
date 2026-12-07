@@ -15,9 +15,9 @@ updates:
   labels:
     - CI/CD
 
-# Python dependencies in the requirements*.txt files in the root of the
-# repository.  Version ranges are only widened when a new release falls
-# outside them.  All updates are collected in one PR per week.
+# Python dependencies in pyproject.toml.  Version ranges are only widened
+# when a new release falls outside them.  All updates are collected in one
+# PR per week.
 - package-ecosystem: pip
   directory: "/"
   schedule:

@@ -86,13 +86,13 @@ jobs:
     - name: Install cibuildwheel
       run: |
         python -m pip install --upgrade pip
-        python -m pip install -r requirements_wheels.txt
+        python -m pip install --group wheels
 
-    # See pyproject.toml (under python/) for cibuildwheel configuration
+    # See pyproject.toml for cibuildwheel configuration
     - name: Build wheels with cibuildwheel
       run: |
-        python -m cibuildwheel --print-build-identifiers python
-        python -m cibuildwheel --output-dir wheelhouse python
+        python -m cibuildwheel --print-build-identifiers .
+        python -m cibuildwheel --output-dir wheelhouse .
       env:
         CIBW_DEBUG_TRACEBACK: ${{ inputs.cibw_debug_traceback }}
         CIBW_BUILD_VERBOSITY: "3"
@@ -100,7 +100,6 @@ jobs:
           python -V
           which python
           python -m pip --version
-          python -m pip install -U pip setuptools wheel
         CIBW_BUILD: cp3${{ contains(matrix.py_minors, ',') && format('{{{0}}}', matrix.py_minors) || matrix.py_minors }}-${{ matrix.system_type[0] }}${{ matrix.arch != '' && '_' || '' }}${{ matrix.arch }}
         CIBW_ENVIRONMENT_MACOS: "MACOSX_DEPLOYMENT_TARGET=${{ matrix.deployment-target }}"
         # Images built by the docker-publish.yml workflow.  Their

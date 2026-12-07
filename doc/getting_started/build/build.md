@@ -63,6 +63,56 @@ After configuring cmake, DLite can be built and installed with:
     cmake --install .
 
 
+Building the Python package
+---------------------------
+The Python package (DLite-Python) is configured in `pyproject.toml` in the
+root of the source directory and built with [scikit-build-core], which runs
+CMake behind the scenes.
+Hence, you don't need to configure CMake yourself.  Any standards-compliant
+Python build frontend can be used.  From the root of the source directory:
+
+    pip install .                # build and install into the current environment
+    pip wheel --no-deps -w dist .  # build a wheel
+    python -m build              # build a source distribution and a wheel
+
+or with [uv]:
+
+    uv pip install .
+    uv build
+
+CMake options can be passed with the `-C` (`--config-settings`) option.
+For example, to build with HDF5 support:
+
+    pip install . -Ccmake.define.WITH_HDF5=YES
+
+or with the `SKBUILD_CMAKE_DEFINE` environment variable (semicolon-separated).
+
+By default, the CMake build directory is kept in `build-python/<wheel tag>/`,
+which makes rebuilds faster.  See the [scikit-build-core configuration]
+for more options.
+
+Editable installs (`pip install -e .`) are supported, but since the Python
+package is assembled by CMake, changes to the sources only take effect
+after rerunning the install command (which rebuilds incrementally).
+For day-to-day development of DLite itself, building with CMake and
+running `ctest` as described above is usually more convenient.
+
+### Python requirements
+All Python requirements are defined in `pyproject.toml`:
+
+- The runtime dependencies and the extras (`[mappings]` and `[full]`) under `[project]`.
+- The development requirements as [dependency groups] (`build`, `dev`, `doc` and `wheels`).
+
+Install the development requirements with `pip install --group dev`
+(pip>=25.1) or `uv pip install --group dev`.
+If you need plain pip requirements files, e.g. for installing the optional
+dependencies of a DLite built with CMake, generate them with
+
+    python tools/generate_requirements.py
+
+See [runtime dependencies] for details.
+
+
 Testing
 -------
 To test DLite, install the [test dependencies] and run:
@@ -84,7 +134,7 @@ Provide the `-DWITH_DOC=YES` option to `cmake` to build the documentation.
 DLite uses [Sphinx] to generate documentation from Python source code.
 Ensure the correct virtual environment is set up and install the requirements
 
-    pip install -r requirements_doc.txt
+    pip install --group doc
 
 If you have [Doxygen] installed, the HTML documentation of the C API should be generated as a part of the build process.
 It can be browsed by opening the following file in your browser:
@@ -162,4 +212,8 @@ Using [Visual Studio Code] (VS Code) it is possible to do development on the sys
 [build against Python environment]: https://sintef.github.io/dlite/getting_started/build/build_against_python_env.html
 [build with Visual Studio]: https://sintef.github.io/dlite/getting_started/build/build_with_vs.html
 [Memory debugging]: https://sintef.github.io/dlite/contributors_guide/tips_and_tricks.html#memory-debugging
+[scikit-build-core]: https://scikit-build-core.readthedocs.io/
+[scikit-build-core configuration]: https://scikit-build-core.readthedocs.io/en/latest/configuration/index.html
+[uv]: https://docs.astral.sh/uv/
+[dependency groups]: https://packaging.python.org/en/latest/specifications/dependency-groups/
 [Homebrew]: https://brew.sh/

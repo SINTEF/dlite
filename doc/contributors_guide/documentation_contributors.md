@@ -19,7 +19,8 @@ The following steps are needed for building the documentation:
 
    Python requirements can be installed with
 
-       pip install --upgrade -r requirements_doc.txt
+       pip install --upgrade pip
+       pip install --group dev --group doc
 
 2. Ask cmake to build documentation
 

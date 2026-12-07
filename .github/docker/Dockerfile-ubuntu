@@ -44,7 +44,8 @@ RUN \
 ARG PY_MINORS="{{ PY_MINORS }}"
 
 COPY \
-    requirements*.txt \
+    pyproject.toml \
+    tools/generate_requirements.py \
     .github/docker/build_and_test.sh \
     /tmp/
 
@@ -64,6 +65,8 @@ RUN \
     python3.${minor} -m venv /tmp/cp3${minor}-venv; \
     . /tmp/cp3${minor}-venv/bin/activate && \
     python3.${minor} -m pip install --no-cache-dir -U pip && \
+    python3.${minor} /tmp/generate_requirements.py \
+      --pyproject /tmp/pyproject.toml --outdir /tmp && \
     python3.${minor} -m pip install --no-cache-dir \
       -r /tmp/requirements.txt \
       -r /tmp/requirements_mappings.txt \

@@ -67,5 +67,20 @@ for minor in $PY_MINORS; do
     echo "=== Python 3.$minor: Test with all behavior changes enabled ==="
     export DLITE_BEHAVIOR=ON
     run_ctest -E 'static-code-analysis|test_python_bindings-py|test_dataset2_load-py'
+    unset DLITE_BEHAVIOR
+
+    echo
+    echo "=== Python 3.$minor: Build, install and test Python wheel ==="
+    # Build the wheel with the scikit-build-core backend (pyproject.toml)
+    # and install it into a fresh virtual environment, such that the
+    # installed package is tested independently of the build tree.
+    wheelvenv=$tmpdir-wheel-venv
+    $python -m pip wheel --no-deps -w $tmpdir/wheelhouse \
+        -Cbuild-dir=$tmpdir/wheel-build /io
+    $python -m venv $wheelvenv
+    $wheelvenv/bin/python -m pip install $tmpdir/wheelhouse/*.whl
+    (cd /tmp && $wheelvenv/bin/python /io/bindings/python/tests/test_python_bindings.py)
+    $wheelvenv/bin/dlite-getuuid
+    deactivate
 
 done

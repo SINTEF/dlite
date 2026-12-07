@@ -56,16 +56,15 @@ RUN DEBIAN_FRONTEND="noninteractive" apt-get install -qq -y --fix-missing \
 
 
 # Install Python packages
-COPY requirements.txt .
-COPY requirements_full.txt .
-COPY requirements_dev.txt .
-COPY requirements_doc.txt .
+COPY pyproject.toml tools/generate_requirements.py /tmp/requirements/
+RUN python3 /tmp/requirements/generate_requirements.py \
+    --pyproject /tmp/requirements/pyproject.toml --outdir /tmp/requirements
 RUN pip3 install --trusted-host files.pythonhosted.org \
     --upgrade pip \
-    -r requirements.txt \
-    -r requirements_full.txt \
-    -r requirements_dev.txt \
-    -r requirements_doc.txt
+    -r /tmp/requirements/requirements.txt \
+    -r /tmp/requirements/requirements_full.txt \
+    -r /tmp/requirements/requirements_dev.txt \
+    -r /tmp/requirements/requirements_doc.txt
 
 
 ##########################################
@@ -83,8 +82,7 @@ COPY  examples /home/user/sw/dlite/examples
 COPY  src /home/user/sw/dlite/src
 COPY  storages /home/user/sw/dlite/storages
 COPY  tools /home/user/sw/dlite/tools
-COPY  python/MANIFEST.in python/pyproject.toml python/setup.py /home/user/sw/dlite/python/
-COPY  CMakeLists.txt LICENSE README.md /home/user/sw/dlite/
+COPY  CMakeLists.txt LICENSE README.md pyproject.toml /home/user/sw/dlite/
 WORKDIR /home/user/sw/dlite
 
 # Perform static code checking
@@ -144,15 +142,13 @@ COPY --from=build /usr/lib/x86_64-linux-gnu/libhdf5*.so* /usr/local/lib/
 COPY --from=build /usr/lib/x86_64-linux-gnu/libsz.so* /usr/local/lib/
 COPY --from=build /usr/lib/x86_64-linux-gnu/libaec.so* /usr/local/lib/
 COPY --from=build /usr/lib/x86_64-linux-gnu/libm.so* /usr/local/lib/
-COPY requirements.txt .
-COPY requirements_full.txt .
-COPY requirements_dev.txt .
+COPY --from=dependencies /tmp/requirements /tmp/requirements
 RUN pip install \
     --trusted-host files.pythonhosted.org \
     --upgrade pip \
-    -r requirements.txt \
-    -r requirements_full.txt \
-    -r requirements_dev.txt
+    -r /tmp/requirements/requirements.txt \
+    -r /tmp/requirements/requirements_full.txt \
+    -r /tmp/requirements/requirements_dev.txt
 
 WORKDIR /home/user
 ENV LD_LIBRARY_PATH=/usr/local/lib

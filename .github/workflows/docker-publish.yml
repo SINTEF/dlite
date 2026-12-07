@@ -16,7 +16,8 @@ on:
     # rebuild.  The weekly schedule picks up new base images and packages.
     paths:
       - ".github/docker/**"
-      - "requirements*.txt"
+      - "pyproject.toml"
+      - "tools/generate_requirements.py"
       - ".github/workflows/docker-publish.yml"
   #pull_request:
   #  branches: [ "master" ]

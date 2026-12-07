@@ -21,12 +21,13 @@ This can be done as follows:
 2. Build the wheel
 
        cd dlite  # root of source directory
-       pip install wheel
-       pip wheel -w python/dist ./python
+       pip wheel --no-deps -w dist .
+
+   or with uv: `uv build --wheel`
 
 3. Install the wheel with pip in a newly created environment (the version numbers may differ for your case)
 
-       pip install python/dist/DLite_Python-0.5.27-cp311-cp311-linux_x86_64.whl
+       pip install dist/dlite_python-0.5.50-cp311-cp311-linux_x86_64.whl
 
 4. Finally, test by importing dlite in the standard manner
 
@@ -120,7 +121,7 @@ Debugging tests failing inside docker on GitHub
 
         cd /project
         pip install virtualenv -c /constraints.txt
-        pip install --cache-dir /ci/pip_cache --prefer-binary -r /project/requirements.txt
+        pip install --cache-dir /ci/pip_cache --prefer-binary --group /project/pyproject.toml:build
 
 7. Locate and install the DLite_Python wheel
 

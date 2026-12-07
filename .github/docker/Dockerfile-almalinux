@@ -53,7 +53,12 @@ RUN \
 
 ARG PY_MINORS="{{ PY_MINORS }}"
 
-COPY requirements*.txt /tmp/
+COPY pyproject.toml tools/generate_requirements.py /tmp/
+
+# Generate pip requirements files in /tmp from pyproject.toml, using the
+# first Python version in PY_MINORS
+RUN python3.${PY_MINORS%% *} /tmp/generate_requirements.py \
+      --pyproject /tmp/pyproject.toml --outdir /tmp
 
 # Most optional requirements (e.g. pyarrow) have no i686 wheels and cannot
 # be built here, so 32-bit images only get the base and dev requirements.
