@@ -615,7 +615,7 @@ document.write(`
 <td><p>Save DLite instance as an EMMO dataset to a triplestore.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#dlite.dataset.get_data" title="dlite.dataset.get_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_data</span></code></a>(ts, iri)</p></td>
-<td><p>Load dataset from triplestore.</p></td>
+<td><p>Load a data instance from triplestore.</p></td>
 </tr>
 </tbody>
 </table>
@@ -877,20 +877,25 @@ metadata IRI prepended with a slash and the UUID.</p></li>
 <dl class="py function">
 <dt class="sig sig-object py" id="dlite.dataset.get_data">
 <span class="sig-prename descclassname"><span class="pre">dlite.dataset.</span></span><span class="sig-name descname"><span class="pre">get_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iri</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.dataset.get_data" title="Link to this definition">#</a></dt>
-<dd><p>Load dataset from triplestore.</p>
+<dd><p>Load a data instance from triplestore.</p>
+<p>If the instance is already loaded in DLite, it is returned directly
+without accessing the triplestore.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>ts</strong> (<em>tripper.Triplestore</em>) – Triplestore to load from.</p></li>
-<li><p><strong>iri</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – IRI of the dataset to load.</p></li>
+<li><p><strong>iri</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – IRI of the instance to load.  If <cite>iri</cite> refers to a dataset
+(datamodel), this function is equivalent to <cite>get_dataset()</cite>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A <cite>(meta, mappings)</cite> tuple, where <cite>meta</cite> is a DLite metadata and
-<cite>mappings</cite> is a list of triples.</p>
+<dd class="field-even"><p>A <cite>(inst, mappings)</cite> tuple, where <cite>inst</cite> is the DLite instance and
+<cite>mappings</cite> is a list of triples with the mappings of its datamodel.
+The mappings are only included if the datamodel was loaded from
+the triplestore.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Tuple[<a class="reference internal" href="../index.html#dlite.Metadata" title="dlite.Metadata">dlite.Metadata</a>, List[Triple]]</p>
+<dd class="field-odd"><p>Tuple[<a class="reference internal" href="../index.html#dlite.Instance" title="dlite.Instance">dlite.Instance</a>, List[Triple]]</p>
 </dd>
 </dl>
 </dd></dl>

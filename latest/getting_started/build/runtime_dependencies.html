@@ -545,20 +545,32 @@ This is solved by installing from source as described in their documentation.</p
 <li><p>[redis], used by the <code class="docutils literal notranslate"><span class="pre">redis</span></code> storage plugin</p></li>
 <li><p>[minio], used by the <code class="docutils literal notranslate"><span class="pre">minio</span></code> storage plugin</p></li>
 </ul>
-<p>These optional dependencies can be installed with</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install -r requirements_full.txt
+<p>All Python requirements are defined in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> in the root of the
+source directory.
+If you install DLite with pip, the optional dependencies are installed
+with the <code class="docutils literal notranslate"><span class="pre">[full]</span></code> extra (or <code class="docutils literal notranslate"><span class="pre">[mappings]</span></code> for just property mappings):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install DLite-Python[full]
 </pre></div>
 </div>
-<p>Separate requirements can also be installed for just property mappings</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install -r requirements_mappings.txt
+<p>If you have built DLite from source with CMake, you only want to install
+the dependencies.  Generate pip requirements files from <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>
+and install from them:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>python tools/generate_requirements.py
+pip install -r requirements_full.txt
 </pre></div>
 </div>
-<p>for development</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install -r requirements_dev.txt
+<p>This writes <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">requirements_mappings.txt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">requirements_full.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">requirements_build.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">requirements_dev.txt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">requirements_doc.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">requirements_wheels.txt</span></code> to the current
+directory.  Use <code class="docutils literal notranslate"><span class="pre">--outdir</span></code> to write them elsewhere.
+With <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>, the extras can be installed directly from <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>uv pip install -r pyproject.toml --extra full
 </pre></div>
 </div>
-<p>or for building the documentation</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install -r requirements_doc.txt
+<p>The requirements for development and for building the documentation are
+defined as <a class="reference external" href="https://packaging.python.org/en/latest/specifications/dependency-groups/">dependency groups</a> and can be installed directly with pip&gt;=25.1:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install --group dev
+pip install --group doc
 </pre></div>
 </div>
 </section>

@@ -29,24 +29,38 @@ When DLite is compiled with Python bindings, additional runtime features may be 
 - [redis], used by the `redis` storage plugin
 - [minio], used by the `minio` storage plugin
 
-These optional dependencies can be installed with
+All Python requirements are defined in `pyproject.toml` in the root of the
+source directory.
+If you install DLite with pip, the optional dependencies are installed
+with the `[full]` extra (or `[mappings]` for just property mappings):
 
+    pip install DLite-Python[full]
+
+If you have built DLite from source with CMake, you only want to install
+the dependencies.  Generate pip requirements files from `pyproject.toml`
+and install from them:
+
+    python tools/generate_requirements.py
     pip install -r requirements_full.txt
 
-Separate requirements can also be installed for just property mappings
+This writes `requirements.txt`, `requirements_mappings.txt`,
+`requirements_full.txt`, `requirements_build.txt`, `requirements_dev.txt`,
+`requirements_doc.txt` and `requirements_wheels.txt` to the current
+directory.  Use `--outdir` to write them elsewhere.
+With [uv], the extras can be installed directly from `pyproject.toml`:
 
-    pip install -r requirements_mappings.txt
+    uv pip install -r pyproject.toml --extra full
 
-for development
+The requirements for development and for building the documentation are
+defined as [dependency groups] and can be installed directly with pip>=25.1:
 
-    pip install -r requirements_dev.txt
-
-or for building the documentation
-
-    pip install -r requirements_doc.txt
+    pip install --group dev
+    pip install --group doc
 
 
 
+[uv]: https://docs.astral.sh/uv/
+[dependency groups]: https://packaging.python.org/en/latest/specifications/dependency-groups/
 [Homebrew]: https://brew.sh/
 [tripper]: https://pypi.org/project/tripper/
 [pint]: https://pint.readthedocs.io/en/stable/

@@ -669,13 +669,14 @@ running <code class="docutils literal notranslate"><span class="pre">ctest</span
 <li><p>The runtime dependencies and the extras (<code class="docutils literal notranslate"><span class="pre">[mappings]</span></code> and <code class="docutils literal notranslate"><span class="pre">[full]</span></code>) under <code class="docutils literal notranslate"><span class="pre">[project]</span></code>.</p></li>
 <li><p>The development requirements as <a class="reference external" href="https://packaging.python.org/en/latest/specifications/dependency-groups/">dependency groups</a> (<code class="docutils literal notranslate"><span class="pre">build</span></code>, <code class="docutils literal notranslate"><span class="pre">dev</span></code>, <code class="docutils literal notranslate"><span class="pre">doc</span></code> and <code class="docutils literal notranslate"><span class="pre">wheels</span></code>).</p></li>
 </ul>
-<p>The <code class="docutils literal notranslate"><span class="pre">requirements_*.txt</span></code> files are generated from <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.
-Do not edit them by hand.
-After changing requirements in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, regenerate them with</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>python tools/sync_requirements.py
+<p>Install the development requirements with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--group</span> <span class="pre">dev</span></code>
+(pip&gt;=25.1) or <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--group</span> <span class="pre">dev</span></code>.
+If you need plain pip requirements files, e.g. for installing the optional
+dependencies of a DLite built with CMake, generate them with</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>python tools/generate_requirements.py
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">requirements-in-sync</span></code> test checks that they are up to date.</p>
+<p>See <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/runtime_dependencies.html">runtime dependencies</a> for details.</p>
 </section>
 </section>
 <section id="testing">
@@ -696,7 +697,7 @@ After changing requirements in <code class="docutils literal notranslate"><span 
 Provide the <code class="docutils literal notranslate"><span class="pre">-DWITH_DOC=YES</span></code> option to <code class="docutils literal notranslate"><span class="pre">cmake</span></code> to build the documentation.</p>
 <p>DLite uses <a class="reference external" href="https://www.sphinx-doc.org/">Sphinx</a> to generate documentation from Python source code.
 Ensure the correct virtual environment is set up and install the requirements</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install -r requirements_doc.txt
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install --group doc
 </pre></div>
 </div>
 <p>If you have <a class="reference external" href="http://www.doxygen.org/">Doxygen</a> installed, the HTML documentation of the C API should be generated as a part of the build process.

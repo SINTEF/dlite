@@ -238,12 +238,18 @@ Attributes
 
 .. py:function:: get_data(ts, iri)
 
-   Load dataset from triplestore.
+   Load a data instance from triplestore.
+
+   If the instance is already loaded in DLite, it is returned directly
+   without accessing the triplestore.
 
    :param ts: Triplestore to load from.
-   :param iri: IRI of the dataset to load.
+   :param iri: IRI of the instance to load.  If `iri` refers to a dataset
+               (datamodel), this function is equivalent to `get_dataset()`.
 
-   :returns: A `(meta, mappings)` tuple, where `meta` is a DLite metadata and
-             `mappings` is a list of triples.
+   :returns: A `(inst, mappings)` tuple, where `inst` is the DLite instance and
+             `mappings` is a list of triples with the mappings of its datamodel.
+             The mappings are only included if the datamodel was loaded from
+             the triplestore.
 
 

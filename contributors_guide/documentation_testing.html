@@ -604,7 +604,7 @@ The entry points in the docs are:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">API</span> <span class="pre">&lt;autoapi/index&gt;</span></code> in <code class="docutils literal notranslate"><span class="pre">doc/index.rst</span></code></p></li>
 </ul>
 <p>Build steps from the repository root:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements_doc.txt
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--group<span class="w"> </span>dev<span class="w"> </span>--group<span class="w"> </span>doc<span class="w">  </span><span class="c1"># requires pip&gt;=25.1</span>
 cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DWITH_DOC<span class="o">=</span>ON
 cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>Sphinx
 </pre></div>
@@ -615,7 +615,7 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"
 <li><p>Python API index: <code class="docutils literal notranslate"><span class="pre">build/doc/html/autoapi/index.html</span></code></p></li>
 </ul>
 <p>If <code class="docutils literal notranslate"><span class="pre">autoapi.extension</span></code> cannot be imported, install or re-install the docs
-dependencies from <code class="docutils literal notranslate"><span class="pre">requirements_doc.txt</span></code>.</p>
+dependencies from the <code class="docutils literal notranslate"><span class="pre">doc</span></code> dependency group in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.</p>
 <p>If Python API pages are missing, ensure that the CMake configuration used to
 build docs has access to either:</p>
 <ul class="simple">

@@ -673,9 +673,9 @@ defining a <code class="docutils literal notranslate"><span class="pre">get_dlit
 how the properties of datamodels correspond to each other.  Combined
 with mapping functions, this allows new instances to be automatically
 instantiated from data described by other datamodels.</p>
-<p>Property mappings require the optional dependencies listed in
-<code class="docutils literal notranslate"><span class="pre">requirements_mappings.txt</span></code> in the <a class="reference external" href="https://github.com/SINTEF/dlite">DLite repository</a> (most notably
-<a class="reference external" href="https://github.com/EMMC-ASBL/tripper">tripper</a> and <a class="reference external" href="https://pint.readthedocs.io/">pint</a>).</p>
+<p>Property mappings require the optional dependencies in the <code class="docutils literal notranslate"><span class="pre">mappings</span></code>
+extra (most notably <a class="reference external" href="https://github.com/EMMC-ASBL/tripper">tripper</a> and <a class="reference external" href="https://pint.readthedocs.io/">pint</a>).  Install them with
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">DLite-Python[mappings]</span></code>.</p>
 <section id="how-it-works">
 <h3>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h3>
 <p>A property mapping is expressed as triples in a triplestore connecting

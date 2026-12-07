@@ -289,8 +289,8 @@ Which plugins are available depends on how DLite was installed:
 - Installing DLite with `pip install dlite-python` gives a minimal
   installation, where the only built-in storage plugins are `json`
   (and `bson`/`rdf` when compiled against the corresponding libraries).
-- Installing the optional requirements (see `requirements_full.txt` in
-  the [DLite repository]) enables the full set of Python plugins
+- Installing the optional requirements with
+  `pip install dlite-python[full]` enables the full set of Python plugins
   listed above: `yaml`, `csv`, `postgresql`, `mongodb`, `redis`, `minio`,
   `http`, `image`, `pyrdf`, `template`, `blob`, …
 - The C plugins `hdf5` and `rdf` are only available in installations
@@ -316,5 +316,4 @@ docstring, which is the authoritative documentation:
 [rdflib]: https://rdflib.readthedocs.io/
 [scikit-image]: https://scikit-image.org/
 [jinja2]: https://jinja.palletsprojects.com/
-[DLite repository]: https://github.com/SINTEF/dlite
 [#886]: https://github.com/SINTEF/dlite/issues/886

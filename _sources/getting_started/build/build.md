@@ -103,13 +103,14 @@ All Python requirements are defined in `pyproject.toml`:
 - The runtime dependencies and the extras (`[mappings]` and `[full]`) under `[project]`.
 - The development requirements as [dependency groups] (`build`, `dev`, `doc` and `wheels`).
 
-The `requirements_*.txt` files are generated from `pyproject.toml`.
-Do not edit them by hand.
-After changing requirements in `pyproject.toml`, regenerate them with
+Install the development requirements with `pip install --group dev`
+(pip>=25.1) or `uv pip install --group dev`.
+If you need plain pip requirements files, e.g. for installing the optional
+dependencies of a DLite built with CMake, generate them with
 
-    python tools/sync_requirements.py
+    python tools/generate_requirements.py
 
-The `requirements-in-sync` test checks that they are up to date.
+See [runtime dependencies] for details.
 
 
 Testing
@@ -133,7 +134,7 @@ Provide the `-DWITH_DOC=YES` option to `cmake` to build the documentation.
 DLite uses [Sphinx] to generate documentation from Python source code.
 Ensure the correct virtual environment is set up and install the requirements
 
-    pip install -r requirements_doc.txt
+    pip install --group doc
 
 If you have [Doxygen] installed, the HTML documentation of the C API should be generated as a part of the build process.
 It can be browsed by opening the following file in your browser:
