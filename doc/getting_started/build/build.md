@@ -63,6 +63,55 @@ After configuring cmake, DLite can be built and installed with:
     cmake --install .
 
 
+Building the Python package
+---------------------------
+The Python package (DLite-Python) is configured in `pyproject.toml` in the
+root of the source directory and built with [scikit-build-core], which runs
+CMake behind the scenes.
+Hence, you don't need to configure CMake yourself.  Any standards-compliant
+Python build frontend can be used.  From the root of the source directory:
+
+    pip install .                # build and install into the current environment
+    pip wheel --no-deps -w dist .  # build a wheel
+    python -m build              # build a source distribution and a wheel
+
+or with [uv]:
+
+    uv pip install .
+    uv build
+
+CMake options can be passed with the `-C` (`--config-settings`) option.
+For example, to build with HDF5 support:
+
+    pip install . -Ccmake.define.WITH_HDF5=YES
+
+or with the `SKBUILD_CMAKE_DEFINE` environment variable (semicolon-separated).
+
+By default, the CMake build directory is kept in `build-python/<wheel tag>/`,
+which makes rebuilds faster.  See the [scikit-build-core configuration]
+for more options.
+
+Editable installs (`pip install -e .`) are supported, but since the Python
+package is assembled by CMake, changes to the sources only take effect
+after rerunning the install command (which rebuilds incrementally).
+For day-to-day development of DLite itself, building with CMake and
+running `ctest` as described above is usually more convenient.
+
+### Python requirements
+All Python requirements are defined in `pyproject.toml`:
+
+- The runtime dependencies and the extras (`[mappings]` and `[full]`) under `[project]`.
+- The development requirements as [dependency groups] (`build`, `dev`, `doc` and `wheels`).
+
+The `requirements_*.txt` files are generated from `pyproject.toml`.
+Do not edit them by hand.
+After changing requirements in `pyproject.toml`, regenerate them with
+
+    python tools/sync_requirements.py
+
+The `requirements-in-sync` test checks that they are up to date.
+
+
 Testing
 -------
 To test DLite, install the [test dependencies] and run:
@@ -162,4 +211,8 @@ Using [Visual Studio Code] (VS Code) it is possible to do development on the sys
 [build against Python environment]: https://sintef.github.io/dlite/getting_started/build/build_against_python_env.html
 [build with Visual Studio]: https://sintef.github.io/dlite/getting_started/build/build_with_vs.html
 [Memory debugging]: https://sintef.github.io/dlite/contributors_guide/tips_and_tricks.html#memory-debugging
+[scikit-build-core]: https://scikit-build-core.readthedocs.io/
+[scikit-build-core configuration]: https://scikit-build-core.readthedocs.io/en/latest/configuration/index.html
+[uv]: https://docs.astral.sh/uv/
+[dependency groups]: https://packaging.python.org/en/latest/specifications/dependency-groups/
 [Homebrew]: https://brew.sh/

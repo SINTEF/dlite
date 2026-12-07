@@ -109,48 +109,36 @@ Fortran bindings are not supported on Windows.
     $ ctest -C Release
     ```
 
-6. Install the Python package via using ./python/setup.py from sources (legacy)
-   ```shell
-   $ conda create --name=py38dlite python=3.8 numpy
-   $ conda activate py38dlite
-   $ cd python
-   $ python setup.py install
-   ```
+6. Use pip to install the Python package from sources
 
-7. Use pip to install the Python package from sources (Recommended)
-
-   Make sure you have pip >= 21.3 in which in-tree-build is the default.
-   For pip > 21.0.1 and < 21.3, you need an additional flag `pip --use-feature=in-tree-build install .`
+   The Python package is defined by `pyproject.toml` in the root of the
+   source directory.  pip builds DLite with CMake and Visual Studio
+   automatically, so steps 4 and 5 are not needed for this.
    ```shell
-   $ conda create --name=py38dlite python=3.8
-   $ conda activate py38dlite
+   $ conda create --name=py313dlite python=3.13
+   $ conda activate py313dlite
    $ pip install --upgrade pip
-   $ pip -V # >= 21.3?
-   $ cd python
    $ pip install .
    ```
 
-8. Install dlite-python from GitHub sources
-
-   Make sure you have pip >= 21.3 again
-
-   ```shell
-   $ conda create --name=py37dlite python=3.7
-   $ conda activate py37dlite
-   ```
+7. Install dlite-python from GitHub sources
 
    Install a specific commit:
 
    ```shell
-   $ pip install git+https://github.com/SINTEF/dlite.git@d19e93b7d69f486485e8d6c3468e6bc672d7590d#subdirectory=python
+   $ pip install git+https://github.com/SINTEF/dlite.git@<commit>
    ```
 
    Install a specific tag:
    ```shell
-   $ pip install git+https://github.com/SINTEF/dlite.git@v0.3.2dev1#subdirectory=python
+   $ pip install git+https://github.com/SINTEF/dlite.git@v<version>
    ```
 
-9. Install dlite-python via a pre-packaged wheel
+   Note that releases up to v0.5.50 had the Python package in the `python`
+   subdirectory and must be installed with `#subdirectory=python` appended
+   to the URL.
+
+8. Install dlite-python via a pre-packaged wheel
 
    Make sure you have pip >= 21.3 again
    ```shell

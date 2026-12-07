@@ -83,8 +83,7 @@ COPY  examples /home/user/sw/dlite/examples
 COPY  src /home/user/sw/dlite/src
 COPY  storages /home/user/sw/dlite/storages
 COPY  tools /home/user/sw/dlite/tools
-COPY  python/MANIFEST.in python/pyproject.toml python/setup.py /home/user/sw/dlite/python/
-COPY  CMakeLists.txt LICENSE README.md /home/user/sw/dlite/
+COPY  CMakeLists.txt LICENSE README.md pyproject.toml /home/user/sw/dlite/
 WORKDIR /home/user/sw/dlite
 
 # Perform static code checking

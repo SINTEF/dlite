@@ -13,6 +13,7 @@ set(py_sources
   quantity.py
   testutils.py
   table.py
+  _tools.py
 )
 
 # Python sub-packages
@@ -264,6 +265,7 @@ add_custom_command(
 add_dependencies(
   dlitepy
   python_package
+  dlite-plugins-python
   dlite-codegen
   dlite-env
   dlite-getuuid
@@ -303,6 +305,29 @@ install(
   PATTERN "*.json" EXCLUDE
   PATTERN "*~" EXCLUDE
 )
+
+# Install rules for building a Python wheel with scikit-build-core
+# (see pyproject.toml).  The self-contained Python package assembled in
+# the build directory is installed together with the scripts.  Only the
+# "python-wheel" component is installed into the wheel.
+if(SKBUILD)
+  install(
+    DIRECTORY ${pkgdir}
+    DESTINATION ${SKBUILD_PLATLIB_DIR}
+    COMPONENT python-wheel
+    USE_SOURCE_PERMISSIONS
+    PATTERN ".gitignore" EXCLUDE
+    PATTERN "*~" EXCLUDE
+    PATTERN "__pycache__" EXCLUDE
+  )
+  install(
+    PROGRAMS
+      ${CMAKE_CURRENT_SOURCE_DIR}/scripts/dlite-validate
+      ${dlite_SOURCE_DIR}/cmake/patch-activate.sh
+    DESTINATION ${SKBUILD_SCRIPTS_DIR}
+    COMPONENT python-wheel
+  )
+endif()
 
 add_subdirectory(scripts)
 

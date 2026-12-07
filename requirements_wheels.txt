@@ -1,5 +1,8 @@
-# Wheel building
+# This file is generated from pyproject.toml by tools/sync_requirements.py.
+# Do not edit it by hand.  Edit pyproject.toml and rerun the script instead.
+#
+# Generated from: [dependency-groups] wheels
 cibuildwheel==4.3.5
-
-# Load the other dev requirements
--r  requirements_dev.txt
+swig==4.3.1
+cmake==4.0.2
+virtualenvwrapper==6.1.1
