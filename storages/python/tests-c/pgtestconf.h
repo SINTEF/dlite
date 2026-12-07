@@ -14,10 +14,18 @@
 #ifndef _PGTESTCONF_H
 #define _PGTESTCONF_H
 
-#include <stdio.h>
-#include <stdlib.h>
+/* This header includes Python.h, which defines macros that conflict
+   with utils/config.h.  Like the sources in src/pyembed/, it must
+   therefore be included first and skip utils/config.h. */
+#ifdef _DLITE_CONFIG_H
+# error "pgtestconf.h must be included before any DLite header"
+#endif
+#define SKIP_UTILS_CONFIG_H
 
 #include "pyembed/dlite-pyembed.h"
+
+#include <stdio.h>
+#include <stdlib.h>
 
 /* Location ("host:port") and options of the PostgreSQL test server.
    Initialised by pgtestconf_init(). */

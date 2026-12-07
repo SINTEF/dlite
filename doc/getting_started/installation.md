@@ -34,17 +34,22 @@ The complete list of extra requirements is as follows:
 
 ### Supported binary releases
 DLite uses [cibuildwheel] for providing binary releases for Linux,
-Windows and macOS on various platforms and versions of Python.  The provided
-wheels are shown in the following table.
+Windows and macOS on various platforms.  DLite is compiled against the
+[Python stable ABI], so there is a single wheel for each platform that
+can be used with all Python versions from 3.11 and newer.
+The provided wheels and the Python versions they are tested with are
+shown in the following table.
 
-| Platform         | Arch   | 3.9 | 3.10 | 3.11 | 3.12 | 3.13 | 3.14 | 3.15 |
-|------------------|--------|-----|------|------|------|------|------|------|
-| [manylinux_2_34] | x86_64 | x   | x    | x    | x    | x    | x    | x    |
-| [manylinux2014]  | i686   |     | x    | x    | x    | x    | x    | x    |
-| [musllinux_1_2]  | x86_64 | x   | x    | x    | x    | x    | x    | x    |
-| [musllinux_1_2]  | i686   | x   | x    | x    |      |      |      |      |
-| windows          | x86_64 | x   | x    | x    | x    | x    | x    | x    |
-| macos-14         | arm64  | x   | x    | x    | x    | x    | x    | x    |
+| Platform         | Arch   | Tested Python versions |
+|------------------|--------|------------------------|
+| [manylinux_2_28] | x86_64 | 3.11 - 3.15            |
+| [manylinux_2_28] | i686   | 3.11 - 3.15            |
+| [musllinux_1_2]  | x86_64 | 3.11, 3.15             |
+| [musllinux_1_2]  | i686   | 3.11                   |
+| windows          | x86_64 | 3.11 - 3.15            |
+| macos-14         | arm64  | 3.11 - 3.15            |
+
+DLite requires Python 3.11 or newer.
 
 The macOS wheels are built for Apple Silicon (arm64) and require macOS 11.0 or newer.
 On other platforms (e.g. Intel Macs or 32-bit Windows), DLite must be [built from source].
@@ -105,6 +110,6 @@ If you need plain pip requirements files, they can be generated from
 [uv]: https://docs.astral.sh/uv/
 [built from source]: https://sintef.github.io/dlite/getting_started/build/build.html
 [cibuildwheel]: https://github.com/pypa/cibuildwheel
-[manylinux2014]: https://github.com/pypa/manylinux?tab=readme-ov-file#manylinux2014-centos-7-based
-[manylinux_2_34]: https://github.com/pypa/manylinux?tab=readme-ov-file#manylinux_2_34-almalinux-9-base
+[manylinux_2_28]: https://github.com/pypa/manylinux?tab=readme-ov-file#manylinux_2_28-almalinux-8-based
+[Python stable ABI]: https://docs.python.org/3/c-api/stable.html
 [musllinux_1_2]: https://peps.python.org/pep-0656/

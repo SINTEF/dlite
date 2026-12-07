@@ -1,10 +1,4 @@
 """Example Python script for loading and storing Measurement instances."""
-import sys
-
-# The `importlib.resources.files()` function requires Python 3.10
-if sys.version_info < (3, 10):
-    sys.exit(44)
-
 from importlib.resources import files
 
 import dlite

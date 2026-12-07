@@ -813,7 +813,7 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
       if (obj == Py_None) {
         // do nothing here, handled below...
       } else if (PyUnicode_Check(obj)) {
-        const char *s = PyUnicode_AsUTF8(obj);
+        const char *s = PyUnicode_AsUTF8AndSize(obj, NULL);
         if (!s) FAIL("cannot represent string as UTF-8");
         inst = dlite_instance_get(s);
       } else {
@@ -843,9 +843,9 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
         if (name && PyUnicode_Check(name)) {
           if (dest->name)        free(dest->name);
           if (dest->description) free(dest->description);
-          dest->name = strdup(PyUnicode_AsUTF8(name));
+          dest->name = strdup(PyUnicode_AsUTF8AndSize(name, NULL));
           dest->description = (descr && PyUnicode_Check(descr)) ?
-            strdup(PyUnicode_AsUTF8(descr)) : NULL;
+            strdup(PyUnicode_AsUTF8AndSize(descr, NULL)) : NULL;
         } else {
           dlite_err(1, "cannot convert Python sequence to dimension");
         }
@@ -895,19 +895,19 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
         size_t size;
         if (name && PyUnicode_Check(name) &&
             type && PyUnicode_Check(type) &&
-            dlite_type_set_dtype_and_size(PyUnicode_AsUTF8(type),
+            dlite_type_set_dtype_and_size(PyUnicode_AsUTF8AndSize(type, NULL),
                                           &t, &size) == 0) {
           if (dest->name)        free(dest->name);
           if (dest->ref)         free(dest->ref);
           if (dest->shape)       free_str_array(dest->shape, dest->ndims);
           if (dest->unit)        free(dest->unit);
           if (dest->description) free(dest->description);
-          dest->name = strdup(PyUnicode_AsUTF8(name));
+          dest->name = strdup(PyUnicode_AsUTF8AndSize(name, NULL));
           dest->type = t;
           dest->size = size;
-          if (ref != Py_None) dest->ref = strdup(PyUnicode_AsUTF8(ref));
+          if (ref != Py_None) dest->ref = strdup(PyUnicode_AsUTF8AndSize(ref, NULL));
           if (shape && PyUnicode_Check(shape)) {
-            const char *s = PyUnicode_AsUTF8(shape);
+            const char *s = PyUnicode_AsUTF8AndSize(shape, NULL);
             int j=0, ndims=(s && *s) ? 1 : 0;
             while (s[j]) if (s[j++] == ',') ndims++;
             dest->ndims = ndims;
@@ -922,9 +922,9 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
             }
           }
           dest->unit = (unit && PyUnicode_Check(unit)) ?
-            strdup(PyUnicode_AsUTF8(unit)) : NULL;
+            strdup(PyUnicode_AsUTF8AndSize(unit, NULL)) : NULL;
           dest->description = (descr && PyUnicode_Check(descr)) ?
-            strdup(PyUnicode_AsUTF8(descr)) : NULL;
+            strdup(PyUnicode_AsUTF8AndSize(descr, NULL)) : NULL;
         } else {
           dlite_err(1, "cannot convert Python sequence to property");
         }
@@ -955,15 +955,15 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
         assert(sizeof(DLiteRelation) == 5*sizeof(char *));
 
         /* Check that `obj` is a sequence of 3 to 5 strings */
-        if (!(lst = PySequence_Fast(obj, "not a sequence or iterable")))
+        if (!(lst = PySequence_List(obj)))
           FAIL("expected relation to be represented by a sequence or iterable");
 
-        if ((n = PySequence_Fast_GET_SIZE(lst)) < 3 || n > 5) {
+        if ((n = PyList_Size(lst)) < 3 || n > 5) {
           Py_DECREF(lst);
           FAIL1("relations must be 3 to 5 strings, got %ld", (long)n);
         }
         for (i=0; i<n; i++) {
-          PyObject *item = PySequence_Fast_GET_ITEM(lst, i);
+          PyObject *item = PyList_GetItem(lst, i);  /* borrowed */
           if (!PyUnicode_Check(item)) {
             Py_DECREF(lst);
             FAIL("all elements in a (subject(s), predicate(p), object(o)[, "
@@ -981,9 +981,9 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
 
         /* Assign new values */
         for (i=0; i<n; i++) {
-          PyObject *item = PySequence_Fast_GET_ITEM(lst, i);
+          PyObject *item = PyList_GetItem(lst, i);  /* borrowed */
           assert(PyUnicode_Check(item));
-          const char *q = PyUnicode_AsUTF8(item);
+          const char *q = PyUnicode_AsUTF8AndSize(item, NULL);
           if (!q) FAIL("failed representing string as UTF-8");
           s[i] = strdup(q);
         }
@@ -1001,17 +1001,17 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
             !(p = PyMapping_GetItemString(obj, "p")) ||
             !(o = PyMapping_GetItemString(obj, "o")))
           msg = "Relations must have 's', 'p' and 'o' items";
-        if (!msg && !(PyUnicode_Check(s) && (ss = PyUnicode_AsUTF8(s)) &&
-                      PyUnicode_Check(p) && (sp = PyUnicode_AsUTF8(p)) &&
-                      PyUnicode_Check(o) && (so = PyUnicode_AsUTF8(o))))
+        if (!msg && !(PyUnicode_Check(s) && (ss = PyUnicode_AsUTF8AndSize(s, NULL)) &&
+                      PyUnicode_Check(p) && (sp = PyUnicode_AsUTF8AndSize(p, NULL)) &&
+                      PyUnicode_Check(o) && (so = PyUnicode_AsUTF8AndSize(o, NULL))))
           msg = "Relation 's', 'p', 'o' items must be strings";
         if (!msg && PyMapping_HasKeyString(obj, "d") &&
             (!(d = PyMapping_GetItemString(obj, "d")) ||
-             !PyUnicode_Check(d) || !(sd = PyUnicode_AsUTF8(d))))
+             !PyUnicode_Check(d) || !(sd = PyUnicode_AsUTF8AndSize(d, NULL))))
           msg = "If given, relation d (datatype) must be a string";
         if (!msg && PyMapping_HasKeyString(obj, "id") &&
             (!(id = PyMapping_GetItemString(obj, "id")) ||
-             !PyUnicode_Check(id) || !(sid = PyUnicode_AsUTF8(id))))
+             !PyUnicode_Check(id) || !(sid = PyUnicode_AsUTF8AndSize(id, NULL))))
           msg = "If given, relation id must be a string";
         if (!msg)
           triple_reset(ptr, ss, sp, so,
@@ -1113,21 +1113,17 @@ int dlite_swig_set_property_by_index(DLiteInstance *inst, int i, obj_t *obj)
 }
 
 
-/* Expose PyRun_File() to python. Returns NULL on error. */
+/* Run Python file `path`, like PyRun_File(). Returns NULL on error. */
 PyObject *dlite_run_file(const char *path, PyObject *globals, PyObject *locals)
 {
   char *basename=NULL;
-  FILE *fp=NULL;
   PyObject *result=NULL;
   if (!(basename = fu_basename(path)))
     FAILCODE(dliteMemoryError, "cannot allocate path base name");
-  if (!(fp = fopen(path, "rt")))
-    FAILCODE1(dliteIOError, "cannot open python file: %s", path);
-  if (!(result = PyRun_File(fp, basename, Py_file_input, globals, locals)))
+  if (!(result = dlite_pyembed_run_file(path, basename, globals, locals)))
     dlite_err(dlitePythonError, "cannot run python file: %s", path);
 
  fail:
-  if (fp) fclose(fp);
   if (basename) free(basename);
   return result;
 }
@@ -1468,7 +1464,7 @@ PyObject *dlite_python_module_error(int code);
 int _get_number_of_errors(void);
 
 %rename(run_file) dlite_run_file;
-%feature("docstring", "Exposing PyRun_File from the Python C API.") dlite_run_file;
+%feature("docstring", "Run Python file `path` with the given globals and locals.") dlite_run_file;
 PyObject *dlite_run_file(const char *path, PyObject *globals=NULL, PyObject *locals=NULL);
 
 

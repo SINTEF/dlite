@@ -7,7 +7,7 @@
 
  */
 
-//#define Py_LIMITED_API 0x03080000
+/* Py_LIMITED_API is defined by CMake for all sources that include Python.h */
 #include <Python.h>
 
 /* Python pulls in a lot of defines that conflicts with utils/config.h */
@@ -67,6 +67,34 @@ int dlite_pyembed_finalise(void);
   NULL on error.
 */
 const char *dlite_pyembed_classname(PyObject *cls);
+
+/**
+  Compiles and evaluates Python source code `src` with the given
+  `globals` and `locals` dicts.  `filename` is used in error messages
+  and tracebacks.  `start` is one of `Py_file_input`, `Py_eval_input`
+  or `Py_single_input`.
+
+  This function only uses the Python limited API, and replaces
+  `PyRun_String()`.
+
+  Returns a new reference to the result or NULL on error.
+*/
+PyObject *dlite_pyembed_run_string(const char *src, const char *filename,
+                                   int start, PyObject *globals,
+                                   PyObject *locals);
+
+/**
+  Reads the Python file `path` and evaluates it with the given
+  `globals` and `locals` dicts.  `filename` is used in error messages
+  and tracebacks.  If NULL, `path` is used.
+
+  This function only uses the Python limited API, and replaces
+  `PyRun_File()`.
+
+  Returns a new reference to the result or NULL on error.
+*/
+PyObject *dlite_pyembed_run_file(const char *path, const char *filename,
+                                 PyObject *globals, PyObject *locals);
 
 /**
   Return DLite error code given Python exception type.

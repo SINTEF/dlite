@@ -83,7 +83,7 @@ option(WITH_STATIC_PYTHON "Whether to compile with static python libraries" NO)
 list(APPEND CMAKE_MODULE_PATH ${dlite_SOURCE_DIR}/cmake)
 
 # Select C standard to be consistent with Python.  Default to c11
-if(WIN32 OR (PYTHON_VERSION AND PYTHON_VERSION VERSION_LESS "3.11"))
+if(WIN32)
   set(CMAKE_C_STANDARD 99)
 else()
   set(CMAKE_C_STANDARD 11)
@@ -245,6 +245,33 @@ endif()
 # Python
 # ======
 if(WITH_PYTHON)
+  # Oldest supported Python version.  DLite is compiled against the
+  # limited API of this version (as a hex number for Py_LIMITED_API)
+  set(DLITE_PYTHON_MIN_VERSION "3.11")
+  set(DLITE_PY_LIMITED_API "0x030B0000")
+
+  # Whether to link against the Python library.
+  #
+  # Python wheels (built with scikit-build-core, see pyproject.toml) do
+  # not link against libpython on Linux and macOS.  The Python symbols
+  # are instead provided by the interpreter that loads DLite.  Together
+  # with the limited API, this allows the same wheel to be used with
+  # all Python versions >= DLITE_PYTHON_MIN_VERSION.  The command-line
+  # tools in the wheel are then built as shared libraries that are
+  # called from the running interpreter (see tools/CMakeLists.txt).
+  if(SKBUILD AND NOT WIN32)
+    set(link_python_default OFF)
+  else()
+    set(link_python_default ON)
+  endif()
+  option(DLITE_LINK_PYTHON "Whether to link against the Python library"
+    ${link_python_default})
+  if(DLITE_LINK_PYTHON)
+    set(python_dev_component Development)
+  else()
+    set(python_dev_component Development.Module)
+  endif()
+
   message(STATUS "Looking for Python3")
   if(CROSS_TARGET AND MINGW)
     set(Python3_FIND_REGISTRY NEVER)
@@ -288,11 +315,51 @@ if(WITH_PYTHON)
   set(CMAKE_CROSSCOMPILING_EMULATOR ${RUNNER})
   if (PYTHON_VERSION)
     find_package(Python3 ${PYTHON_VERSION} EXACT
-      REQUIRED COMPONENTS Interpreter Development NumPy)
+      REQUIRED COMPONENTS Interpreter ${python_dev_component} NumPy)
   else()
-    find_package(Python3 REQUIRED COMPONENTS Interpreter Development NumPy)
+    find_package(Python3 ${DLITE_PYTHON_MIN_VERSION}
+      REQUIRED COMPONENTS Interpreter ${python_dev_component} NumPy)
   endif()
   unset(CMAKE_CROSSCOMPILING_EMULATOR)
+
+  if(Python3_VERSION VERSION_LESS DLITE_PYTHON_MIN_VERSION)
+    message(FATAL_ERROR
+      "DLite requires Python ${DLITE_PYTHON_MIN_VERSION} or newer, "
+      "found Python ${Python3_VERSION}")
+  endif()
+
+  # Compile against the Python limited API, such that the same binaries
+  # can be used with all Python versions >= DLITE_PYTHON_MIN_VERSION.
+  # See https://docs.python.org/3/c-api/stable.html
+  add_compile_definitions(Py_LIMITED_API=${DLITE_PY_LIMITED_API})
+
+  # Python3_LIBRARIES is not defined when only Development.Module is
+  # found, but it is exported to dliteConfig.cmake
+  if(NOT DEFINED Python3_LIBRARIES)
+    set(Python3_LIBRARIES "")
+  endif()
+
+  # Python library to link against.  With MSVC, link against the stable
+  # ABI library python3.lib instead of the version-specific python3X.lib
+  set(DLITE_PYTHON_LIBRARY "")
+  if(DLITE_LINK_PYTHON)
+    set(DLITE_PYTHON_LIBRARY ${Python3_LIBRARIES})
+    if(MSVC)
+      find_file(Python3_SABI_LIB python3.lib
+        PATHS ${Python3_LIBRARY_DIRS} NO_DEFAULT_PATH)
+      mark_as_advanced(Python3_SABI_LIB)
+      if(Python3_SABI_LIB)
+        set(DLITE_PYTHON_LIBRARY ${Python3_SABI_LIB})
+      endif()
+      # pyconfig.h adds python3.lib to the libraries to link with a
+      # `#pragma comment(lib, ...)`, so the linker must be able to find it
+      link_directories(${Python3_LIBRARY_DIRS})
+    endif()
+  elseif(APPLE)
+    # Leave the Python symbols to be resolved at runtime
+    string(APPEND CMAKE_SHARED_LINKER_FLAGS " -undefined dynamic_lookup")
+    string(APPEND CMAKE_MODULE_LINKER_FLAGS " -undefined dynamic_lookup")
+  endif()
 
   file(TO_CMAKE_PATH "${Python3_SITEARCH}" Python3_SITEARCH)
 
@@ -346,7 +413,7 @@ if(WITH_PYTHON)
   )
 
   # Link libraries when compiling against static Python (e.g. manylinux)
-  if(WITH_STATIC_PYTHON)
+  if(WITH_STATIC_PYTHON AND DLITE_LINK_PYTHON)
     execute_process(
       COMMAND ${Python3_config} --ldflags --embed
       OUTPUT_VARIABLE Python3_LDFLAGS
@@ -384,6 +451,8 @@ if(WITH_PYTHON)
   message(STATUS "Python3_NumPy_VERSION=${Python3_NumPy_VERSION}")
   message(STATUS "Python3_NumPy_INCLUDE_DIRS = ${Python3_NumPy_INCLUDE_DIRS}")
   message(STATUS "Python3_STATIC_LIBS = ${Python3_STATIC_LIBS}")
+  message(STATUS "DLITE_LINK_PYTHON = ${DLITE_LINK_PYTHON}")
+  message(STATUS "DLITE_PYTHON_LIBRARY = ${DLITE_PYTHON_LIBRARY}")
   message(STATUS "Python3_LINK_OPTIONS = ${Python3_LINK_OPTIONS}")
   #message(STATUS "Python3_LIBRARY_DIRS = ${Python3_LIBRARY_DIRS}")
   #message(STATUS "Python3_RUNTIME_LIBRARY_DIRS = ${Python3_RUNTIME_LIBRARY_DIRS}")

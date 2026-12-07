@@ -27,6 +27,12 @@
 #endif
 %}
 
+%runtime %{
+/* With the Python limited API, Python.h does not include errno.h, which
+   is needed by the code SWIG generates */
+#include <errno.h>
+%}
+
 %{
 #include "dlite.h"
 %}

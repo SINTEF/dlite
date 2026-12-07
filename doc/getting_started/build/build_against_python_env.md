@@ -8,28 +8,28 @@ Install it with
     pip install --user virtualenvwrapper
     export WORKON_HOME=$HOME/.envs  # Put this in your ~/.bash_profile
 
-Using [VirtualEnvWrapper], you can set up a new virtual environment for compile DLite against Python 3.9, with
+Using [VirtualEnvWrapper], you can set up a new virtual environment for compile DLite against Python 3.12, with
 
-    mkvirtualenv -p /usr/bin/python3.9 dlite39
+    mkvirtualenv -p /usr/bin/python3.12 dlite312
 
 The `-p` option to [VirtualEnvWrapper] allows you to select Python interpreter you want to build against.
 
 Install Python dependencies to the new virtual environment
 
-    workon dlite39
+    workon dlite312
     pip install -U pip
     pip install --group dev
 
-Create a new build folder and build DLite against Python 3.9
+Create a new build folder and build DLite against Python 3.12
 
-    workon dlite39
-    mkdir build-dlite39
-    cd build-dlite39
-    cmake -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DPython3_FIND_VIRTUALENV=ONLY -DPYTHON_VERSION=3.9 ..
+    workon dlite312
+    mkdir build-dlite312
+    cd build-dlite312
+    cmake -DCMAKE_INSTALL_PREFIX=$VIRTUAL_ENV -DPython3_FIND_VIRTUALENV=ONLY -DPYTHON_VERSION=3.12 ..
     cmake --build .
     cmake --install .
 
-If the `-DPYTHON_VERSION=3.9` option to CMake is not sufficient to get CMake to compile against the correct libraries, you can make a copy of `cmake/build-python3.7.cmake` and configure CMake with
+If the `-DPYTHON_VERSION=3.12` option to CMake is not sufficient to get CMake to compile against the correct libraries, you can make a copy of `cmake/build-python3.7.cmake` and configure CMake with
 
     cmake -C ../cmake/build-python3.7.cmake ..
 
@@ -40,7 +40,7 @@ To address this, DLite patches the virtualenv activate script to set `LD_LIBRARY
 To update `LD_LIBRARY_PATH` in your current shell, please do
 
     deactivate
-    workon dlite39
+    workon dlite312
 
 before running the tests
 

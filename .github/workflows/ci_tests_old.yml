@@ -41,11 +41,9 @@ jobs:
             subsystem: none
             testargs: ""
 
-          # ubuntu-24.04-none-py3.9 (oldest supported Python version)
-          # Pinned to ubuntu-24.04, since actions/setup-python doesn't
-          # provide Python 3.9 (end-of-life) for Ubuntu 26.04.
+          # ubuntu-24.04-none-py3.11 (oldest supported Python version)
           - os: ubuntu-24.04
-            python-version: "3.9"
+            python-version: "3.11"
             subsystem: none
             testargs: ""
 

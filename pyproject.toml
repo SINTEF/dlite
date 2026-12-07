@@ -45,7 +45,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "SINTEF", email = "jesper.friis@sintef.no"}]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
@@ -56,8 +56,6 @@ classifiers = [
   "Operating System :: MacOS",
   "Programming Language :: C",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -166,7 +164,8 @@ wheels = [
 
 [tool.scikit-build]
 minimum-version = "build-system.requires"
-cmake.version = ">=3.16"
+# CMake >= 3.18 is needed for the Development.Module component of FindPython
+cmake.version = ">=3.18"
 build-dir = "build-python/{wheel_tag}"
 # Only install the parts of the CMake project that belong in the wheel
 install.components = ["python-wheel"]
@@ -175,6 +174,10 @@ install.components = ["python-wheel"]
 build.targets = ["dlitepy"]
 # The package is installed by CMake, not auto-discovered
 wheel.packages = []
+# DLite is compiled against the Python limited API (see Py_LIMITED_API in
+# CMakeLists.txt), so a single wheel per platform supports all Python
+# versions >= 3.11.
+wheel.py-api = "cp311"
 sdist.exclude = [
   "/examples/",
   "/doc/",
@@ -204,19 +207,14 @@ enable = ["pypy"]
 archs = ["auto32", "auto64"]
 build-frontend = "build"
 build-verbosity = 1
-test-command = "python {project}/bindings/python/tests/test_python_bindings.py"
+test-command = [
+  "python {project}/bindings/python/tests/test_python_bindings.py",
+  "dlite-codegen --version",
+  "dlite-getuuid abc",
+]
 
 [tool.cibuildwheel.macos]
 repair-wheel-command = "delocate-wheel --require-archs {delocate_archs} -w {dest_dir} -v {wheel} --dylibs-only"
 
 [tool.cibuildwheel.linux]
 environment-pass = ["CI_PIP_CACHE_DIR"]
-
-# The manylinux/musllinux Pythons are statically linked and come
-# without a shared libpython.  Since DLite embeds Python, link it
-# against the static library that the images provide.
-[tool.cibuildwheel.linux.environment]
-PYVER = "$(python -c \"import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')\")"
-PYABI = "$(python -c \"import sys; print(sys.abiflags)\")"
-ABITAG = "$(python -c \"import sys; cp=f'cp{sys.version_info.major}{sys.version_info.minor}'; print(f'{cp}-{cp}{sys.abiflags}')\")"
-SKBUILD_CMAKE_DEFINE = "Python3_LIBRARY=/opt/python/${ABITAG}/lib/libpython${PYVER}${PYABI}.a;WITH_STATIC_PYTHON=YES"

@@ -47,7 +47,7 @@ jobs:
         - system: "manylinux"
           arch: "x86_64"
           distribution: "almalinux"
-          py_minors: "9 10 11 12 13 14 15"
+          py_minors: "11 12 13 14 15"
 
         # 32-bit manylinux
         - system: "manylinux"
@@ -55,19 +55,19 @@ jobs:
           # manylinux2014 (centos) has GCC 10.2, but NumPy >= 2.5.2 (needed for
           # Python 3.15) requires GCC >= 10.3 and has no i686 wheels
           distribution: "almalinux"
-          py_minors: "10 11 12 13 14 15"
+          py_minors: "11 12 13 14 15"
 
         # 64-bit musllinux
         - system: "musllinux"
           arch: "x86_64"
           distribution: "alpine"
-          py_minors: "9 10 11 12 13 14 15"
+          py_minors: "11 12 13 14 15"
 
         # 32-bit musllinux
         - system: "musllinux"
           arch: "i686"
           distribution: "alpine"
-          py_minors: "9 10 11"
+          py_minors: "11"
 
         # ubuntu ci tests
         - system: "ubuntu"
