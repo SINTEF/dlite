@@ -136,7 +136,10 @@ dev = [
 doc = [
   "beautifulsoup4==4.15.0",
   "breathe==5.1.0",
-  "docutils==0.23.1",
+  # Sphinx 9.0 requires docutils<0.23.  Sphinx>=9.2, which allows
+  # docutils 0.23, requires Python>=3.13, but the Dockerfile installs
+  # these requirements on Ubuntu 24.04 with Python 3.12.
+  "docutils==0.22.4",
   "lxml==6.2.1",
   "myst-nb==1.4.0",
   "nbclient==0.11.0",
