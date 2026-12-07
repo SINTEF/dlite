@@ -44,8 +44,8 @@ MU_TEST(test_load_modules)
   for (i=0; i < (int)PyList_Size(plugins); i++) {
     PyObject *plugin = PyList_GetItem(plugins, i);
     PyObject *name = PyObject_GetAttrString(plugin, "name");
-    printf("  - %s\n", (char *)PyUnicode_DATA(name));
-    //PyObject_Print(name, stdout, 1);
+    printf("  - %s\n", PyUnicode_AsUTF8AndSize(name, NULL));
+    Py_XDECREF(name);
   }
 
   fu_paths_deinit(&paths);
@@ -89,9 +89,10 @@ MU_TEST(test_get_instance)
   const char *id = "http://onto-ns.com/meta/0.3/EntitySchema";
   PyObject *instance = dlite_pyembed_from_instance(id);
   mu_check(instance);
-  printf("\nPython instance: ");
-  PyObject_Print(instance, stdout, 0);
-  printf("\n");
+  PyObject *repr = PyObject_Repr(instance);
+  mu_check(repr);
+  printf("\nPython instance: %s\n", PyUnicode_AsUTF8AndSize(repr, NULL));
+  Py_XDECREF(repr);
   Py_XDECREF(instance);
 }
 

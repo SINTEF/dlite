@@ -26,8 +26,8 @@ char *dlite_python_root(void)
   if (!(file = PyMapping_GetItemString(dlitedict, "__file__")))
     FAILCODE(dlitePythonError, "cannot access `dlite.__file__`");
 
-  if (!(filename = PyUnicode_AsUTF8(file)))  // borrowed ref
-    FAILCODE(dlitePythonError, "PyUnicode_AsUTF8() failed");
+  if (!(filename = PyUnicode_AsUTF8AndSize(file, NULL)))  // borrowed ref
+    FAILCODE(dlitePythonError, "PyUnicode_AsUTF8AndSize(, NULL) failed");
   dirname = fu_dirname(filename);
 
  fail:

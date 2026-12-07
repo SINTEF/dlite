@@ -13,11 +13,10 @@ For configuring [CMake], the `ccmake` tool is handy.  Install it with `sudo apt 
 
 Python bindings (optional)
 --------------------------
-For Python bindings, you need Python with development libraries, [SWIG] and [NumPy] installed.
-The following example shows how to install Python 3.10 on Ubuntu (which currently comes with Python 3.8) together with development libraries:
+For Python bindings, you need Python 3.11 or newer with development libraries, [SWIG] (4.2 or newer) and [NumPy] installed.
+On Ubuntu 24.04 (which comes with Python 3.12), they can be installed with
 
-    sudo add-apt-repository ppa:deadsnakes/ppa -y
-    sudo apt install python3.10 python3.10-dev python3.10-distutils swig
+    sudo apt install python3-dev python3-venv swig
     pip install numpy  # you might want to do this from a virtual environemnt
 
 On macOS, use a Python from e.g. [python.org](https://www.python.org/downloads/macos/) or Homebrew and install SWIG with

@@ -27,8 +27,12 @@
 ##########################################
 # Stage: install dependencies
 ##########################################
-FROM ubuntu:22.04 AS dependencies
+# Ubuntu 24.04 comes with Python 3.12.  DLite requires Python >= 3.11.
+FROM ubuntu:24.04 AS dependencies
 RUN apt-get -qq update --fix-missing
+
+# Allow pip to install into the system Python (PEP 668)
+ENV PIP_BREAK_SYSTEM_PACKAGES=1
 
 # Install dependencies
 RUN DEBIAN_FRONTEND="noninteractive" apt-get install -qq -y --fix-missing \
@@ -48,7 +52,7 @@ RUN DEBIAN_FRONTEND="noninteractive" apt-get install -qq -y --fix-missing \
         make \
         python3-dev \
         python3-pip \
-        swig4.0 \
+        swig \
         rpm \
         librpmbuild9 \
         dpkg \
@@ -60,7 +64,6 @@ COPY pyproject.toml tools/generate_requirements.py /tmp/requirements/
 RUN python3 /tmp/requirements/generate_requirements.py \
     --pyproject /tmp/requirements/pyproject.toml --outdir /tmp/requirements
 RUN pip3 install --trusted-host files.pythonhosted.org \
-    --upgrade pip \
     -r /tmp/requirements/requirements.txt \
     -r /tmp/requirements/requirements_full.txt \
     -r /tmp/requirements/requirements_dev.txt \
@@ -124,14 +127,14 @@ FROM build AS develop
 ENV PATH=/tmp/dlite-install/bin:$PATH
 ENV LD_LIBRARY_PATH=/tmp/dlite-install/lib:$LD_LIBRARY_PATH
 ENV DLITE_ROOT=/tmp/dlite-install
-ENV PYTHONPATH=/tmp/dlite-install/lib/python3.8/site-packages:$PYTHONPATH
+ENV PYTHONPATH=/tmp/dlite-install/lib/python3.12/site-packages:$PYTHONPATH
 
 
 ##########################################
 # Stage: final slim image
 ##########################################
-FROM ubuntu:22.04 AS production
-#FROM python:3.9.6-slim-buster
+FROM ubuntu:24.04 AS production
+ENV PIP_BREAK_SYSTEM_PACKAGES=1
 
 RUN apt-get -qq update
 RUN DEBIAN_FRONTEND="noninteractive" apt-get install -qq -y --fix-missing librdf0 python3-dev python3-pip \
@@ -145,7 +148,6 @@ COPY --from=build /usr/lib/x86_64-linux-gnu/libm.so* /usr/local/lib/
 COPY --from=dependencies /tmp/requirements /tmp/requirements
 RUN pip install \
     --trusted-host files.pythonhosted.org \
-    --upgrade pip \
     -r /tmp/requirements/requirements.txt \
     -r /tmp/requirements/requirements_full.txt \
     -r /tmp/requirements/requirements_dev.txt
@@ -153,7 +155,7 @@ RUN pip install \
 WORKDIR /home/user
 ENV LD_LIBRARY_PATH=/usr/local/lib
 ENV DLITE_ROOT=/usr/local
-ENV PYTHONPATH=/usr/local/lib/python3.9/site-packages
+ENV PYTHONPATH=/usr/local/lib/python3.12/site-packages
 
 # Default command
 CMD ["/bin/bash"]

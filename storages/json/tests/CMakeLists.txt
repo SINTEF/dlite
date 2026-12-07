@@ -23,7 +23,7 @@ set(dlite_PATH
   $<TARGET_FILE_DIR:dlite-plugins-json>
   )
 if(WITH_PYTHON)
-  get_filename_component(Python3_LIBDIR ${Python3_LIBRARY_DIRS} DIRECTORY)
+  get_filename_component(Python3_LIBDIR "${Python3_LIBRARY_DIRS}" DIRECTORY)
   list(APPEND dlite_PATH ${Python3_LIBDIR})
 endif()
 
