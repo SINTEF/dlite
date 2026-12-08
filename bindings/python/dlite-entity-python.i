@@ -239,14 +239,21 @@ def get_instance(
         """Returns true if `other` equals self."""
         return self.asdict() == other.asdict()
 
-    def asdict(self, soft7=True, exclude_name=False):
+    def asdict(self, soft7=None, exclude_name=False):
         """Returns a dict representation of self.
 
         Args:
-            soft7: Whether to use the `shape` key (default) instead of the
-                old `dims` key.
+            soft7: Deprecated and ignored.  The shape is always stored under
+                the "shape" key.
             exclude_name: Whether to exclude "name" from the returned dict.
         """
+        if soft7 is not None:
+            deprecation_warning(
+                "0.7.0",
+                "`soft7` argument of Property.asdict() is deprecated and "
+                "ignored.  The shape is always stored under the \"shape\" key.",
+            )
+
         d = {}
         if not exclude_name:
             d['name'] = self.name
@@ -254,7 +261,7 @@ def get_instance(
         if self.ref:
             d['ref'] = self.ref
         if self.ndims:
-            d['shape' if soft7 else 'dims'] = self.shape.tolist()
+            d['shape'] = self.shape.tolist()
         if self.unit:
             d['unit'] = self.unit
         if self.description:
@@ -285,14 +292,6 @@ def get_instance(
     @shape.setter
     def shape(self, value):
         return self.set_shape(value)
-
-    # Too be removed...
-    def _get_dims_depr(self):
-        warnings.warn('Property `dims` is deprecated, use `shape` instead.',
-                      DeprecationWarning, stacklevel=2)
-        return self.get_shape()
-    dims = property(_get_dims_depr, doc='Array of dimension indices. '
-                    'Property `dims` is deprecated, use `shape` instead.')
 
   %}
 }

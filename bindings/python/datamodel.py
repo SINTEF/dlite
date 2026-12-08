@@ -1,6 +1,5 @@
 """Module that simplifies creating a data model."""
 import ast
-import warnings
 
 import dlite
 from dlite.utils import instance_from_dict
@@ -60,7 +59,7 @@ class DataModel:
         self.dimensions[name] = dlite.Dimension(name, description)
 
     def add_property(
-        self, name, type, shape=None, unit=None, description=None, dims=None
+        self, name, type, shape=None, unit=None, description=None
     ):
         """Add property to data model.
 
@@ -70,17 +69,7 @@ class DataModel:
             shape: Shape of Property.  Default is scalar.
             unit: Unit. Default is dimensionless.
             description: Human description.
-            dims: Deprecated alias for `shape`.
         """
-        if dims:
-            if not shape:
-                shape = dims
-            warnings.warn(
-                "Argument `dims` is deprecated. Use `shape` instead.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-
         if name in self.properties:
             raise KeyError(f'A property named "{name}" already exists')
 

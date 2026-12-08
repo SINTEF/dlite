@@ -3328,8 +3328,11 @@ int scanobj(const char *src, const jsmntok_t *item, const char *key,
         else if (prop->type == dliteRef && (t = jsmn_item(src, v, "type")))
           prop->ref = strndup(src + t->start, t->end - t->start);
 
-        if ((t = jsmn_item(src, v, "dims")) ||
-            (t = jsmn_item(src, v, "shape"))) {
+        if (!(t = jsmn_item(src, v, "shape")) &&
+            (t = jsmn_item(src, v, "dims")))
+          dlite_deprecation_warning("0.7.0", "The \"dims\" key of a property "
+                                    "is deprecated, use \"shape\" instead.");
+        if (t) {
           if (t->type != JSMN_ARRAY) {
             dlite_property_clear(prop);
             return errx(dliteIndexError,
