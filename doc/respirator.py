@@ -150,9 +150,12 @@ class DoxygenXML:
                     doxygenfile_template = env.get_template(
                         self.DOXYFILE_TEMPLATE)
 
-                # Render template into buffer
+                # Render template into buffer.  Refer to the file by its
+                # basename, since breathe>=5 matches against the compound
+                # name in the Doxygen index, which doesn't include the
+                # directory.  The documented header names are unique.
                 buffer = doxygenfile_template.render(
-                    title=file, doxyfile=basename + "/" + filename)
+                    title=file, doxyfile=filename)
 
                 # Write out buffer to a file
                 doxyfile_out = foldername / f"{file}.rst"
