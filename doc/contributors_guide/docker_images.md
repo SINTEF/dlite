@@ -16,8 +16,9 @@ The images are published as `ghcr.io/sintef/dlite/<image>:latest`.
 The platforms table
 -------------------
 
-The images, the wheels and the Python versions that are built and tested
-in CI are given in a single table, `.github/platforms.txt`:
+The images, the wheels, the native builds and the Python versions that
+are built and tested in CI are given in a single table,
+`.github/platforms.txt`:
 
 ```
 # SYSTEM   TYPE   ARCH    OS             DIST       USE    PY_CI  PY_RELEASE      MACOS
@@ -35,6 +36,7 @@ read the table with `.github/scripts/platforms.py`, which generates:
 | `platforms.py wheels`         | `reusable_build_wheels.yml` | One wheel per row with `USE=wheel`, tested with `PY_CI`           |
 | `platforms.py wheels --release` | `reusable_build_wheels.yml` (from `cd_release.yml`) | As above, but tested with `PY_RELEASE` |
 | `platforms.py py-minors`      | `ci_tests.yml`              | The `PY_CI` versions of the row with `USE=test`                   |
+| `platforms.py native`         | `ci_tests_native.yml`       | One job per row with `USE=native` and Python version in `PY_CI`. These jobs build and test DLite with CMake directly on the runner, without Docker |
 
 Run the script locally to see what the workflows will get, e.g.
 `python .github/scripts/platforms.py wheels --release`.

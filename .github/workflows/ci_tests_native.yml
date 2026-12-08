@@ -1,6 +1,11 @@
-name: CI tests (old)
+name: CI tests (native builds)
 
-# This CI builds DLite and runs (almost) all tests.
+# This CI builds DLite natively with CMake on GitHub runners (without
+# Docker) and runs (almost) all tests.  The runners and Python versions
+# are given by the USE=native rows in .github/platforms.txt.
+#
+# The CI tests with the test services (including the plugins below) are
+# run in Docker by ci_tests.yml.
 #
 # The following plugins are not tested here, since they depend on an external service:
 #
@@ -14,9 +19,8 @@ name: CI tests (old)
 #
 # Please remember to update respective plugin docstring if this list changes.
 #
-
-# TODO: Split jobs from configure, then build, then package, install etc
-# TODO: Windows builds: Native using VS (MSVCRT & UCRT libraries), Native using VS plus Anaconda, MingW, CYGWIN, Cross compiled with MingW on Ubuntu, Cross compiled on ? as 32bit (i686)?
+# Windows is tested with Visual Studio (MSVC with the UCRT runtime) and
+# with MSYS2 UCRT64 (MinGW).
 on:
   # Run on push/merge to master
   push:
@@ -25,47 +29,38 @@ on:
   workflow_dispatch:  # Allow to trigger the workflow manually
 
 jobs:
+  setup:
+    name: Read platforms
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github
+
+      - name: Generate matrix
+        id: matrix
+        run: |
+          matrix=$(python3 .github/scripts/platforms.py native)
+          echo "$matrix" | python3 -m json.tool
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
   build:
-    name: ${{ matrix.os }}-${{ matrix.subsystem }}-py${{ matrix.python-version }}
+    name: ${{ matrix.name }}
+    needs: setup
     runs-on: ${{ matrix.os }}
     defaults:
       run:
         shell: ${{ matrix.subsystem == 'none' && 'bash' || 'msys2 {0}' }}
+    env:
+      # Additional arguments to ctest
+      CTEST_ARGS: ${{ startsWith(matrix.os, 'windows') && '-E static-code-analysis' || '' }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          # ubuntu-latest-none-py3.14
-          - os: ubuntu-latest
-            python-version: "3.14"
-            subsystem: none
-            testargs: ""
-
-          # ubuntu-24.04-none-py3.11 (oldest supported Python version)
-          - os: ubuntu-24.04
-            python-version: "3.11"
-            subsystem: none
-            testargs: ""
-
-          # macos-latest-none-py3.14
-          - os: macos-latest
-            python-version: "3.14"
-            subsystem: none
-            testargs: ""
-
-          # windows-2022-none-py3.14
-          # Pinned to windows-2022, since configure uses the
-          # "Visual Studio 17 2022" generator (same as the wheel builds).
-          - os: windows-2022
-            python-version: "3.14"
-            subsystem: none
-            testargs: "-E static-code-analysis"
-
-          # windows-2022-mingw-py3.14
-          - os: windows-2022
-            python-version: "3.14"
-            subsystem: mingw
-            testargs: "-E static-code-analysis"
+        include: ${{ fromJson(needs.setup.outputs.matrix) }}
 
     steps:
       - name: Setup MSYS2
@@ -90,8 +85,6 @@ jobs:
             python-pyarrow:p
             python-paramiko:p
             python-pydantic-core:p
-            python-rdflib:p
-            python-yaml:p
             python-scikit-image:p
             cmake:p
             gcc:p
@@ -314,7 +307,7 @@ jobs:
           then
             source ../venv/bin/activate
           fi
-          ctest --build-config Release ${{ matrix.testargs }} || ctest --build-config Release --rerun-failed --output-on-failure -V ${{ matrix.testargs }}
+          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V $CTEST_ARGS
 
 
       - name: Test with all behavior changes disabled
@@ -326,7 +319,7 @@ jobs:
           then
             source ../venv/bin/activate
           fi
-          ctest --build-config Release ${{ matrix.testargs }} || ctest --build-config Release --rerun-failed --output-on-failure -V ${{ matrix.testargs }}
+          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V $CTEST_ARGS
 
 
       - name: Test with all behavior changes enabled
@@ -338,7 +331,7 @@ jobs:
           then
             source ../venv/bin/activate
           fi
-          ctest --build-config Release ${{ matrix.testargs }} || ctest --build-config Release --rerun-failed --output-on-failure -V ${{ matrix.testargs }}
+          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V $CTEST_ARGS
 
 
       - name: Build ${{ matrix.os }} wheel

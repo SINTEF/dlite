@@ -6,6 +6,7 @@ Usage:
     platforms.py docker              # matrix for docker-publish.yml
     platforms.py wheels [--release]  # matrix for reusable_build_wheels.yml
     platforms.py py-minors           # Python versions for ci_tests.yml
+    platforms.py native              # matrix for ci_tests_native.yml
 
 The matrices are written as compact JSON, suitable for
 `fromJson()` in a GitHub workflow.  `py-minors` writes a space-separated
@@ -33,7 +34,7 @@ COLUMNS = (
     "py_release",
     "macos",
 )
-USES = ("wheel", "test")
+USES = ("wheel", "test", "native")
 
 
 def read_table(path):
@@ -127,11 +128,42 @@ def py_minors(rows):
     return " ".join(minors)
 
 
+def native_matrix(rows):
+    """Matrix for ci_tests_native.yml: one entry per runner and Python
+    version.
+
+    If PY_CI is empty, the Python provided by the system is used (e.g.
+    MSYS2) and `python-version` is an empty string.
+    """
+    matrix = []
+    for r in rows:
+        if r["use"] != "native":
+            continue
+        minors = r["py_ci"].split(",") if r["py_ci"] else [None]
+        for minor in minors:
+            version = f"3.{minor}" if minor else ""
+            matrix.append(
+                {
+                    "name": (
+                        f"{r['os']}-py{version}"
+                        if version
+                        else f"{r['os']}-{r['system']}"
+                    ),
+                    "os": r["os"],
+                    "system": r["system"],
+                    "arch": r["arch"],
+                    "subsystem": "mingw" if r["system"] == "mingw" else "none",
+                    "python-version": version,
+                }
+            )
+    return matrix
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument(
         "what",
-        choices=["docker", "wheels", "py-minors"],
+        choices=["docker", "wheels", "py-minors", "native"],
         help="What to generate.",
     )
     parser.add_argument(
@@ -153,6 +185,8 @@ def main(argv=None):
         result = json.dumps(
             wheels_matrix(rows, release=args.release), separators=(",", ":")
         )
+    elif args.what == "native":
+        result = json.dumps(native_matrix(rows), separators=(",", ":"))
     else:
         result = py_minors(rows)
 

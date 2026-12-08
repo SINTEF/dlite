@@ -8,21 +8,27 @@
 #   - reusable_build_wheels.yml (called by ci_build_wheels.yml and
 #     cd_release.yml):  wheels to build (rows with USE=wheel)
 #   - ci_tests.yml:  Python versions to run the CI tests with (USE=test)
+#   - ci_tests_native.yml:  native builds and tests with CMake on GitHub
+#     runners, without Docker (USE=native)
 #
 # Columns (use "-" for an empty value):
 #
-#   SYSTEM      System: manylinux, musllinux, win, macosx or ubuntu
+#   SYSTEM      System: manylinux, musllinux, win, macosx, ubuntu or mingw
+#               (MSYS2 UCRT64 on Windows)
 #   TYPE        Manylinux/musllinux policy, e.g. _2_28 for manylinux_2_28.
 #               Selects the base image in the Dockerfile template.
 #   ARCH        Architecture
-#   OS          GitHub runner to build wheels on
+#   OS          GitHub runner to build wheels or run native tests on
 #   DIST        Dockerfile template .github/docker/Dockerfile-<DIST>.  The
 #               image is published as ghcr.io/sintef/dlite/<SYSTEM>_<ARCH>
-#   USE         wheel: build and test wheels
-#               test:  run the CI tests in the Docker image
+#   USE         wheel:  build and test wheels
+#               test:   run the CI tests in the Docker image
+#               native: build with CMake and run the tests on the runner
 #   PY_CI       Comma-separated minor Python 3 versions to test with in CI.
 #               For USE=test, the Docker image gets a virtual environment
 #               with all requirements for each of these versions.
+#               For USE=native, there is one job per version.  "-" means
+#               the Python provided by the system (used for mingw).
 #   PY_RELEASE  Comma-separated minor Python 3 versions to test the
 #               wheels with when making a release
 #   MACOS       macOS deployment target (MACOSX_DEPLOYMENT_TARGET)
@@ -49,3 +55,11 @@ musllinux  _1_2   i686    ubuntu-24.04   alpine     wheel  11     11            
 win        -      amd64   windows-2022   -          wheel  11,15  11,12,13,14,15  -
 macosx     -      arm64   macos-14       -          wheel  11,15  11,12,13,14,15  11.0
 ubuntu     -      x86_64  ubuntu-latest  ubuntu     test   11,15  -               -
+# Native builds are tested with the oldest and a recent Python version
+ubuntu     -      x86_64  ubuntu-24.04   -          native 11     -               -
+ubuntu     -      x86_64  ubuntu-latest  -          native 14     -               -
+macosx     -      arm64   macos-latest   -          native 14     -               -
+# Pinned to windows-2022, since CMake is configured with the
+# "Visual Studio 17 2022" generator (same as the wheel builds)
+win        -      amd64   windows-2022   -          native 14     -               -
+mingw      -      x86_64  windows-2022   -          native -      -               -
