@@ -2,6 +2,6 @@ dlite-codegen
 =============
 
 
-.. doxygenfile:: src/dlite-codegen.h
+.. doxygenfile:: dlite-codegen.h
    :project: dlite
 .. Generated with with `respirator` 

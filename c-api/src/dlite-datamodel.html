@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,27 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415dlite_datamodelPK12DLiteStoragePKc"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420dlite_datamodel_freeP14DLiteDataModel"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_free()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_get_meta_uriPK14DLiteDataModel"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_get_meta_uri()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv434dlite_datamodel_resolve_dimensionsP14DLiteDataModelPK9DLiteMeta"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_resolve_dimensions()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv434dlite_datamodel_get_dimension_sizePK14DLiteDataModelPKc"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_get_dimension_size()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_get_propertyPK14DLiteDataModelPKcPv9DLiteType6size_t6size_tPK6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_get_property()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_set_propertyP14DLiteDataModelPKcPKv9DLiteType6size_t6size_tPK6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_set_property()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_set_meta_uriP14DLiteDataModelPKc"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_set_meta_uri()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv434dlite_datamodel_set_dimension_sizeP14DLiteDataModelPKc6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_set_dimension_size()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv429dlite_datamodel_has_dimensionP14DLiteDataModelPKc"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_has_dimension()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_has_propertyP14DLiteDataModelPKc"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_has_property()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_get_datanameP14DLiteDataModel"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_get_dataname()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418dlite_copy_to_flatPvPKv6size_t6size_tPK6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_copy_to_flat()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420dlite_copy_to_nestedPvPKv6size_t6size_tPK6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_copy_to_nested()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +582,129 @@
                   
   <section id="dlite-datamodel">
 <h1>dlite-datamodel<a class="headerlink" href="#dlite-datamodel" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “src/dlite-datamodel.h </p>
+<p>Direct access to data model for an entity instance in a storage. </p>
+<p>The dlite datamodel provides low level access to the data stored in an entity. You do normally not call the functions defined in this header file if you access data via the interface defined in dlite-entity.h or generated by the dlite code generator. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-minimum-api">Minimum API</p>
+<p>Minimum API that all plugins should implement. </p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv415dlite_datamodelPK12DLiteStoragePKc">
+<span id="_CPPv315dlite_datamodelPK12DLiteStoragePKc"></span><span id="_CPPv215dlite_datamodelPK12DLiteStoragePKc"></span><span id="dlite_datamodel__DLiteStorageCP.cCP"></span><span class="target" id="dlite-datamodel_8h_1aa5a85c632a1083c03abaaa78c0296974"></span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">DLiteStorage</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">s</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415dlite_datamodelPK12DLiteStoragePKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a new data model for instance <em>id</em> in storage <em>s</em> or NULL on error. Should be free’ed with <a class="reference internal" href="#dlite-datamodel_8h_1ac90773a3e8f8951b626368fb7c1397a5"><span class="std std-ref">dlite_datamodel_free()</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv420dlite_datamodel_freeP14DLiteDataModel">
+<span id="_CPPv320dlite_datamodel_freeP14DLiteDataModel"></span><span id="_CPPv220dlite_datamodel_freeP14DLiteDataModel"></span><span id="dlite_datamodel_free__DLiteDataModelP"></span><span class="target" id="dlite-datamodel_8h_1ac90773a3e8f8951b626368fb7c1397a5"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel_free</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420dlite_datamodel_freeP14DLiteDataModel" title="Link to this definition">#</a><br /></dt>
+<dd><p>Frees up all resources allocated by <a class="reference internal" href="#dlite-datamodel_8h_1aa5a85c632a1083c03abaaa78c0296974"><span class="std std-ref">dlite_datamodel()</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428dlite_datamodel_get_meta_uriPK14DLiteDataModel">
+<span id="_CPPv328dlite_datamodel_get_meta_uriPK14DLiteDataModel"></span><span id="_CPPv228dlite_datamodel_get_meta_uriPK14DLiteDataModel"></span><span id="dlite_datamodel_get_meta_uri__DLiteDataModelCP"></span><span class="target" id="dlite-datamodel_8h_1a69f3dbf0c8055aade2d01aa4ee32318e"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel_get_meta_uri</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428dlite_datamodel_get_meta_uriPK14DLiteDataModel" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns newly malloc()’ed string with the metadata uri or NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv434dlite_datamodel_resolve_dimensionsP14DLiteDataModelPK9DLiteMeta">
+<span id="_CPPv334dlite_datamodel_resolve_dimensionsP14DLiteDataModelPK9DLiteMeta"></span><span id="_CPPv234dlite_datamodel_resolve_dimensionsP14DLiteDataModelPK9DLiteMeta"></span><span id="dlite_datamodel_resolve_dimensions__DLiteDataModelP.DLiteMetaCP"></span><span class="target" id="dlite-datamodel_8h_1ac334455147e1d7f6ca9df35cb66c07b4"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel_resolve_dimensions</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="dlite-entity.html#_CPPv49DLiteMeta" title="DLiteMeta"><span class="n"><span class="pre">DLiteMeta</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">meta</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv434dlite_datamodel_resolve_dimensionsP14DLiteDataModelPK9DLiteMeta" title="Link to this definition">#</a><br /></dt>
+<dd><p>Resolve dimensions </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv434dlite_datamodel_get_dimension_sizePK14DLiteDataModelPKc">
+<span id="_CPPv334dlite_datamodel_get_dimension_sizePK14DLiteDataModelPKc"></span><span id="_CPPv234dlite_datamodel_get_dimension_sizePK14DLiteDataModelPKc"></span><span id="dlite_datamodel_get_dimension_size__DLiteDataModelCP.cCP"></span><span class="target" id="dlite-datamodel_8h_1a33652579b4065513b6c0fdfcc49b4fd4"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel_get_dimension_size</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv434dlite_datamodel_get_dimension_sizePK14DLiteDataModelPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the size of dimension <em>name</em> or -1 on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428dlite_datamodel_get_propertyPK14DLiteDataModelPKcPv9DLiteType6size_t6size_tPK6size_t">
+<span id="_CPPv328dlite_datamodel_get_propertyPK14DLiteDataModelPKcPv9DLiteType6size_t6size_tPK6size_t"></span><span id="_CPPv228dlite_datamodel_get_propertyPK14DLiteDataModelPKcPv9DLiteType6size_t6size_tPK6size_t"></span><span id="dlite_datamodel_get_property__DLiteDataModelCP.cCP.voidP.DLiteType.s.s.sCP"></span><span class="target" id="dlite-datamodel_8h_1a354b7ba14e4f207d16f346f5024e4d09"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel_get_property</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">ptr</span></span>, <a class="reference internal" href="dlite-type.html#_CPPv49DLiteType" title="DLiteType"><span class="n"><span class="pre">DLiteType</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">type</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">size</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ndims</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">shape</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428dlite_datamodel_get_propertyPK14DLiteDataModelPKcPv9DLiteType6size_t6size_tPK6size_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copies property <em>name</em> to memory pointed to by <em>ptr</em>. Multi-dimensional arrays are supported.</p>
+<p>
+Returns non-zero on error.</p>
+<p>
+In contrast to the other data types, getting data of DTStringPtr type only writes (char *) pointers to the actual strings in memory pointed to <em>ptr</em>. The strings themself are allocated on the heap (using malloc()). Hence, the user is responsible to free this memory herselves. </p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The memory pointed to by <em>ptr</em> must be at least of size <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size</span> <span class="o">*</span> <span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="o">...</span> <span class="o">*</span> <span class="n">shape</span><span class="p">[</span><span class="n">ndim</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>d</strong> – DLiteDataModel data handle. </p></li>
+<li><p><strong>name</strong> – Name of the property. </p></li>
+<li><p><strong>ptr</strong> – Pointer to memory to write to. </p></li>
+<li><p><strong>type</strong> – Type of data elements. </p></li>
+<li><p><strong>size</strong> – Size of each data element. </p></li>
+<li><p><strong>ndims</strong> – Number of dimensions. </p></li>
+<li><p><strong>shape</strong> – Array of dimension sizes of length <code class="docutils literal notranslate"><span class="pre">ndims</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-optional-api">Optional API</p>
+<p>Optional API that plugins are free leave unimplemented.</p>
+<p>The plugin must provide <a class="reference internal" href="#dlite-datamodel_8h_1a64fb1b6c45eb7e77967673e53ab49f9f"><span class="std std-ref">dlite_datamodel_set_property()</span></a>, <a class="reference internal" href="#dlite-datamodel_8h_1ad451e6b433c1a72351e07fa6d3cd605f"><span class="std std-ref">dlite_datamodel_set_meta_uri()</span></a> and <a class="reference internal" href="#dlite-datamodel_8h_1a0847f80459444276c30efea30d6d280e"><span class="std std-ref">dlite_datamodel_set_dimension_size()</span></a> to support writing, otherwise only read is supported.</p>
+<p>All functions below are supported by the HDF5 plugin. </p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428dlite_datamodel_set_propertyP14DLiteDataModelPKcPKv9DLiteType6size_t6size_tPK6size_t">
+<span id="_CPPv328dlite_datamodel_set_propertyP14DLiteDataModelPKcPKv9DLiteType6size_t6size_tPK6size_t"></span><span id="_CPPv228dlite_datamodel_set_propertyP14DLiteDataModelPKcPKv9DLiteType6size_t6size_tPK6size_t"></span><span id="dlite_datamodel_set_property__DLiteDataModelP.cCP.voidCP.DLiteType.s.s.sCP"></span><span class="target" id="dlite-datamodel_8h_1a64fb1b6c45eb7e77967673e53ab49f9f"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel_set_property</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">ptr</span></span>, <a class="reference internal" href="dlite-type.html#_CPPv49DLiteType" title="DLiteType"><span class="n"><span class="pre">DLiteType</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">type</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">size</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ndims</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">shape</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428dlite_datamodel_set_propertyP14DLiteDataModelPKcPKv9DLiteType6size_t6size_tPK6size_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sets property <em>name</em> to the memory (of <em>size</em> bytes) pointed to by <em>value</em>. The argument <em>string_pointers</em> has the same meaning as for <a class="reference internal" href="#dlite-datamodel_8h_1a354b7ba14e4f207d16f346f5024e4d09"><span class="std std-ref">dlite_datamodel_get_property()</span></a>.</p>
+<p>Returns non-zero on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428dlite_datamodel_set_meta_uriP14DLiteDataModelPKc">
+<span id="_CPPv328dlite_datamodel_set_meta_uriP14DLiteDataModelPKc"></span><span id="_CPPv228dlite_datamodel_set_meta_uriP14DLiteDataModelPKc"></span><span id="dlite_datamodel_set_meta_uri__DLiteDataModelP.cCP"></span><span class="target" id="dlite-datamodel_8h_1ad451e6b433c1a72351e07fa6d3cd605f"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel_set_meta_uri</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">uri</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428dlite_datamodel_set_meta_uriP14DLiteDataModelPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sets metadata uri. Returns non-zero on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv434dlite_datamodel_set_dimension_sizeP14DLiteDataModelPKc6size_t">
+<span id="_CPPv334dlite_datamodel_set_dimension_sizeP14DLiteDataModelPKc6size_t"></span><span id="_CPPv234dlite_datamodel_set_dimension_sizeP14DLiteDataModelPKc6size_t"></span><span id="dlite_datamodel_set_dimension_size__DLiteDataModelP.cCP.s"></span><span class="target" id="dlite-datamodel_8h_1a0847f80459444276c30efea30d6d280e"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel_set_dimension_size</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv434dlite_datamodel_set_dimension_sizeP14DLiteDataModelPKc6size_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sets size of dimension <em>name</em>. Returns non-zero on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv429dlite_datamodel_has_dimensionP14DLiteDataModelPKc">
+<span id="_CPPv329dlite_datamodel_has_dimensionP14DLiteDataModelPKc"></span><span id="_CPPv229dlite_datamodel_has_dimensionP14DLiteDataModelPKc"></span><span id="dlite_datamodel_has_dimension__DLiteDataModelP.cCP"></span><span class="target" id="dlite-datamodel_8h_1a7ff56459e4105645c9551ff1363ba396"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel_has_dimension</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv429dlite_datamodel_has_dimensionP14DLiteDataModelPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a positive value if dimension <em>name</em> is defined, zero if it isn’t and a negative value on error (e.g. if this function isn’t supported by the plugin). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428dlite_datamodel_has_propertyP14DLiteDataModelPKc">
+<span id="_CPPv328dlite_datamodel_has_propertyP14DLiteDataModelPKc"></span><span id="_CPPv228dlite_datamodel_has_propertyP14DLiteDataModelPKc"></span><span id="dlite_datamodel_has_property__DLiteDataModelP.cCP"></span><span class="target" id="dlite-datamodel_8h_1ad5b3ce6070ad9bf0d6a7465fc198657b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel_has_property</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428dlite_datamodel_has_propertyP14DLiteDataModelPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a positive value if property <em>name</em> is defined, zero if it isn’t and a negative value on error (e.g. if this function isn’t supported by the plugin). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428dlite_datamodel_get_datanameP14DLiteDataModel">
+<span id="_CPPv328dlite_datamodel_get_datanameP14DLiteDataModel"></span><span id="_CPPv228dlite_datamodel_get_datanameP14DLiteDataModel"></span><span id="dlite_datamodel_get_dataname__DLiteDataModelP"></span><span class="target" id="dlite-datamodel_8h_1ac9b8470bfb2957e4b8e2d2f84ff19d06"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_datamodel_get_dataname</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteDataModel</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428dlite_datamodel_get_datanameP14DLiteDataModel" title="Link to this definition">#</a><br /></dt>
+<dd><p>If the uuid was generated from a unique name, return a pointer to a newly malloc’ed string with this name. Otherwise NULL is returned. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-unnamed-group">Unnamed Group</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv418dlite_copy_to_flatPvPKv6size_t6size_tPK6size_t">
+<span id="_CPPv318dlite_copy_to_flatPvPKv6size_t6size_tPK6size_t"></span><span id="_CPPv218dlite_copy_to_flatPvPKv6size_t6size_tPK6size_t"></span><span id="dlite_copy_to_flat__voidP.voidCP.s.s.sCP"></span><span class="target" id="dlite-datamodel_8h_1ac48dead06afd7c0fb931a364d8c083bf"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_copy_to_flat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dst</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">src</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">size</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ndims</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">shape</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv418dlite_copy_to_flatPvPKv6size_t6size_tPK6size_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Utility functions intended to be used by the plugins Copies data from nested pointer to pointers array <code class="docutils literal notranslate"><span class="pre">src</span></code> to the flat continuous C-ordered array <code class="docutils literal notranslate"><span class="pre">dst</span></code>. The size of dest must be sufficient large. Returns non-zero on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv420dlite_copy_to_nestedPvPKv6size_t6size_tPK6size_t">
+<span id="_CPPv320dlite_copy_to_nestedPvPKv6size_t6size_tPK6size_t"></span><span id="_CPPv220dlite_copy_to_nestedPvPKv6size_t6size_tPK6size_t"></span><span id="dlite_copy_to_nested__voidP.voidCP.s.s.sCP"></span><span class="target" id="dlite-datamodel_8h_1a1e446576965f15457cee4b933386e6fe"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_copy_to_nested</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dst</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">src</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">size</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ndims</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">shape</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420dlite_copy_to_nestedPvPKv6size_t6size_tPK6size_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copies data from flat continuous C-ordered array <code class="docutils literal notranslate"><span class="pre">src</span></code> to nested pointer to pointers array <code class="docutils literal notranslate"><span class="pre">dst</span></code>. The size of dest must be sufficient large. Returns non-zero on error. </p>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +743,36 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415dlite_datamodelPK12DLiteStoragePKc"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420dlite_datamodel_freeP14DLiteDataModel"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_free()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_get_meta_uriPK14DLiteDataModel"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_get_meta_uri()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv434dlite_datamodel_resolve_dimensionsP14DLiteDataModelPK9DLiteMeta"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_resolve_dimensions()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv434dlite_datamodel_get_dimension_sizePK14DLiteDataModelPKc"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_get_dimension_size()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_get_propertyPK14DLiteDataModelPKcPv9DLiteType6size_t6size_tPK6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_get_property()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_set_propertyP14DLiteDataModelPKcPKv9DLiteType6size_t6size_tPK6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_set_property()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_set_meta_uriP14DLiteDataModelPKc"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_set_meta_uri()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv434dlite_datamodel_set_dimension_sizeP14DLiteDataModelPKc6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_set_dimension_size()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv429dlite_datamodel_has_dimensionP14DLiteDataModelPKc"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_has_dimension()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_has_propertyP14DLiteDataModelPKc"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_has_property()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_datamodel_get_datanameP14DLiteDataModel"><code class="docutils literal notranslate"><span class="pre">dlite_datamodel_get_dataname()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418dlite_copy_to_flatPvPKv6size_t6size_tPK6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_copy_to_flat()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420dlite_copy_to_nestedPvPKv6size_t6size_tPK6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_copy_to_nested()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

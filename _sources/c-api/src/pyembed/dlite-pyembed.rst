@@ -2,6 +2,6 @@ dlite-pyembed
 =============
 
 
-.. doxygenfile:: pyembed/dlite-pyembed.h
+.. doxygenfile:: dlite-pyembed.h
    :project: dlite
 .. Generated with with `respirator` 

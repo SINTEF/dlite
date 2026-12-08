@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,17 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.TMPFILEPLUS_H_"><code class="docutils literal notranslate"><span class="pre">TMPFILEPLUS_H_</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.TMPFILE_KEEP"><code class="docutils literal notranslate"><span class="pre">TMPFILE_KEEP</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411tmpfileplusPKcPKcPPci"><code class="docutils literal notranslate"><span class="pre">tmpfileplus()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413tmpfileplus_fPKcPKcPc6size_ti"><code class="docutils literal notranslate"><span class="pre">tmpfileplus_f()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +572,68 @@
                   
   <section id="tmpfileplus">
 <h1>tmpfileplus<a class="headerlink" href="#tmpfileplus" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “utils/tmpfileplus.h </p>
+<p>An all-singing, all-dancing C function to create a temporary file. </p>
+<p>See <a class="reference external" href="https://www.di-mgt.com.au/c_function_to_create_temp_file.html">https://www.di-mgt.com.au/c_function_to_create_temp_file.html</a> for details. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-defines">Defines</p>
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.TMPFILEPLUS_H_">
+<span class="target" id="tmpfileplus_8h_1afdf6f02552bbb9cc28362fd4e682cadd"></span><span class="sig-name descname"><span class="n"><span class="pre">TMPFILEPLUS_H_</span></span></span><a class="headerlink" href="#c.TMPFILEPLUS_H_" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.TMPFILE_KEEP">
+<span class="target" id="tmpfileplus_8h_1ab6ba5e6a11c5d0ee35351df84e1d7d2b"></span><span class="sig-name descname"><span class="n"><span class="pre">TMPFILE_KEEP</span></span></span><a class="headerlink" href="#c.TMPFILE_KEEP" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv411tmpfileplusPKcPKcPPci">
+<span id="_CPPv311tmpfileplusPKcPKcPPci"></span><span id="_CPPv211tmpfileplusPKcPKcPPci"></span><span id="tmpfileplus__cCP.cCP.cPP.i"></span><span class="target" id="tmpfileplus_8h_1ac01ce11aa05a4943b60832934ea93dfc"></span><span class="n"><span class="pre">FILE</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">tmpfileplus</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dir</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">prefix</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pathname</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">keep</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411tmpfileplusPKcPKcPPci" title="Link to this definition">#</a><br /></dt>
+<dd><p>Create a unique temporary file. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dir</strong> – (optional) directory to create file. If NULL use default TMP directory. </p></li>
+<li><p><strong>prefix</strong> – (optional) prefix for file name. If NULL use “tmp.”. </p></li>
+<li><p><strong>pathname</strong> – (optional) pointer to a buffer to receive the temp filename. Allocated using <code class="docutils literal notranslate"><span class="pre">malloc()</span></code>; user to free. Ignored if NULL. </p></li>
+<li><p><strong>keep</strong> – If <code class="docutils literal notranslate"><span class="pre">keep</span></code> is nonzero and <code class="docutils literal notranslate"><span class="pre">pathname</span></code> is not NULL, then keep the file after closing. Otherwise file is automatically deleted when closed. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">ENOMEM</span></span></span> – Not enough memory to allocate filename. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pointer to stream opened in binary read/write (w+b) mode, or a null pointer on error. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv413tmpfileplus_fPKcPKcPc6size_ti">
+<span id="_CPPv313tmpfileplus_fPKcPKcPc6size_ti"></span><span id="_CPPv213tmpfileplus_fPKcPKcPc6size_ti"></span><span id="tmpfileplus_f__cCP.cCP.cP.s.i"></span><span class="target" id="tmpfileplus_8h_1a2467c4d810b04a65fd908670fbf16e3f"></span><span class="n"><span class="pre">FILE</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">tmpfileplus_f</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dir</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">prefix</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pathnamebuf</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pathsize</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">keep</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413tmpfileplus_fPKcPKcPc6size_ti" title="Link to this definition">#</a><br /></dt>
+<dd><p>Create a unique temporary file with filename stored in a fixed-length buffer. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dir</strong> – (optional) directory to create file. If NULL use default directory. </p></li>
+<li><p><strong>prefix</strong> – (optional) prefix for file name. If NULL use “tmp.”. </p></li>
+<li><p><strong>pathnamebuf</strong> – (optional) buffer to receive full pathname of temporary file. Ignored if NULL. </p></li>
+<li><p><strong>pathsize</strong> – Size of buffer to receive filename and its terminating null character. </p></li>
+<li><p><strong>keep</strong> – If <code class="docutils literal notranslate"><span class="pre">keep</span></code> is nonzero and <code class="docutils literal notranslate"><span class="pre">pathname</span></code> is not NULL, then keep the file after closing. Otherwise file is automatically deleted when closed. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">E2BIG</span></span></span> – Resulting filename is too big for the buffer `pathnamebuf`. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pointer to stream opened in binary read/write (w+b) mode, or a null pointer on error. </p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +672,26 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.TMPFILEPLUS_H_"><code class="docutils literal notranslate"><span class="pre">TMPFILEPLUS_H_</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.TMPFILE_KEEP"><code class="docutils literal notranslate"><span class="pre">TMPFILE_KEEP</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411tmpfileplusPKcPKcPPci"><code class="docutils literal notranslate"><span class="pre">tmpfileplus()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413tmpfileplus_fPKcPKcPc6size_ti"><code class="docutils literal notranslate"><span class="pre">tmpfileplus_f()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

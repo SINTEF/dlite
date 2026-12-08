@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,15 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410utf8decodePKcPl"><code class="docutils literal notranslate"><span class="pre">utf8decode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410utf8encodelPc"><code class="docutils literal notranslate"><span class="pre">utf8encode()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +570,47 @@
                   
   <section id="unicode">
 <h1>unicode<a class="headerlink" href="#unicode" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “utils/unicode.h </p>
+<p>Provides various unicode helper functions. </p>
+<p>Currently only supports UTF-8, but that might change in the future. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410utf8decodePKcPl">
+<span id="_CPPv310utf8decodePKcPl"></span><span id="_CPPv210utf8decodePKcPl"></span><span id="utf8decode__cCP.lP"></span><span class="target" id="unicode_8h_1a63858325e836e91e454c91fb38e2b368"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">utf8decode</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">text</span></span>, <span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">unicode_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410utf8decodePKcPl" title="Link to this definition">#</a><br /></dt>
+<dd><p>Try to read a UTF-8 character from a C-style string. </p>
+<p>Invalid UTF-8 sequences are reported as being zero bytes long.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> – The text string to read a Unicode character from. </p></li>
+<li><p><strong>unicode_value</strong> – If provided, the actual Unicode value will be stored here. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of bytes used to represent the UTF-8 code, or zero on error. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410utf8encodelPc">
+<span id="_CPPv310utf8encodelPc"></span><span id="_CPPv210utf8encodelPc"></span><span id="utf8encode__l.cP"></span><span class="target" id="unicode_8h_1aaf57830822a87ac7f9a4fb98afd6242b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">utf8encode</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">output</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410utf8encodelPc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Write a unicode character value to a string in UTF-8 format. </p>
+<p>Invalid UTF-8 sequences are reported as being zero bytes long.</p>
+<p>NOTE: A NUL terminator byte is automatically added to the end of the output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> – The unicode character to be encoded as a UTF-8 sequence. </p></li>
+<li><p><strong>output</strong> – If provided, the character will be written in UTF-8 format here. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of bytes used to represent the UTF-8 code, or zero on error. </p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +649,24 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410utf8decodePKcPl"><code class="docutils literal notranslate"><span class="pre">utf8decode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410utf8encodelPc"><code class="docutils literal notranslate"><span class="pre">utf8encode()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

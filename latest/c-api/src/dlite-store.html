@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,29 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418dlite_store_createv"><code class="docutils literal notranslate"><span class="pre">dlite_store_create()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416dlite_store_freeP10DLiteStore"><code class="docutils literal notranslate"><span class="pre">dlite_store_free()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416dlite_store_loadP12DLiteStorage"><code class="docutils literal notranslate"><span class="pre">dlite_store_load()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416dlite_store_saveP12DLiteStorageP10DLiteStore"><code class="docutils literal notranslate"><span class="pre">dlite_store_save()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415dlite_store_addP10DLiteStoreP13DLiteInstance"><code class="docutils literal notranslate"><span class="pre">dlite_store_add()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv419dlite_store_add_newP10DLiteStoreP13DLiteInstance"><code class="docutils literal notranslate"><span class="pre">dlite_store_add_new()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415dlite_store_popP10DLiteStorePKc"><code class="docutils literal notranslate"><span class="pre">dlite_store_pop()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv419dlite_store_pop_allP10DLiteStorePKc"><code class="docutils literal notranslate"><span class="pre">dlite_store_pop_all()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418dlite_store_removeP10DLiteStorePKc"><code class="docutils literal notranslate"><span class="pre">dlite_store_remove()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415dlite_store_getPK10DLiteStorePKc"><code class="docutils literal notranslate"><span class="pre">dlite_store_get()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416dlite_store_iterPK10DLiteStore"><code class="docutils literal notranslate"><span class="pre">dlite_store_iter()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416dlite_store_nextPK10DLiteStoreP14DLiteStoreIter"><code class="docutils literal notranslate"><span class="pre">dlite_store_next()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414DLiteStoreIter"><code class="docutils literal notranslate"><span class="pre">DLiteStoreIter</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N14DLiteStoreIter4iterE"><code class="docutils literal notranslate"><span class="pre">iter</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,10 +584,108 @@
                   
   <section id="dlite-store">
 <h1>dlite-store<a class="headerlink" href="#dlite-store" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “src/dlite-store.h </p>
+<p>An in-memory store for instances. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv418dlite_store_createv">
+<span id="_CPPv318dlite_store_createv"></span><span id="_CPPv218dlite_store_createv"></span><span id="dlite_store_create"></span><span class="target" id="dlite-store_8h_1a85bcc9f66b3652bf5c5164daf34edc4e"></span><span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_create</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv418dlite_store_createv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a new store. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv416dlite_store_freeP10DLiteStore">
+<span id="_CPPv316dlite_store_freeP10DLiteStore"></span><span id="_CPPv216dlite_store_freeP10DLiteStore"></span><span id="dlite_store_free__DLiteStoreP"></span><span class="target" id="dlite-store_8h_1ad8f55a4759bf5bd5816fb23d9bc39175"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_free</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">store</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416dlite_store_freeP10DLiteStore" title="Link to this definition">#</a><br /></dt>
+<dd><p>Frees a store. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv416dlite_store_loadP12DLiteStorage">
+<span id="_CPPv316dlite_store_loadP12DLiteStorage"></span><span id="_CPPv216dlite_store_loadP12DLiteStorage"></span><span id="dlite_store_load__DLiteStorageP"></span><span class="target" id="dlite-store_8h_1a3a0fc6dc12f44dc6e7e5eb3ebf075373"></span><span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_load</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteStorage</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">s</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416dlite_store_loadP12DLiteStorage" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a new store populated with all instances in storage <code class="docutils literal notranslate"><span class="pre">s</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv416dlite_store_saveP12DLiteStorageP10DLiteStore">
+<span id="_CPPv316dlite_store_saveP12DLiteStorageP10DLiteStore"></span><span id="_CPPv216dlite_store_saveP12DLiteStorageP10DLiteStore"></span><span id="dlite_store_save__DLiteStorageP.DLiteStoreP"></span><span class="target" id="dlite-store_8h_1a1d9cb0539f2f77b5a189a9560a422de2"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_save</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteStorage</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">s</span></span>, <span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">store</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416dlite_store_saveP12DLiteStorageP10DLiteStore" title="Link to this definition">#</a><br /></dt>
+<dd><p>Saves store to storage. Returns non-zero on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv415dlite_store_addP10DLiteStoreP13DLiteInstance">
+<span id="_CPPv315dlite_store_addP10DLiteStoreP13DLiteInstance"></span><span id="_CPPv215dlite_store_addP10DLiteStoreP13DLiteInstance"></span><span id="dlite_store_add__DLiteStoreP.DLiteInstanceP"></span><span class="target" id="dlite-store_8h_1ab28d7a6e59b407584917af7cc3570d6d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_add</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">store</span></span>, <span class="n"><span class="pre">DLiteInstance</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">inst</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415dlite_store_addP10DLiteStoreP13DLiteInstance" title="Link to this definition">#</a><br /></dt>
+<dd><p>Adds instance to store. The ownership is retained with the caller. Returns non-zero on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv419dlite_store_add_newP10DLiteStoreP13DLiteInstance">
+<span id="_CPPv319dlite_store_add_newP10DLiteStoreP13DLiteInstance"></span><span id="_CPPv219dlite_store_add_newP10DLiteStoreP13DLiteInstance"></span><span id="dlite_store_add_new__DLiteStoreP.DLiteInstanceP"></span><span class="target" id="dlite-store_8h_1a66a4f9dcdc194b12253b5ba172f13afa"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_add_new</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">store</span></span>, <span class="n"><span class="pre">DLiteInstance</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">inst</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv419dlite_store_add_newP10DLiteStoreP13DLiteInstance" title="Link to this definition">#</a><br /></dt>
+<dd><p>Adds instance to store, giving away the ownership to the store. Hence, the instance will be free’ed when the store is free’ed. Returns non-zero on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv415dlite_store_popP10DLiteStorePKc">
+<span id="_CPPv315dlite_store_popP10DLiteStorePKc"></span><span id="_CPPv215dlite_store_popP10DLiteStorePKc"></span><span id="dlite_store_pop__DLiteStoreP.cCP"></span><span class="target" id="dlite-store_8h_1a53c0095d7527400fb651f1fa439ef81b"></span><span class="n"><span class="pre">DLiteInstance</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_pop</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">store</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415dlite_store_popP10DLiteStorePKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Removes instance with given id from store and return it. Returns NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv419dlite_store_pop_allP10DLiteStorePKc">
+<span id="_CPPv319dlite_store_pop_allP10DLiteStorePKc"></span><span id="_CPPv219dlite_store_pop_allP10DLiteStorePKc"></span><span id="dlite_store_pop_all__DLiteStoreP.cCP"></span><span class="target" id="dlite-store_8h_1adeca2521cdc48b351142257aa95f797b"></span><span class="n"><span class="pre">DLiteInstance</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_pop_all</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">store</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv419dlite_store_pop_allP10DLiteStorePKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Like <a class="reference internal" href="#dlite-store_8h_1a53c0095d7527400fb651f1fa439ef81b"><span class="std std-ref">dlite_store_pop()</span></a>, but removes all occurences of the instance in <code class="docutils literal notranslate"><span class="pre">store</span></code>. Returns NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv418dlite_store_removeP10DLiteStorePKc">
+<span id="_CPPv318dlite_store_removeP10DLiteStorePKc"></span><span id="_CPPv218dlite_store_removeP10DLiteStorePKc"></span><span id="dlite_store_remove__DLiteStoreP.cCP"></span><span class="target" id="dlite-store_8h_1a11bb85010904da3e0cc3cbd38f18b3cc"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_remove</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">store</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv418dlite_store_removeP10DLiteStorePKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Removes instance with given id from store. Returns non-zero on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv415dlite_store_getPK10DLiteStorePKc">
+<span id="_CPPv315dlite_store_getPK10DLiteStorePKc"></span><span id="_CPPv215dlite_store_getPK10DLiteStorePKc"></span><span id="dlite_store_get__DLiteStoreCP.cCP"></span><span class="target" id="dlite-store_8h_1ac1e2eb87dd7473133c77f1a3e66f2bac"></span><span class="n"><span class="pre">DLiteInstance</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_get</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">store</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415dlite_store_getPK10DLiteStorePKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a borrowed pointer to instance, or NULL if <code class="docutils literal notranslate"><span class="pre">id</span></code> is not in the store. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv416dlite_store_iterPK10DLiteStore">
+<span id="_CPPv316dlite_store_iterPK10DLiteStore"></span><span id="_CPPv216dlite_store_iterPK10DLiteStore"></span><span id="dlite_store_iter__DLiteStoreCP"></span><span class="target" id="dlite-store_8h_1a35c7eb028a4068262307a103c242c422"></span><a class="reference internal" href="#_CPPv414DLiteStoreIter" title="DLiteStoreIter"><span class="n"><span class="pre">DLiteStoreIter</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_iter</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">store</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416dlite_store_iterPK10DLiteStore" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns an initiated iterator for use with <a class="reference internal" href="#dlite-store_8h_1ab7c2caeae06b1255197dae23fb4f5cef"><span class="std std-ref">dlite_store_next()</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv416dlite_store_nextPK10DLiteStoreP14DLiteStoreIter">
+<span id="_CPPv316dlite_store_nextPK10DLiteStoreP14DLiteStoreIter"></span><span id="_CPPv216dlite_store_nextPK10DLiteStoreP14DLiteStoreIter"></span><span id="dlite_store_next__DLiteStoreCP.DLiteStoreIterP"></span><span class="target" id="dlite-store_8h_1ab7c2caeae06b1255197dae23fb4f5cef"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_store_next</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">DLiteStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">store</span></span>, <a class="reference internal" href="#_CPPv414DLiteStoreIter" title="DLiteStoreIter"><span class="n"><span class="pre">DLiteStoreIter</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">iter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416dlite_store_nextPK10DLiteStoreP14DLiteStoreIter" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the next uuid in <code class="docutils literal notranslate"><span class="pre">store</span></code> using iterator <code class="docutils literal notranslate"><span class="pre">iter</span></code> returned by <a class="reference internal" href="#dlite-store_8h_1a35c7eb028a4068262307a103c242c422"><span class="std std-ref">dlite_store_iter()</span></a>. Returns NULL when there are no more uuid’s.</p>
+<p>Example: <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">uuid</span><span class="p">;</span>
+  <span class="n">DLiteStore</span> <span class="o">*</span><span class="n">store</span> <span class="o">=</span> <span class="n">dlite_store_load</span><span class="p">(</span><span class="n">storage</span><span class="p">);</span>
+  <span class="n">DLiteStoreIter</span> <span class="nb">iter</span> <span class="o">=</span> <span class="n">dlite_store_iter</span><span class="p">(</span><span class="n">store</span><span class="p">);</span>
+
+  <span class="k">while</span> <span class="p">((</span><span class="n">uuid</span> <span class="o">=</span> <span class="n">dlite_store_next</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="o">&amp;</span><span class="nb">iter</span><span class="p">)))</span> <span class="p">{</span>
+     <span class="n">printf</span><span class="p">(</span><span class="s2">"uuid=</span><span class="si">%s</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">uuid</span><span class="p">);</span>
+  <span class="p">}</span>
+</pre></div>
 </div>
+</p>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv414DLiteStoreIter">
+<span id="_CPPv314DLiteStoreIter"></span><span id="_CPPv214DLiteStoreIter"></span><span id="DLiteStoreIter"></span><span class="target" id="structDLiteStoreIter"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DLiteStoreIter</span></span></span><a class="headerlink" href="#_CPPv414DLiteStoreIter" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;dlite-store.h&gt;</em></div>
+<p>Iteraror type returned by dlite_store_iter(). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N14DLiteStoreIter4iterE">
+<span id="_CPPv3N14DLiteStoreIter4iterE"></span><span id="_CPPv2N14DLiteStoreIter4iterE"></span><span id="DLiteStoreIter::iter__map_iter_t"></span><span class="target" id="structDLiteStoreIter_1a933d69da2c2622874cc97831d111f31a"></span><a class="reference internal" href="utils/map.html#_CPPv410map_iter_t" title="map_iter_t"><span class="n"><span class="pre">map_iter_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">iter</span></span></span><a class="headerlink" href="#_CPPv4N14DLiteStoreIter4iterE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
 </section>
 
 
@@ -596,6 +723,38 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418dlite_store_createv"><code class="docutils literal notranslate"><span class="pre">dlite_store_create()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416dlite_store_freeP10DLiteStore"><code class="docutils literal notranslate"><span class="pre">dlite_store_free()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416dlite_store_loadP12DLiteStorage"><code class="docutils literal notranslate"><span class="pre">dlite_store_load()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416dlite_store_saveP12DLiteStorageP10DLiteStore"><code class="docutils literal notranslate"><span class="pre">dlite_store_save()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415dlite_store_addP10DLiteStoreP13DLiteInstance"><code class="docutils literal notranslate"><span class="pre">dlite_store_add()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv419dlite_store_add_newP10DLiteStoreP13DLiteInstance"><code class="docutils literal notranslate"><span class="pre">dlite_store_add_new()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415dlite_store_popP10DLiteStorePKc"><code class="docutils literal notranslate"><span class="pre">dlite_store_pop()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv419dlite_store_pop_allP10DLiteStorePKc"><code class="docutils literal notranslate"><span class="pre">dlite_store_pop_all()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418dlite_store_removeP10DLiteStorePKc"><code class="docutils literal notranslate"><span class="pre">dlite_store_remove()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415dlite_store_getPK10DLiteStorePKc"><code class="docutils literal notranslate"><span class="pre">dlite_store_get()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416dlite_store_iterPK10DLiteStore"><code class="docutils literal notranslate"><span class="pre">dlite_store_iter()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416dlite_store_nextPK10DLiteStoreP14DLiteStoreIter"><code class="docutils literal notranslate"><span class="pre">dlite_store_next()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414DLiteStoreIter"><code class="docutils literal notranslate"><span class="pre">DLiteStoreIter</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N14DLiteStoreIter4iterE"><code class="docutils literal notranslate"><span class="pre">iter</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

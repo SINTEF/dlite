@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,15 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.ERR_MSGSIZE"><code class="docutils literal notranslate"><span class="pre">ERR_MSGSIZE</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.err_default_stream"><code class="docutils literal notranslate"><span class="pre">err_default_stream</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +570,80 @@
                   
   <section id="err">
 <h1>err<a class="headerlink" href="#err" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “utils/err.h </p>
+<p>Simple error reporting library. </p>
+<p>This library is modelled after the BSD error reporting family of functions with a few extensions. These functions mostly follows the documented behaviour in the unix err(3) man page, with the major exception that err() and errx() does not call exit() (unless the environment variable ERR_ABORT is set to “exit”).</p>
+<p><em>Used environment variables</em></p>
+<p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ERR_LEVEL</span></code>: Lowest error level to report.<ul>
+<li><p>”0” | Default : Show warnings and errors (default)</p></li>
+<li><p>”1” | Debug : Show all messages, including debugging</p></li>
+<li><p>”2” | Info : Show all messages, excluding debugging</p></li>
+<li><p>”3” | Warning : Show warnings and errors</p></li>
+<li><p>”4” | Error : Only show errors</p></li>
+<li><p>”5” | Exception : Only show exceptions and fatal errors</p></li>
+<li><p>”6” | Fatal : Only show fatal errors</p></li>
+</ul>
+</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERR_STREAM</span></code>: Error stream to write messages to.<ul>
+<li><p>empty : do not write anything</p></li>
+<li><p>”stderr” | unset : write to stderr</p></li>
+<li><p>”stdout” : write to stdout</p></li>
+<li><p>otherwise : open the given file and append to it</p></li>
+</ul>
+</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERR_ABORT</span></code>: Whether errors should should return normally, exit or about.<ul>
+<li><p>”0” | “normal” | unset : return normally</p></li>
+<li><p>”1” | “exit” : exit</p></li>
+<li><p>”2” | “abort” | empty : abort</p></li>
+<li><p>otherwise : return normally</p></li>
+</ul>
+</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERR_WARN</span></code>: Whether warnings should be ignored or turned into errors.<ul>
+<li><p>”0” | “normal” | unset : report normally</p></li>
+<li><p>”1” | “ignore” : ignore</p></li>
+<li><p>”2” | “error” : turn into error</p></li>
+<li><p>otherwise : report normally</p></li>
+</ul>
+</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERR_DEBUG</span></code>: Wheter debugging information (source file, line number and function name) should be included in the error message.<ul>
+<li><p>”0” | unset | empty : no debugging info</p></li>
+<li><p>”1” | “debug” : print file and line number</p></li>
+<li><p>”2” | “full” : print file, line number and function</p></li>
+<li><p>otherwise : no debugging info</p></li>
+</ul>
+</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERR_OVERRIDE</span></code>: How to handle error messages when there already is a message in the error message buffer. Note that these options will only affect the error message, not the error value.<ul>
+<li><p>unset | empty : append new error message to the old one</p></li>
+<li><p>”0” | “append” : append new error message</p></li>
+<li><p>”1” | “warn-old” : overwrite old error message and write warning</p></li>
+<li><p>”2” | “warn-new” : ignore new error message and write warning</p></li>
+<li><p>”3” | “old” : overwrite old error message</p></li>
+<li><p>”4” | “ignore-new” : ignore new error message</p></li>
+<li><p>otherwise : append new error message to the old one</p></li>
+</ul>
+</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERR_COLOR</span></code>: Whether to write error messages colour-coded.<ul>
+<li><p>unset | “auto” : colour-coded only if connected to a terminal</p></li>
+<li><p>”no” | “never” : not colour-coded</p></li>
+<li><p>”yes” | “always” : colour-coded </p></li>
+</ul>
+</p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-defines">Defines</p>
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.ERR_MSGSIZE">
+<span class="target" id="err_8h_1ac3a93a76d3c8487b3510df01831193c2"></span><span class="sig-name descname"><span class="n"><span class="pre">ERR_MSGSIZE</span></span></span><a class="headerlink" href="#c.ERR_MSGSIZE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Buffer size for error messages. </p>
+</dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.err_default_stream">
+<span class="target" id="err_8h_1aefc4b53a040761909cd042f383713a3a"></span><span class="sig-name descname"><span class="n"><span class="pre">err_default_stream</span></span></span><a class="headerlink" href="#c.err_default_stream" title="Link to this definition">#</a><br /></dt>
+<dd><p>Default error stream (checks the ERR_STREAM environment variable). </p>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +682,24 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.ERR_MSGSIZE"><code class="docutils literal notranslate"><span class="pre">ERR_MSGSIZE</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.err_default_stream"><code class="docutils literal notranslate"><span class="pre">err_default_stream</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

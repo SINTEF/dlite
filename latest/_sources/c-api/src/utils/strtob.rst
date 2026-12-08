@@ -2,6 +2,6 @@ strtob
 ======
 
 
-.. doxygenfile:: utils/strtob.h
+.. doxygenfile:: strtob.h
    :project: dlite
 .. Generated with with `respirator` 

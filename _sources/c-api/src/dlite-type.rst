@@ -2,6 +2,6 @@ dlite-type
 ==========
 
 
-.. doxygenfile:: src/dlite-type.h
+.. doxygenfile:: dlite-type.h
    :project: dlite
 .. Generated with with `respirator` 

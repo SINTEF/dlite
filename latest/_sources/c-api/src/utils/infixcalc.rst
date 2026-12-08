@@ -2,6 +2,6 @@ infixcalc
 =========
 
 
-.. doxygenfile:: utils/infixcalc.h
+.. doxygenfile:: infixcalc.h
    :project: dlite
 .. Generated with with `respirator` 

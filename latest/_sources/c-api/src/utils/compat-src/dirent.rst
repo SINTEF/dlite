@@ -2,6 +2,6 @@ dirent
 ======
 
 
-.. doxygenfile:: compat-src/dirent.h
+.. doxygenfile:: dirent.h
    :project: dlite
 .. Generated with with `respirator` 

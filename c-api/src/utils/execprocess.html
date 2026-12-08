@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,22 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412exec_processPKcA_PCcA_PCc"><code class="docutils literal notranslate"><span class="pre">exec_process()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415get_environmentv"><code class="docutils literal notranslate"><span class="pre">get_environment()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411get_envitemPPcPKc"><code class="docutils literal notranslate"><span class="pre">get_envitem()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410get_envvarPPcPKc"><code class="docutils literal notranslate"><span class="pre">get_envvar()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411set_envitemPPcPKc"><code class="docutils literal notranslate"><span class="pre">set_envitem()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410set_envvarPPcPKcPKc"><code class="docutils literal notranslate"><span class="pre">set_envvar()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412strlist_copyPPc"><code class="docutils literal notranslate"><span class="pre">strlist_copy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411strlist_addPPcPKc"><code class="docutils literal notranslate"><span class="pre">strlist_add()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412strlist_freePPc"><code class="docutils literal notranslate"><span class="pre">strlist_free()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +577,76 @@
                   
   <section id="execprocess">
 <h1>execprocess<a class="headerlink" href="#execprocess" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “utils/execprocess.h </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv412exec_processPKcA_PCcA_PCc">
+<span id="_CPPv312exec_processPKcA_PCcA_PCc"></span><span id="_CPPv212exec_processPKcA_PCcA_PCc"></span><span id="exec_process__cCP.cPCA.cPCA"></span><span class="target" id="execprocess_8h_1abb55f8b37b6494095b91a0edcb044a8c"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">exec_process</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pathname</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">argv</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">env</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412exec_processPKcA_PCcA_PCc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Execute <code class="docutils literal notranslate"><span class="pre">pathname</span></code> in a new process.</p>
+<p>Arguments:<ul class="simple">
+<li><p>pathname: path to executable.</p></li>
+<li><p>argv: arguments passed to the process. It is a NULL-terminated array of pointers to NUL-terminated strings. The first argument should point to <code class="docutils literal notranslate"><span class="pre">pathname</span></code>.</p></li>
+<li><p>env: environment variables passed to the process. It is a NULL-terminated array of pointers to NUL-terminated strings. </p></li>
+</ul>
+</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv415get_environmentv">
+<span id="_CPPv315get_environmentv"></span><span id="_CPPv215get_environmentv"></span><span id="get_environment__void"></span><span class="target" id="execprocess_8h_1a779090bc9e0b9f128137d1cfece6b13d"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_environment</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415get_environmentv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a pointer to the environment of the current process.</p>
+<p>The returned value is a pointer to a NULL-terminated array of pointers to NUL-terminated strings, where each string is of the form “name=value”.</p>
+<p>The returned environment must be free’ed with strlist_free().</p>
+<p>Returns NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv411get_envitemPPcPKc">
+<span id="_CPPv311get_envitemPPcPKc"></span><span id="_CPPv211get_envitemPPcPKc"></span><span id="get_envitem__cPP.cCP"></span><span class="target" id="execprocess_8h_1a3e3109dd9f2d74f1a10c6f84d3d378c8"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_envitem</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">env</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411get_envitemPPcPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a pointer to the <code class="docutils literal notranslate"><span class="pre">name=value</span></code> item in environment <code class="docutils literal notranslate"><span class="pre">env</span></code> corresponding to environment variable <code class="docutils literal notranslate"><span class="pre">name</span></code>, or NULL if <code class="docutils literal notranslate"><span class="pre">name</span></code> isn’t in the environment. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410get_envvarPPcPKc">
+<span id="_CPPv310get_envvarPPcPKc"></span><span id="_CPPv210get_envvarPPcPKc"></span><span id="get_envvar__cPP.cCP"></span><span class="target" id="execprocess_8h_1ab873b69a6d5770ae51b9f400603dd75b"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_envvar</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">env</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410get_envvarPPcPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns value of environment variable <code class="docutils literal notranslate"><span class="pre">name</span></code> or NULL if it doesn’t exists. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv411set_envitemPPcPKc">
+<span id="_CPPv311set_envitemPPcPKc"></span><span id="_CPPv211set_envitemPPcPKc"></span><span id="set_envitem__cPP.cCP"></span><span class="target" id="execprocess_8h_1ab48fa4b2706609430ca7ec69056df602"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">set_envitem</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">env</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">item</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411set_envitemPPcPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sets environment variable NAME to <code class="docutils literal notranslate"><span class="pre">item</span></code>, where <code class="docutils literal notranslate"><span class="pre">item</span></code> is a NAME=VALUE pair. If it exists from before, it is overwritten. Only call this on an malloc’ed environment, like the one returned by get_environment().</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">env</span></code> is NULL, a new environment is allocated.</p>
+<p>Returns a pointer to the (possible reallocated) environment or NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410set_envvarPPcPKcPKc">
+<span id="_CPPv310set_envvarPPcPKcPKc"></span><span id="_CPPv210set_envvarPPcPKcPKc"></span><span id="set_envvar__cPP.cCP.cCP"></span><span class="target" id="execprocess_8h_1a4d7d575704266343fd7cb22c2dc0c0a5"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">set_envvar</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">env</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410set_envvarPPcPKcPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sets environment variable <code class="docutils literal notranslate"><span class="pre">name</span></code> to <code class="docutils literal notranslate"><span class="pre">value</span></code>. If it exists from before, it is overwritten. Only call this on an malloc’ed environment, like the one returned by get_environment().</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">env</span></code> is NULL, a new environment is allocated;</p>
+<p>Returns a pointer to the (possible reallocated) environment or NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv412strlist_copyPPc">
+<span id="_CPPv312strlist_copyPPc"></span><span id="_CPPv212strlist_copyPPc"></span><span id="strlist_copy__cPP"></span><span class="target" id="execprocess_8h_1a00847f8484ac0cf41c18a7e50858ebe7"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">strlist_copy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">strlist</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412strlist_copyPPc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a copy of <code class="docutils literal notranslate"><span class="pre">strlist</span></code> or NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv411strlist_addPPcPKc">
+<span id="_CPPv311strlist_addPPcPKc"></span><span id="_CPPv211strlist_addPPcPKc"></span><span id="strlist_add__cPP.cCP"></span><span class="target" id="execprocess_8h_1a4054302e2f8ee8e63fa1d9a389bf0101"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">strlist_add</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">strlist</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">s</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411strlist_addPPcPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Appends <code class="docutils literal notranslate"><span class="pre">s</span></code> to string list <code class="docutils literal notranslate"><span class="pre">strlist</span></code> and return a pointer to the reallocated list. If <code class="docutils literal notranslate"><span class="pre">strlist</span></code> is NULL, a new string list is created.</p>
+<p>Returns NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv412strlist_freePPc">
+<span id="_CPPv312strlist_freePPc"></span><span id="_CPPv212strlist_freePPc"></span><span id="strlist_free__cPP"></span><span class="target" id="execprocess_8h_1affd2a7860f32501402cdb55c69b9983f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">strlist_free</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">strlist</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412strlist_freePPc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Frees a string list. </p>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +685,31 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412exec_processPKcA_PCcA_PCc"><code class="docutils literal notranslate"><span class="pre">exec_process()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415get_environmentv"><code class="docutils literal notranslate"><span class="pre">get_environment()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411get_envitemPPcPKc"><code class="docutils literal notranslate"><span class="pre">get_envitem()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410get_envvarPPcPKc"><code class="docutils literal notranslate"><span class="pre">get_envvar()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411set_envitemPPcPKc"><code class="docutils literal notranslate"><span class="pre">set_envitem()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410set_envvarPPcPKcPKc"><code class="docutils literal notranslate"><span class="pre">set_envvar()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412strlist_copyPPc"><code class="docutils literal notranslate"><span class="pre">strlist_copy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411strlist_addPPcPKc"><code class="docutils literal notranslate"><span class="pre">strlist_add()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412strlist_freePPc"><code class="docutils literal notranslate"><span class="pre">strlist_free()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

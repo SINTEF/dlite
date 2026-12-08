@@ -2,6 +2,6 @@ pathshash
 =========
 
 
-.. doxygenfile:: src/pathshash.h
+.. doxygenfile:: pathshash.h
    :project: dlite
 .. Generated with with `respirator` 

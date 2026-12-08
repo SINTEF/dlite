@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,22 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433dlite_python_storage_failed_pathsv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_failed_paths()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv426dlite_python_storage_pathsv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432dlite_python_storage_paths_clearv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths_clear()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433dlite_python_storage_paths_insertPKci"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths_insert()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433dlite_python_storage_paths_appendPKc"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths_append()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv439dlite_python_storage_paths_remove_indexi"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths_remove_index()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv430dlite_python_storage_paths_getv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths_get()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_storage_loadv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_load()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv427dlite_python_storage_unloadv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_unload()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +577,65 @@
                   
   <section id="dlite-python-storage">
 <h1>dlite-python-storage<a class="headerlink" href="#dlite-python-storage" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “pyembed/dlite-python-storage.h </p>
+<p>Python storages. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv433dlite_python_storage_failed_pathsv">
+<span id="_CPPv333dlite_python_storage_failed_pathsv"></span><span id="_CPPv233dlite_python_storage_failed_pathsv"></span><span id="dlite_python_storage_failed_paths"></span><span class="target" id="dlite-python-storage_8h_1aef205505cd946d3aa587535fce9333ef"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_storage_failed_paths</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv433dlite_python_storage_failed_pathsv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a static pointer to a NULL-terminated list of pointers to storages that failed to load. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv426dlite_python_storage_pathsv">
+<span id="_CPPv326dlite_python_storage_pathsv"></span><span id="_CPPv226dlite_python_storage_pathsv"></span><span id="dlite_python_storage_paths__void"></span><span class="target" id="dlite-python-storage_8h_1a981d7e86ab41252713f840140f99a7bc"></span><a class="reference internal" href="../utils/fileutils.html#_CPPv47FUPaths" title="FUPaths"><span class="n"><span class="pre">FUPaths</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_storage_paths</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426dlite_python_storage_pathsv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a pointer to internal Python storage search paths. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv432dlite_python_storage_paths_clearv">
+<span id="_CPPv332dlite_python_storage_paths_clearv"></span><span id="_CPPv232dlite_python_storage_paths_clearv"></span><span id="dlite_python_storage_paths_clear__void"></span><span class="target" id="dlite-python-storage_8h_1ae09792884be2f578faa06c1fd3220c72"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_storage_paths_clear</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv432dlite_python_storage_paths_clearv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Clears Python storage search path. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv433dlite_python_storage_paths_insertPKci">
+<span id="_CPPv333dlite_python_storage_paths_insertPKci"></span><span id="_CPPv233dlite_python_storage_paths_insertPKci"></span><span id="dlite_python_storage_paths_insert__cCP.i"></span><span class="target" id="dlite-python-storage_8h_1aba850f9df3025e8e71e5c9e870fb54d7"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_storage_paths_insert</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">path</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv433dlite_python_storage_paths_insertPKci" title="Link to this definition">#</a><br /></dt>
+<dd><p>Inserts <code class="docutils literal notranslate"><span class="pre">path</span></code> into Python storage paths before position <code class="docutils literal notranslate"><span class="pre">n</span></code>. If <code class="docutils literal notranslate"><span class="pre">n</span></code> is negative, it counts from the end (like Python).</p>
+<p>Returns the index of the newly inserted element or -1 on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv433dlite_python_storage_paths_appendPKc">
+<span id="_CPPv333dlite_python_storage_paths_appendPKc"></span><span id="_CPPv233dlite_python_storage_paths_appendPKc"></span><span id="dlite_python_storage_paths_append__cCP"></span><span class="target" id="dlite-python-storage_8h_1a34d46f983cf1f327a3f28add0b6f935e"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_storage_paths_append</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">path</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv433dlite_python_storage_paths_appendPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Appends <code class="docutils literal notranslate"><span class="pre">path</span></code> to Python storage paths. Returns the index of the newly appended element or -1 on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv439dlite_python_storage_paths_remove_indexi">
+<span id="_CPPv339dlite_python_storage_paths_remove_indexi"></span><span id="_CPPv239dlite_python_storage_paths_remove_indexi"></span><span id="dlite_python_storage_paths_remove_index__i"></span><span class="target" id="dlite-python-storage_8h_1aec0f1060ca275f8e9d18ae0a7c3f43bb"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_storage_paths_remove_index</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv439dlite_python_storage_paths_remove_indexi" title="Link to this definition">#</a><br /></dt>
+<dd><p>Removes path number <code class="docutils literal notranslate"><span class="pre">index</span></code> from Python storage paths. Returns non-zero on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv430dlite_python_storage_paths_getv">
+<span id="_CPPv330dlite_python_storage_paths_getv"></span><span id="_CPPv230dlite_python_storage_paths_getv"></span><span id="dlite_python_storage_paths_get__void"></span><span class="target" id="dlite-python-storage_8h_1ab7f1edb3dafa4b4106b2e772e4fe8584"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_storage_paths_get</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv430dlite_python_storage_paths_getv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a pointer to the current Python storage plugin search path or NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425dlite_python_storage_loadv">
+<span id="_CPPv325dlite_python_storage_loadv"></span><span id="_CPPv225dlite_python_storage_loadv"></span><span id="dlite_python_storage_load__void"></span><span class="target" id="dlite-python-storage_8h_1a996ef556911fe8e8dc2d8959eee511ba"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_storage_load</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425dlite_python_storage_loadv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Loads all Python storages (if needed).</p>
+<p>Returns a borrowed reference to a list of storage plugins (casted to void *) or NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv427dlite_python_storage_unloadv">
+<span id="_CPPv327dlite_python_storage_unloadv"></span><span id="_CPPv227dlite_python_storage_unloadv"></span><span id="dlite_python_storage_unload__void"></span><span class="target" id="dlite-python-storage_8h_1a061b836cdc58450b2979804a264e8c06"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_storage_unload</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv427dlite_python_storage_unloadv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unloads all currently loaded storages. </p>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +674,31 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433dlite_python_storage_failed_pathsv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_failed_paths()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv426dlite_python_storage_pathsv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432dlite_python_storage_paths_clearv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths_clear()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433dlite_python_storage_paths_insertPKci"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths_insert()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433dlite_python_storage_paths_appendPKc"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths_append()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv439dlite_python_storage_paths_remove_indexi"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths_remove_index()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv430dlite_python_storage_paths_getv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_paths_get()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_storage_loadv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_load()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv427dlite_python_storage_unloadv"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_unload()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

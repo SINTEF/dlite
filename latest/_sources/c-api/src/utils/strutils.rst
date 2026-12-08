@@ -2,6 +2,6 @@ strutils
 ========
 
 
-.. doxygenfile:: utils/strutils.h
+.. doxygenfile:: strutils.h
    :project: dlite
 .. Generated with with `respirator` 

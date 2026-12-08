@@ -2,6 +2,6 @@ urlsplit
 ========
 
 
-.. doxygenfile:: utils/urlsplit.h
+.. doxygenfile:: urlsplit.h
    :project: dlite
 .. Generated with with `respirator` 

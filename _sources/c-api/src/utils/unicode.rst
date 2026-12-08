@@ -2,6 +2,6 @@ unicode
 =======
 
 
-.. doxygenfile:: utils/unicode.h
+.. doxygenfile:: unicode.h
    :project: dlite
 .. Generated with with `respirator` 

@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,21 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.asnprintf"><code class="docutils literal notranslate"><span class="pre">asnprintf</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.vasnprintf"><code class="docutils literal notranslate"><span class="pre">vasnprintf</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.asnpprintf"><code class="docutils literal notranslate"><span class="pre">asnpprintf</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.vasnpprintf"><code class="docutils literal notranslate"><span class="pre">vasnpprintf</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413rpl_asnprintfPPcP6size_tPKcz"><code class="docutils literal notranslate"><span class="pre">rpl_asnprintf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414rpl_vasnprintfPPcP6size_tPKc7va_list"><code class="docutils literal notranslate"><span class="pre">rpl_vasnprintf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414rpl_asnpprintfPPcP6size_t6size_tPKcz"><code class="docutils literal notranslate"><span class="pre">rpl_asnpprintf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415rpl_vasnpprintfPPcP6size_t6size_tPKc7va_list"><code class="docutils literal notranslate"><span class="pre">rpl_vasnpprintf()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +576,57 @@
                   
   <section id="compat">
 <h1>compat<a class="headerlink" href="#compat" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “utils/compat.h </p>
+<p>auxiliary compatibility functions </p>
+<p>Note that the declarations for the functions found in the compat-src/ subdirectory are provided in config.h.in. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-defines">Defines</p>
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.asnprintf">
+<span class="target" id="compat_8h_1a2c0e0670fb29cbb3a2a3c94036952b32"></span><span class="sig-name descname"><span class="n"><span class="pre">asnprintf</span></span></span><a class="headerlink" href="#c.asnprintf" title="Link to this definition">#</a><br /></dt>
+<dd><p>setenv() - change or add an environment variable realpath() - return the canonicalized absolute pathname snprintf() - write formatted output to sized buffer asprintf() - write formatted output to allocated buffer vsnprintf() - write formatted output to sized buffer vasprintf() - write formatted output to allocated buffer strdup() - duplicate a string strndup() - duplicate a string with a maximal size strcasecmp() - case insensitive string comparison strncasecmp() - case insensitive, length-limited string comparison strlcpy() - like strncpy(), but guarantees that <code class="docutils literal notranslate"><span class="pre">dst</span></code> is NUL-terminated strlcat() - like strncat(), but guarantees that <code class="docutils literal notranslate"><span class="pre">dst</span></code> is NUL-terminated <a class="reference internal" href="#compat_8h_1a2c0e0670fb29cbb3a2a3c94036952b32"><span class="std std-ref">asnprintf()</span></a> - print to allocated string </p>
+</dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.vasnprintf">
+<span class="target" id="compat_8h_1a8f5752864c741958f4ec9e1a13382a54"></span><span class="sig-name descname"><span class="n"><span class="pre">vasnprintf</span></span></span><a class="headerlink" href="#c.vasnprintf" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="#compat_8h_1a2c0e0670fb29cbb3a2a3c94036952b32"><span class="std std-ref">asnprintf()</span></a> - print to allocated string using va_list </p>
+</dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.asnpprintf">
+<span class="target" id="compat_8h_1a32176dc268c9bafc8caff26a637a7ff6"></span><span class="sig-name descname"><span class="n"><span class="pre">asnpprintf</span></span></span><a class="headerlink" href="#c.asnpprintf" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="#compat_8h_1a2c0e0670fb29cbb3a2a3c94036952b32"><span class="std std-ref">asnprintf()</span></a> - print to position <code class="docutils literal notranslate"><span class="pre">pos</span></code> in allocated string </p>
+</dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.vasnpprintf">
+<span class="target" id="compat_8h_1a7fe7309ad0461347df1ceaed97f72029"></span><span class="sig-name descname"><span class="n"><span class="pre">vasnpprintf</span></span></span><a class="headerlink" href="#c.vasnpprintf" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="#compat_8h_1a2c0e0670fb29cbb3a2a3c94036952b32"><span class="std std-ref">asnprintf()</span></a> - print to position <code class="docutils literal notranslate"><span class="pre">pos</span></code> in allocated string using va_list </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv413rpl_asnprintfPPcP6size_tPKcz">
+<span id="_CPPv313rpl_asnprintfPPcP6size_tPKcz"></span><span id="_CPPv213rpl_asnprintfPPcP6size_tPKcz"></span><span id="rpl_asnprintf__cPP.sP.cCP.z"></span><span class="target" id="compat_8h_1a453ca299dd2ecd1a8ef5e6e273319413"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rpl_asnprintf</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">buf</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">size</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">fmt</span></span>, <span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413rpl_asnprintfPPcP6size_tPKcz" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv414rpl_vasnprintfPPcP6size_tPKc7va_list">
+<span id="_CPPv314rpl_vasnprintfPPcP6size_tPKc7va_list"></span><span id="_CPPv214rpl_vasnprintfPPcP6size_tPKc7va_list"></span><span id="rpl_vasnprintf__cPP.sP.cCP.va_list"></span><span class="target" id="compat_8h_1a4eeb03de5a06e3ca9b19f1978373086b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rpl_vasnprintf</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">buf</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">size</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">fmt</span></span>, <span class="n"><span class="pre">va_list</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ap</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv414rpl_vasnprintfPPcP6size_tPKc7va_list" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv414rpl_asnpprintfPPcP6size_t6size_tPKcz">
+<span id="_CPPv314rpl_asnpprintfPPcP6size_t6size_tPKcz"></span><span id="_CPPv214rpl_asnpprintfPPcP6size_t6size_tPKcz"></span><span id="rpl_asnpprintf__cPP.sP.s.cCP.z"></span><span class="target" id="compat_8h_1a322440ab3721bdff64827666241e20dd"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rpl_asnpprintf</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">buf</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">size</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pos</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">fmt</span></span>, <span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv414rpl_asnpprintfPPcP6size_t6size_tPKcz" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv415rpl_vasnpprintfPPcP6size_t6size_tPKc7va_list">
+<span id="_CPPv315rpl_vasnpprintfPPcP6size_t6size_tPKc7va_list"></span><span id="_CPPv215rpl_vasnpprintfPPcP6size_t6size_tPKc7va_list"></span><span id="rpl_vasnpprintf__cPP.sP.s.cCP.va_list"></span><span class="target" id="compat_8h_1a387bf96b90e32379352ee35e734913a9"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rpl_vasnpprintf</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">buf</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">size</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pos</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">fmt</span></span>, <span class="n"><span class="pre">va_list</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ap</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415rpl_vasnpprintfPPcP6size_t6size_tPKc7va_list" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +665,30 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.asnprintf"><code class="docutils literal notranslate"><span class="pre">asnprintf</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.vasnprintf"><code class="docutils literal notranslate"><span class="pre">vasnprintf</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.asnpprintf"><code class="docutils literal notranslate"><span class="pre">asnpprintf</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.vasnpprintf"><code class="docutils literal notranslate"><span class="pre">vasnpprintf</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413rpl_asnprintfPPcP6size_tPKcz"><code class="docutils literal notranslate"><span class="pre">rpl_asnprintf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414rpl_vasnprintfPPcP6size_tPKc7va_list"><code class="docutils literal notranslate"><span class="pre">rpl_vasnprintf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414rpl_asnpprintfPPcP6size_t6size_tPKcz"><code class="docutils literal notranslate"><span class="pre">rpl_asnpprintf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415rpl_vasnpprintfPPcP6size_t6size_tPKc7va_list"><code class="docutils literal notranslate"><span class="pre">rpl_vasnpprintf()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

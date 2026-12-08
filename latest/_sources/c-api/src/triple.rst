@@ -2,6 +2,6 @@ triple
 ======
 
 
-.. doxygenfile:: src/triple.h
+.. doxygenfile:: triple.h
    :project: dlite
 .. Generated with with `respirator` 

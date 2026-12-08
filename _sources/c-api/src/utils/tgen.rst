@@ -2,6 +2,6 @@ tgen
 ====
 
 
-.. doxygenfile:: utils/tgen.h
+.. doxygenfile:: tgen.h
    :project: dlite
 .. Generated with with `respirator` 

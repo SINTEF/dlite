@@ -2,6 +2,6 @@ tmpfileplus
 ===========
 
 
-.. doxygenfile:: utils/tmpfileplus.h
+.. doxygenfile:: tmpfileplus.h
    :project: dlite
 .. Generated with with `respirator` 

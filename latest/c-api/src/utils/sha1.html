@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,24 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413SHA1TransformAL5E_8uint32_tAL64E_Kh"><code class="docutils literal notranslate"><span class="pre">SHA1Transform()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv48SHA1InitP8SHA1_CTX"><code class="docutils literal notranslate"><span class="pre">SHA1Init()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410SHA1UpdateP8SHA1_CTXPKh8uint32_t"><code class="docutils literal notranslate"><span class="pre">SHA1Update()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49SHA1FinalAL20E_hP8SHA1_CTX"><code class="docutils literal notranslate"><span class="pre">SHA1Final()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv44SHA1PcPKci"><code class="docutils literal notranslate"><span class="pre">SHA1()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv48SHA1_CTX"><code class="docutils literal notranslate"><span class="pre">SHA1_CTX</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SHA1_CTX5stateE"><code class="docutils literal notranslate"><span class="pre">state</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SHA1_CTX5countE"><code class="docutils literal notranslate"><span class="pre">count</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SHA1_CTX6bufferE"><code class="docutils literal notranslate"><span class="pre">buffer</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,10 +579,61 @@
                   
   <section id="sha1">
 <h1>sha1<a class="headerlink" href="#sha1" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “utils/sha1.h </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv413SHA1TransformAL5E_8uint32_tAL64E_Kh">
+<span id="_CPPv313SHA1TransformAL5E_8uint32_tAL64E_Kh"></span><span id="_CPPv213SHA1TransformA5_8uint32_tA64_Kh"></span><span id="SHA1Transform__uint32_tA.unsigned-cCA"></span><span class="target" id="sha1_8h_1aa09d568f94ab4d7a492ee499cfacb191"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SHA1Transform</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">state</span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">5</span></span><span class="p"><span class="pre">]</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">buffer</span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">64</span></span><span class="p"><span class="pre">]</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413SHA1TransformAL5E_8uint32_tAL64E_Kh" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv48SHA1InitP8SHA1_CTX">
+<span id="_CPPv38SHA1InitP8SHA1_CTX"></span><span id="_CPPv28SHA1InitP8SHA1_CTX"></span><span id="SHA1Init__SHA1_CTXP"></span><span class="target" id="sha1_8h_1a159a97b3039391403b8d9b0d240a9640"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SHA1Init</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv48SHA1_CTX" title="SHA1_CTX"><span class="n"><span class="pre">SHA1_CTX</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">context</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv48SHA1InitP8SHA1_CTX" title="Link to this definition">#</a><br /></dt>
+<dd><p>Initialize new context </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410SHA1UpdateP8SHA1_CTXPKh8uint32_t">
+<span id="_CPPv310SHA1UpdateP8SHA1_CTXPKh8uint32_t"></span><span id="_CPPv210SHA1UpdateP8SHA1_CTXPKh8uint32_t"></span><span id="SHA1Update__SHA1_CTXP.unsigned-cCP.uint32_t"></span><span class="target" id="sha1_8h_1add61f2c5aa96a35761eae3fb77717bc5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SHA1Update</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv48SHA1_CTX" title="SHA1_CTX"><span class="n"><span class="pre">SHA1_CTX</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">context</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">data</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410SHA1UpdateP8SHA1_CTXPKh8uint32_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Updates <code class="docutils literal notranslate"><span class="pre">context</span></code> with <code class="docutils literal notranslate"><span class="pre">data</span></code> or length <code class="docutils literal notranslate"><span class="pre">len</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv49SHA1FinalAL20E_hP8SHA1_CTX">
+<span id="_CPPv39SHA1FinalAL20E_hP8SHA1_CTX"></span><span id="_CPPv29SHA1FinalA20_hP8SHA1_CTX"></span><span id="SHA1Final__unsigned-cA.SHA1_CTXP"></span><span class="target" id="sha1_8h_1aa58f279c51d82e868c9b0f7b1b7d08f4"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SHA1Final</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">digest</span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">20</span></span><span class="p"><span class="pre">]</span></span>, <a class="reference internal" href="#_CPPv48SHA1_CTX" title="SHA1_CTX"><span class="n"><span class="pre">SHA1_CTX</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">context</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49SHA1FinalAL20E_hP8SHA1_CTX" title="Link to this definition">#</a><br /></dt>
+<dd><p>Writes digest to <code class="docutils literal notranslate"><span class="pre">digest</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv44SHA1PcPKci">
+<span id="_CPPv34SHA1PcPKci"></span><span id="_CPPv24SHA1PcPKci"></span><span id="SHA1__cP.cCP.i"></span><span class="target" id="sha1_8h_1a2d07eb1c784ea39861fa233f28fa747b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SHA1</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">hash_out</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">str</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv44SHA1PcPKci" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convenience function. Writes digest of <code class="docutils literal notranslate"><span class="pre">str</span></code> (of size <code class="docutils literal notranslate"><span class="pre">len</span></code>) to <code class="docutils literal notranslate"><span class="pre">hash_out</span></code>. <code class="docutils literal notranslate"><span class="pre">hash_out</span></code> must be a string with length of at least 21 bytes. </p>
+</dd></dl>
+
 </div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv48SHA1_CTX">
+<span id="_CPPv38SHA1_CTX"></span><span id="_CPPv28SHA1_CTX"></span><span id="SHA1_CTX"></span><span class="target" id="structSHA1__CTX"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SHA1_CTX</span></span></span><a class="headerlink" href="#_CPPv48SHA1_CTX" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SHA1_CTX5stateE">
+<span id="_CPPv3N8SHA1_CTX5stateE"></span><span id="_CPPv2N8SHA1_CTX5stateE"></span><span id="SHA1_CTX::state__uint32_tA"></span><span class="target" id="structSHA1__CTX_1a81d7f6018258ee84f001284c6ff9d2d5"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">state</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">5</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N8SHA1_CTX5stateE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SHA1_CTX5countE">
+<span id="_CPPv3N8SHA1_CTX5countE"></span><span id="_CPPv2N8SHA1_CTX5countE"></span><span id="SHA1_CTX::count__uint32_tA"></span><span class="target" id="structSHA1__CTX_1a7db1dac8c2309a5b22f1cf4bc5de96a5"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">count</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N8SHA1_CTX5countE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SHA1_CTX6bufferE">
+<span id="_CPPv3N8SHA1_CTX6bufferE"></span><span id="_CPPv2N8SHA1_CTX6bufferE"></span><span id="SHA1_CTX::buffer__unsigned-cA"></span><span class="target" id="structSHA1__CTX_1a90100b1aab0fedb1d72ded66abeeffe2"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">buffer</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">64</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N8SHA1_CTX6bufferE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
 </section>
 
 
@@ -596,6 +671,33 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413SHA1TransformAL5E_8uint32_tAL64E_Kh"><code class="docutils literal notranslate"><span class="pre">SHA1Transform()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv48SHA1InitP8SHA1_CTX"><code class="docutils literal notranslate"><span class="pre">SHA1Init()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410SHA1UpdateP8SHA1_CTXPKh8uint32_t"><code class="docutils literal notranslate"><span class="pre">SHA1Update()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49SHA1FinalAL20E_hP8SHA1_CTX"><code class="docutils literal notranslate"><span class="pre">SHA1Final()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv44SHA1PcPKci"><code class="docutils literal notranslate"><span class="pre">SHA1()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv48SHA1_CTX"><code class="docutils literal notranslate"><span class="pre">SHA1_CTX</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SHA1_CTX5stateE"><code class="docutils literal notranslate"><span class="pre">state</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SHA1_CTX5countE"><code class="docutils literal notranslate"><span class="pre">count</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SHA1_CTX6bufferE"><code class="docutils literal notranslate"><span class="pre">buffer</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

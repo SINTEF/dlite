@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,23 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv426dlite_python_mapping_pathsv"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432dlite_python_mapping_paths_clearv"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths_clear()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433dlite_python_mapping_paths_insertPKci"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths_insert()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433dlite_python_mapping_paths_appendPKc"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths_append()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv439dlite_python_mapping_paths_remove_indexi"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths_remove_index()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv430dlite_python_mapping_paths_getv"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths_get()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_mapping_loadv"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_load()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv427dlite_python_mapping_unloadv"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_unload()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_mapping_nextPvPi"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_next()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_python_mapping_get_apiPKc"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_get_api()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +578,73 @@
                   
   <section id="dlite-python-mapping">
 <h1>dlite-python-mapping<a class="headerlink" href="#dlite-python-mapping" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “pyembed/dlite-python-mapping.h </p>
+<p>Python mappings. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv426dlite_python_mapping_pathsv">
+<span id="_CPPv326dlite_python_mapping_pathsv"></span><span id="_CPPv226dlite_python_mapping_pathsv"></span><span id="dlite_python_mapping_paths__void"></span><span class="target" id="dlite-python-mapping_8h_1a18bce621e1cbc3cf77e3a47c30e092fa"></span><a class="reference internal" href="../utils/fileutils.html#_CPPv47FUPaths" title="FUPaths"><span class="n"><span class="pre">FUPaths</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_mapping_paths</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426dlite_python_mapping_pathsv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a pointer to internal Python mapping search paths. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv432dlite_python_mapping_paths_clearv">
+<span id="_CPPv332dlite_python_mapping_paths_clearv"></span><span id="_CPPv232dlite_python_mapping_paths_clearv"></span><span id="dlite_python_mapping_paths_clear__void"></span><span class="target" id="dlite-python-mapping_8h_1a89727012c98366d202c1fea5861e4fd3"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_mapping_paths_clear</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv432dlite_python_mapping_paths_clearv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Clears Python mapping search path. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv433dlite_python_mapping_paths_insertPKci">
+<span id="_CPPv333dlite_python_mapping_paths_insertPKci"></span><span id="_CPPv233dlite_python_mapping_paths_insertPKci"></span><span id="dlite_python_mapping_paths_insert__cCP.i"></span><span class="target" id="dlite-python-mapping_8h_1a9445f92a7cdbf3111342ee97a81fbf5a"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_mapping_paths_insert</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">path</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv433dlite_python_mapping_paths_insertPKci" title="Link to this definition">#</a><br /></dt>
+<dd><p>Inserts <code class="docutils literal notranslate"><span class="pre">path</span></code> into Python mapping paths before position <code class="docutils literal notranslate"><span class="pre">n</span></code>. If <code class="docutils literal notranslate"><span class="pre">n</span></code> is negative, it counts from the end (like Python).</p>
+<p>Returns the index of the newly inserted element or -1 on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv433dlite_python_mapping_paths_appendPKc">
+<span id="_CPPv333dlite_python_mapping_paths_appendPKc"></span><span id="_CPPv233dlite_python_mapping_paths_appendPKc"></span><span id="dlite_python_mapping_paths_append__cCP"></span><span class="target" id="dlite-python-mapping_8h_1ad5df710de601ed763c7528c2f8d0187e"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_mapping_paths_append</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">path</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv433dlite_python_mapping_paths_appendPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Appends <code class="docutils literal notranslate"><span class="pre">path</span></code> to Python mapping paths. Returns the index of the newly appended element or -1 on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv439dlite_python_mapping_paths_remove_indexi">
+<span id="_CPPv339dlite_python_mapping_paths_remove_indexi"></span><span id="_CPPv239dlite_python_mapping_paths_remove_indexi"></span><span id="dlite_python_mapping_paths_remove_index__i"></span><span class="target" id="dlite-python-mapping_8h_1a07e1815730cb61bdf18b706b8abc8300"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_mapping_paths_remove_index</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv439dlite_python_mapping_paths_remove_indexi" title="Link to this definition">#</a><br /></dt>
+<dd><p>Removes path number <code class="docutils literal notranslate"><span class="pre">index</span></code> from the Python mapping paths. Returns non-zero on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv430dlite_python_mapping_paths_getv">
+<span id="_CPPv330dlite_python_mapping_paths_getv"></span><span id="_CPPv230dlite_python_mapping_paths_getv"></span><span id="dlite_python_mapping_paths_get__void"></span><span class="target" id="dlite-python-mapping_8h_1ad9307cdfb7f956df753f9a1b5b498e4f"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_mapping_paths_get</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv430dlite_python_mapping_paths_getv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a pointer to the current Python mapping plugin search path or NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425dlite_python_mapping_loadv">
+<span id="_CPPv325dlite_python_mapping_loadv"></span><span id="_CPPv225dlite_python_mapping_loadv"></span><span id="dlite_python_mapping_load__void"></span><span class="target" id="dlite-python-mapping_8h_1ae4ccfe68c24a48c2f0766bc6a07da017"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_mapping_load</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425dlite_python_mapping_loadv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Loads all Python mappings (if needed).</p>
+<p>Returns a borrowed reference to a list of mapping plugins (casted to void *) or NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv427dlite_python_mapping_unloadv">
+<span id="_CPPv327dlite_python_mapping_unloadv"></span><span id="_CPPv227dlite_python_mapping_unloadv"></span><span id="dlite_python_mapping_unload__void"></span><span class="target" id="dlite-python-mapping_8h_1a8119111ddac9039d64cc560c9d8da52a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_mapping_unload</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv427dlite_python_mapping_unloadv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unloads all currently loaded mappings. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425dlite_python_mapping_nextPvPi">
+<span id="_CPPv325dlite_python_mapping_nextPvPi"></span><span id="_CPPv225dlite_python_mapping_nextPvPi"></span><span id="dlite_python_mapping_next__voidP.iP"></span><span class="target" id="dlite-python-mapping_8h_1aea9a78c8942ee315c43c189db5f833f3"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_mapping_next</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">state</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">iter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425dlite_python_mapping_nextPvPi" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns pointer to next Python mapping plugin (casted to void *) or NULL on error.</p>
+<p><code class="docutils literal notranslate"><span class="pre">state</span></code> should be a pointer to the global state obtained with <a class="reference internal" href="../dlite-misc.html#dlite-misc_8h_1a81a0387896cde8a9207848171dabae0a"><span class="std std-ref">dlite_globals_get()</span></a>.</p>
+<p>At the first call to this function, <code class="docutils literal notranslate"><span class="pre">*iter</span></code> should be initialised to zero. If there are more APIs, <code class="docutils literal notranslate"><span class="pre">*iter</span></code> will be increased by one. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428dlite_python_mapping_get_apiPKc">
+<span id="_CPPv328dlite_python_mapping_get_apiPKc"></span><span id="_CPPv228dlite_python_mapping_get_apiPKc"></span><span id="dlite_python_mapping_get_api__cCP"></span><span class="target" id="dlite-python-mapping_8h_1afe2af45adad89c33ae9c7573ef05345e"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_mapping_get_api</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428dlite_python_mapping_get_apiPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns Python mapping plugin (casted to void *) with given name or NULL if no matches can be found. </p>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +683,32 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv426dlite_python_mapping_pathsv"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432dlite_python_mapping_paths_clearv"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths_clear()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433dlite_python_mapping_paths_insertPKci"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths_insert()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433dlite_python_mapping_paths_appendPKc"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths_append()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv439dlite_python_mapping_paths_remove_indexi"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths_remove_index()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv430dlite_python_mapping_paths_getv"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_paths_get()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_mapping_loadv"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_load()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv427dlite_python_mapping_unloadv"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_unload()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_mapping_nextPvPi"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_next()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428dlite_python_mapping_get_apiPKc"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_get_api()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

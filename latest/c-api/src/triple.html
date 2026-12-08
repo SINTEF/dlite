@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,28 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428triple_set_default_namespacePKc"><code class="docutils literal notranslate"><span class="pre">triple_set_default_namespace()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428triple_get_default_namespacev"><code class="docutils literal notranslate"><span class="pre">triple_get_default_namespace()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412triple_cleanP6Triple"><code class="docutils literal notranslate"><span class="pre">triple_clean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410triple_setP6TriplePKcPKcPKcPKcPKc"><code class="docutils literal notranslate"><span class="pre">triple_set()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412triple_resetP6TriplePKcPKcPKcPKcPKc"><code class="docutils literal notranslate"><span class="pre">triple_reset()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413triple_get_idPKcPKcPKcPKcPKc"><code class="docutils literal notranslate"><span class="pre">triple_get_id()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411triple_copyP6TriplePK6Triple"><code class="docutils literal notranslate"><span class="pre">triple_copy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv46Triple"><code class="docutils literal notranslate"><span class="pre">Triple</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6Triple1sE"><code class="docutils literal notranslate"><span class="pre">s</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6Triple1pE"><code class="docutils literal notranslate"><span class="pre">p</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6Triple1oE"><code class="docutils literal notranslate"><span class="pre">o</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6Triple1dE"><code class="docutils literal notranslate"><span class="pre">d</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6Triple2idE"><code class="docutils literal notranslate"><span class="pre">id</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,10 +583,98 @@
                   
   <section id="triple">
 <h1>triple<a class="headerlink" href="#triple" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “src/triple.h </p>
+<p>A subject-predicate-object triple type. </p>
+<p>This library defines triples as subject-predicate-object tuplets with an id. This allow a allows the subject or object to refer to another triple via its id, as one would expect for RDF triples (see <a class="reference external" href="https://en.wikipedia.org/wiki/Semantic_triple">https://en.wikipedia.org/wiki/Semantic_triple</a>). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428triple_set_default_namespacePKc">
+<span id="_CPPv328triple_set_default_namespacePKc"></span><span id="_CPPv228triple_set_default_namespacePKc"></span><span id="triple_set_default_namespace__cCP"></span><span class="target" id="triple_8h_1ae4af32e07c985f58ae4b80fa0566973f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">triple_set_default_namespace</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">namespace</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428triple_set_default_namespacePKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sets default namespace to be prepended to triple id’s.</p>
+<p>Use this function to convert the id’s to proper URI’s. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428triple_get_default_namespacev">
+<span id="_CPPv328triple_get_default_namespacev"></span><span id="_CPPv228triple_get_default_namespacev"></span><span id="triple_get_default_namespace__void"></span><span class="target" id="triple_8h_1a26f9e001f05b856c6860314a4f4b2e27"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">triple_get_default_namespace</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428triple_get_default_namespacev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns default namespace. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv412triple_cleanP6Triple">
+<span id="_CPPv312triple_cleanP6Triple"></span><span id="_CPPv212triple_cleanP6Triple"></span><span id="triple_clean__TripleP"></span><span class="target" id="triple_8h_1a4eadf0eed6b212bd22385ff849167210"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">triple_clean</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv46Triple" title="Triple"><span class="n"><span class="pre">Triple</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">t</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412triple_cleanP6Triple" title="Link to this definition">#</a><br /></dt>
+<dd><p>Frees up memory used by the s-p-o strings, but not the triple itself. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410triple_setP6TriplePKcPKcPKcPKcPKc">
+<span id="_CPPv310triple_setP6TriplePKcPKcPKcPKcPKc"></span><span id="_CPPv210triple_setP6TriplePKcPKcPKcPKcPKc"></span><span id="triple_set__TripleP.cCP.cCP.cCP.cCP.cCP"></span><span class="target" id="triple_8h_1a43f2167f1283491f5f0a92c0dfde1538"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">triple_set</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv46Triple" title="Triple"><span class="n"><span class="pre">Triple</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">t</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">s</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">o</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410triple_setP6TriplePKcPKcPKcPKcPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convinient function to assign a triple. This allocates new memory for the internal s, p, o and id pointers. If <code class="docutils literal notranslate"><span class="pre">id</span></code> is NULL, a new id will be generated bases on <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code> and <code class="docutils literal notranslate"><span class="pre">o</span></code>. For literals, the datatype can be provided with <code class="docutils literal notranslate"><span class="pre">d</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv412triple_resetP6TriplePKcPKcPKcPKcPKc">
+<span id="_CPPv312triple_resetP6TriplePKcPKcPKcPKcPKc"></span><span id="_CPPv212triple_resetP6TriplePKcPKcPKcPKcPKc"></span><span id="triple_reset__TripleP.cCP.cCP.cCP.cCP.cCP"></span><span class="target" id="triple_8h_1a3f9da3a25eb0892c219a95e3ede00758"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">triple_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv46Triple" title="Triple"><span class="n"><span class="pre">Triple</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">t</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">s</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">o</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412triple_resetP6TriplePKcPKcPKcPKcPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Like <a class="reference internal" href="#triple_8h_1a43f2167f1283491f5f0a92c0dfde1538"><span class="std std-ref">triple_set()</span></a>, but free’s allocated memory in <code class="docutils literal notranslate"><span class="pre">t</span></code> before re-assigning it. Don’t use this function if <code class="docutils literal notranslate"><span class="pre">t</span></code> has not been initiated. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv413triple_get_idPKcPKcPKcPKcPKc">
+<span id="_CPPv313triple_get_idPKcPKcPKcPKcPKc"></span><span id="_CPPv213triple_get_idPKcPKcPKcPKcPKc"></span><span id="triple_get_id__cCP.cCP.cCP.cCP.cCP"></span><span class="target" id="triple_8h_1a96c19ebeab4be679999e292b920ac7af"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">triple_get_id</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">namespace</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">s</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">o</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">d</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413triple_get_idPKcPKcPKcPKcPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns an newly malloc’ed unique id calculated from triple.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">namespace</span></code> is NULL, the default namespace set with <a class="reference internal" href="#triple_8h_1ae4af32e07c985f58ae4b80fa0566973f"><span class="std std-ref">triple_set_default_namespace()</span></a> will be used.</p>
+<p>Returns NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv411triple_copyP6TriplePK6Triple">
+<span id="_CPPv311triple_copyP6TriplePK6Triple"></span><span id="_CPPv211triple_copyP6TriplePK6Triple"></span><span id="triple_copy__TripleP.TripleCP"></span><span class="target" id="triple_8h_1a9ba24c537068b37113827a4129d53cf5"></span><a class="reference internal" href="#_CPPv46Triple" title="Triple"><span class="n"><span class="pre">Triple</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">triple_copy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv46Triple" title="Triple"><span class="n"><span class="pre">Triple</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv46Triple" title="Triple"><span class="n"><span class="pre">Triple</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">src</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411triple_copyP6TriplePK6Triple" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copies triple <code class="docutils literal notranslate"><span class="pre">src</span></code> to <code class="docutils literal notranslate"><span class="pre">dest</span></code> and returns a pointer to <code class="docutils literal notranslate"><span class="pre">dest</span></code>.</p>
+<p>Existing memory hold by <code class="docutils literal notranslate"><span class="pre">dest</span></code> is not free’ed. So if <code class="docutils literal notranslate"><span class="pre">dest</span></code> may hold some memory, call <code class="docutils literal notranslate"><a class="reference internal" href="#triple_8h_1a4eadf0eed6b212bd22385ff849167210"><span class="std std-ref"><span class="pre">triple_clean()</span></span></a></code> before calling this function. </p>
+</dd></dl>
+
 </div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv46Triple">
+<span id="_CPPv36Triple"></span><span id="_CPPv26Triple"></span><span id="Triple"></span><span class="target" id="structTriple"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Triple</span></span></span><a class="headerlink" href="#_CPPv46Triple" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;triple.h&gt;</em></div>
+<p>A subject-predicate-object triple used to represent a relation. The s-p-o-id strings should be allocated with malloc. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Triple1sE">
+<span id="_CPPv3N6Triple1sE"></span><span id="_CPPv2N6Triple1sE"></span><span id="Triple::s__cP"></span><span class="target" id="structTriple_1a66eeeac017bdcae0205e368f31b07c6a"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">s</span></span></span><a class="headerlink" href="#_CPPv4N6Triple1sE" title="Link to this definition">#</a><br /></dt>
+<dd><p>subject </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Triple1pE">
+<span id="_CPPv3N6Triple1pE"></span><span id="_CPPv2N6Triple1pE"></span><span id="Triple::p__cP"></span><span class="target" id="structTriple_1a6c9b9cefd05be21dc2df5855e57936bc"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">p</span></span></span><a class="headerlink" href="#_CPPv4N6Triple1pE" title="Link to this definition">#</a><br /></dt>
+<dd><p>predicate </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Triple1oE">
+<span id="_CPPv3N6Triple1oE"></span><span id="_CPPv2N6Triple1oE"></span><span id="Triple::o__cP"></span><span class="target" id="structTriple_1af4824d173ca5d3ef68ac7809b66a408e"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">o</span></span></span><a class="headerlink" href="#_CPPv4N6Triple1oE" title="Link to this definition">#</a><br /></dt>
+<dd><p>object </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Triple1dE">
+<span id="_CPPv3N6Triple1dE"></span><span id="_CPPv2N6Triple1dE"></span><span id="Triple::d__cP"></span><span class="target" id="structTriple_1ac1fe3521b72cd34fed3bb70ee78cd93c"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">d</span></span></span><a class="headerlink" href="#_CPPv4N6Triple1dE" title="Link to this definition">#</a><br /></dt>
+<dd><p>datatype </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Triple2idE">
+<span id="_CPPv3N6Triple2idE"></span><span id="_CPPv2N6Triple2idE"></span><span id="Triple::id__cP"></span><span class="target" id="structTriple_1aed4c5cf836812a0bc76d219ff3f2098c"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N6Triple2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>unique ID identifying this triple </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
 </section>
 
 
@@ -596,6 +712,37 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428triple_set_default_namespacePKc"><code class="docutils literal notranslate"><span class="pre">triple_set_default_namespace()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428triple_get_default_namespacev"><code class="docutils literal notranslate"><span class="pre">triple_get_default_namespace()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412triple_cleanP6Triple"><code class="docutils literal notranslate"><span class="pre">triple_clean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410triple_setP6TriplePKcPKcPKcPKcPKc"><code class="docutils literal notranslate"><span class="pre">triple_set()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412triple_resetP6TriplePKcPKcPKcPKcPKc"><code class="docutils literal notranslate"><span class="pre">triple_reset()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413triple_get_idPKcPKcPKcPKcPKc"><code class="docutils literal notranslate"><span class="pre">triple_get_id()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411triple_copyP6TriplePK6Triple"><code class="docutils literal notranslate"><span class="pre">triple_copy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv46Triple"><code class="docutils literal notranslate"><span class="pre">Triple</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6Triple1sE"><code class="docutils literal notranslate"><span class="pre">s</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6Triple1pE"><code class="docutils literal notranslate"><span class="pre">p</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6Triple1oE"><code class="docutils literal notranslate"><span class="pre">o</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6Triple1dE"><code class="docutils literal notranslate"><span class="pre">d</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N6Triple2idE"><code class="docutils literal notranslate"><span class="pre">id</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

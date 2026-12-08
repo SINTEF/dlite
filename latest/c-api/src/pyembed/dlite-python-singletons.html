@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,20 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv421dlite_python_maindictv"><code class="docutils literal notranslate"><span class="pre">dlite_python_maindict()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423dlite_python_dliteclassPKc"><code class="docutils literal notranslate"><span class="pre">dlite_python_dliteclass()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_storage_basev"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_base()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_mapping_basev"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_base()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv424dlite_python_module_dictv"><code class="docutils literal notranslate"><span class="pre">dlite_python_module_dict()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_module_classPKc"><code class="docutils literal notranslate"><span class="pre">dlite_python_module_class()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_module_error12DLiteErrCode"><code class="docutils literal notranslate"><span class="pre">dlite_python_module_error()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +575,56 @@
                   
   <section id="dlite-python-singletons">
 <h1>dlite-python-singletons<a class="headerlink" href="#dlite-python-singletons" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “pyembed/dlite-python-singletons.h </p>
+<p>Python singletons. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv421dlite_python_maindictv">
+<span id="_CPPv321dlite_python_maindictv"></span><span id="_CPPv221dlite_python_maindictv"></span><span id="dlite_python_maindict__void"></span><span class="target" id="dlite-python-singletons_8h_1add05eaf7fb439228da347ab82b886b98"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_maindict</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421dlite_python_maindictv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a borrowed reference to <code class="docutils literal notranslate"><span class="pre">__main__.__dict__</span></code> or NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv423dlite_python_dliteclassPKc">
+<span id="_CPPv323dlite_python_dliteclassPKc"></span><span id="_CPPv223dlite_python_dliteclassPKc"></span><span id="dlite_python_dliteclass__cCP"></span><span class="target" id="dlite-python-singletons_8h_1a245dedace29f94441ebce6309a5f7a49"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_dliteclass</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">classname</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423dlite_python_dliteclassPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Creates a new empty singleton class in the dlite module and return it.</p>
+<p>The name of the new class is <code class="docutils literal notranslate"><span class="pre">classname</span></code>.</p>
+<p>Returns NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425dlite_python_storage_basev">
+<span id="_CPPv325dlite_python_storage_basev"></span><span id="_CPPv225dlite_python_storage_basev"></span><span id="dlite_python_storage_base__void"></span><span class="target" id="dlite-python-singletons_8h_1ad238d4374a26b4cea5f62c28e00ca9b1"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_storage_base</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425dlite_python_storage_basev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the base class for storage plugins. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425dlite_python_mapping_basev">
+<span id="_CPPv325dlite_python_mapping_basev"></span><span id="_CPPv225dlite_python_mapping_basev"></span><span id="dlite_python_mapping_base__void"></span><span class="target" id="dlite-python-singletons_8h_1a8714098a68084be489516e4402d886b0"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_mapping_base</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425dlite_python_mapping_basev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the base class for mapping plugins. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv424dlite_python_module_dictv">
+<span id="_CPPv324dlite_python_module_dictv"></span><span id="_CPPv224dlite_python_module_dictv"></span><span id="dlite_python_module_dict__void"></span><span class="target" id="dlite-python-singletons_8h_1a7be966f5b74f979b7f6f687ae4548341"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_module_dict</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv424dlite_python_module_dictv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a pointer to the dlite module dict of the embedded interpreater or NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425dlite_python_module_classPKc">
+<span id="_CPPv325dlite_python_module_classPKc"></span><span id="_CPPv225dlite_python_module_classPKc"></span><span id="dlite_python_module_class__cCP"></span><span class="target" id="dlite-python-singletons_8h_1aecf49fbffecd6efb919cb63b94e02471"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_module_class</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">classname</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425dlite_python_module_classPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Return a borrowed reference to singleton class <code class="docutils literal notranslate"><span class="pre">classname</span></code> in the dlite module. The class is created if it doesn’t already exists.</p>
+<p>Returns NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425dlite_python_module_error12DLiteErrCode">
+<span id="_CPPv325dlite_python_module_error12DLiteErrCode"></span><span id="_CPPv225dlite_python_module_error12DLiteErrCode"></span><span id="dlite_python_module_error__DLiteErrCode"></span><span class="target" id="dlite-python-singletons_8h_1a0e0c0e3e1e3a7a628541b5e3ebcdab57"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_python_module_error</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../dlite-errors.html#_CPPv412DLiteErrCode" title="DLiteErrCode"><span class="n"><span class="pre">DLiteErrCode</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">code</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425dlite_python_module_error12DLiteErrCode" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns a borrowed reference to singleton Python exception object for the given DLite error code.</p>
+<p>The singleton object is created the first time this function is called with a given <code class="docutils literal notranslate"><span class="pre">code</span></code>. All following calles with the same <code class="docutils literal notranslate"><span class="pre">code</span></code> will return a reference to the same object.</p>
+<p>Returns NULL if <code class="docutils literal notranslate"><span class="pre">code</span></code> is out of range. </p>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +663,29 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv421dlite_python_maindictv"><code class="docutils literal notranslate"><span class="pre">dlite_python_maindict()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423dlite_python_dliteclassPKc"><code class="docutils literal notranslate"><span class="pre">dlite_python_dliteclass()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_storage_basev"><code class="docutils literal notranslate"><span class="pre">dlite_python_storage_base()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_mapping_basev"><code class="docutils literal notranslate"><span class="pre">dlite_python_mapping_base()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv424dlite_python_module_dictv"><code class="docutils literal notranslate"><span class="pre">dlite_python_module_dict()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_module_classPKc"><code class="docutils literal notranslate"><span class="pre">dlite_python_module_class()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425dlite_python_module_error12DLiteErrCode"><code class="docutils literal notranslate"><span class="pre">dlite_python_module_error()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

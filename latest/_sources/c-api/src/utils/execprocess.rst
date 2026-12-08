@@ -2,6 +2,6 @@ execprocess
 ===========
 
 
-.. doxygenfile:: utils/execprocess.h
+.. doxygenfile:: execprocess.h
    :project: dlite
 .. Generated with with `respirator` 

@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,16 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv426dlite_bson_append_instancePhiPK13DLiteInstance"><code class="docutils literal notranslate"><span class="pre">dlite_bson_append_instance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv424dlite_bson_from_instancePK13DLiteInstanceP6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_bson_from_instance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv424dlite_bson_load_instancePKh"><code class="docutils literal notranslate"><span class="pre">dlite_bson_load_instance()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +571,37 @@
                   
   <section id="dlite-bson">
 <h1>dlite-bson<a class="headerlink" href="#dlite-bson" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “src/dlite-bson.h </p>
+<p>Built-in support for BSON representation of instances. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv426dlite_bson_append_instancePhiPK13DLiteInstance">
+<span id="_CPPv326dlite_bson_append_instancePhiPK13DLiteInstance"></span><span id="_CPPv226dlite_bson_append_instancePhiPK13DLiteInstance"></span><span id="dlite_bson_append_instance__unsigned-cP.i.DLiteInstanceCP"></span><span class="target" id="dlite-bson_8h_1a58c29c9bdb3411174d2d165fb2d352e8"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_bson_append_instance</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">buf</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">bufsize</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">DLiteInstance</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">inst</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426dlite_bson_append_instancePhiPK13DLiteInstance" title="Link to this definition">#</a><br /></dt>
+<dd><p>Append instance to BSON document.</p>
+<p>Arguments:<ul class="simple">
+<li><p>buf: Pointer to a BSON document to append data to. The memory pointed to must have been initialised with bson_init_document().</p></li>
+<li><p>bufsize: Size of memory segment pointed to by <code class="docutils literal notranslate"><span class="pre">buf</span></code>. No more than <code class="docutils literal notranslate"><span class="pre">bufsize</span></code> bytes will be written.</p></li>
+<li><p>inst: DLite instance to append to BSON document.</p></li>
+</ul>
+</p>
+<p>Returns: Number of bytes appended (or would have been appended) to <code class="docutils literal notranslate"><span class="pre">buf</span></code>. A negative error code is returned on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv424dlite_bson_from_instancePK13DLiteInstanceP6size_t">
+<span id="_CPPv324dlite_bson_from_instancePK13DLiteInstanceP6size_t"></span><span id="_CPPv224dlite_bson_from_instancePK13DLiteInstanceP6size_t"></span><span id="dlite_bson_from_instance__DLiteInstanceCP.sP"></span><span class="target" id="dlite-bson_8h_1a054082bb1d60238f66db281dc6c115b3"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_bson_from_instance</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">DLiteInstance</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">inst</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv424dlite_bson_from_instancePK13DLiteInstanceP6size_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Serialise instance to BSON and return a pointer to a newly allocated memory region with the BSON content.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">size</span></code> is not NULL, it is assigned to the length of the BSON content.</p>
+<p>Returns NULL on error. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv424dlite_bson_load_instancePKh">
+<span id="_CPPv324dlite_bson_load_instancePKh"></span><span id="_CPPv224dlite_bson_load_instancePKh"></span><span id="dlite_bson_load_instance__unsigned-cCP"></span><span class="target" id="dlite-bson_8h_1aecae7d30ee2c6bff7caa31d803c76cde"></span><span class="n"><span class="pre">DLiteInstance</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_bson_load_instance</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">doc</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv424dlite_bson_load_instancePKh" title="Link to this definition">#</a><br /></dt>
+<dd><p>Create a new instance from bson document and return it.</p>
+<p>Returns NULL on error. </p>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +640,25 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv426dlite_bson_append_instancePhiPK13DLiteInstance"><code class="docutils literal notranslate"><span class="pre">dlite_bson_append_instance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv424dlite_bson_from_instancePK13DLiteInstanceP6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_bson_from_instance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv424dlite_bson_load_instancePKh"><code class="docutils literal notranslate"><span class="pre">dlite_bson_load_instance()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

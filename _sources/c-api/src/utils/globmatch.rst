@@ -2,6 +2,6 @@ globmatch
 =========
 
 
-.. doxygenfile:: utils/globmatch.h
+.. doxygenfile:: globmatch.h
    :project: dlite
 .. Generated with with `respirator` 

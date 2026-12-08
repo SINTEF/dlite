@@ -2,6 +2,6 @@ getopt
 ======
 
 
-.. doxygenfile:: compat-src/getopt.h
+.. doxygenfile:: getopt.h
    :project: dlite
 .. Generated with with `respirator` 

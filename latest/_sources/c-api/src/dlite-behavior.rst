@@ -2,6 +2,6 @@ dlite-behavior
 ==============
 
 
-.. doxygenfile:: src/dlite-behavior.h
+.. doxygenfile:: dlite-behavior.h
    :project: dlite
 .. Generated with with `respirator` 

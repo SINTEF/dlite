@@ -2,6 +2,6 @@ jsmnx
 =====
 
 
-.. doxygenfile:: utils/jsmnx.h
+.. doxygenfile:: jsmnx.h
    :project: dlite
 .. Generated with with `respirator` 

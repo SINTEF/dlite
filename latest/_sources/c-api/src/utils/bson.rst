@@ -2,6 +2,6 @@ bson
 ====
 
 
-.. doxygenfile:: utils/bson.h
+.. doxygenfile:: bson.h
    :project: dlite
 .. Generated with with `respirator` 

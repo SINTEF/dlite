@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,15 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410uri_encodePKcK6size_tPc"><code class="docutils literal notranslate"><span class="pre">uri_encode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410uri_decodePKcK6size_tPc"><code class="docutils literal notranslate"><span class="pre">uri_decode()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +570,24 @@
                   
   <section id="uri-encode">
 <h1>uri_encode<a class="headerlink" href="#uri-encode" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “utils/uri_encode.h </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410uri_encodePKcK6size_tPc">
+<span id="_CPPv310uri_encodePKcK6size_tPc"></span><span id="_CPPv210uri_encodePKcK6size_tPc"></span><span id="uri_encode__cCP.sC.cP"></span><span class="target" id="uri__encode_8h_1a444f5a62ed5c56ff95499ebfa89dfe67"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uri_encode</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">src</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">len</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dst</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410uri_encodePKcK6size_tPc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Percent-encode <code class="docutils literal notranslate"><span class="pre">src</span></code>, which is a buffer of length <code class="docutils literal notranslate"><span class="pre">len</span></code>, and write the result to <code class="docutils literal notranslate"><span class="pre">dst</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">dst</span></code> is NULL, only return its expected length (minus one).</p>
+<p>Returns the number of bytes written to <code class="docutils literal notranslate"><span class="pre">dst</span></code>, not including the terminating NUL. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410uri_decodePKcK6size_tPc">
+<span id="_CPPv310uri_decodePKcK6size_tPc"></span><span id="_CPPv210uri_decodePKcK6size_tPc"></span><span id="uri_decode__cCP.sC.cP"></span><span class="target" id="uri__encode_8h_1afc9ee5474538ee481159bfedbd0962ae"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uri_decode</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">src</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">len</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dst</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410uri_decodePKcK6size_tPc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Percent-decode <code class="docutils literal notranslate"><span class="pre">src</span></code>, which is a buffer of length <code class="docutils literal notranslate"><span class="pre">len</span></code>, and write the result to <code class="docutils literal notranslate"><span class="pre">dst</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">dst</span></code> is NULL, only return its expected length (minus one).</p>
+<p>Returns the number of bytes written to <code class="docutils literal notranslate"><span class="pre">dst</span></code>, not including the terminating NUL. </p>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +626,24 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410uri_encodePKcK6size_tPc"><code class="docutils literal notranslate"><span class="pre">uri_encode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410uri_decodePKcK6size_tPc"><code class="docutils literal notranslate"><span class="pre">uri_decode()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

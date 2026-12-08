@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,17 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415fileinfo_existsPKc"><code class="docutils literal notranslate"><span class="pre">fileinfo_exists()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414fileinfo_isdirPKc"><code class="docutils literal notranslate"><span class="pre">fileinfo_isdir()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv417fileinfo_isnormalPKc"><code class="docutils literal notranslate"><span class="pre">fileinfo_isnormal()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv419fileinfo_isreadablePKc"><code class="docutils literal notranslate"><span class="pre">fileinfo_isreadable()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +572,32 @@
                   
   <section id="fileinfo">
 <h1>fileinfo<a class="headerlink" href="#fileinfo" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “utils/fileinfo.h </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv415fileinfo_existsPKc">
+<span id="_CPPv315fileinfo_existsPKc"></span><span id="_CPPv215fileinfo_existsPKc"></span><span id="fileinfo_exists__cCP"></span><span class="target" id="fileinfo_8h_1a78c4f3968cc8e1bbc074921486624501"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fileinfo_exists</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">path</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415fileinfo_existsPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns non-zero if <code class="docutils literal notranslate"><span class="pre">path</span></code> exists. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv414fileinfo_isdirPKc">
+<span id="_CPPv314fileinfo_isdirPKc"></span><span id="_CPPv214fileinfo_isdirPKc"></span><span id="fileinfo_isdir__cCP"></span><span class="target" id="fileinfo_8h_1ab24b028373befd51b111ca74af6ccb35"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fileinfo_isdir</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">path</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv414fileinfo_isdirPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns non-zero if <code class="docutils literal notranslate"><span class="pre">path</span></code> is a directory. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv417fileinfo_isnormalPKc">
+<span id="_CPPv317fileinfo_isnormalPKc"></span><span id="_CPPv217fileinfo_isnormalPKc"></span><span id="fileinfo_isnormal__cCP"></span><span class="target" id="fileinfo_8h_1a009f8a142e41b33b96efb215ced15229"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fileinfo_isnormal</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">path</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv417fileinfo_isnormalPKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns non-zero if <code class="docutils literal notranslate"><span class="pre">path</span></code> is a normal file. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv419fileinfo_isreadablePKc">
+<span id="_CPPv319fileinfo_isreadablePKc"></span><span id="_CPPv219fileinfo_isreadablePKc"></span><span id="fileinfo_isreadable__cCP"></span><span class="target" id="fileinfo_8h_1ae0ee0e6ab14ef39db3ccf53b99d56136"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fileinfo_isreadable</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">path</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv419fileinfo_isreadablePKc" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns non-zero if <code class="docutils literal notranslate"><span class="pre">path</span></code> is a normal file and readable. </p>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +636,26 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415fileinfo_existsPKc"><code class="docutils literal notranslate"><span class="pre">fileinfo_exists()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414fileinfo_isdirPKc"><code class="docutils literal notranslate"><span class="pre">fileinfo_isdir()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv417fileinfo_isnormalPKc"><code class="docutils literal notranslate"><span class="pre">fileinfo_isnormal()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv419fileinfo_isreadablePKc"><code class="docutils literal notranslate"><span class="pre">fileinfo_isreadable()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

@@ -2,6 +2,6 @@ dlite-mapping
 =============
 
 
-.. doxygenfile:: src/dlite-mapping.h
+.. doxygenfile:: dlite-mapping.h
    :project: dlite
 .. Generated with with `respirator` 

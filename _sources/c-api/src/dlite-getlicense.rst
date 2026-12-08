@@ -2,6 +2,6 @@ dlite-getlicense
 ================
 
 
-.. doxygenfile:: src/dlite-getlicense.h
+.. doxygenfile:: dlite-getlicense.h
    :project: dlite
 .. Generated with with `respirator` 

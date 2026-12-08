@@ -2,6 +2,6 @@ map
 ===
 
 
-.. doxygenfile:: utils/map.h
+.. doxygenfile:: map.h
    :project: dlite
 .. Generated with with `respirator` 

@@ -2,6 +2,6 @@ session
 =======
 
 
-.. doxygenfile:: utils/session.h
+.. doxygenfile:: session.h
    :project: dlite
 .. Generated with with `respirator` 

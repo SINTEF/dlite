@@ -2,6 +2,6 @@ fileutils
 =========
 
 
-.. doxygenfile:: utils/fileutils.h
+.. doxygenfile:: fileutils.h
    :project: dlite
 .. Generated with with `respirator` 

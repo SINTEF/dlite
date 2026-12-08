@@ -2,6 +2,6 @@ rng
 ===
 
 
-.. doxygenfile:: utils/rng.h
+.. doxygenfile:: rng.h
    :project: dlite
 .. Generated with with `respirator` 

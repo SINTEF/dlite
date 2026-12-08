@@ -2,6 +2,6 @@ compat
 ======
 
 
-.. doxygenfile:: utils/compat.h
+.. doxygenfile:: compat.h
    :project: dlite
 .. Generated with with `respirator` 

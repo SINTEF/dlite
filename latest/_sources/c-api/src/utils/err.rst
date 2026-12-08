@@ -2,6 +2,6 @@ err
 ===
 
 
-.. doxygenfile:: utils/err.h
+.. doxygenfile:: err.h
    :project: dlite
 .. Generated with with `respirator` 

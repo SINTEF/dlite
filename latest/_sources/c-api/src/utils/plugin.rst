@@ -2,6 +2,6 @@ plugin
 ======
 
 
-.. doxygenfile:: utils/plugin.h
+.. doxygenfile:: plugin.h
    :project: dlite
 .. Generated with with `respirator` 

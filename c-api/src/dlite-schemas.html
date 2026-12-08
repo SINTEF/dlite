@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,19 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.DLITE_BASIC_METADATA_SCHEMA"><code class="docutils literal notranslate"><span class="pre">DLITE_BASIC_METADATA_SCHEMA</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.DLITE_ENTITY_SCHEMA"><code class="docutils literal notranslate"><span class="pre">DLITE_ENTITY_SCHEMA</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.DLITE_COLLECTION_ENTITY"><code class="docutils literal notranslate"><span class="pre">DLITE_COLLECTION_ENTITY</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv431dlite_get_basic_metadata_schemav"><code class="docutils literal notranslate"><span class="pre">dlite_get_basic_metadata_schema()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423dlite_get_entity_schemav"><code class="docutils literal notranslate"><span class="pre">dlite_get_entity_schema()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv427dlite_get_collection_entityv"><code class="docutils literal notranslate"><span class="pre">dlite_get_collection_entity()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +574,44 @@
                   
   <section id="dlite-schemas">
 <h1>dlite-schemas<a class="headerlink" href="#dlite-schemas" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “src/dlite-schemas.h </p>
+<p>Hardcoded metadata. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-defines">Defines</p>
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.DLITE_BASIC_METADATA_SCHEMA">
+<span class="target" id="dlite-schemas_8h_1ada9a659e5b03e893272e7e93f277dd83"></span><span class="sig-name descname"><span class="n"><span class="pre">DLITE_BASIC_METADATA_SCHEMA</span></span></span><a class="headerlink" href="#c.DLITE_BASIC_METADATA_SCHEMA" title="Link to this definition">#</a><br /></dt>
+<dd><p>URIs for hardcoded metadata </p>
+</dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.DLITE_ENTITY_SCHEMA">
+<span class="target" id="dlite-schemas_8h_1ab68f76eeb6d3c4973da3e09711c05197"></span><span class="sig-name descname"><span class="n"><span class="pre">DLITE_ENTITY_SCHEMA</span></span></span><a class="headerlink" href="#c.DLITE_ENTITY_SCHEMA" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.DLITE_COLLECTION_ENTITY">
+<span class="target" id="dlite-schemas_8h_1ade802149f29fec9a1e0f47ea300452cc"></span><span class="sig-name descname"><span class="n"><span class="pre">DLITE_COLLECTION_ENTITY</span></span></span><a class="headerlink" href="#c.DLITE_COLLECTION_ENTITY" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv431dlite_get_basic_metadata_schemav">
+<span id="_CPPv331dlite_get_basic_metadata_schemav"></span><span id="_CPPv231dlite_get_basic_metadata_schemav"></span><span id="dlite_get_basic_metadata_schema"></span><span class="target" id="dlite-schemas_8h_1a193fcc51afb99c6f32c750ff6d677991"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="dlite-entity.html#_CPPv49DLiteMeta" title="DLiteMeta"><span class="n"><span class="pre">DLiteMeta</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_get_basic_metadata_schema</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv431dlite_get_basic_metadata_schemav" title="Link to this definition">#</a><br /></dt>
+<dd><p>Functions returning a pointer to static definitions of basic schemas. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv423dlite_get_entity_schemav">
+<span id="_CPPv323dlite_get_entity_schemav"></span><span id="_CPPv223dlite_get_entity_schemav"></span><span id="dlite_get_entity_schema"></span><span class="target" id="dlite-schemas_8h_1a709c092fc42c70a175244ddc8f4482be"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="dlite-entity.html#_CPPv49DLiteMeta" title="DLiteMeta"><span class="n"><span class="pre">DLiteMeta</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_get_entity_schema</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423dlite_get_entity_schemav" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv427dlite_get_collection_entityv">
+<span id="_CPPv327dlite_get_collection_entityv"></span><span id="_CPPv227dlite_get_collection_entityv"></span><span id="dlite_get_collection_entity"></span><span class="target" id="dlite-schemas_8h_1abef9b64b61c706b6baa5c5054932699e"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="dlite-entity.html#_CPPv49DLiteMeta" title="DLiteMeta"><span class="n"><span class="pre">DLiteMeta</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dlite_get_collection_entity</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv427dlite_get_collection_entityv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +650,28 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.DLITE_BASIC_METADATA_SCHEMA"><code class="docutils literal notranslate"><span class="pre">DLITE_BASIC_METADATA_SCHEMA</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.DLITE_ENTITY_SCHEMA"><code class="docutils literal notranslate"><span class="pre">DLITE_ENTITY_SCHEMA</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.DLITE_COLLECTION_ENTITY"><code class="docutils literal notranslate"><span class="pre">DLITE_COLLECTION_ENTITY</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv431dlite_get_basic_metadata_schemav"><code class="docutils literal notranslate"><span class="pre">dlite_get_basic_metadata_schema()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423dlite_get_entity_schemav"><code class="docutils literal notranslate"><span class="pre">dlite_get_entity_schema()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv427dlite_get_collection_entityv"><code class="docutils literal notranslate"><span class="pre">dlite_get_collection_entity()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

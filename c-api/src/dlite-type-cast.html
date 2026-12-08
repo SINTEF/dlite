@@ -150,6 +150,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -528,7 +532,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -544,6 +550,14 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420dlite_type_copy_castPv9DLiteType6size_tPKv9DLiteType6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_type_copy_cast()</span></code></a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -555,9 +569,17 @@
                   
   <section id="dlite-type-cast">
 <h1>dlite-type-cast<a class="headerlink" href="#dlite-type-cast" title="Link to this heading">#</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfile: Cannot find file “src/dlite-type-cast.h </p>
+<p>Data types for instance properties. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv420dlite_type_copy_castPv9DLiteType6size_tPKv9DLiteType6size_t">
+<span id="_CPPv320dlite_type_copy_castPv9DLiteType6size_tPKv9DLiteType6size_t"></span><span id="_CPPv220dlite_type_copy_castPv9DLiteType6size_tPKv9DLiteType6size_t"></span><span id="dlite_type_copy_cast__voidP.DLiteType.s.voidCP.DLiteType.s"></span><span class="target" id="dlite-type-cast_8h_1a0997ac1d6d3b001e6e3b4cdcec1ddd99"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlite_type_copy_cast</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dest</span></span>, <a class="reference internal" href="dlite-type.html#_CPPv49DLiteType" title="DLiteType"><span class="n"><span class="pre">DLiteType</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">dest_type</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dest_size</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">src</span></span>, <a class="reference internal" href="dlite-type.html#_CPPv49DLiteType" title="DLiteType"><span class="n"><span class="pre">DLiteType</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">src_type</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">src_size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420dlite_type_copy_castPv9DLiteType6size_tPKv9DLiteType6size_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copies value from <code class="docutils literal notranslate"><span class="pre">src</span></code> to <code class="docutils literal notranslate"><span class="pre">dest</span></code>. If <code class="docutils literal notranslate"><span class="pre">dest_type</span></code> and <code class="docutils literal notranslate"><span class="pre">dest_size</span></code> differs from <code class="docutils literal notranslate"><span class="pre">src_type</span></code> and <code class="docutils literal notranslate"><span class="pre">src_size</span></code> the value will be casted, if possible.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">dest_type</span></code> contains allocated data, new memory will be allocated for <code class="docutils literal notranslate"><span class="pre">dest</span></code>. Information may get lost in this case.</p>
+<p>Returns non-zero on error. </p>
+</dd></dl>
+
 </div>
 </section>
 
@@ -596,6 +618,23 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420dlite_type_copy_castPv9DLiteType6size_tPKv9DLiteType6size_t"><code class="docutils literal notranslate"><span class="pre">dlite_type_copy_cast()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

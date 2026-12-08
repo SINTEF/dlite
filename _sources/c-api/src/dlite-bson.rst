@@ -2,6 +2,6 @@ dlite-bson
 ==========
 
 
-.. doxygenfile:: src/dlite-bson.h
+.. doxygenfile:: dlite-bson.h
    :project: dlite
 .. Generated with with `respirator` 

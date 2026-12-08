@@ -2,6 +2,6 @@ dlite-store
 ===========
 
 
-.. doxygenfile:: src/dlite-store.h
+.. doxygenfile:: dlite-store.h
    :project: dlite
 .. Generated with with `respirator` 

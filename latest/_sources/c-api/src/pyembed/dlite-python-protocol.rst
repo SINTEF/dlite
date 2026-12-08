@@ -2,6 +2,6 @@ dlite-python-protocol
 =====================
 
 
-.. doxygenfile:: pyembed/dlite-python-protocol.h
+.. doxygenfile:: dlite-python-protocol.h
    :project: dlite
 .. Generated with with `respirator` 

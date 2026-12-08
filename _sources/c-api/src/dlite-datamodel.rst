@@ -2,6 +2,6 @@ dlite-datamodel
 ===============
 
 
-.. doxygenfile:: src/dlite-datamodel.h
+.. doxygenfile:: dlite-datamodel.h
    :project: dlite
 .. Generated with with `respirator` 

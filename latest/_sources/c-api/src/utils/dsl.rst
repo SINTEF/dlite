@@ -2,6 +2,6 @@ dsl
 ===
 
 
-.. doxygenfile:: utils/dsl.h
+.. doxygenfile:: dsl.h
    :project: dlite
 .. Generated with with `respirator` 
