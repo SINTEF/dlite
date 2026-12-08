@@ -147,7 +147,7 @@ Attributes
 
 
 .. py:data:: __version__
-   :annotation: = '0.5.51'
+   :annotation: = '0.5.52'
 
    
 
