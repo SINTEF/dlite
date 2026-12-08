@@ -1,6 +1,7 @@
 # About DLite
 
-DLite is a C implementation of [SINTEF Open Framework and Tools (SOFT)][SOFT], which is a set of concepts and tools for how to efficiently describe and work with scientific data.
+DLite is a lightweight framework for describing scientific and engineering data with simple, self-describing data models, and for moving that data between files, databases, programming languages and ontologies without losing its meaning.
+See [](../user_guide/history.md) for the ideas and motivation behind DLite.
 
 All data in DLite is represented by an _Instance_, which is built on an elementary data model.
 An _Instance_ is identified by a universally unique ID (UUID) and has a set of named dimensions and properties.
@@ -45,6 +46,5 @@ See [](features.md) for a more detailed list.
 - Plugin API for mapping between metadata.
 - Bindings to C, Python and Fortran.
 
-[SOFT]: https://www.sintef.no/en/publications/publication/1553408/
 [user guide]: https://sintef.github.io/dlite/user_guide/index.html
 [MIT license]: https://sintef.github.io/dlite/license.html

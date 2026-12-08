@@ -29,7 +29,9 @@ class bson(dlite.DLiteStorageBase):
                   - `r`: Open existing file for read-only.
                   - `w`: Truncate existing file or create new file.
 
-                - `soft7`: Whether to save using the SOFT7 format.
+                - `listformat`: Whether to save metadata in list format
+                    instead of dict format (default).
+                - `soft7`: Deprecated alias for `listformat` (negated).
 
         After the options are passed, this method may set attribute
         ``writable`` to ``True`` if it is writable and to ``False`` otherwise.
@@ -37,7 +39,16 @@ class bson(dlite.DLiteStorageBase):
 
         The BSON data is translated to JSON.
         """
-        self.options = Options(options, defaults="mode=a;soft7=true")
+        self.options = Options(options, defaults="mode=a;listformat=false")
+        if "soft7" in Options(options):
+            dlite.deprecation_warning(
+                "0.7.0",
+                "bson option `soft7` is deprecated, use `listformat` "
+                "(negated) instead.",
+            )
+            if "listformat" not in Options(options):
+                soft7 = dlite.asbool(str(self.options.soft7))
+                self.options.listformat = "false" if soft7 else "true"
         self.mode = dict(r="rb", w="wb", a="rb+", append="rb+")[
             self.options.mode
         ]
@@ -104,7 +115,9 @@ class bson(dlite.DLiteStorageBase):
 
         """
         self._data[inst.uuid] = inst.asdict(
-            soft7=dlite.asbool(self.options.soft7), uuid=True, single=True
+            listformat=dlite.asbool(self.options.listformat),
+            uuid=True,
+            single=True,
         )
 
     def query(

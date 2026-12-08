@@ -1,6 +1,7 @@
 """Test storages."""
 import json
 import math
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -121,8 +122,58 @@ s8 = inst.to_bytes("json", options="single=true;compact=true").decode()
 assert s7 == s8
 assert s8 != s6  # the compact-rel option should make a difference
 
-# FIXME: Add test for the `arrays` and `no-parent` options.
-# Should we rename `arrays` to `soft7` for consistency with the Python API?
+# Test the `listformat` option.  Metadata dimensions and properties
+# should be written as lists, always using the "shape" key.
+def check_listformat(d):
+    """Check that metadata dict `d` is in list format."""
+    assert isinstance(d["dimensions"], list)
+    assert isinstance(d["properties"], list)
+    for prop in d["properties"]:
+        assert "name" in prop
+        assert "dims" not in prop
+    assert any("shape" in prop for prop in d["properties"])
+
+
+def check_dictformat(d):
+    """Check that metadata dict `d` is in dict format."""
+    assert isinstance(d["dimensions"], dict)
+    assert isinstance(d["properties"], dict)
+
+
+check_dictformat(json.loads(myentity.to_bytes("json")))
+check_listformat(json.loads(myentity.to_bytes("json", "listformat=true")))
+check_dictformat(myentity.asdict())
+check_listformat(myentity.asdict(listformat=True))
+check_dictformat(json.loads(myentity.asjson()))
+check_listformat(json.loads(myentity.asjson(listformat=True)))
+
+# Deprecated aliases for `listformat`
+with dlite.HideDLiteWarnings():
+    assert myentity.to_bytes("json", "arrays=true") == myentity.to_bytes(
+        "json", "listformat=true"
+    )
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore", DeprecationWarning)
+    assert myentity.asdict(soft7=False) == myentity.asdict(listformat=True)
+    assert myentity.asjson(with_arrays=True) == myentity.asjson(
+        listformat=True
+    )
+    assert myentity.asjson(soft7=False) == myentity.asjson(listformat=True)
+
+if yaml:
+    import yaml as pyyaml
+
+    check_dictformat(pyyaml.safe_load(bytes(myentity.to_bytes("yaml"))))
+    check_listformat(
+        pyyaml.safe_load(bytes(myentity.to_bytes("yaml", "listformat=true")))
+    )
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", DeprecationWarning)
+        assert myentity.to_bytes("yaml", "soft7=false") == myentity.to_bytes(
+            "yaml", "listformat=true"
+        )
+
+# FIXME: Add test for the `no-parent` option.
 
 
 # Test json
@@ -160,7 +211,8 @@ Arguments:
         - `a`: Open for writing, add to existing `location` (default).
         - `r`: Open existing `location` for reading.
         - `w`: Open for writing. If `location` exists, it is truncated.
-    - `soft7`: Whether to save using SOFT7 format.
+    - `listformat`: Whether to save metadata in list format
+        instead of dict format (default).
     - `single`: Whether to save in single-instance form.
     - `with-uuid`: Whether to include UUID when saving.
     - `with-meta`: Whether to always include "meta" (even for
@@ -171,7 +223,8 @@ Arguments:
 
     The option names `with_uuid`, `with_meta` and `urikey` are
     deprecated aliases for `with-uuid`, `with-meta` and `uri-key`,
-    respectively.
+    respectively.  The option `soft7` is a deprecated alias for
+    `listformat` (negated).
 """
     s = dlite.Storage(
         "yaml", outdir / "test_storage_inst.yaml", options="mode=a"

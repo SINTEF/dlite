@@ -23,7 +23,7 @@
   Storage plugins may choose to implement either the datamodel API
   or the instance API.
 
-  The datamodel API is the original API resembling SOFT5. It provides a
+  The datamodel API is the original storage plugin API. It provides a
   generic abstract layer between the data representation in the storage
   and the DLite instances.
 

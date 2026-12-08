@@ -68,13 +68,13 @@ Hence, the following recommendations:
   Example:
 
 ```markdown
-A link to [SOFT].
+A link to [tripper].
 ...
 
 End of document.
 
 
-[SOFT]: https://www.sintef.no/en/publications/publication/1553408/
+[tripper]: https://github.com/EMMC-ASBL/tripper
 ```
 
 * Use `.md` as file extension for all Markdown files.

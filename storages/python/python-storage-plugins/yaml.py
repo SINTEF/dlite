@@ -33,6 +33,15 @@ def _update_deprecated_options(opts):
             )
             if new not in opts:
                 opts[new] = opts[old]
+    if "soft7" in opts:
+        dlite.deprecation_warning(
+            "0.7.0",
+            "yaml option `soft7` is deprecated, use `listformat` (negated) "
+            "instead.",
+        )
+        if "listformat" not in opts:
+            soft7 = dlite.asbool(str(opts["soft7"]))
+            opts["listformat"] = "false" if soft7 else "true"
 
 
 def _get_options(options, defaults):
@@ -65,7 +74,8 @@ class yaml(dlite.DLiteStorageBase):
                 - `a`: Open for writing, add to existing `location` (default).
                 - `r`: Open existing `location` for reading.
                 - `w`: Open for writing. If `location` exists, it is truncated.
-            - `soft7`: Whether to save using SOFT7 format.
+            - `listformat`: Whether to save metadata in list format
+                instead of dict format (default).
             - `single`: Whether to save in single-instance form.
             - `with-uuid`: Whether to include UUID when saving.
             - `with-meta`: Whether to always include "meta" (even for
@@ -76,9 +86,10 @@ class yaml(dlite.DLiteStorageBase):
 
             The option names `with_uuid`, `with_meta` and `urikey` are
             deprecated aliases for `with-uuid`, `with-meta` and `uri-key`,
-            respectively.
+            respectively.  The option `soft7` is a deprecated alias for
+            `listformat` (negated).
         """
-        df = "mode=a;soft7=true;with-meta=false;with_parent=true;uri-key=false"
+        df = "mode=a;listformat=false;with-meta=false;with_parent=true;uri-key=false"
         self.options = _get_options(options, df)
         mode = self.options.mode
         self.writable = "w" in mode or "a" in mode
@@ -106,7 +117,7 @@ class yaml(dlite.DLiteStorageBase):
             with open(self.location, "w") as f:
                 self._pyyaml.safe_dump(
                     self._store.get_dict(
-                        soft7=dlite.asbool(self.options.soft7),
+                        listformat=dlite.asbool(self.options.listformat),
                         single=self.single,
                         with_uuid=self.with_uuid,
                         with_meta=dlite.asbool(self.options["with-meta"]),
@@ -195,22 +206,23 @@ class yaml(dlite.DLiteStorageBase):
         Arguments:
             inst: Instance to save.
             options: Supported options:
-            - `soft7`: Whether to structure metadata as SOFT7.
+            - `listformat`: Whether to represent metadata in list format
+                instead of dict format (default).
             - `with-uuid`: Whether to include UUID in the output.
             - `single`: Whether to write in single-entity form.
 
-        The option names `with_uuid` is a deprecated alias for
-        `with-uuid`.
+        The option `with_uuid` is a deprecated alias for `with-uuid` and
+        `soft7` a deprecated alias for `listformat` (negated).
 
         Returns:
             The bytes (or bytearray) object that the instance is saved to.
         """
         opts = _get_options(
-            options, defaults="soft7=true;with-uuid=false;single=true"
+            options, defaults="listformat=false;with-uuid=false;single=true"
         )
         return pyyaml.safe_dump(
             inst.asdict(
-                soft7=dlite.asbool(opts.soft7),
+                listformat=dlite.asbool(opts.listformat),
                 uuid=dlite.asbool(opts["with-uuid"]),
                 single=dlite.asbool(opts.single),
             ),

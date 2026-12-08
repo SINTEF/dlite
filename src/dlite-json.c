@@ -115,7 +115,7 @@ int _dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
     }
     PRINT2("%s  }%s\n", in, prop_comma);
 
-  } else if (flags & dliteJsonArrays) {  // metadata: soft5 format
+  } else if (flags & dliteJsonListFormat) {  // metadata: list format
     DLiteMeta *met = (DLiteMeta *)inst;
     char *description =
       *((char **)dlite_instance_get_property(inst, "description"));
@@ -146,7 +146,7 @@ int _dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
       if (p->ref)
         PRINT2(",\n%s      \"$ref\": \"%s\"", in, p->ref);
       if (p->ndims) {
-        PRINT1(",\n%s      \"dims\": [", in);
+        PRINT1(",\n%s      \"shape\": [", in);
         for (j=0; j < p->ndims; j++) {
           char *cc = (j < p->ndims - 1) ? ", " : "";
           PRINT2("\"%s\"%s", p->shape[j], cc);
@@ -184,7 +184,7 @@ int _dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
       PRINT2("%s  ]%s\n", in, prop_comma);
     }
 
-  } else {  // metadata: soft7 format
+  } else {  // metadata: dict format
     DLiteMeta *met = (DLiteMeta *)inst;
     char *description =
       *((char **)dlite_instance_get_property(inst, "description"));
@@ -964,7 +964,7 @@ DLiteJsonFormat dlite_json_check(const char *src, const jsmntok_t *tokens,
           item->end - item->start, src + item->start);
   if (props->type == JSMN_ARRAY) {
     fmt = dliteJsonMetaFormat;
-    flg |= dliteJsonArrays;
+    flg |= dliteJsonListFormat;
   } else if (props->type == JSMN_OBJECT) {
     prop = props + 1;
     assert(prop);

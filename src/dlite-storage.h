@@ -31,7 +31,7 @@ typedef enum _DLiteIDFlag {
                                  a (version 5) UUID (default). */
   dliteIDRequireUUID=1,     /*!< Require that `id` is a valid UUID. */
   dliteIDKeepID=2           /*!< Store data under the given id, even if it
-                                 is not a valid UUID.  Not SOFT compatible,
+                                 is not a valid UUID.  Not recommended,
                                  but may be useful for input files. */
 } DLiteIDFlag;
 

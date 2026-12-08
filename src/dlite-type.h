@@ -39,7 +39,8 @@
   The column "examples names" shows examples of how these types whould
   be written when specifying the type of a property.
     - The type names in parenthesis are included for portability with
-      SOFT5, but not encouraged because their may vary between platforms.
+      older code, but not encouraged because they may vary between
+      platforms.
     - The type names in curly brackets may not be defined on all
       platforms.  The headers "integers.h" and "floats.h" provides
       macros like `HAVE_INT64_T`, `HAVE_FLOAT128_T`... that can be
