@@ -4,11 +4,11 @@ Docker images used in CI
 The GitHub workflows use two kinds of Docker images, which are set up
 in different ways:
 
-| Image | Dockerfile template | Used by | Python packages in the image |
-|:------|:--------------------|:--------|:-----------------------------|
-| `ubuntu_x86_64` | `.github/docker/Dockerfile-ubuntu` | CI tests (`ci_tests.yml`) | One virtual environment per Python version, with all requirements installed |
-| `manylinux_x86_64`, `manylinux_i686` | `.github/docker/Dockerfile-almalinux` | Wheel building with cibuildwheel (`reusable_build_wheels.yml`) | None, only a wheelhouse with NumPy wheels |
-| `musllinux_x86_64`, `musllinux_i686` | `.github/docker/Dockerfile-alpine` | Wheel building with cibuildwheel (`reusable_build_wheels.yml`) | None, only a wheelhouse with NumPy wheels |
+| Image                                | Dockerfile template                   | Used by                                                        | Python packages in the image                                                |
+|:-------------------------------------|:--------------------------------------|:---------------------------------------------------------------|:----------------------------------------------------------------------------|
+| `ubuntu_x86_64`                      | `.github/docker/Dockerfile-ubuntu`    | CI tests (`ci_tests.yml`)                                      | One virtual environment per Python version, with all requirements installed |
+| `manylinux_x86_64`, `manylinux_i686` | `.github/docker/Dockerfile-almalinux` | Wheel building with cibuildwheel (`reusable_build_wheels.yml`) | None, only a wheelhouse with NumPy wheels                                   |
+| `musllinux_x86_64`, `musllinux_i686` | `.github/docker/Dockerfile-alpine`    | Wheel building with cibuildwheel (`reusable_build_wheels.yml`) | None, only a wheelhouse with NumPy wheels                                   |
 
 The images are published as `ghcr.io/sintef/dlite/<image>:latest`.
 
