@@ -431,7 +431,7 @@ def get_pydantic_entity_schema():
 
     class Property(BaseModel):
         type: str = Field(...)
-        shape: Optional[Sequence[str]] = Field(None, alias="dims")
+        shape: Optional[Sequence[str]] = Field(None)
         ref: Optional[str] = Field(None, alias="$ref")
         unit: Optional[str] = Field(None)
         description: Optional[str] = Field(None)

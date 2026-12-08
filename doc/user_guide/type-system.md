@@ -11,7 +11,6 @@ DLite avoids this by describing types and dimensionality of properties with 4 pa
   - `size`: the size of a data item in bytes.
   - `ndims`: number of dimensions.  Scalars has ``ndims=0``.
   - `dims`: array of length `ndims` with the length of each dimension.
-    Note: in the future we will rename `dims` to `shape`.  This change has already been implemented in the json parser/serialiser.
 
 By taking these parameters as arguments, the functions `dlite_datamodel_get_property()` and `dlite_datamodel_set_property()` can handle all supported property types.
 No storage strategy is needed.

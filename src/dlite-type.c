@@ -21,6 +21,7 @@
 
 #include "dlite-entity.h"
 #include "dlite-macros.h"
+#include "dlite-misc.h"
 #include "dlite-type.h"
 
 
@@ -1212,8 +1213,11 @@ int dlite_type_scan(const char *src, int len, void *p, DLiteType dtype,
       if ((t = jsmn_item(src, tokens, "$ref")))
         prop->ref = strndup(src + t->start, t->end - t->start);
 
-      if ((t = jsmn_item(src, tokens, "shape")) ||
-          (t = jsmn_item(src, tokens, "dims"))) {
+      if (!(t = jsmn_item(src, tokens, "shape")) &&
+          (t = jsmn_item(src, tokens, "dims")))
+        dlite_deprecation_warning("0.7.0", "The \"dims\" key of a property "
+                                  "is deprecated, use \"shape\" instead.");
+      if (t) {
         if (t->type != JSMN_ARRAY)
           return dlite_property_clear(prop),
             errx(dliteParseError, "property shape should be an array");

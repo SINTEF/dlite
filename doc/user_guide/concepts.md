@@ -221,7 +221,7 @@ attributes:
 - *unit*: The unit of the property.
 - *description*: A human description of the property.
 
-Please note that *dims* is a now deprecated alias for *shape*.
+Please note that *dims* is a deprecated alias for *shape*.  It will be removed in v0.7.0.
 
 **Convention**: If a metadata schema has an array property of type 'dimension',
 'property' or 'relation', it should be named "dimensions", "properties" and

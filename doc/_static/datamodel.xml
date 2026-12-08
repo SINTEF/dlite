@@ -157,7 +157,7 @@
         <mxCell id="q8cS1323P1qnykMjqb37-25" value="type" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
           <mxGeometry x="130" y="550" width="80" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="q8cS1323P1qnykMjqb37-26" value="dims" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+        <mxCell id="q8cS1323P1qnykMjqb37-26" value="shape" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
           <mxGeometry x="130" y="580" width="80" height="20" as="geometry" />
         </mxCell>
         <mxCell id="q8cS1323P1qnykMjqb37-27" value="unit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">

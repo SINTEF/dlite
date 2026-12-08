@@ -151,6 +151,33 @@ assert meta.nproperties == 1
 assert meta.getprop("x").type == "int64"
 
 
+# Test that the shape of a property is serialised with the "shape" key.
+# The legacy "dims" key is still accepted on input, but deprecated.
+json_repr = """
+{
+  "uri": "http://onto-ns.com/ex/0.1/test-dims",
+  "dimensions": {"n": "Number of items."},
+  "properties": {
+    "x": {
+      "type": "float64",
+      "dims": ["n"]
+    }
+  }
+}
+"""
+with dlite.HideDLiteWarnings():
+    meta = dlite.Instance.from_json(json_repr)
+assert meta.getprop("x").shape.tolist() == ["n"]
+assert meta.getprop("x").asdict() == {
+    "name": "x", "type": "float64", "shape": ["n"]
+}
+assert not hasattr(meta.getprop("x"), "dims")
+for props in (meta.asdict()["properties"],
+              meta.asdict(listformat=True)["properties"]):
+    for prop in (props.values() if isinstance(props, dict) else props):
+        assert "dims" not in prop
+
+
 # Test copy
 newinst = inst.copy()
 assert isinstance(newinst, dlite.Instance)
