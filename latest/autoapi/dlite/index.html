@@ -701,7 +701,6 @@
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.unit"><code class="docutils literal notranslate"><span class="pre">Property.unit</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.description"><code class="docutils literal notranslate"><span class="pre">Property.description</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.__swig_destroy__"><code class="docutils literal notranslate"><span class="pre">Property.__swig_destroy__</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.dims"><code class="docutils literal notranslate"><span class="pre">Property.dims</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.get_type"><code class="docutils literal notranslate"><span class="pre">Property.get_type()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.get_dtype"><code class="docutils literal notranslate"><span class="pre">Property.get_dtype()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.get_shape"><code class="docutils literal notranslate"><span class="pre">Property.get_shape()</span></code></a></li>
@@ -2116,11 +2115,6 @@ be a valid unit label defined by EMMO or a custom ontology.</p></li>
 <span class="sig-name descname"><span class="pre">__swig_destroy__</span></span><a class="headerlink" href="#dlite.Property.__swig_destroy__" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="dlite.Property.dims">
-<span class="sig-name descname"><span class="pre">dims</span></span><a class="headerlink" href="#dlite.Property.dims" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="dlite.Property.get_type">
 <span class="sig-name descname"><span class="pre">get_type</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dlite.Property.get_type" title="Link to this definition">#</a></dt>
@@ -2153,13 +2147,13 @@ be a valid unit label defined by EMMO or a custom ontology.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="dlite.Property.asdict">
-<span class="sig-name descname"><span class="pre">asdict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">soft7</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.Property.asdict" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">asdict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">soft7</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.Property.asdict" title="Link to this definition">#</a></dt>
 <dd><p>Returns a dict representation of self.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>soft7</strong> – Whether to use the <cite>shape</cite> key (default) instead of the
-old <cite>dims</cite> key.</p></li>
+<li><p><strong>soft7</strong> – Deprecated and ignored.  The shape is always stored under
+the “shape” key.</p></li>
 <li><p><strong>exclude_name</strong> – Whether to exclude “name” from the returned dict.</p></li>
 </ul>
 </dd>
@@ -3864,7 +3858,6 @@ object.</p></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.unit"><code class="docutils literal notranslate"><span class="pre">Property.unit</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.description"><code class="docutils literal notranslate"><span class="pre">Property.description</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.__swig_destroy__"><code class="docutils literal notranslate"><span class="pre">Property.__swig_destroy__</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.dims"><code class="docutils literal notranslate"><span class="pre">Property.dims</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.get_type"><code class="docutils literal notranslate"><span class="pre">Property.get_type()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.get_dtype"><code class="docutils literal notranslate"><span class="pre">Property.get_dtype()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.Property.get_shape"><code class="docutils literal notranslate"><span class="pre">Property.get_shape()</span></code></a></li>

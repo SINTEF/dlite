@@ -580,8 +580,7 @@ DLite avoids this by describing types and dimensionality of properties with 4 pa
 The table below summarises the implemented data types.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">size</span></code>: the size of a data item in bytes.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ndims</span></code>: number of dimensions.  Scalars has <code class="docutils literal notranslate"><span class="pre">ndims=0</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dims</span></code>: array of length <code class="docutils literal notranslate"><span class="pre">ndims</span></code> with the length of each dimension.
-Note: in the future we will rename <code class="docutils literal notranslate"><span class="pre">dims</span></code> to <code class="docutils literal notranslate"><span class="pre">shape</span></code>.  This change has already been implemented in the json parser/serialiser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dims</span></code>: array of length <code class="docutils literal notranslate"><span class="pre">ndims</span></code> with the length of each dimension.</p></li>
 </ul>
 <p>By taking these parameters as arguments, the functions <code class="docutils literal notranslate"><span class="pre">dlite_datamodel_get_property()</span></code> and <code class="docutils literal notranslate"><span class="pre">dlite_datamodel_set_property()</span></code> can handle all supported property types.
 No storage strategy is needed.</p>

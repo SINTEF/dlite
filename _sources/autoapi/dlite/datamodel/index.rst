@@ -85,7 +85,7 @@ Classes
       Add dimension with given `name` and description to data model.
 
 
-   .. py:method:: add_property(name, type, shape=None, unit=None, description=None, dims=None)
+   .. py:method:: add_property(name, type, shape=None, unit=None, description=None)
 
       Add property to data model.
 
@@ -94,7 +94,6 @@ Classes
       :param shape: Shape of Property.  Default is scalar.
       :param unit: Unit. Default is dimensionless.
       :param description: Human description.
-      :param dims: Deprecated alias for `shape`.
 
 
    .. py:method:: get_missing_dimensions()

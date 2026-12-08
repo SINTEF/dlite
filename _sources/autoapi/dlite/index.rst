@@ -960,11 +960,6 @@ Attributes
 
       
 
-   .. py:attribute:: dims
-      
-
-      
-
    .. py:method:: get_type()
 
       get_type(self) -> char *
@@ -990,12 +985,12 @@ Attributes
       Returns true if `other` equals self.
 
 
-   .. py:method:: asdict(soft7=True, exclude_name=False)
+   .. py:method:: asdict(soft7=None, exclude_name=False)
 
       Returns a dict representation of self.
 
-      :param soft7: Whether to use the `shape` key (default) instead of the
-                    old `dims` key.
+      :param soft7: Deprecated and ignored.  The shape is always stored under
+                    the "shape" key.
       :param exclude_name: Whether to exclude "name" from the returned dict.
 
 
