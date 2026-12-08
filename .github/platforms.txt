@@ -57,9 +57,9 @@ macosx     -      arm64   macos-14       -          wheel  11,15  11,12,13,14,15
 ubuntu     -      x86_64  ubuntu-latest  ubuntu     test   11,15  -               -
 # Native builds are tested with the oldest and a recent Python version
 ubuntu     -      x86_64  ubuntu-24.04   -          native 11     -               -
-ubuntu     -      x86_64  ubuntu-latest  -          native 14     -               -
-macosx     -      arm64   macos-latest   -          native 14     -               -
+ubuntu     -      x86_64  ubuntu-latest  -          native 15     -               -
+macosx     -      arm64   macos-latest   -          native 15     -               -
 # Pinned to windows-2022, since CMake is configured with the
 # "Visual Studio 17 2022" generator (same as the wheel builds)
-win        -      amd64   windows-2022   -          native 14     -               -
+win        -      amd64   windows-2022   -          native 15     -               -
 mingw      -      x86_64  windows-2022   -          native -      -               -
