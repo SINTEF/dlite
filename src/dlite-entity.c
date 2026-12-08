@@ -3237,7 +3237,7 @@ static int scandim(int d, const char *src, void **pptr,
 
 /*
   Help function for scanning dimensions and properties expressed as
-  JSON objects (SOFT7 format).
+  JSON objects (dict format).
 
   Arguments:
     - src: JSON data to scan.

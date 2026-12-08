@@ -290,9 +290,9 @@ assert not callable(inst)
 
 # Metadata schema
 schema = dlite.get_instance(dlite.ENTITY_SCHEMA)
-schema.save(f"json://{outdir}/entity_schema.json?mode=w;arrays=false")
+schema.save(f"json://{outdir}/entity_schema.json?mode=w;listformat=false")
 schema.meta.save(
-    f"json://{outdir}/basic_metadata_schema.json?mode=w;arrays=false"
+    f"json://{outdir}/basic_metadata_schema.json?mode=w;listformat=false"
 )
 
 mm = dlite.Instance.from_url(f"json://{outdir}/entity_schema.json")

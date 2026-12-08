@@ -8,8 +8,8 @@ from typing import Mapping, Sequence
 
 
 def format_dict(
-    d, id=None, soft7=True, single=None, with_uuid=None, with_meta=False,
-    with_parent=True, urikey=False,
+    d, id=None, soft7=None, single=None, with_uuid=None, with_meta=False,
+    with_parent=True, urikey=False, listformat=False,
 ):
     """Return a copy of `d` formatted according to the given options.
 
@@ -18,8 +18,7 @@ def format_dict(
             instance.
         id: If given, return dict-representation of this id.
             Otherwise, return dict-representation of the store.
-        soft7: Whether to represent metadata in dict format
-            (default) instead of list format.
+        soft7: Deprecated alias for `listformat` (negated).
         single: Whether to return in single-instance format.
             If None, single-instance format is used for metadata and
             multi-instance format for data instances.
@@ -30,6 +29,8 @@ def format_dict(
         with_parent: Whether to include parent info for transactions.
         urikey: Whether the URI is the preferred keys in multi-instance
             format.
+        listformat: Whether to represent metadata dimensions and
+            properties in list format instead of dict format (default).
 
     Notes:
         This method works with the dict-representation and does not
@@ -38,6 +39,14 @@ def format_dict(
         In this case the metadata is needed to get dimension names.
 
     """
+    if soft7 is not None:
+        deprecation_warning(
+            "0.7.0",
+            "`soft7` argument of format_dict() is deprecated, use "
+            "`listformat` (negated) instead.",
+        )
+        listformat = not soft7
+
     if not id and single and "properties" not in d and len(d) != 1:
         raise _dlite.DLiteLookupError(
             "`id` must be given for `single=True` unless there is only one item"
@@ -49,8 +58,9 @@ def format_dict(
         if not key:
             raise _dlite.DLiteLookupError(f"no such key in store: {id}")
         return format_dict(
-            d[key], id=id, soft7=soft7, single=single, with_uuid=with_uuid,
-            with_meta=with_meta, with_parent=with_parent, urikey=urikey)
+            d[key], id=id, single=single, with_uuid=with_uuid,
+            with_meta=with_meta, with_parent=with_parent, urikey=urikey,
+            listformat=listformat)
 
     dct = {}
 
@@ -65,8 +75,9 @@ def format_dict(
                 vid  = v.get("uri", v.get("identity", k))
                 key = vid if urikey else v.get("uuid", _dlite.get_uuid(vid))
                 dct[key] = format_dict(
-                    v, id=k, soft7=soft7, single=True, with_uuid=with_uuid,
-                    with_meta=with_meta, with_parent=with_parent
+                    v, id=k, single=True, with_uuid=with_uuid,
+                    with_meta=with_meta, with_parent=with_parent,
+                    listformat=listformat,
                 )
             return dct
 
@@ -102,16 +113,16 @@ def format_dict(
     if with_parent and "parent" in d:
         dct["parent"] = d["parent"].copy()
 
-    dct["dimensions"] = {} if soft7 or not ismeta else []
+    dct["dimensions"] = [] if listformat and ismeta else {}
     if "dimensions" in d:
         if isinstance(d["dimensions"], Mapping):
-            if soft7 or not ismeta:
+            if not listformat or not ismeta:
                 dct["dimensions"].update(d["dimensions"])
             else:
                 for k, v in d["dimensions"].items():
                     dct["dimensions"].append({"name": k, "description": v})
         elif isinstance(d["dimensions"], Sequence):
-            if soft7 and ismeta:
+            if not listformat and ismeta:
                 for dim in d["dimensions"]:
                     dct["dimensions"][dim["name"]] = dim.get("description", "")
             elif ismeta:
@@ -126,9 +137,9 @@ def format_dict(
                 f"{type(d['dimensions'])}"
             )
 
-    dct["properties"] = {} if soft7 or not ismeta else []
+    dct["properties"] = [] if listformat and ismeta else {}
     if isinstance(d["properties"], Mapping):
-        if soft7 or not ismeta:
+        if not listformat or not ismeta:
             dct["properties"].update(d["properties"])
         else:
             for k, v in d["properties"].items():
@@ -140,7 +151,7 @@ def format_dict(
             raise dlite.DLiteValueError(
                 "only metadata can have a sequence of properties"
             )
-        if soft7:
+        if not listformat:
             for prop in d["properties"]:
                 p = prop.copy()
                 name = p.pop("name")
@@ -238,15 +249,15 @@ class _JSONEncoder(json.JSONEncoder):
           # so downstream parsers receive the original unit symbols.
           self.load_json(json.dumps(d, cls=_JSONEncoder, ensure_ascii=False))
 
-      def get_dict(self, id=None, soft7=True, single=None, with_uuid=None,
-                   with_meta=False, with_parent=True, urikey=False):
+      def get_dict(self, id=None, soft7=None, single=None, with_uuid=None,
+                   with_meta=False, with_parent=True, urikey=False,
+                   listformat=False):
           """Return dict representation of the store or item with given id.
 
           Arguments:
               id: If given, return dict-representation of this id.
                   Otherwise, return dict-representation of the store.
-              soft7: Whether to represent metadata in dict format
-                  (default) instead of list format.
+              soft7: Deprecated alias for `listformat` (negated).
               single: Whether to return in single-instance format.
                   If None, single-instance format is used for metadata and
                   multi-instance format for data instances.
@@ -257,8 +268,18 @@ class _JSONEncoder(json.JSONEncoder):
               with_parent: Whether to include parent info for transactions.
               urikey: Whether the URI is the preferred keys in multi-instance
                   format.
+              listformat: Whether to represent metadata dimensions and
+                  properties in list format instead of dict format (default).
 
           """
+          if soft7 is not None:
+              deprecation_warning(
+                  "0.7.0",
+                  "`soft7` argument of get_dict() is deprecated, use "
+                  "`listformat` (negated) instead.",
+              )
+              listformat = not soft7
+
           d = {}
           if id:
               d[id] = json.loads(self.get_json(id))
@@ -269,8 +290,9 @@ class _JSONEncoder(json.JSONEncoder):
                   d[_id] = json.loads(self.get_json(_id))
 
           return format_dict(
-              d, id=id, soft7=soft7, single=single, with_uuid=with_uuid,
-              with_meta=with_meta, with_parent=with_parent, urikey=urikey
+              d, id=id, single=single, with_uuid=with_uuid,
+              with_meta=with_meta, with_parent=with_parent, urikey=urikey,
+              listformat=listformat,
           )
 
   %}

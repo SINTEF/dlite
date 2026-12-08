@@ -193,7 +193,15 @@ Data models can be represented in two formats in YAML and JSON:
   This format works well with JSON-LD and JSON Schema.
 
 Both formats are accepted when loading a data model.
-When saving, the format is selected with the `soft7` option of the storage plugins (and the `soft7` argument of `Instance.asdict()`): `soft7=true` selects the dict format and `soft7=false` the list format.
+When saving, the list format is selected with the `listformat` option of the json, yaml and bson storage plugins, or the `listformat` argument of `Instance.asdict()`, `Instance.asjson()` and `dlite.format_dict()`.
+For example:
+
+```python
+Person.save("yaml", "Person.yaml", options="mode=w;listformat=true")
+d = Person.asdict(listformat=True)
+```
+
+The `soft7` option and argument (with the opposite meaning) and the `arrays` option of the json plugin are deprecated aliases for `listformat`.
 
 The above `http://onto-ns.com/meta/0.1/Person` datamodel has the following representation in the list format:
 

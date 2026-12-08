@@ -1000,18 +1000,27 @@ def get_instance(
             iterfun(self),
         )
 
-    def asdict(self, soft7=True, uuid=None, single=None):
+    def asdict(self, soft7=None, uuid=None, single=None, listformat=False):
         """Returns a dict representation of self.
 
         Arguments:
-            soft7: Whether to represent metadata in dict format
-                (default) instead of list format.
+            soft7: Deprecated alias for `listformat` (negated).
             uuid: Whether to include UUID in the dict.  The default is true
                 if `single=True` and URI is None, otherwise it is false.
             single: Whether to return in single-entity format.
                 If None, single-entity format is used for metadata and
                 multi-entity format for data instances.
+            listformat: Whether to represent metadata dimensions and
+                properties in list format instead of dict format (default).
         """
+        if soft7 is not None:
+            deprecation_warning(
+                "0.7.0",
+                "`soft7` argument of asdict() is deprecated, use "
+                "`listformat` (negated) instead.",
+            )
+            listformat = not soft7
+
         dct = d = {}
         if single is None:
             single = self.is_meta
@@ -1030,15 +1039,14 @@ def get_instance(
         d['meta'] = self.meta.uri
         if self.is_meta:
             d['description'] = self['description']
-            if soft7:
+            if listformat:
+                d['dimensions'] = [dim.asdict() for dim in self['dimensions']]
+                d['properties'] = [p.asdict() for p in self['properties']]
+            else:
                 d['dimensions'] = {dim.name: dim.description
                                    for dim in self['dimensions']}
                 d['properties'] = {p.name: p.asdict(exclude_name=True)
                                    for p in self['properties']}
-            else:
-                d['dimensions'] = [dim.asdict() for dim in self['dimensions']]
-                d['properties'] = [p.asdict(soft7=False)
-                                   for p in self['properties']]
         else:
             d['dimensions'] = self.dimensions
             d['properties'] = {k: standardise(v, self.get_property_descr(k))
@@ -1050,8 +1058,8 @@ def get_instance(
 
     def asjson(self, indent=0, single=None,
                urikey=False, with_uuid=False, with_meta=False,
-               with_arrays=False, no_parent=False,
-               soft7=None, uuid=None):
+               with_arrays=None, no_parent=False,
+               soft7=None, uuid=None, listformat=False):
         """Returns a JSON representation of self.
 
         Arguments:
@@ -1062,24 +1070,31 @@ def get_instance(
             urikey: Use uri (if it exists) as JSON key in multi-entity format.
             with_uuid: Whether to include UUID in output.
             with_meta: Always include "meta" field, even for entities.
-            with_arrays: Write metadata dimensions and properties as jSON
-                arrays (old format).
+            with_arrays: Deprecated alias for `listformat`.
             no_parent: Do not include transaction parent info.
-            soft7: Whether to represent metadata in dict format
-                (default) instead of list format.
-                Deprecated.
-                Use `with_arrays=False` instead.
-            uuid: Alias for `with_uuid`. Deprecated.
+            soft7: Deprecated alias for `listformat` (negated).
+            uuid: Deprecated alias for `with_uuid`.
+            listformat: Whether to write metadata dimensions and
+                properties in list format instead of dict format (default).
         """
         if single is None:
             single = self.is_meta
 
         if soft7 is not None:
-            warnings.warn(
+            deprecation_warning(
+                "0.7.0",
                 "`soft7` argument of asjson() is deprecated, use "
-                "`with_arrays` (negated) instead.",
-                 DeprecationWarning, stacklevel=2)
-            with_arrays = not bool(soft7)
+                "`listformat` (negated) instead.",
+            )
+            listformat = not bool(soft7)
+
+        if with_arrays is not None:
+            deprecation_warning(
+                "0.7.0",
+                "`with_arrays` argument of asjson() is deprecated, use "
+                "`listformat` instead.",
+            )
+            listformat = bool(with_arrays)
 
         if uuid is not None:
             warnings.warn(
@@ -1090,21 +1105,22 @@ def get_instance(
 
         return self._asjson(indent=indent, single=single, urikey=urikey,
                             with_uuid=with_uuid, with_meta=with_meta,
-                            with_arrays=with_arrays, no_parent=no_parent)
+                            listformat=listformat, no_parent=no_parent)
 
 
     # Deprecated methods
     def tojson(self, indent=0, single=False,
                urikey=False, with_uuid=False, with_meta=False,
-               with_arrays=False, no_parent=False,
-               soft7=None, uuid=None):
+               with_arrays=None, no_parent=False,
+               soft7=None, uuid=None, listformat=False):
         """Deprecated alias for asjson()."""
         warnings.warn(
             'tojson() is deprecated, use asjson() instead.',
              DeprecationWarning, stacklevel=2)
-        return self._asjson(indent=indent, single=single, urikey=urikey,
-                            with_uuid=with_uuid, with_meta=with_meta,
-                            with_arrays=with_arrays, no_parent=no_parent)
+        return self.asjson(indent=indent, single=single, urikey=urikey,
+                           with_uuid=with_uuid, with_meta=with_meta,
+                           with_arrays=with_arrays, no_parent=no_parent,
+                           soft7=soft7, uuid=uuid, listformat=listformat)
 
     def get_copy(self):
         """Returns a copy of self.

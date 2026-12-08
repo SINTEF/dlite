@@ -73,10 +73,11 @@ DLiteStorage *json_loader(const DLiteStoragePlugin *api, const char *uri,
     {'k', "uri-key",   "false", "Whether to use uri as json key"},
     {'u', "with-uuid", "false", "Whether to include uuid in output"},
     {'M', "with-meta", "false", "Always include meta in output"},
-    {'a', "arrays",    "false", "Serialise metadata dimensions and properties as arrays"},
+    {'l', "listformat", "false", "Write metadata dimensions and properties in list format"},
     {'d', "as-data",   "false", "Alias for `single=false` (deprecated)"},
     {'c', "compact",   "false", "Alias for `single` (deprecated)"},
     {'U', "useid",     "",      "Unused (deprecated)"},
+    {'a', "arrays",    "",      "Alias for `listformat` (deprecated)"},
     {0, NULL, NULL, NULL}
   };
   int load;  // whether to load uri
@@ -90,12 +91,16 @@ DLiteStorage *json_loader(const DLiteStoragePlugin *api, const char *uri,
   int urikey = atob(opts[2].value);
   int withuuid = atob(opts[3].value);
   int withmeta = atob(opts[4].value);
-  int arrays = atob(opts[5].value);
+  int listformat = atob(opts[5].value);
 
   /* deprecated options */
   if (atob(opts[6].value) > 0) single = (warn("`asdata` is deprecated"), 0);
   if (atob(opts[7].value) > 0) single = (warn("`compact` is deprecated"), 1);
   if (atob(opts[8].value) > 0) warn("`useid` is deprecated");
+  if (*opts[9].value) {
+    warn("json option `arrays` is deprecated, use `listformat` instead");
+    listformat = atob(opts[9].value);
+  }
 
   /* check options */
   if (single == -1) FAILCODE1(dliteOptionError,
@@ -110,9 +115,8 @@ DLiteStorage *json_loader(const DLiteStoragePlugin *api, const char *uri,
   if (withmeta < 0) FAILCODE1(dliteOptionError,
                               "invalid boolean value for `with-meta=%s`.",
                               opts[4].value);
-  if (arrays < 0) FAILCODE1(dliteOptionError,
-                            "invalid boolean value for `arrays=%s`.",
-                            opts[5].value);
+  if (listformat < 0) FAILCODE(dliteOptionError,
+                               "invalid boolean value for `listformat`.");
 
   if (!(s = calloc(1, sizeof(DLiteJsonStorage))))
    FAILCODE(dliteMemoryError, "allocation failure");
@@ -150,7 +154,7 @@ DLiteStorage *json_loader(const DLiteStoragePlugin *api, const char *uri,
   if (urikey) s->jflags |= dliteJsonUriKey;
   if (withuuid) s->jflags |= dliteJsonWithUuid;
   if (withmeta) s->jflags |= dliteJsonWithMeta;
-  if (arrays) s->jflags |= dliteJsonArrays;
+  if (listformat) s->jflags |= dliteJsonListFormat;
 
   /* Load jstore if not in write mode */
   if (load) {
@@ -193,8 +197,10 @@ DLiteStorage *json_loader(const DLiteStoragePlugin *api, const char *uri,
       Whether to include uuid in output.
   - with-meta : yes | no
       Whether to always include meta in output (even for metadata).
-  - arrays : yes | no
-      Whether to write metadata dimensions and properties as arrays.
+  - listformat : yes | no
+      Whether to write metadata dimensions and properties in list format.
+  - arrays : yes | no (deprecated)
+      Alias for `listformat`.
   - as-data : yes | no (deprecated)
   - meta : yes | no (deprecated)
       Whether to format output as metadata. Alias for `with-uuid`
@@ -346,10 +352,11 @@ int json_memsave(const DLiteStoragePlugin *api,
     {'k', "uri-key",   "false", "Whether to use uri as json key."},
     {'u', "with-uuid", "false", "Whether to include uuid in output."},
     {'M', "with-meta", "false", "Always include meta in output."},
-    {'a', "arrays",    "false", "Serialise metadata dims and props as arrays."},
+    {'l', "listformat", "false", "Write metadata dims and props in list format."},
     {'n', "no-parent", "false", "Do not write transaction parent info."},
     {'c', "compact-rel", "false", "Write relations with no newlines."},
     {'C', "compact",   "false", "Alias for `compact-rel` (deprecated)."},
+    {'a', "arrays",    "",      "Alias for `listformat` (deprecated)."},
     {0, NULL, NULL, NULL}
   };
   char *optcopy = (options) ? strdup(options) : NULL;
@@ -361,7 +368,12 @@ int json_memsave(const DLiteStoragePlugin *api,
   if (atob(opts[2].value)) flags |= dliteJsonUriKey;
   if (atob(opts[3].value)) flags |= dliteJsonWithUuid;
   if (atob(opts[4].value)) flags |= dliteJsonWithMeta;
-  if (atob(opts[5].value)) flags |= dliteJsonArrays;
+  if (*opts[9].value) {
+    warn("json option `arrays` is deprecated, use `listformat` instead");
+    if (atob(opts[9].value)) flags |= dliteJsonListFormat;
+  } else if (atob(opts[5].value)) {
+    flags |= dliteJsonListFormat;
+  }
   if (atob(opts[6].value)) flags |= dliteJsonNoParent;
   if (atob(opts[8].value)) {
     warn("json option `compact` is deprecated, use `compact-rel` instead");

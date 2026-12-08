@@ -73,7 +73,7 @@ class DictStore(dict):
     The internal layout follows the multi-instance representation,
     where each top-level key-value pair is an UUID mapped to a
     dict-representation of an instance.  Metadata is represented in
-    soft7 format.
+    dict format.
 
     Arguments:
         args: One or more to initialise the store with.
@@ -96,8 +96,8 @@ class DictStore(dict):
         Notes:
             The layout of `d` may be any of the supported representations
             for data instances or metadata, including any combination of
-            single/multi-instance and soft7 representations.  The internal
-            layout is always multi-instance soft7.
+            single/multi-instance and dict/list formats.  The internal
+            layout is always multi-instance with metadata in dict format.
         """
         if "properties" not in d:
             # `d` is in multi-instance format, add values separately

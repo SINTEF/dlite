@@ -19,8 +19,9 @@ typedef enum {
                                entity format. */
   dliteJsonWithUuid=4,    /*!< Include uuid in output */
   dliteJsonWithMeta=8,    /*!< Always include "meta" (even for metadata) */
-  dliteJsonArrays=16,     /*!< Write metadata dimension and properties as
-                               json arrays (old format) */
+  dliteJsonListFormat=16, /*!< Write metadata dimensions and properties in
+                               list format (as json arrays) */
+  dliteJsonArrays=16,     /*!< Deprecated alias for dliteJsonListFormat */
   dliteJsonNoParent=32,   /*!< Do not write transaction parent info */
   dliteJsonCompactRel=64, /*!< Write relations with no newlines */
 } DLiteJsonFlag;

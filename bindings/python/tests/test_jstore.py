@@ -1,4 +1,5 @@
 """Test JStore."""
+import warnings
 from pathlib import Path
 
 import dlite
@@ -13,8 +14,8 @@ entitydir = thisdir / "entities"
 dlite.storage_path.append(entitydir)
 
 
-# Test format_dict(), arg: soft7
-D1 = {  # soft7 representation
+# Test format_dict(), arg: listformat
+D1 = {  # dict format
     "uri": "http://onto-ns.com/meta/ex/0.2/Test",
     "dimensions": {"n": "number of something"},
     "properties": {
@@ -22,7 +23,7 @@ D1 = {  # soft7 representation
         "b": {"type": "float64", "shape": ["n"]},
     },
 }
-D2 = {  # old (array) representation
+D2 = {  # list format
     "uri": "http://onto-ns.com/meta/ex/0.2/Test",
     "dimensions": [{"name": "n", "description": "number of something"}],
     "properties": [
@@ -30,13 +31,20 @@ D2 = {  # old (array) representation
         {"name": "b", "type": "float64", "shape": ["n"]},
     ],
 }
-assert dlite.format_dict(D1, soft7=True) == D1
-assert dlite.format_dict(D1, soft7=False) == D2
-assert dlite.format_dict(D2, soft7=True) == D1
-assert dlite.format_dict(D2, soft7=False) == D2
+assert dlite.format_dict(D1, listformat=False) == D1
+assert dlite.format_dict(D1, listformat=True) == D2
+assert dlite.format_dict(D2, listformat=False) == D1
+assert dlite.format_dict(D2, listformat=True) == D2
 
-# soft7 representation.  This is identical to the old representation for
-# data instances
+# `soft7` is a deprecated alias for `listformat` (negated)
+with warnings.catch_warnings(record=True) as w:
+    warnings.simplefilter("always")
+    assert dlite.format_dict(D2, soft7=True) == D1
+    assert dlite.format_dict(D1, soft7=False) == D2
+assert any(issubclass(x.category, DeprecationWarning) for x in w)
+
+# Data instance.  The dict and list formats are identical for data
+# instances
 d1 = {
     "uuid": "41467846-f31c-5689-9bcd-2ab1626a9f0d",
     "meta": "http://onto-ns.com/meta/ex/0.2/Test",
@@ -46,7 +54,7 @@ d1 = {
         "b": [1.1, 2.2, 3.3],
     },
 }
-d2 = {  # old representation
+d2 = {  # list format
     "uuid": "41467846-f31c-5689-9bcd-2ab1626a9f0d",
     "meta": "http://onto-ns.com/meta/ex/0.2/Test",
     "dimensions": {"n": 3},
@@ -64,18 +72,18 @@ d3 = {
         "b": [1.1, 2.2, 3.3],
     },
 }
-assert dlite.format_dict(d1, soft7=True, single=True) == d1
-assert dlite.format_dict(d1, soft7=False, single=True) == d2
-assert dlite.format_dict(d2, soft7=True, single=True) == d1
-assert dlite.format_dict(d2, soft7=False, single=True) == d2
+assert dlite.format_dict(d1, listformat=False, single=True) == d1
+assert dlite.format_dict(d1, listformat=True, single=True) == d2
+assert dlite.format_dict(d2, listformat=False, single=True) == d1
+assert dlite.format_dict(d2, listformat=True, single=True) == d2
 
 # Test format_dict(), dimension as list of numbers - need metadata
 js = dlite.JStore()
 js.load_dict(D1)
 with dlite.HideDLiteWarnings():
     meta = js.get()
-assert dlite.format_dict(d3, soft7=True, single=True) == d1
-assert dlite.format_dict(d3, soft7=False, single=True) == d2
+assert dlite.format_dict(d3, listformat=False, single=True) == d1
+assert dlite.format_dict(d3, listformat=True, single=True) == d2
 
 # Test format_dict(), arg: single
 uuid_D1 = dlite.get_uuid(D1["uri"])
