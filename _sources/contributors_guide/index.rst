@@ -10,4 +10,6 @@ Contributor's Guide
    documentation_testing
    release_instructions
    code_changes
+   python_limited_api
+   docker_images
    tips_and_tricks

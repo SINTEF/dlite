@@ -253,6 +253,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../contributors_guide/documentation_testing.html">Testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../contributors_guide/release_instructions.html">Creating a new release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../contributors_guide/code_changes.html">Code changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributors_guide/python_limited_api.html">Python limited API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributors_guide/docker_images.html">Docker images used in CI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../contributors_guide/tips_and_tricks.html">Tips and Tricks</a></li>
 </ul>
 </details></li>
@@ -612,11 +614,15 @@
 <td class="text-right"><p>OFF</p></td>
 <td class="text-left"><p>Whether to build with threading support</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_STATIC_PYTHON</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">DLITE_LINK_PYTHON</span></code></p></td>
+<td class="text-right"><p>auto</p></td>
+<td class="text-left"><p>Whether to link against the Python library.  Defaults to OFF when building Python wheels on Linux and macOS, otherwise ON.  See <a class="reference internal" href="../../contributors_guide/python_limited_api.html"><span class="std std-doc">Python limited API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_STATIC_PYTHON</span></code></p></td>
 <td class="text-right"><p>OFF</p></td>
 <td class="text-left"><p>Whether to compile with static python libraries</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BUILD_TESTING</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BUILD_TESTING</span></code></p></td>
 <td class="text-right"><p>ON</p></td>
 <td class="text-left"><p>Whether to build with test support</p></td>
 </tr>

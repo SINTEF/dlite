@@ -16,9 +16,11 @@ The table below shows the most common variables for building DLite (see [CMake v
 | `FORCE_EXAMPLES`      |         OFF | Whether to force building/running examples |
 | `ALLOW_WARNINGS`      |          ON | Whether to not fail on compilation warnings |
 | `WITH_THREADS`        |         OFF | Whether to build with threading support |
+| `DLITE_LINK_PYTHON`   |        auto | Whether to link against the Python library.  Defaults to OFF when building Python wheels on Linux and macOS, otherwise ON.  See [Python limited API] |
 | `WITH_STATIC_PYTHON`  |         OFF | Whether to compile with static python libraries |
 | `BUILD_TESTING`       |          ON | Whether to build with test support |
 
 
 
+[Python limited API]: ../../contributors_guide/python_limited_api.md
 [CMake variables]: https://cmake.org/cmake/help/latest/manual/cmake-variables.7.html

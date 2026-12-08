@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Docker images used in CI &#8212; DLite  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/version-switcher.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=5029451f"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'contributors_guide/docker_images';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/version-switcher.js"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Tips and Tricks" href="tips_and_tricks.html" />
+    <link rel="prev" title="Python limited API" href="python_limited_api.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.52" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This documentation is under development!</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="DLite  documentation - Home"/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite  documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/index.html">Getting started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/about.html">About DLite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">Installing DLite</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../getting_started/build/index.html">Build from source</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/build.html">Build from source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/build_dependencies.html">Installing build dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/runtime_dependencies.html">Installing runtime dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/build_against_python_env.html">Build against Python environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/build_with_vs.html">Build with Visual Studio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/patch_activate.html">Patch activate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/cmake_variables.html">CMake variables</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/tutorial.html">Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/more_advanced_example.html">More advanced example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/features.html">Full feature list</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../user_guide/index.html">User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/concepts.html">DLite Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/datamodels.html">Representing a datamodel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/type-system.html">Type system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/exceptions.html">Errors and exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/collections.html">Collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/plugin_system.html">The DLite plugin system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/storage_plugins.html">Storage plugins / Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/storage_plugins_mongodb.html">MongoDB storage plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/protocol_plugins.html">Protocol plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/plugin_reference.html">Plugin reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/search_paths.html">Search paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/mappings.html">Mappings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/transactions.html">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/tools.html">Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/code_generation.html">Code generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/configure_behavior_changes.html">Configure behavior changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/environment_variables.html">Environment variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/vocabulary.html">Short vocabulary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/history.html">History</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Contributor’s Guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="coding_guideline.html">Coding guideline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation_contributors.html">Guideline for contributing documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation_testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release_instructions.html">Creating a new release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code_changes.html">Code changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_limited_api.html">Python limited API</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Docker images used in CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tips_and_tricks.html">Tips and Tricks</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../autoapi/dlite/index.html">Python API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/datamodel/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.datamodel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/dataset/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.dataset</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/dlite/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.dlite</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/factory/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.factory</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/mappings/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.mappings</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/options/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.options</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/paths/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.paths</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/protocol/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.protocol</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/quantity/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.quantity</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/rdf/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.rdf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/table/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.table</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/testutils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.testutils</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/utils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.utils</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c-api/src.html">C-API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-arrays.html">dlite-arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-behavior.html">dlite-behavior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-bson.html">dlite-bson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-codegen.html">dlite-codegen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-collection.html">dlite-collection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-datamodel.html">dlite-datamodel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-entity.html">dlite-entity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-errors.html">dlite-errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-getlicense.html">dlite-getlicense</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-json.html">dlite-json</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-macros.html">dlite-macros</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-mapping-plugins.html">dlite-mapping-plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-mapping.html">dlite-mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-misc.html">dlite-misc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-schemas.html">dlite-schemas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-storage-plugins.html">dlite-storage-plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-storage.html">dlite-storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-store.html">dlite-store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-type-cast.html">dlite-type-cast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-type.html">dlite-type</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite.html">dlite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/pathshash.html">pathshash</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/triple.html">triple</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/triplestore.html">triplestore</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../c-api/src/pyembed.html">pyembed</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-pyembed-utils.html">dlite-pyembed-utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-pyembed.html">dlite-pyembed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-python-mapping.html">dlite-python-mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-python-path.html">dlite-python-path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-python-protocol.html">dlite-python-protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-python-singletons.html">dlite-python-singletons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-python-storage.html">dlite-python-storage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../c-api/src/utils.html">utils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/bson.html">bson</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/clp2.html">clp2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/compat.html">compat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/dsl.html">dsl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/err.html">err</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/execprocess.html">execprocess</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/fileinfo.html">fileinfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/fileutils.html">fileutils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/globmatch.html">globmatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/infixcalc.html">infixcalc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/jsmnx.html">jsmnx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/jstore.html">jstore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/map.html">map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/md5.html">md5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/plugin.html">plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/rng.html">rng</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/session.html">session</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/sha1.html">sha1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/sha3.html">sha3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/strtob.html">strtob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/strutils.html">strutils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/tgen.html">tgen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/tmpfileplus.html">tmpfileplus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/unicode.html">unicode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/uri_encode.html">uri_encode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/urlsplit.html">urlsplit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/uuid.html">uuid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/uuid4.html">uuid4</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../c-api/src/utils/compat-src.html">compat-src</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../c-api/src/utils/compat-src/dirent.html">dirent</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../c-api/src/utils/compat-src/getopt.html">getopt</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/SINTEF/dlite" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/SINTEF/dlite/issues/new?title=Issue%20on%20page%20%2Fcontributors_guide/docker_images.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/contributors_guide/docker_images.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Docker images used in CI</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-platforms-table">The platforms table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-images-are-built">How the images are built</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-ci-test-image-ubuntu">The CI test image (ubuntu)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-wheel-images-manylinux-and-musllinux">The wheel images (manylinux and musllinux)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-images-locally">Running the images locally</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="docker-images-used-in-ci">
+<h1>Docker images used in CI<a class="headerlink" href="#docker-images-used-in-ci" title="Link to this heading">#</a></h1>
+<p>The GitHub workflows use two kinds of Docker images, which are set up
+in different ways:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Image</p></th>
+<th class="head text-left"><p>Dockerfile template</p></th>
+<th class="head text-left"><p>Used by</p></th>
+<th class="head text-left"><p>Python packages in the image</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ubuntu_x86_64</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">.github/docker/Dockerfile-ubuntu</span></code></p></td>
+<td class="text-left"><p>CI tests (<code class="docutils literal notranslate"><span class="pre">ci_tests.yml</span></code>)</p></td>
+<td class="text-left"><p>One virtual environment per Python version, with all requirements installed</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">manylinux_x86_64</span></code>, <code class="docutils literal notranslate"><span class="pre">manylinux_i686</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">.github/docker/Dockerfile-almalinux</span></code></p></td>
+<td class="text-left"><p>Wheel building with cibuildwheel (<code class="docutils literal notranslate"><span class="pre">reusable_build_wheels.yml</span></code>)</p></td>
+<td class="text-left"><p>None, only a wheelhouse with NumPy wheels</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">musllinux_x86_64</span></code>, <code class="docutils literal notranslate"><span class="pre">musllinux_i686</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">.github/docker/Dockerfile-alpine</span></code></p></td>
+<td class="text-left"><p>Wheel building with cibuildwheel (<code class="docutils literal notranslate"><span class="pre">reusable_build_wheels.yml</span></code>)</p></td>
+<td class="text-left"><p>None, only a wheelhouse with NumPy wheels</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The images are published as <code class="docutils literal notranslate"><span class="pre">ghcr.io/sintef/dlite/&lt;image&gt;:latest</span></code>.</p>
+<section id="the-platforms-table">
+<h2>The platforms table<a class="headerlink" href="#the-platforms-table" title="Link to this heading">#</a></h2>
+<p>The images, the wheels, the native builds and the Python versions that
+are built and tested in CI are given in a single table,
+<code class="docutils literal notranslate"><span class="pre">.github/platforms.txt</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># SYSTEM   TYPE   ARCH    OS             DIST       USE    PY_CI  PY_RELEASE      MACOS</span>
+<span class="n">manylinux</span>  <span class="n">_2_28</span>  <span class="n">x86_64</span>  <span class="n">ubuntu</span><span class="o">-</span><span class="mf">24.04</span>   <span class="n">almalinux</span>  <span class="n">wheel</span>  <span class="mi">11</span><span class="p">,</span><span class="mi">15</span>  <span class="mi">11</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">13</span><span class="p">,</span><span class="mi">14</span><span class="p">,</span><span class="mi">15</span>  <span class="o">-</span>
+<span class="o">...</span>
+<span class="n">ubuntu</span>     <span class="o">-</span>      <span class="n">x86_64</span>  <span class="n">ubuntu</span><span class="o">-</span><span class="n">latest</span>  <span class="n">ubuntu</span>     <span class="n">test</span>   <span class="mi">11</span><span class="p">,</span><span class="mi">15</span>  <span class="o">-</span>               <span class="o">-</span>
+</pre></div>
+</div>
+<p>The columns are described in the header of the file.  The workflows
+read the table with <code class="docutils literal notranslate"><span class="pre">.github/scripts/platforms.py</span></code>, which generates:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Command</p></th>
+<th class="head text-left"><p>Used by</p></th>
+<th class="head text-left"><p>Generates</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">platforms.py</span> <span class="pre">docker</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">docker-publish.yml</span></code></p></td>
+<td class="text-left"><p>One Docker image per row with a <code class="docutils literal notranslate"><span class="pre">DIST</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">platforms.py</span> <span class="pre">wheels</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">reusable_build_wheels.yml</span></code></p></td>
+<td class="text-left"><p>One wheel per row with <code class="docutils literal notranslate"><span class="pre">USE=wheel</span></code>, tested with <code class="docutils literal notranslate"><span class="pre">PY_CI</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">platforms.py</span> <span class="pre">wheels</span> <span class="pre">--release</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">reusable_build_wheels.yml</span></code> (from <code class="docutils literal notranslate"><span class="pre">cd_release.yml</span></code>)</p></td>
+<td class="text-left"><p>As above, but tested with <code class="docutils literal notranslate"><span class="pre">PY_RELEASE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">platforms.py</span> <span class="pre">py-minors</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ci_tests.yml</span></code></p></td>
+<td class="text-left"><p>The <code class="docutils literal notranslate"><span class="pre">PY_CI</span></code> versions of the row with <code class="docutils literal notranslate"><span class="pre">USE=test</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">platforms.py</span> <span class="pre">native</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ci_tests_native.yml</span></code></p></td>
+<td class="text-left"><p>One job per row with <code class="docutils literal notranslate"><span class="pre">USE=native</span></code> and Python version in <code class="docutils literal notranslate"><span class="pre">PY_CI</span></code>. These jobs build and test DLite with CMake directly on the runner, without Docker</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Run the script locally to see what the workflows will get, e.g.
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">.github/scripts/platforms.py</span> <span class="pre">wheels</span> <span class="pre">--release</span></code>.</p>
+</section>
+<section id="how-the-images-are-built">
+<h2>How the images are built<a class="headerlink" href="#how-the-images-are-built" title="Link to this heading">#</a></h2>
+<p>The images are built and published by the <code class="docutils literal notranslate"><span class="pre">docker-publish.yml</span></code>
+workflow.  It runs:</p>
+<ul class="simple">
+<li><p>on pushes to master that change <code class="docutils literal notranslate"><span class="pre">.github/docker/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">.github/platforms.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">.github/scripts/platforms.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">tools/generate_requirements.py</span></code> or
+<code class="docutils literal notranslate"><span class="pre">docker-publish.yml</span></code>,</p></li>
+<li><p>on new release tags,</p></li>
+<li><p>weekly, to pick up updated base images and packages,</p></li>
+<li><p>when triggered manually.</p></li>
+</ul>
+<p>The Dockerfiles in <code class="docutils literal notranslate"><span class="pre">.github/docker/</span></code> are templates.  The workflow
+creates the actual Dockerfiles by replacing <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">SYSTEM</span> <span class="pre">}}</span></code>, <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">TYPE</span> <span class="pre">}}</span></code>,
+<code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">ARCH</span> <span class="pre">}}</span></code> and <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">PY_MINORS</span> <span class="pre">}}</span></code> with the values in the platforms
+table.  <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">TYPE</span> <span class="pre">}}</span></code> selects the manylinux/musllinux base image, e.g.
+<code class="docutils literal notranslate"><span class="pre">quay.io/pypa/manylinux_2_28_x86_64</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The workflows always use the <code class="docutils literal notranslate"><span class="pre">latest</span></code> images, which are built from
+master.  Changes to the images in a pull request are therefore only
+used by CI after the pull request is merged and <code class="docutils literal notranslate"><span class="pre">docker-publish.yml</span></code>
+has finished.</p>
+</div>
+</section>
+<section id="the-ci-test-image-ubuntu">
+<h2>The CI test image (ubuntu)<a class="headerlink" href="#the-ci-test-image-ubuntu" title="Link to this heading">#</a></h2>
+<p>The CI tests build DLite with CMake and run the full test suite, which
+requires all optional Python packages.  Installing them in every CI run
+would be slow, so they are installed in the image.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Dockerfile-ubuntu</span></code> installs the Python versions given by <code class="docutils literal notranslate"><span class="pre">PY_CI</span></code> for
+the <code class="docutils literal notranslate"><span class="pre">USE=test</span></code> row in the platforms table.  For each version, it
+creates a virtual environment <code class="docutils literal notranslate"><span class="pre">/tmp/cp3&lt;minor&gt;-venv</span></code> with all
+requirements installed (generated from <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> by
+<code class="docutils literal notranslate"><span class="pre">tools/generate_requirements.py</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">ci_tests.yml</span></code> starts the test services (see <code class="docutils literal notranslate"><span class="pre">test-services/compose.yaml</span></code>)
+and runs <code class="docutils literal notranslate"><span class="pre">.github/docker/build_and_test.sh</span></code> in the image.  The script is
+taken from the checked-out repository, not from the image, so changes to
+it are tested directly in the pull request.  For each Python version in
+the <code class="docutils literal notranslate"><span class="pre">PY_MINORS</span></code> environment variable (set by <code class="docutils literal notranslate"><span class="pre">ci_tests.yml</span></code> from the
+platforms table), the script:</p>
+<ol class="arabic simple">
+<li><p>activates the virtual environment <code class="docutils literal notranslate"><span class="pre">/tmp/cp3&lt;minor&gt;-venv</span></code>,</p></li>
+<li><p>builds and installs DLite with CMake and runs the tests with
+<code class="docutils literal notranslate"><span class="pre">ctest</span></code>, also with all behaviour changes disabled and enabled,</p></li>
+<li><p>builds a wheel, installs it in a fresh virtual environment and tests
+it,</p></li>
+<li><p>tests the same wheel with the other Python versions in the image.
+Since DLite is compiled against the <a class="reference internal" href="python_limited_api.html"><span class="std std-doc">Python limited API</span></a>, the wheel
+should work with all of them.</p></li>
+</ol>
+<p>If a Python version in <code class="docutils literal notranslate"><span class="pre">PY_MINORS</span></code> has no virtual environment in the
+image, it is skipped with a warning.  The script fails if all versions
+are skipped.</p>
+<p>To add a Python version to the CI tests:</p>
+<ol class="arabic simple">
+<li><p>Add it to <code class="docutils literal notranslate"><span class="pre">PY_CI</span></code> for the <code class="docutils literal notranslate"><span class="pre">USE=test</span></code> row in <code class="docutils literal notranslate"><span class="pre">.github/platforms.txt</span></code>
+and merge to master.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docker-publish.yml</span></code> then rebuilds the image with a virtual
+environment for the new version.  Until the new image is published,
+the CI tests skip the new version with a warning.</p></li>
+</ol>
+</section>
+<section id="the-wheel-images-manylinux-and-musllinux">
+<h2>The wheel images (manylinux and musllinux)<a class="headerlink" href="#the-wheel-images-manylinux-and-musllinux" title="Link to this heading">#</a></h2>
+<p>The wheels are built with <a class="reference external" href="https://cibuildwheel.pypa.io/">cibuildwheel</a> in images based on the
+official <a class="reference external" href="https://github.com/pypa/manylinux">manylinux</a> images.  These already contain all supported
+Python versions in <code class="docutils literal notranslate"><span class="pre">/opt/python/</span></code>.</p>
+<p>cibuildwheel installs the build requirements in an isolated build
+environment, and tests each wheel in a fresh virtual environment.
+Python packages installed in the image are therefore not used, so the
+images only install the system libraries that DLite is built against
+(e.g. Redland and libcurl).  Changing the Python versions to build or
+test the wheels with (<code class="docutils literal notranslate"><span class="pre">PY_CI</span></code> and <code class="docutils literal notranslate"><span class="pre">PY_RELEASE</span></code> in the platforms table)
+doesn’t require new images.</p>
+<p>The only Python packages that cibuildwheel needs are NumPy (for
+building) and DLite’s runtime requirements (for testing), which is
+also NumPy.  NumPy has no binary wheels on PyPI for some platforms
+(i686), so it would be compiled from source in every build and test
+environment.  To avoid this, <code class="docutils literal notranslate"><span class="pre">.github/docker/build_wheelhouse.sh</span></code> builds
+NumPy wheels for all Python versions in the image into <code class="docutils literal notranslate"><span class="pre">/wheelhouse</span></code>.
+The images set</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>PIP_FIND_LINKS=/wheelhouse
+PIP_PREFER_BINARY=1
+</pre></div>
+</div>
+<p>cibuildwheel passes the environment of the container to the build and
+test steps, so pip installs NumPy from the wheelhouse.  If more packages
+are needed for building or testing the wheels, add them to the
+wheelhouse instead of installing them in the image.</p>
+</section>
+<section id="running-the-images-locally">
+<h2>Running the images locally<a class="headerlink" href="#running-the-images-locally" title="Link to this heading">#</a></h2>
+<p>To run the CI tests locally in the ubuntu image, start the test
+services and run <code class="docutils literal notranslate"><span class="pre">build_and_test.sh</span></code> from the root of the DLite source
+directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>test-services/compose.yaml<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--volume<span class="w"> </span><span class="nv">$PWD</span>:/io<span class="w"> </span>--network<span class="o">=</span>host<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--env<span class="w"> </span><span class="nv">PY_MINORS</span><span class="o">=</span><span class="s2">"11 15"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>ghcr.io/sintef/dlite/ubuntu_x86_64:latest<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>bash<span class="w"> </span>/io/.github/docker/build_and_test.sh
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>test-services/compose.yaml<span class="w"> </span>down
+</pre></div>
+</div>
+<p>For an interactive shell in the image, run</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--volume<span class="w"> </span><span class="nv">$PWD</span>:/io<span class="w"> </span>--network<span class="o">=</span>host<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>ghcr.io/sintef/dlite/ubuntu_x86_64:latest<span class="w"> </span>bash
+</pre></div>
+</div>
+<p>and activate a virtual environment with
+<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">/tmp/cp311-venv/bin/activate</span></code>.</p>
+<p>See <a class="reference internal" href="tips_and_tricks.html#debugging-tests-failing-inside-docker-on-github"><span class="std std-ref">Debugging tests failing inside docker on GitHub</span></a> for how to run
+cibuildwheel locally with the wheel images.</p>
+<p>To build an image locally, create the Dockerfile from its template and
+build it from the root of the DLite source directory, e.g.:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">'s|{{ SYSTEM }}|ubuntu|'</span><span class="w"> </span>-e<span class="w"> </span><span class="s1">'s|{{ TYPE }}||'</span><span class="w"> </span>-e<span class="w"> </span><span class="s1">'s|{{ ARCH }}|x86_64|'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-e<span class="w"> </span><span class="s1">'s|{{ PY_MINORS }}|11 15|'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>.github/docker/Dockerfile-ubuntu<span class="w"> </span>&gt;<span class="w"> </span>/tmp/Dockerfile-ubuntu_x86_64
+docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>dlite-ubuntu<span class="w"> </span>-f<span class="w"> </span>/tmp/Dockerfile-ubuntu_x86_64<span class="w"> </span>.
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="python_limited_api.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Python limited API</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tips_and_tricks.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Tips and Tricks</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-platforms-table">The platforms table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-images-are-built">How the images are built</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-ci-test-image-ubuntu">The CI test image (ubuntu)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-wheel-images-manylinux-and-musllinux">The wheel images (manylinux and musllinux)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-images-locally">Running the images locally</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By SINTEF
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright © SINTEF 2024.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
