@@ -30,7 +30,7 @@ class bson(dlite.DLiteStorageBase):
                   - `w`: Truncate existing file or create new file.
 
                 - `listformat`: Whether to save metadata in list format
-                    instead of dict format (default).
+                    instead of dict format (default: false).
                 - `soft7`: Deprecated alias for `listformat` (negated).
 
         After the options are passed, this method may set attribute
