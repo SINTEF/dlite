@@ -16,40 +16,44 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/version-switcher.css" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
     <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/toggleprompt.js?v=5801b3bb"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=5029451f"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'c-api/src/utils/map';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../../_static/version-switcher.js"></script>
     <link rel="icon" href="../../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -58,34 +62,30 @@
     <link rel="prev" title="jstore" href="jstore.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.51" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
       method="get">
@@ -93,7 +93,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -101,8 +100,8 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
@@ -112,7 +111,47 @@
 </aside>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
     </header>
   
 
@@ -121,7 +160,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -151,21 +191,17 @@
     
     
     <img src="../../../_static/logo.svg" class="logo__image only-light" alt="DLite  documentation - Home"/>
-    <script>document.write(`<img src="../../../_static/logo.svg" class="logo__image only-dark" alt="DLite  documentation - Home"/>`);</script>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite  documentation - Home"/>
   
   
 </a></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
@@ -324,9 +360,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -456,7 +497,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -470,27 +511,24 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="fa-solid fa-list"></span>
 </button>
+
 </div></div>
       
     </div>
@@ -506,30 +544,6 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
-            <div>
-                <h2> Contents </h2>
-            </div>
-            <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411map_deinit_P10map_base_t"><code class="docutils literal notranslate"><span class="pre">map_deinit_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv48map_get_PK10map_base_tPKc"><code class="docutils literal notranslate"><span class="pre">map_get_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv48map_set_P10map_base_tPKcPvi"><code class="docutils literal notranslate"><span class="pre">map_set_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411map_remove_P10map_base_tPKc"><code class="docutils literal notranslate"><span class="pre">map_remove_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49map_iter_v"><code class="docutils literal notranslate"><span class="pre">map_iter_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49map_next_P10map_base_tP10map_iter_t"><code class="docutils literal notranslate"><span class="pre">map_next_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410map_base_t"><code class="docutils literal notranslate"><span class="pre">map_base_t</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10map_base_t7bucketsE"><code class="docutils literal notranslate"><span class="pre">map_base_t::buckets</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10map_base_t8nbucketsE"><code class="docutils literal notranslate"><span class="pre">map_base_t::nbuckets</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10map_base_t6nnodesE"><code class="docutils literal notranslate"><span class="pre">map_base_t::nnodes</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410map_iter_t"><code class="docutils literal notranslate"><span class="pre">map_iter_t</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10map_iter_t9bucketidxE"><code class="docutils literal notranslate"><span class="pre">map_iter_t::bucketidx</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10map_iter_t4nodeE"><code class="docutils literal notranslate"><span class="pre">map_iter_t::node</span></code></a></li>
-</ul>
-</li>
-</ul>
-            </nav>
         </div>
     </div>
 </div>
@@ -541,194 +555,10 @@ document.write(`
                   
   <section id="map">
 <h1>map<a class="headerlink" href="#map" title="Link to this heading">#</a></h1>
-<p>A type-safe hash map implementation for C. </p>
-<p>See <a class="github reference external" href="https://github.com/rxi/map">rxi/map</a> for the official documentation.</p>
-<p><em>Prototypes for provided macros</em></p>
-<p><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">map_t</span><span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="n">MAP_T</span><span class="p">;</span>
-</pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenfile: Cannot find file “utils/map.h </p>
 </div>
- Creates a map struct for containing values of type T. <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">map_init</span><span class="p">(</span><span class="n">MAP_T</span> <span class="o">*</span><span class="n">m</span><span class="p">);</span>
-</pre></div>
-</div>
- Initialises the map, this must be called before the map can be used. <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">map_deinit</span><span class="p">(</span><span class="n">MAP_T</span> <span class="o">*</span><span class="n">m</span><span class="p">);</span>
-</pre></div>
-</div>
- Deinitialises the map, freeing the memory the map allocated during use; this should be called when we’re finished with a map. <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="o">*</span><span class="n">map_get</span><span class="p">(</span><span class="n">MAP_T</span> <span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">key</span><span class="p">);</span>
-</pre></div>
-</div>
- Returns a pointer to the value of the given key. If no mapping for the key exists then NULL will be returned. <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">int</span> <span class="n">map_set</span><span class="p">(</span><span class="n">MAP_T</span> <span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">key</span><span class="p">,</span> <span class="n">T</span> <span class="n">value</span><span class="p">);</span>
-</pre></div>
-</div>
- Sets the given key to the given value. Returns 0 on success, otherwise -1 is returned and the map remains unchanged. <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">map_remove</span><span class="p">(</span><span class="n">MAP_T</span> <span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">key</span><span class="p">);</span>
-</pre></div>
-</div>
- Removes the mapping of the given key from the map. If the key does not exist in the map then the function has no effect. Note: this function should not be called while iterating over the map. <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">map_iter_t</span> <span class="n">map_iter</span><span class="p">(</span><span class="n">MAP_T</span> <span class="o">*</span><span class="n">m</span><span class="p">);</span>
-</pre></div>
-</div>
- Returns a <a class="reference internal" href="#structmap__iter__t"><span class="std std-ref">map_iter_t</span></a> which can be used with <a class="reference internal" href="#map_8h_1afdafd675ff4143363ffbc446072ba96b"><span class="std std-ref">map_next()</span></a> to iterate all the keys in the map. <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">map_next</span><span class="p">(</span><span class="n">MAP_T</span> <span class="o">*</span><span class="n">m</span><span class="p">,</span> <span class="n">map_iter_t</span> <span class="o">*</span><span class="nb">iter</span><span class="p">);</span>
-</pre></div>
-</div>
- Uses the <a class="reference internal" href="#structmap__iter__t"><span class="std std-ref">map_iter_t</span></a> returned by <a class="reference internal" href="#map_8h_1ae5fef820e80064cdafa2338d884a0481"><span class="std std-ref">map_iter()</span></a> to iterate all the keys in the map. <a class="reference internal" href="#map_8h_1afdafd675ff4143363ffbc446072ba96b"><span class="std std-ref">map_next()</span></a> returns a key with each call and returns NULL when there are no more keys.</p>
-<p><em>Predefined map types</em></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">map_t</span><span class="p">(</span><span class="n">void</span><span class="o">*</span><span class="p">)</span> <span class="n">map_void_t</span><span class="p">;</span>
-<span class="n">typedef</span> <span class="n">map_t</span><span class="p">(</span><span class="n">char</span><span class="o">*</span><span class="p">)</span> <span class="n">map_str_t</span><span class="p">;</span>
-<span class="n">typedef</span> <span class="n">map_t</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="n">map_int_t</span><span class="p">;</span>
-<span class="n">typedef</span> <span class="n">map_t</span><span class="p">(</span><span class="n">char</span><span class="p">)</span> <span class="n">map_char_t</span><span class="p">;</span>
-<span class="n">typedef</span> <span class="n">map_t</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span> <span class="n">map_float_t</span><span class="p">;</span>
-<span class="n">typedef</span> <span class="n">map_t</span><span class="p">(</span><span class="n">double</span><span class="p">)</span> <span class="n">map_double_t</span><span class="p">;</span>
-</pre></div>
-</div>
-<p><em>Example</em></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">map_t</span><span class="p">(</span><span class="n">unsigned</span> <span class="nb">int</span><span class="p">)</span> <span class="n">map_uint_t</span><span class="p">;</span>
-
-<span class="n">map_uint_t</span> <span class="n">m</span><span class="p">;</span>
-<span class="n">unsigned</span> <span class="nb">int</span> <span class="o">*</span><span class="n">p</span><span class="p">;</span>
-<span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">key</span><span class="p">;</span>
-<span class="n">map_iter_t</span> <span class="nb">iter</span><span class="p">;</span>
-
-<span class="n">map_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">m</span><span class="p">);</span>
-<span class="n">map_set</span><span class="p">(</span><span class="o">&amp;</span><span class="n">m</span><span class="p">,</span> <span class="s2">"testkey"</span><span class="p">,</span> <span class="mi">123</span><span class="p">);</span>
-<span class="n">p</span> <span class="o">=</span> <span class="n">map_get</span><span class="p">(</span><span class="o">&amp;</span><span class="n">m</span><span class="p">,</span> <span class="s2">"testkey"</span><span class="p">);</span>
-
-<span class="nb">iter</span> <span class="o">=</span> <span class="n">map_iter</span><span class="p">(</span><span class="o">&amp;</span><span class="n">m</span><span class="p">);</span>
-<span class="k">while</span> <span class="p">((</span><span class="n">key</span> <span class="o">=</span> <span class="n">map_next</span><span class="p">(</span><span class="o">&amp;</span><span class="n">m</span><span class="p">,</span> <span class="o">&amp;</span><span class="nb">iter</span><span class="p">)))</span> <span class="p">{</span>
-  <span class="n">printf</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> -&gt; </span><span class="si">%u</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="o">*</span><span class="n">map_get</span><span class="p">(</span><span class="o">&amp;</span><span class="n">m</span><span class="p">,</span> <span class="n">key</span><span class="p">));</span>
-<span class="p">}</span>
-
-<span class="n">map_deinit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">m</span><span class="p">);</span>
-</pre></div>
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-internal-functions">Internal functions</p>
-<p>These functions are called via the macros. Don’t call them directly. </p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv411map_deinit_P10map_base_t">
-<span id="_CPPv311map_deinit_P10map_base_t"></span><span id="_CPPv211map_deinit_P10map_base_t"></span><span id="map_deinit___map_base_tP"></span><span class="target" id="map_8h_1aa3484c18dcfd2c52c733ee3848ef3d68"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">map_deinit_</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv410map_base_t" title="map_base_t"><span class="n"><span class="pre">map_base_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">m</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411map_deinit_P10map_base_t" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv48map_get_PK10map_base_tPKc">
-<span id="_CPPv38map_get_PK10map_base_tPKc"></span><span id="_CPPv28map_get_PK10map_base_tPKc"></span><span id="map_get___map_base_tCP.cCP"></span><span class="target" id="map_8h_1adba1e7ff4e70b4e731cc1659c300e35e"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">map_get_</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv410map_base_t" title="map_base_t"><span class="n"><span class="pre">map_base_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">m</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv48map_get_PK10map_base_tPKc" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv48map_set_P10map_base_tPKcPvi">
-<span id="_CPPv38map_set_P10map_base_tPKcPvi"></span><span id="_CPPv28map_set_P10map_base_tPKcPvi"></span><span id="map_set___map_base_tP.cCP.voidP.i"></span><span class="target" id="map_8h_1a8f4470e9d05fc3c80cd0ba33fde6a281"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">map_set_</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv410map_base_t" title="map_base_t"><span class="n"><span class="pre">map_base_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">m</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">vsize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv48map_set_P10map_base_tPKcPvi" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv411map_remove_P10map_base_tPKc">
-<span id="_CPPv311map_remove_P10map_base_tPKc"></span><span id="_CPPv211map_remove_P10map_base_tPKc"></span><span id="map_remove___map_base_tP.cCP"></span><span class="target" id="map_8h_1a95107ac8a3fbe2afa1ad194592d10dfb"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">map_remove_</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv410map_base_t" title="map_base_t"><span class="n"><span class="pre">map_base_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">m</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411map_remove_P10map_base_tPKc" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv49map_iter_v">
-<span id="_CPPv39map_iter_v"></span><span id="_CPPv29map_iter_v"></span><span id="map_iter___void"></span><span class="target" id="map_8h_1ab1328ee10b5e4241d098e03415435167"></span><a class="reference internal" href="#_CPPv410map_iter_t" title="map_iter_t"><span class="n"><span class="pre">map_iter_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">map_iter_</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49map_iter_v" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv49map_next_P10map_base_tP10map_iter_t">
-<span id="_CPPv39map_next_P10map_base_tP10map_iter_t"></span><span id="_CPPv29map_next_P10map_base_tP10map_iter_t"></span><span id="map_next___map_base_tP.map_iter_tP"></span><span class="target" id="map_8h_1a6307d7f2ddecd53b1c50b7936351300f"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">map_next_</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv410map_base_t" title="map_base_t"><span class="n"><span class="pre">map_base_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">m</span></span>, <a class="reference internal" href="#_CPPv410map_iter_t" title="map_iter_t"><span class="n"><span class="pre">map_iter_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">iter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49map_next_P10map_base_tP10map_iter_t" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-defines">Defines</p>
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.MAP_VERSION">
-<span class="target" id="map_8h_1a208c3d7fdbb5b67d0dd8ba323f94f4a8"></span><span class="sig-name descname"><span class="n"><span class="pre">MAP_VERSION</span></span></span><a class="headerlink" href="#c.MAP_VERSION" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.map_t">
-<span class="target" id="map_8h_1aeeeefc7f7dcad69ecd72f9dbaf716625"></span><span class="sig-name descname"><span class="n"><span class="pre">map_t</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">T</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.map_t" title="Link to this definition">#</a><br /></dt>
-<dd><p>Defines a new map type. </p>
-</dd></dl>
-
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.map_init">
-<span class="target" id="map_8h_1a56f2ecc1b6606a36667e03af6e465b9f"></span><span class="sig-name descname"><span class="n"><span class="pre">map_init</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">m</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.map_init" title="Link to this definition">#</a><br /></dt>
-<dd><p>Initialises the map, this must be called before the map can be used. </p>
-</dd></dl>
-
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.map_deinit">
-<span class="target" id="map_8h_1a6439a84a2f821f08a5bccd2ed0fd48f0"></span><span class="sig-name descname"><span class="n"><span class="pre">map_deinit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">m</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.map_deinit" title="Link to this definition">#</a><br /></dt>
-<dd><p>Deinitialises the map, freeing the memory the map allocated during use; this should be called when we’re finished with a map. </p>
-</dd></dl>
-
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.map_get">
-<span class="target" id="map_8h_1adef169b1a836f0b6fb9a4dd28aed83ba"></span><span class="sig-name descname"><span class="n"><span class="pre">map_get</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">m</span></span>, <span class="n"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.map_get" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns a pointer to the value of the given key. If no mapping for the key exists then NULL will be returned. </p>
-</dd></dl>
-
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.map_set">
-<span class="target" id="map_8h_1a1e28a1ddec93bd42790be03c088ecfdc"></span><span class="sig-name descname"><span class="n"><span class="pre">map_set</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">m</span></span>, <span class="n"><span class="pre">key</span></span>, <span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.map_set" title="Link to this definition">#</a><br /></dt>
-<dd><p>Sets the given key to the given value. Returns 0 on success, otherwise -1 is returned and the map remains unchanged. </p>
-</dd></dl>
-
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.map_remove">
-<span class="target" id="map_8h_1a24b1f064c40f546caf175571dd4200de"></span><span class="sig-name descname"><span class="n"><span class="pre">map_remove</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">m</span></span>, <span class="n"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.map_remove" title="Link to this definition">#</a><br /></dt>
-<dd><p>Removes the mapping of the given key from the map. If the key does not exist in the map then the function has no effect. </p>
-</dd></dl>
-
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.map_iter">
-<span class="target" id="map_8h_1ae5fef820e80064cdafa2338d884a0481"></span><span class="sig-name descname"><span class="n"><span class="pre">map_iter</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">m</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.map_iter" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns a <a class="reference internal" href="#structmap__iter__t"><span class="std std-ref">map_iter_t</span></a> which can be used with <a class="reference internal" href="#map_8h_1afdafd675ff4143363ffbc446072ba96b"><span class="std std-ref">map_next()</span></a> to iterate all the keys in the map. </p>
-</dd></dl>
-
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.map_next">
-<span class="target" id="map_8h_1afdafd675ff4143363ffbc446072ba96b"></span><span class="sig-name descname"><span class="n"><span class="pre">map_next</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">m</span></span>, <span class="n"><span class="pre">iter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.map_next" title="Link to this definition">#</a><br /></dt>
-<dd><p>Uses the <a class="reference internal" href="#structmap__iter__t"><span class="std std-ref">map_iter_t</span></a> returned by <a class="reference internal" href="#map_8h_1ae5fef820e80064cdafa2338d884a0481"><span class="std std-ref">map_iter()</span></a> to iterate all the keys in the map. <a class="reference internal" href="#map_8h_1afdafd675ff4143363ffbc446072ba96b"><span class="std std-ref">map_next()</span></a> returns a key with each call and returns NULL when there are no more keys. </p>
-</dd></dl>
-
-</div>
-<dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv410map_base_t">
-<span id="_CPPv310map_base_t"></span><span id="_CPPv210map_base_t"></span><span id="map_base_t"></span><span class="target" id="structmap__base__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">map_base_t</span></span></span><a class="headerlink" href="#_CPPv410map_base_t" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N10map_base_t7bucketsE">
-<span id="_CPPv3N10map_base_t7bucketsE"></span><span id="_CPPv2N10map_base_t7bucketsE"></span><span id="map_base_t::buckets__map_node_tPP"></span><span class="target" id="structmap__base__t_1a9660647804043ca5c191b74b44ca133e"></span><span class="n"><span class="pre">map_node_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">buckets</span></span></span><a class="headerlink" href="#_CPPv4N10map_base_t7bucketsE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N10map_base_t8nbucketsE">
-<span id="_CPPv3N10map_base_t8nbucketsE"></span><span id="_CPPv2N10map_base_t8nbucketsE"></span><span id="map_base_t::nbuckets__unsigned"></span><span class="target" id="structmap__base__t_1ae8e237712ee5f3d4b3e5185a51f8f6a7"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nbuckets</span></span></span><a class="headerlink" href="#_CPPv4N10map_base_t8nbucketsE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N10map_base_t6nnodesE">
-<span id="_CPPv3N10map_base_t6nnodesE"></span><span id="_CPPv2N10map_base_t6nnodesE"></span><span id="map_base_t::nnodes__unsigned"></span><span class="target" id="structmap__base__t_1a151c26f4dc4d6a2e9db5d97d37f37083"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nnodes</span></span></span><a class="headerlink" href="#_CPPv4N10map_base_t6nnodesE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-</div>
-</dd></dl>
-
-<dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv410map_iter_t">
-<span id="_CPPv310map_iter_t"></span><span id="_CPPv210map_iter_t"></span><span id="map_iter_t"></span><span class="target" id="structmap__iter__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">map_iter_t</span></span></span><a class="headerlink" href="#_CPPv410map_iter_t" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N10map_iter_t9bucketidxE">
-<span id="_CPPv3N10map_iter_t9bucketidxE"></span><span id="_CPPv2N10map_iter_t9bucketidxE"></span><span id="map_iter_t::bucketidx__unsigned"></span><span class="target" id="structmap__iter__t_1aa47122a2afdc5c82e079d20d972875c2"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bucketidx</span></span></span><a class="headerlink" href="#_CPPv4N10map_iter_t9bucketidxE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N10map_iter_t4nodeE">
-<span id="_CPPv3N10map_iter_t4nodeE"></span><span id="_CPPv2N10map_iter_t4nodeE"></span><span id="map_iter_t::node__map_node_tP"></span><span class="target" id="structmap__iter__t_1afe2dc4692682b833105fa02d57906bf8"></span><span class="n"><span class="pre">map_node_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">node</span></span></span><a class="headerlink" href="#_CPPv4N10map_iter_t4nodeE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-</div>
-</dd></dl>
-
 </section>
 
 
@@ -766,37 +596,6 @@ document.write(`
             </div>
             
             
-              
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> Contents
-  </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411map_deinit_P10map_base_t"><code class="docutils literal notranslate"><span class="pre">map_deinit_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv48map_get_PK10map_base_tPKc"><code class="docutils literal notranslate"><span class="pre">map_get_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv48map_set_P10map_base_tPKcPvi"><code class="docutils literal notranslate"><span class="pre">map_set_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411map_remove_P10map_base_tPKc"><code class="docutils literal notranslate"><span class="pre">map_remove_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49map_iter_v"><code class="docutils literal notranslate"><span class="pre">map_iter_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49map_next_P10map_base_tP10map_iter_t"><code class="docutils literal notranslate"><span class="pre">map_next_()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410map_base_t"><code class="docutils literal notranslate"><span class="pre">map_base_t</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10map_base_t7bucketsE"><code class="docutils literal notranslate"><span class="pre">map_base_t::buckets</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10map_base_t8nbucketsE"><code class="docutils literal notranslate"><span class="pre">map_base_t::nbuckets</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10map_base_t6nnodesE"><code class="docutils literal notranslate"><span class="pre">map_base_t::nnodes</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410map_iter_t"><code class="docutils literal notranslate"><span class="pre">map_iter_t</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10map_iter_t9bucketidxE"><code class="docutils literal notranslate"><span class="pre">map_iter_t::bucketidx</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10map_iter_t4nodeE"><code class="docutils literal notranslate"><span class="pre">map_iter_t::node</span></code></a></li>
-</ul>
-</li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>
@@ -841,8 +640,8 @@ By SINTEF
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
   <footer class="bd-footer">
   </footer>

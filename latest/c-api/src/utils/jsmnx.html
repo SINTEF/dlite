@@ -16,40 +16,44 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/version-switcher.css" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
     <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/toggleprompt.js?v=5801b3bb"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=5029451f"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'c-api/src/utils/jsmnx';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../../_static/version-switcher.js"></script>
     <link rel="icon" href="../../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -58,34 +62,30 @@
     <link rel="prev" title="infixcalc" href="infixcalc.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.51" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
       method="get">
@@ -93,7 +93,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -101,8 +100,8 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
@@ -112,7 +111,47 @@
 </aside>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
     </header>
   
 
@@ -121,7 +160,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -151,21 +191,17 @@
     
     
     <img src="../../../_static/logo.svg" class="logo__image only-light" alt="DLite  documentation - Home"/>
-    <script>document.write(`<img src="../../../_static/logo.svg" class="logo__image only-dark" alt="DLite  documentation - Home"/>`);</script>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite  documentation - Home"/>
   
   
 </a></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
@@ -324,9 +360,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -456,7 +497,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -470,27 +511,24 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="fa-solid fa-list"></span>
 </button>
+
 </div></div>
       
     </div>
@@ -506,21 +544,6 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
-            <div>
-                <h2> Contents </h2>
-            </div>
-            <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49jsmn_initP11jsmn_parser"><code class="docutils literal notranslate"><span class="pre">jsmn_init()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410jsmn_parseP11jsmn_parserPKcK6size_tP9jsmntok_tKj"><code class="docutils literal notranslate"><span class="pre">jsmn_parse()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jsmn_parse_allocP11jsmn_parserPKcK6size_tPP9jsmntok_tPj"><code class="docutils literal notranslate"><span class="pre">jsmn_parse_alloc()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420jsmn_required_tokensPKc6size_t"><code class="docutils literal notranslate"><span class="pre">jsmn_required_tokens()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410jsmn_countPK9jsmntok_t"><code class="docutils literal notranslate"><span class="pre">jsmn_count()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49jsmn_itemPKcPK9jsmntok_tPKc"><code class="docutils literal notranslate"><span class="pre">jsmn_item()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412jsmn_elementPKcPK9jsmntok_ti"><code class="docutils literal notranslate"><span class="pre">jsmn_element()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413jsmn_strerrori"><code class="docutils literal notranslate"><span class="pre">jsmn_strerror()</span></code></a></li>
-</ul>
-            </nav>
         </div>
     </div>
 </div>
@@ -532,111 +555,9 @@ document.write(`
                   
   <section id="jsmnx">
 <h1>jsmnx<a class="headerlink" href="#jsmnx" title="Link to this heading">#</a></h1>
-<p>Extended version of the simple JSMN JSON parser. </p>
-<p>This header provides a few useful additional functions in addition to those provided by jsmn.h. When using jsmnx, you should import this file instead of jsmn.h in your project.</p>
-<p>We allow dependencies on the standard library in this file.</p>
-<p>For completeness, this file also include prototypes for <a class="reference internal" href="#jsmnx_8h_1a8d4a8b3ce5c3d600feea38615b5f9aa6"><span class="std std-ref">jsmn_init()</span></a> and <a class="reference internal" href="#jsmnx_8h_1acf28c8ae404fb0ad2823270d2a4c322a"><span class="std std-ref">jsmn_parse()</span></a>, even though they are also declared in jsmn.h.</p>
-<p><div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<p><a class="github reference external" href="https://github.com/zserge/jsmn">zserge/jsmn</a></p>
-</div>
-</p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-defines">Defines</p>
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.JSMN_HEADER">
-<span class="target" id="jsmnx_8h_1aeef9c3539ffb9ed912a2976b67b43d68"></span><span class="sig-name descname"><span class="n"><span class="pre">JSMN_HEADER</span></span></span><a class="headerlink" href="#c.JSMN_HEADER" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.JSMN_STRICT">
-<span class="target" id="jsmnx_8h_1ae9493ed0020a5a9595eb8d0b6870f947"></span><span class="sig-name descname"><span class="n"><span class="pre">JSMN_STRICT</span></span></span><a class="headerlink" href="#c.JSMN_STRICT" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.JSMN_PARENT_LINKS">
-<span class="target" id="jsmnx_8h_1a43b2cf563b4368e43f9c391b5149a8a5"></span><span class="sig-name descname"><span class="n"><span class="pre">JSMN_PARENT_LINKS</span></span></span><a class="headerlink" href="#c.JSMN_PARENT_LINKS" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp macro">
-<dt class="sig sig-object cpp" id="c.JSMN_CHUNK_SIZE">
-<span class="target" id="jsmnx_8h_1afadfeb11356e3303d626ab2f400264b6"></span><span class="sig-name descname"><span class="n"><span class="pre">JSMN_CHUNK_SIZE</span></span></span><a class="headerlink" href="#c.JSMN_CHUNK_SIZE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Chunck size when reallocating new chunks </p>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv49jsmn_initP11jsmn_parser">
-<span id="_CPPv39jsmn_initP11jsmn_parser"></span><span id="_CPPv29jsmn_initP11jsmn_parser"></span><span id="jsmn_init__jsmn_parserP"></span><span class="target" id="jsmnx_8h_1a8d4a8b3ce5c3d600feea38615b5f9aa6"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jsmn_init</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">jsmn_parser</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">parser</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49jsmn_initP11jsmn_parser" title="Link to this definition">#</a><br /></dt>
-<dd><p>Initializes a JSON parser. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv410jsmn_parseP11jsmn_parserPKcK6size_tP9jsmntok_tKj">
-<span id="_CPPv310jsmn_parseP11jsmn_parserPKcK6size_tP9jsmntok_tKj"></span><span id="_CPPv210jsmn_parseP11jsmn_parserPKcK6size_tP9jsmntok_tKj"></span><span id="jsmn_parse__jsmn_parserP.cCP.sC.jsmntok_tP.unsigned-iC"></span><span class="target" id="jsmnx_8h_1acf28c8ae404fb0ad2823270d2a4c322a"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jsmn_parse</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">jsmn_parser</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">parser</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">len</span></span>, <span class="n"><span class="pre">jsmntok_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">tokens</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">num_tokens</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410jsmn_parseP11jsmn_parserPKcK6size_tP9jsmntok_tKj" title="Link to this definition">#</a><br /></dt>
-<dd><p>Parse a JSON data string into and array of tokens, each describing a single JSON object.</p>
-<p><em>Arguments </em></p>
-<p><ul class="simple">
-<li><p>parser: pointer to initialized parser</p></li>
-<li><p>js: the JSON input string</p></li>
-<li><p>len: length of <code class="docutils literal notranslate"><span class="pre">js</span></code></p></li>
-<li><p>tokens: pointer to a preallocated buffer of JSMN tokens. May be NULL in order to return the number of tokens in the input.</p></li>
-<li><p>num_tokens: the size of <code class="docutils literal notranslate"><span class="pre">tokens</span></code></p></li>
-</ul>
-</p>
-<p><em>Returns </em></p>
-<p>On success, it returns the number of tokens actually used by the parser. If <code class="docutils literal notranslate"><span class="pre">tokens</span></code> is NULL, the number of needed will be returned.</p>
-<p>On error, one of the following (negative) codes is returned:<ul class="simple">
-<li><p>JSMN_ERROR_INVAL: bad token, JSON string is corrupted</p></li>
-<li><p>JSMN_ERROR_NOMEM: not enough tokens, JSON string is too large</p></li>
-<li><p>JSMN_ERROR_PART: JSON string is too short, expecting more JSON data </p></li>
-</ul>
-</p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv416jsmn_parse_allocP11jsmn_parserPKcK6size_tPP9jsmntok_tPj">
-<span id="_CPPv316jsmn_parse_allocP11jsmn_parserPKcK6size_tPP9jsmntok_tPj"></span><span id="_CPPv216jsmn_parse_allocP11jsmn_parserPKcK6size_tPP9jsmntok_tPj"></span><span id="jsmn_parse_alloc__jsmn_parserP.cCP.sC.jsmntok_tPP.unsigned-iP"></span><span class="target" id="jsmnx_8h_1a2920f7a0664ee086d6836283ffe4ba7c"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jsmn_parse_alloc</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">jsmn_parser</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">parser</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">len</span></span>, <span class="n"><span class="pre">jsmntok_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">tokens_ptr</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">num_tokens_ptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416jsmn_parse_allocP11jsmn_parserPKcK6size_tPP9jsmntok_tPj" title="Link to this definition">#</a><br /></dt>
-<dd><p>Like <a class="reference internal" href="#jsmnx_8h_1acf28c8ae404fb0ad2823270d2a4c322a"><span class="std std-ref">jsmn_parse()</span></a>, but realloc’s the buffer pointed to by <code class="docutils literal notranslate"><span class="pre">tokens_ptr</span></code> if it is too small. <code class="docutils literal notranslate"><span class="pre">num_tokens_ptr</span></code> should point to the number of allocated tokens or be zero if <code class="docutils literal notranslate"><span class="pre">tokens_ptr</span></code> is not pre-allocated.</p>
-<p>Returns JSMN_ERROR_NOMEM on allocation error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv420jsmn_required_tokensPKc6size_t">
-<span id="_CPPv320jsmn_required_tokensPKc6size_t"></span><span id="_CPPv220jsmn_required_tokensPKc6size_t"></span><span id="jsmn_required_tokens__cCP.s"></span><span class="target" id="jsmnx_8h_1a1a14e43ca71bf65556246b021ef08a5b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jsmn_required_tokens</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420jsmn_required_tokensPKc6size_t" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns number of tokens required to parse JSON string <code class="docutils literal notranslate"><span class="pre">js</span></code> of length <code class="docutils literal notranslate"><span class="pre">len</span></code>. On error, JSMN_ERROR_INVAL or JSMN_ERROR_PART is retuned. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv410jsmn_countPK9jsmntok_t">
-<span id="_CPPv310jsmn_countPK9jsmntok_t"></span><span id="_CPPv210jsmn_countPK9jsmntok_t"></span><span id="jsmn_count__jsmntok_tCP"></span><span class="target" id="jsmnx_8h_1aab869ec016fabcbc40b51b5c0732c3e6"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jsmn_count</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">jsmntok_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">t</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410jsmn_countPK9jsmntok_t" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns number of sub-tokens contained in <code class="docutils literal notranslate"><span class="pre">t</span></code> or -1 on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv49jsmn_itemPKcPK9jsmntok_tPKc">
-<span id="_CPPv39jsmn_itemPKcPK9jsmntok_tPKc"></span><span id="_CPPv29jsmn_itemPKcPK9jsmntok_tPKc"></span><span id="jsmn_item__cCP.jsmntok_tCP.cCP"></span><span class="target" id="jsmnx_8h_1a9f18af560ab24241d356d93b8fcd5dc7"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">jsmntok_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jsmn_item</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">jsmntok_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">t</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49jsmn_itemPKcPK9jsmntok_tPKc" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns a pointer to the value of item <code class="docutils literal notranslate"><span class="pre">key</span></code> of JSMN object token <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">js</span></code> is the JSON source.</p>
-<p>Returns NULL on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv412jsmn_elementPKcPK9jsmntok_ti">
-<span id="_CPPv312jsmn_elementPKcPK9jsmntok_ti"></span><span id="_CPPv212jsmn_elementPKcPK9jsmntok_ti"></span><span id="jsmn_element__cCP.jsmntok_tCP.i"></span><span class="target" id="jsmnx_8h_1af8a61247eed32a792843cd20f2024275"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">jsmntok_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jsmn_element</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">jsmntok_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">t</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">i</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412jsmn_elementPKcPK9jsmntok_ti" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns a pointer to the element <code class="docutils literal notranslate"><span class="pre">i</span></code> of JSMN array token <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">js</span></code> is the JSON source.</p>
-<p>Returns NULL on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv413jsmn_strerrori">
-<span id="_CPPv313jsmn_strerrori"></span><span id="_CPPv213jsmn_strerrori"></span><span id="jsmn_strerror__i"></span><span class="target" id="jsmnx_8h_1ab61f2efdda10831042d310bfc6bb30bd"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jsmn_strerror</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413jsmn_strerrori" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns error message corresponding to return value from <a class="reference internal" href="#jsmnx_8h_1acf28c8ae404fb0ad2823270d2a4c322a"><span class="std std-ref">jsmn_parse()</span></a>. </p>
-</dd></dl>
-
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenfile: Cannot find file “utils/jsmnx.h </p>
 </div>
 </section>
 
@@ -675,28 +596,6 @@ document.write(`
             </div>
             
             
-              
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> Contents
-  </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49jsmn_initP11jsmn_parser"><code class="docutils literal notranslate"><span class="pre">jsmn_init()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410jsmn_parseP11jsmn_parserPKcK6size_tP9jsmntok_tKj"><code class="docutils literal notranslate"><span class="pre">jsmn_parse()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jsmn_parse_allocP11jsmn_parserPKcK6size_tPP9jsmntok_tPj"><code class="docutils literal notranslate"><span class="pre">jsmn_parse_alloc()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420jsmn_required_tokensPKc6size_t"><code class="docutils literal notranslate"><span class="pre">jsmn_required_tokens()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410jsmn_countPK9jsmntok_t"><code class="docutils literal notranslate"><span class="pre">jsmn_count()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49jsmn_itemPKcPK9jsmntok_tPKc"><code class="docutils literal notranslate"><span class="pre">jsmn_item()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412jsmn_elementPKcPK9jsmntok_ti"><code class="docutils literal notranslate"><span class="pre">jsmn_element()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413jsmn_strerrori"><code class="docutils literal notranslate"><span class="pre">jsmn_strerror()</span></code></a></li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>
@@ -741,8 +640,8 @@ By SINTEF
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
   <footer class="bd-footer">
   </footer>

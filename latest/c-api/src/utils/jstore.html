@@ -16,40 +16,44 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/version-switcher.css" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
     <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/toggleprompt.js?v=5801b3bb"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=5029451f"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'c-api/src/utils/jstore';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../../_static/version-switcher.js"></script>
     <link rel="icon" href="../../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -58,34 +62,30 @@
     <link rel="prev" title="jsmnx" href="jsmnx.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.51" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
       method="get">
@@ -93,7 +93,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -101,8 +100,8 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
@@ -112,7 +111,47 @@
 </aside>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
     </header>
   
 
@@ -121,7 +160,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -151,21 +191,17 @@
     
     
     <img src="../../../_static/logo.svg" class="logo__image only-light" alt="DLite  documentation - Home"/>
-    <script>document.write(`<img src="../../../_static/logo.svg" class="logo__image only-dark" alt="DLite  documentation - Home"/>`);</script>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite  documentation - Home"/>
   
   
 </a></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
@@ -324,9 +360,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -456,7 +497,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -470,27 +511,24 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="fa-solid fa-list"></span>
 </button>
+
 </div></div>
       
     </div>
@@ -506,43 +544,6 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
-            <div>
-                <h2> Contents </h2>
-            </div>
-            <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413jstore_readfpP4FILE"><code class="docutils literal notranslate"><span class="pre">jstore_readfp()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415jstore_readfilePKc"><code class="docutils literal notranslate"><span class="pre">jstore_readfile()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423jstore_readfile_to_jsmnPKcPP9jsmntok_tPj"><code class="docutils literal notranslate"><span class="pre">jstore_readfile_to_jsmn()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411jstore_openv"><code class="docutils literal notranslate"><span class="pre">jstore_open()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412jstore_closeP6JStore"><code class="docutils literal notranslate"><span class="pre">jstore_close()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410jstore_addP6JStorePKcPKc"><code class="docutils literal notranslate"><span class="pre">jstore_add()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411jstore_addnP6JStorePKc6size_tPKc6size_t"><code class="docutils literal notranslate"><span class="pre">jstore_addn()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_addstolenP6JStorePKcPKc"><code class="docutils literal notranslate"><span class="pre">jstore_addstolen()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410jstore_getP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_get()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413jstore_removeP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_remove()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413jstore_updateP6JStoreP6JStore"><code class="docutils literal notranslate"><span class="pre">jstore_update()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423jstore_update_from_jsmnP6JStorePKcP9jsmntok_t"><code class="docutils literal notranslate"><span class="pre">jstore_update_from_jsmn()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425jstore_update_from_stringP6JStorePKci"><code class="docutils literal notranslate"><span class="pre">jstore_update_from_string()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423jstore_update_from_fileP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_update_from_file()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418jstore_update_fileP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_update_file()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_to_stringP6JStore"><code class="docutils literal notranslate"><span class="pre">jstore_to_string()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414jstore_to_fileP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_to_file()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412jstore_countP6JStore"><code class="docutils literal notranslate"><span class="pre">jstore_count()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv421jstore_get_single_keyP6JStore"><code class="docutils literal notranslate"><span class="pre">jstore_get_single_key()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_iter_initP6JStoreP10JStoreIter"><code class="docutils literal notranslate"><span class="pre">jstore_iter_init()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_iter_nextP10JStoreIter"><code class="docutils literal notranslate"><span class="pre">jstore_iter_next()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418jstore_iter_deinitP10JStoreIter"><code class="docutils literal notranslate"><span class="pre">jstore_iter_deinit()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv417jstore_set_labelnP6JStorePKcPKci"><code class="docutils literal notranslate"><span class="pre">jstore_set_labeln()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_set_labelP6JStorePKcPKc"><code class="docutils literal notranslate"><span class="pre">jstore_set_label()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_get_labelP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_get_label()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410JStoreIter"><code class="docutils literal notranslate"><span class="pre">JStoreIter</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10JStoreIter2jsE"><code class="docutils literal notranslate"><span class="pre">JStoreIter::js</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10JStoreIter5miterE"><code class="docutils literal notranslate"><span class="pre">JStoreIter::miter</span></code></a></li>
-</ul>
-</li>
-</ul>
-            </nav>
         </div>
     </div>
 </div>
@@ -554,188 +555,10 @@ document.write(`
                   
   <section id="jstore">
 <h1>jstore<a class="headerlink" href="#jstore" title="Link to this heading">#</a></h1>
-<p>Simple JSON storage. </p>
-<p>This library maintains a simple JSON storage, whos root is a JSON object. The keys identify storage items and the values are valid JSON string representing the item values.</p>
-<p>Items can be added, updated and removed from the storage. Iteration over all items in the storage is also supported. </p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-utility-functions">Utility functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv413jstore_readfpP4FILE">
-<span id="_CPPv313jstore_readfpP4FILE"></span><span id="_CPPv213jstore_readfpP4FILE"></span><span id="jstore_readfp__FILEP"></span><span class="target" id="jstore_8h_1a76e745802a349d749319605754143e26"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jstore_readfp</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">FILE</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">fp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413jstore_readfpP4FILE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Read stream into an allocated buffer. Returns a pointer to the buffer or NULL on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv415jstore_readfilePKc">
-<span id="_CPPv315jstore_readfilePKc"></span><span id="_CPPv215jstore_readfilePKc"></span><span id="jstore_readfile__cCP"></span><span class="target" id="jstore_8h_1a22252709340895f8e583e74904a0255a"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jstore_readfile</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">filename</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415jstore_readfilePKc" title="Link to this definition">#</a><br /></dt>
-<dd><p>Read file into an allocated buffer. Returns a pointer to the buffer or NULL on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv423jstore_readfile_to_jsmnPKcPP9jsmntok_tPj">
-<span id="_CPPv323jstore_readfile_to_jsmnPKcPP9jsmntok_tPj"></span><span id="_CPPv223jstore_readfile_to_jsmnPKcPP9jsmntok_tPj"></span><span id="jstore_readfile_to_jsmn__cCP.jsmntok_tPP.unsigned-iP"></span><span class="target" id="jstore_8h_1acba3d07adf0bc1ad04e69937e6ae839a"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jstore_readfile_to_jsmn</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">filename</span></span>, <span class="n"><span class="pre">jsmntok_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">tokens_ptr</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">num_tokens_ptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423jstore_readfile_to_jsmnPKcPP9jsmntok_tPj" title="Link to this definition">#</a><br /></dt>
-<dd><p>Read file into an allocated buffer and parse it with JSMN.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">tokens_ptr</span></code> and <code class="docutils literal notranslate"><span class="pre">num_tokens_ptr</span></code> arguments are passed on to jsmn_parse_alloc().</p>
-<p>Returns a pointer to the buffer or NULL on error. </p>
-</dd></dl>
-
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenfile: Cannot find file “utils/jstore.h </p>
 </div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-jstore-api">JStore API</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv411jstore_openv">
-<span id="_CPPv311jstore_openv"></span><span id="_CPPv211jstore_openv"></span><span id="jstore_open__void"></span><span class="target" id="jstore_8h_1a588e1c4ba1a83fbda46a9ca3e618c87d"></span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jstore_open</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411jstore_openv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Create a new JSON store and return it. Returns NULL on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv412jstore_closeP6JStore">
-<span id="_CPPv312jstore_closeP6JStore"></span><span id="_CPPv212jstore_closeP6JStore"></span><span id="jstore_close__JStoreP"></span><span class="target" id="jstore_8h_1a67dcd10743d59bd60fa96149532f3e8e"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_close</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412jstore_closeP6JStore" title="Link to this definition">#</a><br /></dt>
-<dd><p><a class="reference internal" href="../dlite-storage-plugins.html#dlite-storage-plugins_8h_1a36fd64ad78aaaa9258dd31520c3ffeee"><span class="std std-ref">Close</span></a> JSON store. Returns non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv410jstore_addP6JStorePKcPKc">
-<span id="_CPPv310jstore_addP6JStorePKcPKc"></span><span id="_CPPv210jstore_addP6JStorePKcPKc"></span><span id="jstore_add__JStoreP.cCP.cCP"></span><span class="target" id="jstore_8h_1a386108a609198c4944f6e74fe5fab264"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_add</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410jstore_addP6JStorePKcPKc" title="Link to this definition">#</a><br /></dt>
-<dd><p>Add JSON value to store with given key. If key already exists, it is replaced. Returns non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv411jstore_addnP6JStorePKc6size_tPKc6size_t">
-<span id="_CPPv311jstore_addnP6JStorePKc6size_tPKc6size_t"></span><span id="_CPPv211jstore_addnP6JStorePKc6size_tPKc6size_t"></span><span id="jstore_addn__JStoreP.cCP.s.cCP.s"></span><span class="target" id="jstore_8h_1ac0bd82284cb914551e670f465297e894"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_addn</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">klen</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">value</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">vlen</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411jstore_addnP6JStorePKc6size_tPKc6size_t" title="Link to this definition">#</a><br /></dt>
-<dd><p>Add JSON value to store with given key. The lengths of the key and value are provided by <code class="docutils literal notranslate"><span class="pre">klen</span></code> and <code class="docutils literal notranslate"><span class="pre">vlen</span></code>, respectively. If the strings are NUL-terminated, the corresponding length may be set to zero. If key already exists, it is replaced. Returns non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv416jstore_addstolenP6JStorePKcPKc">
-<span id="_CPPv316jstore_addstolenP6JStorePKcPKc"></span><span id="_CPPv216jstore_addstolenP6JStorePKcPKc"></span><span id="jstore_addstolen__JStoreP.cCP.cCP"></span><span class="target" id="jstore_8h_1aeb273ce3c4b5e3fd5dd85a853c102581"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_addstolen</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416jstore_addstolenP6JStorePKcPKc" title="Link to this definition">#</a><br /></dt>
-<dd><p>Add JSON value to store with given key. The store “steels” the ownership of the memory pointed to by <code class="docutils literal notranslate"><span class="pre">value</span></code>. If key already exists, it is replaced. Returns non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv410jstore_getP6JStorePKc">
-<span id="_CPPv310jstore_getP6JStorePKc"></span><span id="_CPPv210jstore_getP6JStorePKc"></span><span id="jstore_get__JStoreP.cCP"></span><span class="target" id="jstore_8h_1ac8ce1dfcb173333b499c2a431105f6f9"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jstore_get</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410jstore_getP6JStorePKc" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns JSON value for given key or NULL if the key isn’t in the store. This function can also be used to check if a key exists in the store. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv413jstore_removeP6JStorePKc">
-<span id="_CPPv313jstore_removeP6JStorePKc"></span><span id="_CPPv213jstore_removeP6JStorePKc"></span><span id="jstore_remove__JStoreP.cCP"></span><span class="target" id="jstore_8h_1afa635a8944d8b23e7f0d90cb7113cdfe"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_remove</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413jstore_removeP6JStorePKc" title="Link to this definition">#</a><br /></dt>
-<dd><p>Removes item corresponding to given key from JSON store. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv413jstore_updateP6JStoreP6JStore">
-<span id="_CPPv313jstore_updateP6JStoreP6JStore"></span><span id="_CPPv213jstore_updateP6JStoreP6JStore"></span><span id="jstore_update__JStoreP.JStoreP"></span><span class="target" id="jstore_8h_1a812b9bc3d821806407e7cb31b2c0c868"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_update</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413jstore_updateP6JStoreP6JStore" title="Link to this definition">#</a><br /></dt>
-<dd><p>Update JSON store with values from <code class="docutils literal notranslate"><span class="pre">other</span></code>. Return non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv423jstore_update_from_jsmnP6JStorePKcP9jsmntok_t">
-<span id="_CPPv323jstore_update_from_jsmnP6JStorePKcP9jsmntok_t"></span><span id="_CPPv223jstore_update_from_jsmnP6JStorePKcP9jsmntok_t"></span><span id="jstore_update_from_jsmn__JStoreP.cCP.jsmntok_tP"></span><span class="target" id="jstore_8h_1a6a9ba4fb16956513ec0c34ac9bcee265"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_update_from_jsmn</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">src</span></span>, <span class="n"><span class="pre">jsmntok_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">tok</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423jstore_update_from_jsmnP6JStorePKcP9jsmntok_t" title="Link to this definition">#</a><br /></dt>
-<dd><p>Update JSON store with values from JSMN token <code class="docutils literal notranslate"><span class="pre">tok</span></code>. The JSMN token must be an object. Return non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv425jstore_update_from_stringP6JStorePKci">
-<span id="_CPPv325jstore_update_from_stringP6JStorePKci"></span><span id="_CPPv225jstore_update_from_stringP6JStorePKci"></span><span id="jstore_update_from_string__JStoreP.cCP.i"></span><span class="target" id="jstore_8h_1ae52d52a1edbd8884b968c9fdfbdabe43"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_update_from_string</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">buf</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425jstore_update_from_stringP6JStorePKci" title="Link to this definition">#</a><br /></dt>
-<dd><p>Update JSON store with values from string <code class="docutils literal notranslate"><span class="pre">buf</span></code>. Return non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv423jstore_update_from_fileP6JStorePKc">
-<span id="_CPPv323jstore_update_from_fileP6JStorePKc"></span><span id="_CPPv223jstore_update_from_fileP6JStorePKc"></span><span id="jstore_update_from_file__JStoreP.cCP"></span><span class="target" id="jstore_8h_1a0cc80854df74a539c2d25da140ba4c6f"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_update_from_file</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">filename</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423jstore_update_from_fileP6JStorePKc" title="Link to this definition">#</a><br /></dt>
-<dd><p>Update JSON store with values from file <code class="docutils literal notranslate"><span class="pre">filename</span></code>. Return non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv418jstore_update_fileP6JStorePKc">
-<span id="_CPPv318jstore_update_fileP6JStorePKc"></span><span id="_CPPv218jstore_update_fileP6JStorePKc"></span><span id="jstore_update_file__JStoreP.cCP"></span><span class="target" id="jstore_8h_1a051e3ae5f20a3bcdd3314417404b37ff"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_update_file</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">filename</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv418jstore_update_fileP6JStorePKc" title="Link to this definition">#</a><br /></dt>
-<dd><p>Update <code class="docutils literal notranslate"><span class="pre">filename</span></code> from JSON store. The file is first read and then rewritten while the store is unchanged. Return non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv416jstore_to_stringP6JStore">
-<span id="_CPPv316jstore_to_stringP6JStore"></span><span id="_CPPv216jstore_to_stringP6JStore"></span><span id="jstore_to_string__JStoreP"></span><span class="target" id="jstore_8h_1a3b72aab0272733b1752619de77430d68"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jstore_to_string</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416jstore_to_stringP6JStore" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns a malloc()’ed JSON string with the content of the store or NULL on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv414jstore_to_fileP6JStorePKc">
-<span id="_CPPv314jstore_to_fileP6JStorePKc"></span><span id="_CPPv214jstore_to_fileP6JStorePKc"></span><span id="jstore_to_file__JStoreP.cCP"></span><span class="target" id="jstore_8h_1a5f486d9d62c310cf65e1dc6e86854cb0"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_to_file</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">filename</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv414jstore_to_fileP6JStorePKc" title="Link to this definition">#</a><br /></dt>
-<dd><p>Writes JSON store to file. If <code class="docutils literal notranslate"><span class="pre">filename</span></code> exists, it is overwritten. Returns non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv412jstore_countP6JStore">
-<span id="_CPPv312jstore_countP6JStore"></span><span id="_CPPv212jstore_countP6JStore"></span><span id="jstore_count__JStoreP"></span><span class="target" id="jstore_8h_1a6d620d0ec9520ad119bf798299aa13af"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_count</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412jstore_countP6JStore" title="Link to this definition">#</a><br /></dt>
-<dd><p>Return number of elements in the store. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv421jstore_get_single_keyP6JStore">
-<span id="_CPPv321jstore_get_single_keyP6JStore"></span><span id="_CPPv221jstore_get_single_keyP6JStore"></span><span id="jstore_get_single_key__JStoreP"></span><span class="target" id="jstore_8h_1af501116fe2702ce41e790c1174eaaad9"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jstore_get_single_key</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421jstore_get_single_keyP6JStore" title="Link to this definition">#</a><br /></dt>
-<dd><p>If there is one item in the store, return a borrowed pointer to its key. Otherwise return NULL. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv416jstore_iter_initP6JStoreP10JStoreIter">
-<span id="_CPPv316jstore_iter_initP6JStoreP10JStoreIter"></span><span id="_CPPv216jstore_iter_initP6JStoreP10JStoreIter"></span><span id="jstore_iter_init__JStoreP.JStoreIterP"></span><span class="target" id="jstore_8h_1a6179570165c482484f145a324ec3953b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_iter_init</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <a class="reference internal" href="#_CPPv410JStoreIter" title="JStoreIter"><span class="n"><span class="pre">JStoreIter</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">iter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416jstore_iter_initP6JStoreP10JStoreIter" title="Link to this definition">#</a><br /></dt>
-<dd><p>Initialise iterator. Return non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv416jstore_iter_nextP10JStoreIter">
-<span id="_CPPv316jstore_iter_nextP10JStoreIter"></span><span id="_CPPv216jstore_iter_nextP10JStoreIter"></span><span id="jstore_iter_next__JStoreIterP"></span><span class="target" id="jstore_8h_1a644715241a64e4063ab7a1c59b6d7033"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jstore_iter_next</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv410JStoreIter" title="JStoreIter"><span class="n"><span class="pre">JStoreIter</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">iter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416jstore_iter_nextP10JStoreIter" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns the key to the next item in or NULL if there are no more items in the store. Use <a class="reference internal" href="#jstore_8h_1ac8ce1dfcb173333b499c2a431105f6f9"><span class="std std-ref">jstore_get()</span></a> to get the corresponding value. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv418jstore_iter_deinitP10JStoreIter">
-<span id="_CPPv318jstore_iter_deinitP10JStoreIter"></span><span id="_CPPv218jstore_iter_deinitP10JStoreIter"></span><span id="jstore_iter_deinit__JStoreIterP"></span><span class="target" id="jstore_8h_1a75e6c9950c153598aac1784c9a6af7f4"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_iter_deinit</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv410JStoreIter" title="JStoreIter"><span class="n"><span class="pre">JStoreIter</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">iter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv418jstore_iter_deinitP10JStoreIter" title="Link to this definition">#</a><br /></dt>
-<dd><p>Deinitialise the iterator. Returns non-zero on error. In the current implementation, this function does nothing. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv417jstore_set_labelnP6JStorePKcPKci">
-<span id="_CPPv317jstore_set_labelnP6JStorePKcPKci"></span><span id="_CPPv217jstore_set_labelnP6JStorePKcPKci"></span><span id="jstore_set_labeln__JStoreP.cCP.cCP.i"></span><span class="target" id="jstore_8h_1ae48b51c42a1b44365acfb25f19ab3db7"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_set_labeln</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">label</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv417jstore_set_labelnP6JStorePKcPKci" title="Link to this definition">#</a><br /></dt>
-<dd><p>Associate <code class="docutils literal notranslate"><span class="pre">label</span></code> with <code class="docutils literal notranslate"><span class="pre">key</span></code>. If <code class="docutils literal notranslate"><span class="pre">len</span></code> is non-negative, it is the length of <code class="docutils literal notranslate"><span class="pre">label</span></code>; otherwise <code class="docutils literal notranslate"><span class="pre">label</span></code> is assumed to be NUL-terminated. If <code class="docutils literal notranslate"><span class="pre">key</span></code> already has a label, the old label is replaced. Returns non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv416jstore_set_labelP6JStorePKcPKc">
-<span id="_CPPv316jstore_set_labelP6JStorePKcPKc"></span><span id="_CPPv216jstore_set_labelP6JStorePKcPKc"></span><span id="jstore_set_label__JStoreP.cCP.cCP"></span><span class="target" id="jstore_8h_1aad0cc217c311f997fc43b01f6ca8359d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jstore_set_label</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">label</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416jstore_set_labelP6JStorePKcPKc" title="Link to this definition">#</a><br /></dt>
-<dd><p>Associate <code class="docutils literal notranslate"><span class="pre">label</span></code> with <code class="docutils literal notranslate"><span class="pre">key</span></code>. If <code class="docutils literal notranslate"><span class="pre">key</span></code> already has a label, the old label is replaced. Returns non-zero on error. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv416jstore_get_labelP6JStorePKc">
-<span id="_CPPv316jstore_get_labelP6JStorePKc"></span><span id="_CPPv216jstore_get_labelP6JStorePKc"></span><span id="jstore_get_label__JStoreP.cCP"></span><span class="target" id="jstore_8h_1a082c6812b5a6dab2694d5ee5b22c8c84"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">jstore_get_label</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">js</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416jstore_get_labelP6JStorePKc" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns a pointer to label associated with <code class="docutils literal notranslate"><span class="pre">key</span></code> or NULL if <code class="docutils literal notranslate"><span class="pre">key</span></code> has no associated label. </p>
-</dd></dl>
-
-</div>
-<dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv410JStoreIter">
-<span id="_CPPv310JStoreIter"></span><span id="_CPPv210JStoreIter"></span><span id="JStoreIter"></span><span class="target" id="structJStoreIter"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">JStoreIter</span></span></span><a class="headerlink" href="#_CPPv410JStoreIter" title="Link to this definition">#</a><br /></dt>
-<dd><div class="docutils container">
-<em>#include &lt;jstore.h&gt;</em></div>
-<p>JStore iterator object </p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N10JStoreIter2jsE">
-<span id="_CPPv3N10JStoreIter2jsE"></span><span id="_CPPv2N10JStoreIter2jsE"></span><span id="JStoreIter::js__JStoreP"></span><span class="target" id="structJStoreIter_1a0c10d2859debc31292ce8dbdef803393"></span><span class="n"><span class="pre">JStore</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">js</span></span></span><a class="headerlink" href="#_CPPv4N10JStoreIter2jsE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N10JStoreIter5miterE">
-<span id="_CPPv3N10JStoreIter5miterE"></span><span id="_CPPv2N10JStoreIter5miterE"></span><span id="JStoreIter::miter__map_iter_t"></span><span class="target" id="structJStoreIter_1a72e401967b6916649c0c58bedde17823"></span><a class="reference internal" href="map.html#_CPPv410map_iter_t" title="map_iter_t"><span class="n"><span class="pre">map_iter_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">miter</span></span></span><a class="headerlink" href="#_CPPv4N10JStoreIter5miterE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-</div>
-</dd></dl>
-
 </section>
 
 
@@ -773,50 +596,6 @@ document.write(`
             </div>
             
             
-              
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> Contents
-  </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413jstore_readfpP4FILE"><code class="docutils literal notranslate"><span class="pre">jstore_readfp()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv415jstore_readfilePKc"><code class="docutils literal notranslate"><span class="pre">jstore_readfile()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423jstore_readfile_to_jsmnPKcPP9jsmntok_tPj"><code class="docutils literal notranslate"><span class="pre">jstore_readfile_to_jsmn()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411jstore_openv"><code class="docutils literal notranslate"><span class="pre">jstore_open()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412jstore_closeP6JStore"><code class="docutils literal notranslate"><span class="pre">jstore_close()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410jstore_addP6JStorePKcPKc"><code class="docutils literal notranslate"><span class="pre">jstore_add()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411jstore_addnP6JStorePKc6size_tPKc6size_t"><code class="docutils literal notranslate"><span class="pre">jstore_addn()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_addstolenP6JStorePKcPKc"><code class="docutils literal notranslate"><span class="pre">jstore_addstolen()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410jstore_getP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_get()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413jstore_removeP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_remove()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv413jstore_updateP6JStoreP6JStore"><code class="docutils literal notranslate"><span class="pre">jstore_update()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423jstore_update_from_jsmnP6JStorePKcP9jsmntok_t"><code class="docutils literal notranslate"><span class="pre">jstore_update_from_jsmn()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425jstore_update_from_stringP6JStorePKci"><code class="docutils literal notranslate"><span class="pre">jstore_update_from_string()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423jstore_update_from_fileP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_update_from_file()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418jstore_update_fileP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_update_file()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_to_stringP6JStore"><code class="docutils literal notranslate"><span class="pre">jstore_to_string()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv414jstore_to_fileP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_to_file()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv412jstore_countP6JStore"><code class="docutils literal notranslate"><span class="pre">jstore_count()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv421jstore_get_single_keyP6JStore"><code class="docutils literal notranslate"><span class="pre">jstore_get_single_key()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_iter_initP6JStoreP10JStoreIter"><code class="docutils literal notranslate"><span class="pre">jstore_iter_init()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_iter_nextP10JStoreIter"><code class="docutils literal notranslate"><span class="pre">jstore_iter_next()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv418jstore_iter_deinitP10JStoreIter"><code class="docutils literal notranslate"><span class="pre">jstore_iter_deinit()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv417jstore_set_labelnP6JStorePKcPKci"><code class="docutils literal notranslate"><span class="pre">jstore_set_labeln()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_set_labelP6JStorePKcPKc"><code class="docutils literal notranslate"><span class="pre">jstore_set_label()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv416jstore_get_labelP6JStorePKc"><code class="docutils literal notranslate"><span class="pre">jstore_get_label()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410JStoreIter"><code class="docutils literal notranslate"><span class="pre">JStoreIter</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10JStoreIter2jsE"><code class="docutils literal notranslate"><span class="pre">JStoreIter::js</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N10JStoreIter5miterE"><code class="docutils literal notranslate"><span class="pre">JStoreIter::miter</span></code></a></li>
-</ul>
-</li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>
@@ -861,8 +640,8 @@ By SINTEF
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
   <footer class="bd-footer">
   </footer>
