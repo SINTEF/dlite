@@ -1,4 +1,3 @@
-# Description
 
 
 ## Type of change
