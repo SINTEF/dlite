@@ -89,17 +89,16 @@
           _dlite.StorageIterator_swiginit(
               self, _dlite.new_StorageIterator(s, pattern))
 
-          # Keep a reference to self, such that it is not garbage-collected
-          # before end of iterations
-          if not hasattr(_dlite, "_storage_iters"):
-              _dlite._storage_iters = {}
-          _dlite._storage_iters[id(self.state)] = self
+      # The default __iter__() returns a new proxy object that doesn't
+      # own the C iterator.  If the owning object is garbage-collected
+      # during iteration, the C iterator would be freed while in use.
+      # Return self instead.
+      def __iter__(self):
+          return self
 
       def __next__(self):
           inst = self.next()
           if not inst:
-              # Delete reference to iterator object stored away in __init__()
-              _dlite._storage_iters.pop(id(self.this), None)
               raise StopIteration()
           return instance_cast(inst)
   %}
@@ -112,17 +111,17 @@
           """Iterator over loaded storage plugins."""
           _dlite.StoragePluginIter_swiginit(
               self, _dlite.new_StoragePluginIter())
-          # Keep a reference to self, such that it is not garbage-collected
-          # before end of iterations
-          if not hasattr(_dlite, "_storage_iters"):
-              _dlite._storage_iters = {}
-          _dlite._storage_iters[id(self.iter)] = self
+
+      # The default __iter__() returns a new proxy object that doesn't
+      # own the C iterator.  If the owning object is garbage-collected
+      # during iteration, the C iterator would be freed while in use.
+      # Return self instead.
+      def __iter__(self):
+          return self
 
       def __next__(self):
           name = self.next()
           if not name:
-              # Delete reference to iterator object stored away in __init__()
-              _dlite._storage_iters.pop(id(self.this), None)
               raise StopIteration()
           return name
   %}
