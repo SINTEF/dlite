@@ -16,6 +16,8 @@ on:
     # rebuild.  The weekly schedule picks up new base images and packages.
     paths:
       - ".github/docker/**"
+      - ".github/platforms.txt"
+      - ".github/scripts/platforms.py"
       - "pyproject.toml"
       - "tools/generate_requirements.py"
       - ".github/workflows/docker-publish.yml"
@@ -28,7 +30,27 @@ env:
   REGISTRY: ghcr.io
 
 jobs:
+  # The images to build are given in .github/platforms.txt
+  setup:
+    name: Read platforms
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github
+
+      - name: Generate matrix
+        id: matrix
+        run: |
+          matrix=$(python3 .github/scripts/platforms.py docker)
+          echo "$matrix" | python3 -m json.tool
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: setup
     name: Build and publish docker image
     runs-on: ubuntu-latest
     permissions:
@@ -41,41 +63,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-
-        # The manylinux and musllinux images only provide the system
-        # libraries.  The Python versions to build and test wheels for
-        # are given in ci_build_wheels.yml and cd_release.yml.
-
-        # 64-bit manylinux
-        - system: "manylinux"
-          arch: "x86_64"
-          distribution: "almalinux"
-
-        # 32-bit manylinux
-        - system: "manylinux"
-          arch: "i686"
-          # manylinux2014 (centos) has GCC 10.2, but NumPy >= 2.5.2 (needed for
-          # Python 3.15) requires GCC >= 10.3 and has no i686 wheels
-          distribution: "almalinux"
-
-        # 64-bit musllinux
-        - system: "musllinux"
-          arch: "x86_64"
-          distribution: "alpine"
-
-        # 32-bit musllinux
-        - system: "musllinux"
-          arch: "i686"
-          distribution: "alpine"
-
-        # ubuntu ci tests.  DLite is built and tested with the newest
-        # Python version.  The wheel is also tested with the oldest
-        # supported Python version, to check the limited API (abi3).
-        - system: "ubuntu"
-          arch: "x86_64"
-          distribution: "ubuntu"
-          py_minors: "11 15"
+        include: ${{ fromJson(needs.setup.outputs.matrix) }}
 
     steps:
       - name: Define environment variables
@@ -103,7 +91,8 @@ jobs:
           sed \
             -e "s|{{ SYSTEM }}|${{ matrix.system }}|" \
             -e "s|{{ ARCH }}|${{ matrix.arch }}|" \
-            -e "s|{{ PY_MINORS }}|${{ matrix.py_minors || '' }}|" \
+            -e "s|{{ TYPE }}|${{ matrix.type }}|" \
+            -e "s|{{ PY_MINORS }}|${{ matrix.py_minors }}|" \
             .github/docker/Dockerfile-${{ matrix.distribution }} \
             > ${DOCKERFILE}
 

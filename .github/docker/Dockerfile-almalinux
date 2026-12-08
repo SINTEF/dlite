@@ -1,30 +1,14 @@
 # -*- Mode: Dockerfile -*-
-# Dockerfile for building AlmaLinux-based Python pypi package
+# Dockerfile for building manylinux wheels with cibuildwheel
 #
-# Copy this template file and replace:
-# - `{{ SYSTEM }}` system, ex: manylinux
-# - `{{ ARCH }}` architecture, ex: x86_64
-#
-# Examples
-# --------
-#
-# Generate dockerfile:
-#
-#     .github/docker/run dockerfile
-#
-# Build:
-#
-#     cd dlite  # cd to DLite root directory
-#     docker build -t dlite-manylinux_x86_64 \
-#         -f .github/docker/dockerfiles/Dockerfile-manylinux_x86_64 .
-#
-# Run (for debugging):
-#
-#     docker run --rm -it --volume $PWD:/io dlite-manylinux_x86_64 /bin/bash
-#
+# This is a template.  docker-publish.yml creates the Dockerfile by
+# replacing `{{ SYSTEM }}`, `{{ TYPE }}` and `{{ ARCH }}` with the values
+# in .github/platforms.txt.
+# See doc/contributors_guide/docker_images.md for how to build and run
+# the image locally.
 
 # Reference: https://github.com/pypa/manylinux
-FROM quay.io/pypa/manylinux_2_28_{{ ARCH }}:latest
+FROM quay.io/pypa/{{ SYSTEM }}{{ TYPE }}_{{ ARCH }}:latest
 
 # Install the system libraries that DLite is built against.
 #

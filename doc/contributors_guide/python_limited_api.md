@@ -27,7 +27,7 @@ by `wheel.py-api = "cp311"` in `pyproject.toml`.
 
 When raising the oldest supported Python version, update both of these
 variables, `wheel.py-api` and `requires-python` in `pyproject.toml`,
-the Python versions in the CI workflows and the documentation.
+the Python versions in `.github/platforms.txt` and the documentation.
 
 
 ### Linking against libpython
@@ -152,9 +152,9 @@ Building and testing wheels
 ---------------------------
 
 The wheels are built with [cibuildwheel] (see `[tool.cibuildwheel]` in
-`pyproject.toml`).  The `py_minors` matrix entries in
-`ci_build_wheels.yml` and `cd_release.yml` list the Python versions to
-test with.  cibuildwheel only builds the wheel for the first (oldest)
+`pyproject.toml`).  The platforms to build wheels for and the Python
+versions to test them with are given in `.github/platforms.txt` (see
+[Docker images used in CI]).  cibuildwheel only builds the wheel for the first (oldest)
 version.  For the other versions, it reuses that wheel and only runs
 the tests.
 

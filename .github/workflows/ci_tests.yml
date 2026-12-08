@@ -83,15 +83,17 @@ jobs:
       # baked into the image, so changes to the script are tested without
       # having to rebuild the image first.
       #
-      # Test with the oldest and newest supported Python versions.  Their
-      # virtual environments are created in .github/docker/Dockerfile-ubuntu
-      # (see py_minors for the ubuntu image in docker-publish.yml).
+      # The Python versions to test with are given by PY_CI for the
+      # USE=test row in .github/platforms.txt.  Their virtual environments
+      # are created in .github/docker/Dockerfile-ubuntu.
       - name: Run tests inside the container
         run: |
+          PY_MINORS="$(python3 .github/scripts/platforms.py py-minors)"
+          echo "Test with Python versions: $PY_MINORS"
           docker run --rm \
             --volume $PWD:/io \
             --network=host \
-            --env PY_MINORS="11 15" \
+            --env PY_MINORS="$PY_MINORS" \
             ghcr.io/sintef/dlite/ubuntu_x86_64:latest \
             bash /io/.github/docker/build_and_test.sh
 

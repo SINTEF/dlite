@@ -13,21 +13,52 @@ in different ways:
 The images are published as `ghcr.io/sintef/dlite/<image>:latest`.
 
 
+The platforms table
+-------------------
+
+The images, the wheels and the Python versions that are built and tested
+in CI are given in a single table, `.github/platforms.txt`:
+
+```
+# SYSTEM   TYPE   ARCH    OS             DIST       USE    PY_CI  PY_RELEASE      MACOS
+manylinux  _2_28  x86_64  ubuntu-24.04   almalinux  wheel  11,15  11,12,13,14,15  -
+...
+ubuntu     -      x86_64  ubuntu-latest  ubuntu     test   11,15  -               -
+```
+
+The columns are described in the header of the file.  The workflows
+read the table with `.github/scripts/platforms.py`, which generates:
+
+| Command                       | Used by                     | Generates                                                         |
+|:------------------------------|:----------------------------|:------------------------------------------------------------------|
+| `platforms.py docker`         | `docker-publish.yml`        | One Docker image per row with a `DIST`                            |
+| `platforms.py wheels`         | `reusable_build_wheels.yml` | One wheel per row with `USE=wheel`, tested with `PY_CI`           |
+| `platforms.py wheels --release` | `reusable_build_wheels.yml` (from `cd_release.yml`) | As above, but tested with `PY_RELEASE` |
+| `platforms.py py-minors`      | `ci_tests.yml`              | The `PY_CI` versions of the row with `USE=test`                   |
+
+Run the script locally to see what the workflows will get, e.g.
+`python .github/scripts/platforms.py wheels --release`.
+
+
 How the images are built
 ------------------------
 
 The images are built and published by the `docker-publish.yml`
 workflow.  It runs:
 
-- on pushes to master that change `.github/docker/`, `pyproject.toml`,
-  `tools/generate_requirements.py` or `docker-publish.yml`,
+- on pushes to master that change `.github/docker/`,
+  `.github/platforms.txt`, `.github/scripts/platforms.py`,
+  `pyproject.toml`, `tools/generate_requirements.py` or
+  `docker-publish.yml`,
 - on new release tags,
 - weekly, to pick up updated base images and packages,
 - when triggered manually.
 
 The Dockerfiles in `.github/docker/` are templates.  The workflow
-creates the actual Dockerfiles by replacing `{{ SYSTEM }}`, `{{ ARCH }}`
-and `{{ PY_MINORS }}` with the values in its matrix.
+creates the actual Dockerfiles by replacing `{{ SYSTEM }}`, `{{ TYPE }}`,
+`{{ ARCH }}` and `{{ PY_MINORS }}` with the values in the platforms
+table.  `{{ TYPE }}` selects the manylinux/musllinux base image, e.g.
+`quay.io/pypa/manylinux_2_28_x86_64`.
 
 ```{note}
 The workflows always use the `latest` images, which are built from
@@ -44,8 +75,8 @@ The CI tests build DLite with CMake and run the full test suite, which
 requires all optional Python packages.  Installing them in every CI run
 would be slow, so they are installed in the image.
 
-`Dockerfile-ubuntu` installs the Python versions given by `py_minors`
-for the ubuntu image in `docker-publish.yml`.  For each version, it
+`Dockerfile-ubuntu` installs the Python versions given by `PY_CI` for
+the `USE=test` row in the platforms table.  For each version, it
 creates a virtual environment `/tmp/cp3<minor>-venv` with all
 requirements installed (generated from `pyproject.toml` by
 `tools/generate_requirements.py`).
@@ -54,7 +85,8 @@ requirements installed (generated from `pyproject.toml` by
 and runs `.github/docker/build_and_test.sh` in the image.  The script is
 taken from the checked-out repository, not from the image, so changes to
 it are tested directly in the pull request.  For each Python version in
-the `PY_MINORS` environment variable (set in `ci_tests.yml`), the script:
+the `PY_MINORS` environment variable (set by `ci_tests.yml` from the
+platforms table), the script:
 
 1. activates the virtual environment `/tmp/cp3<minor>-venv`,
 2. builds and installs DLite with CMake and runs the tests with
@@ -71,10 +103,11 @@ are skipped.
 
 To add a Python version to the CI tests:
 
-1. Add it to `py_minors` for the ubuntu image in `docker-publish.yml`
+1. Add it to `PY_CI` for the `USE=test` row in `.github/platforms.txt`
    and merge to master.
-2. Wait for `docker-publish.yml` to publish the new image.
-3. Add it to `PY_MINORS` in `ci_tests.yml`.
+2. `docker-publish.yml` then rebuilds the image with a virtual
+   environment for the new version.  Until the new image is published,
+   the CI tests skip the new version with a warning.
 
 
 The wheel images (manylinux and musllinux)
@@ -89,8 +122,8 @@ environment, and tests each wheel in a fresh virtual environment.
 Python packages installed in the image are therefore not used, so the
 images only install the system libraries that DLite is built against
 (e.g. Redland and libcurl).  Changing the Python versions to build or
-test the wheels with (the `py_minors` matrix entries in
-`ci_build_wheels.yml` and `cd_release.yml`) doesn't require new images.
+test the wheels with (`PY_CI` and `PY_RELEASE` in the platforms table)
+doesn't require new images.
 
 The only Python packages that cibuildwheel needs are NumPy (for
 building) and DLite's runtime requirements (for testing), which is
@@ -142,16 +175,10 @@ To build an image locally, create the Dockerfile from its template and
 build it from the root of the DLite source directory, e.g.:
 
 ```shell
-sed -e 's|{{ SYSTEM }}|ubuntu|' -e 's|{{ ARCH }}|x86_64|' \
+sed -e 's|{{ SYSTEM }}|ubuntu|' -e 's|{{ TYPE }}||' -e 's|{{ ARCH }}|x86_64|' \
     -e 's|{{ PY_MINORS }}|11 15|' \
     .github/docker/Dockerfile-ubuntu > /tmp/Dockerfile-ubuntu_x86_64
 docker build -t dlite-ubuntu -f /tmp/Dockerfile-ubuntu_x86_64 .
-```
-
-```{note}
-The `.github/docker/run` script, `.github/docker/IMAGES.txt` and
-`.github/docker/Dockerfile-centos` are outdated and not used by any
-workflow.
 ```
 
 

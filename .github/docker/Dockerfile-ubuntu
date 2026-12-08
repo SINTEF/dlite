@@ -1,26 +1,15 @@
 # -*- Mode: Dockerfile -*-
-# Dockerfile for building Alpine-based Python pypi package
+# Dockerfile for running the CI tests (see ci_tests.yml)
 #
-# Copy this template file and replace:
-# - `{{ PY_MINORS }}` minor Python3 version numbers, ex: "11 15"
-#
-# Generate dockerfile:
-#
-#     .github/docker/run dockerfile
-#
-# Build:
-#
-#     cd dlite  # cd to DLite root directory
-#     docker build -t dlite-ubuntu \
-#         -f .github/docker/dockerfiles/Dockerfile-ubuntu_x86_64 .
-#
-# Run (for debugging):
-#
-#     docker run --rm -it --volume $PWD:/io dlite-ubuntu:latest /bin/bash
+# This is a template.  docker-publish.yml creates the Dockerfile by
+# replacing `{{ PY_MINORS }}` (space-separated minor Python
+# versions, e.g. "11 15") with the values in .github/platforms.txt.
+# See doc/contributors_guide/docker_images.md for how to build and run
+# the image locally.
 
 FROM ubuntu:latest
 
-# Enable rpmfusion for additional packages
+# Install system packages and add the deadsnakes PPA for Python versions
 RUN \
     apt-get update -y --fix-missing && \
     apt-get install -y --fix-missing \
