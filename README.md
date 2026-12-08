@@ -77,17 +77,17 @@ On other platforms, DLite can be [built from source](https://sintef.github.io/dl
 
 Usage
 -----
-All data in DLite is represented by a instance, which is described by
+All data in DLite is represented by an instance, which is described by
 a simple data model (aka Metadata).  An Instance is identified by a
-unique UUID and have a set of named dimensions and properties.  The
+unique UUID and has a set of named dimensions and properties.  The
 dimensions are used to describe the shape of multi-dimensional
 properties.
 
-DLite Metadata are identified by an URI and have an (optional) human
+DLite Metadata are identified by a URI and have an (optional) human
 readable description.  Each dimension is given a name and description
 (optional) and each property is given a name, type, shape (optional),
 unit (optional) and description (optional).  The shape of a property
-refers to the named dimensions.  Foe example, a Metadata for a person
+refers to the named dimensions.  For example, a Metadata for a person
 serialised in YAML may look like:
 
 ```yaml
@@ -109,7 +109,7 @@ properties:
     description: List of skills.
 ```
 
-Assume that you have file `Person.yaml` with this content.
+Assume that you have a file `Person.yaml` with this content.
 In Python, you can load this Metadata with
 
 ```python
@@ -117,7 +117,7 @@ import dlite
 Person = dlite.Instance.from_location("yaml", "Person.yaml", options="mode=r")
 ```
 
-where the first argument is the "driver", i.e. the name of storage
+where the first argument is the "driver", i.e. the name of the storage
 plugin to use for loading the Metadata.  The `options` argument is
 optional.  By providing `"mode=r"` you specify that the storage is
 opened in read-only mode.
@@ -142,12 +142,12 @@ holmes = Person(
 ```
 
 The `dimensions` argument must be supplied when a Metadata is
-instantiated.  It ensures that the shape of all properties are
+instantiated.  It ensures that the shapes of all properties are
 initialised consistently.  The `properties` argument is optional.
 By specifying it, we initialise the properties to the provided values
 (otherwise, they will be initialised to zero).
 
-In this case we didn't initialised the age
+In this case we didn't initialise the age
 ```python
 >>> holmes.age
 0.0
@@ -169,20 +169,15 @@ We can view (a JSON representation of) the instance with
 ```python
 >>> print(holmes)
 {
-  "uuid": "314ac1ad-4a7e-477b-a56c-939121355112",
-  "meta": "http://onto-ns.com/meta/0.1/Person",
-  "dimensions": {
-    "nskills": 4
-  },
-  "properties": {
-    "Sherlock Holmes" {
-      "age": 34.0,
-      "skills": [
-        "observing",
-        "chemistry",
-        "violin",
-        "boxing"
-      ]
+  "8cbd4c09-734d-4532-b35a-1e0dd5c3e8b5":  {
+    "meta": "http://onto-ns.com/meta/0.1/Person",
+    "dimensions": {
+      "nskills": 4
+    },
+    "properties": {
+      "name": "Sherlock Holmes",
+      "age": 34,
+      "skills": ["observing", "chemistry", "violin", "boxing"]
     }
   }
 }
@@ -194,21 +189,22 @@ The instance can also be stored using the `save()` method
 holmes.save("yaml", "holmes.yaml", "mode=w")
 ```
 
-which will produce the a YAML file with the following content
+which will produce a YAML file with the following content
 
 ```yaml
 8cbd4c09-734d-4532-b35a-1e0dd5c3e8b5:
+  uuid: 8cbd4c09-734d-4532-b35a-1e0dd5c3e8b5
   meta: http://onto-ns.com/meta/0.1/Person
   dimensions:
     nskills: 4
   properties:
-    Sherlock Holmes:
-      age: 34.0
-      skills:
-      - observing
-      - chemistry
-      - violin
-      - boxind
+    name: Sherlock Holmes
+    age: 34
+    skills:
+    - observing
+    - chemistry
+    - violin
+    - boxing
 ```
 
 This was just a brief example.
@@ -218,15 +214,15 @@ There is much more to DLite as will be revealed in the [documentation].
 License
 -------
 DLite is licensed under the [MIT license](LICENSE).  However, it
-include a few third party source files with other permissive licenses.
+includes a few third party source files with other permissive licenses.
 All of these should allow dynamic and static linking against open and
-propritary codes.  A full list of included licenses can be found in
+proprietary codes.  A full list of included licenses can be found in
 [LICENSES.txt](src/utils/LICENSES.txt).
 
 
 Acknowledgment
 --------------
-In addition from internal funding from SINTEF and NTNU this work has
+In addition to internal funding from SINTEF and NTNU this work has
 been supported by several projects, including:
 
   - [AMPERE](https://www.sintef.no/en/projects/2015/ampere-aluminium-alloys-with-mechanical-properties-and-electrical-conductivity-at-elevated-temperatures/) (2015-2020) funded by Forskningsrådet and Norwegian industry partners.
@@ -238,9 +234,12 @@ been supported by several projects, including:
   - [OpenModel](https://www.open-model.eu/) (2021-2025) that receives funding from the European Union’s Horizon 2020 Research and Innovation Programme, under Grant Agreement n. 953167.
   - [DOME 4.0](https://dome40.eu/) (2021-2025) that receives funding from the European Union’s Horizon 2020 Research and Innovation Programme, under Grant Agreement n. 953163.
   - [VIPCOAT](https://www.vipcoat.eu/) (2021-2025) that receives funding from the European Union’s Horizon 2020 Research and Innovation Programme, under Grant Agreement n. 952903.
-  - MEDIATE (2022-2025) that receives funding from the RCN, Norway; FNR, Luxenburg; SMWK Germany via the M-era.net programme, project9557,
-  - [MatCHMaker](https://he-matchmaker.eu/) (2022-2026) that receives funding from the European Union’s Horizon 2020 Research and Innovation Programme, under Grant Agreement n. 101091687.
-  - [PINK](https://pink-project.eu/) (2024-2027) that receives funding from the European Union's Horizon 2020 Research and Innovation Programme, under Grant Agreement n. 101137809.
+  - MEDIATE (2022-2025) that receives funding from the RCN, Norway; FNR, Luxembourg; SMWK Germany via the M-era.net programme, project 9557.
+  - [MatCHMaker](https://he-matchmaker.eu/) (2022-2026) that receives funding from the European Union’s Horizon Europe Research and Innovation Programme, under Grant Agreement n. 101091687.
+  - [PINK](https://pink-project.eu/) (2024-2027) that receives funding from the European Union's Horizon Europe Research and Innovation Programme, under Grant Agreement n. 101137809.
+  - [NEO4MAT](https://www.connect-nm.eu/project-neo4mat/) (2026-2028) is a part of the European partnership [CONNECT-NM](https://www.connect-nm.eu/) that receives funding from the European Union, under Grant Agreement n. 101165375.
+  - [MaterialsCommons](https://pink-project.eu/) (2026-2031) that receives funding from the European Union's Horizon Europe Research and Innovation Programme, under Grant Agreement n. 101293545.
+  - [CDIF4EOSC](https://cdif4eosc.eu/) (2026-2030) that receives funding from the European Union under Grant Agreement n. 101292473.
 
 ---
 
