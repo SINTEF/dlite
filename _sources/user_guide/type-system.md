@@ -3,8 +3,8 @@ Type system
 
 Simple unified access to all data types
 ---------------------------------------
-The datamodel API for accessing properties of an instance in SOFT5 has separate getters and setters for each type and number of dimensions.
-DLite generalizes and simplifies this by describing types and dimensionality of properties with 4 parameters:
+A typical datamodel API needs separate getters and setters for each type and number of dimensions of a property.
+DLite avoids this by describing types and dimensionality of properties with 4 parameters:
 
   - `type`: an enum defining the type of the data item (or items if it has dimensions).
     The table below summarises the implemented data types.

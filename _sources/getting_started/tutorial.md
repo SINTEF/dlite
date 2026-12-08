@@ -165,7 +165,7 @@ Inserting the properties displayed in the table above, our Entity is complete an
 ```
 
 :::{note}
-Both dimensions and properties can also be provided as arrays using a `dict` with the name as key. This may look like
+Both dimensions and properties can also be provided as lists of objects, each with a `name` field (the [list format](../user_guide/datamodels.md#dict-and-list-formats)). This may look like
 
 ```json
 {

@@ -248,7 +248,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/environment_variables.html">Environment variables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/features.html">Features</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/vocabulary.html">Short vocabulary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../user_guide/history.html">History</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/history.html">Background and motivation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../contributors_guide/index.html">Contributor’s Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -2158,7 +2158,8 @@ be a valid unit label defined by EMMO or a custom ontology.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>soft7</strong> – Whether to use new SOFT7 format.</p></li>
+<li><p><strong>soft7</strong> – Whether to use the <cite>shape</cite> key (default) instead of the
+old <cite>dims</cite> key.</p></li>
 <li><p><strong>exclude_name</strong> – Whether to exclude “name” from the returned dict.</p></li>
 </ul>
 </dd>
@@ -2892,17 +2893,19 @@ a random UUID.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="dlite.Instance.asdict">
-<span class="sig-name descname"><span class="pre">asdict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">soft7</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.Instance.asdict" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">asdict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">soft7</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">listformat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.Instance.asdict" title="Link to this definition">#</a></dt>
 <dd><p>Returns a dict representation of self.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>soft7</strong> – Whether to structure metadata as SOFT7.</p></li>
+<li><p><strong>soft7</strong> – Deprecated alias for <cite>listformat</cite> (negated).</p></li>
 <li><p><strong>uuid</strong> – Whether to include UUID in the dict.  The default is true
 if <cite>single=True</cite> and URI is None, otherwise it is false.</p></li>
 <li><p><strong>single</strong> – Whether to return in single-entity format.
 If None, single-entity format is used for metadata and
 multi-entity format for data instances.</p></li>
+<li><p><strong>listformat</strong> – Whether to represent metadata dimensions and
+properties in list format instead of dict format (default).</p></li>
 </ul>
 </dd>
 </dl>
@@ -2910,7 +2913,7 @@ multi-entity format for data instances.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="dlite.Instance.asjson">
-<span class="sig-name descname"><span class="pre">asjson</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">urikey</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_meta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_arrays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soft7</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.Instance.asjson" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">asjson</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">urikey</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_meta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_arrays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soft7</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">listformat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.Instance.asjson" title="Link to this definition">#</a></dt>
 <dd><p>Returns a JSON representation of self.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -2922,12 +2925,12 @@ for data instances.</p></li>
 <li><p><strong>urikey</strong> – Use uri (if it exists) as JSON key in multi-entity format.</p></li>
 <li><p><strong>with_uuid</strong> – Whether to include UUID in output.</p></li>
 <li><p><strong>with_meta</strong> – Always include “meta” field, even for entities.</p></li>
-<li><p><strong>with_arrays</strong> – Write metadata dimensions and properties as jSON
-arrays (old format).</p></li>
+<li><p><strong>with_arrays</strong> – Deprecated alias for <cite>listformat</cite>.</p></li>
 <li><p><strong>no_parent</strong> – Do not include transaction parent info.</p></li>
-<li><p><strong>soft7</strong> – Whether to structure metadata as SOFT7. Deprecated.
-Use <cite>with_arrays=False</cite> instead.</p></li>
-<li><p><strong>uuid</strong> – Alias for <cite>with_uuid</cite>. Deprecated.</p></li>
+<li><p><strong>soft7</strong> – Deprecated alias for <cite>listformat</cite> (negated).</p></li>
+<li><p><strong>uuid</strong> – Deprecated alias for <cite>with_uuid</cite>.</p></li>
+<li><p><strong>listformat</strong> – Whether to write metadata dimensions and
+properties in list format instead of dict format (default).</p></li>
 </ul>
 </dd>
 </dl>
@@ -2935,7 +2938,7 @@ Use <cite>with_arrays=False</cite> instead.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="dlite.Instance.tojson">
-<span class="sig-name descname"><span class="pre">tojson</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">urikey</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_meta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_arrays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soft7</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.Instance.tojson" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">tojson</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">urikey</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_meta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_arrays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soft7</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">listformat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.Instance.tojson" title="Link to this definition">#</a></dt>
 <dd><p>Deprecated alias for asjson().</p>
 </dd></dl>
 
@@ -3553,7 +3556,7 @@ Store for JSON data.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="dlite.format_dict">
-<span class="sig-prename descclassname"><span class="pre">dlite.</span></span><span class="sig-name descname"><span class="pre">format_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soft7</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_meta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">urikey</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.format_dict" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">dlite.</span></span><span class="sig-name descname"><span class="pre">format_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soft7</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_meta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">urikey</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">listformat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.format_dict" title="Link to this definition">#</a></dt>
 <dd><p>Return a copy of <cite>d</cite> formatted according to the given options.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -3562,7 +3565,7 @@ Store for JSON data.</p>
 instance.</p></li>
 <li><p><strong>id</strong> – If given, return dict-representation of this id.
 Otherwise, return dict-representation of the store.</p></li>
-<li><p><strong>soft7</strong> – Whether to use soft7 formatting.</p></li>
+<li><p><strong>soft7</strong> – Deprecated alias for <cite>listformat</cite> (negated).</p></li>
 <li><p><strong>single</strong> – Whether to return in single-instance format.
 If None, single-instance format is used for metadata and
 multi-instance format for data instances.</p></li>
@@ -3573,6 +3576,8 @@ is false.</p></li>
 <li><p><strong>with_parent</strong> – Whether to include parent info for transactions.</p></li>
 <li><p><strong>urikey</strong> – Whether the URI is the preferred keys in multi-instance
 format.</p></li>
+<li><p><strong>listformat</strong> – Whether to represent metadata dimensions and
+properties in list format instead of dict format (default).</p></li>
 </ul>
 </dd>
 </dl>

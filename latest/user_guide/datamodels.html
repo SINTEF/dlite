@@ -248,7 +248,7 @@
 <li class="toctree-l2"><a class="reference internal" href="environment_variables.html">Environment variables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="features.html">Features</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vocabulary.html">Short vocabulary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="history.html">History</a></li>
+<li class="toctree-l2"><a class="reference internal" href="history.html">Background and motivation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../contributors_guide/index.html">Contributor’s Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -562,7 +562,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storing-the-datamodels-to-a-triplestore">Storing the datamodels to a triplestore</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-soft5-and-soft7-formats">The soft5 and soft7 formats</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dict-and-list-formats">Dict and list formats</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validating-data-models">Validating data models</a></li>
 </ul>
             </nav>
@@ -807,12 +807,25 @@ The above table could then be rewritten as follows:</p>
 <p>store all the datamodels in <code class="docutils literal notranslate"><span class="pre">t2</span></code> to the triplestore, representing them as proper EMMO datasets.</p>
 </section>
 </section>
-<section id="the-soft5-and-soft7-formats">
-<h2>The soft5 and soft7 formats<a class="headerlink" href="#the-soft5-and-soft7-formats" title="Link to this heading">#</a></h2>
-<p>For historical reasons are there two formats for the YAML and JSON representations.
-The examples above are represented in the <code class="docutils literal notranslate"><span class="pre">soft7</span></code> format.
-This format works well with pydantic models and is slightly less verbose than the older <code class="docutils literal notranslate"><span class="pre">soft5</span></code> format, which works well with JSON-LD and JSON-SCHEMA.</p>
-<p>The above <code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/meta/0.1/Person</span></code> datamodel has the following representation in the <code class="docutils literal notranslate"><span class="pre">soft5</span></code> format:</p>
+<section id="dict-and-list-formats">
+<h2>Dict and list formats<a class="headerlink" href="#dict-and-list-formats" title="Link to this heading">#</a></h2>
+<p>Data models can be represented in two formats in YAML and JSON:</p>
+<ul class="simple">
+<li><p><strong>Dict format</strong> (default): dimensions and properties are mappings keyed by their name.
+This is the format used in the examples above.
+It is slightly less verbose and works well with pydantic models.</p></li>
+<li><p><strong>List format</strong>: dimensions and properties are lists of objects, each with a <code class="docutils literal notranslate"><span class="pre">name</span></code> field.
+This format works well with JSON-LD and JSON Schema.</p></li>
+</ul>
+<p>Both formats are accepted when loading a data model.
+When saving, the list format is selected with the <code class="docutils literal notranslate"><span class="pre">listformat</span></code> option of the json, yaml and bson storage plugins, or the <code class="docutils literal notranslate"><span class="pre">listformat</span></code> argument of <code class="docutils literal notranslate"><span class="pre">Instance.asdict()</span></code>, <code class="docutils literal notranslate"><span class="pre">Instance.asjson()</span></code> and <code class="docutils literal notranslate"><span class="pre">dlite.format_dict()</span></code>.
+For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Person</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"yaml"</span><span class="p">,</span> <span class="s2">"Person.yaml"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s2">"mode=w;listformat=true"</span><span class="p">)</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">asdict</span><span class="p">(</span><span class="n">listformat</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">soft7</span></code> option and argument (with the opposite meaning) and the <code class="docutils literal notranslate"><span class="pre">arrays</span></code> option of the json plugin are deprecated aliases for <code class="docutils literal notranslate"><span class="pre">listformat</span></code>.</p>
+<p>The above <code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/meta/0.1/Person</span></code> datamodel has the following representation in the list format:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://onto-ns.com/meta/0.1/Person</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A person.</span>
 <span class="nt">dimensions</span><span class="p">:</span>
@@ -891,7 +904,7 @@ This format works well with pydantic models and is slightly less verbose than th
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storing-the-datamodels-to-a-triplestore">Storing the datamodels to a triplestore</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-soft5-and-soft7-formats">The soft5 and soft7 formats</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dict-and-list-formats">Dict and list formats</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validating-data-models">Validating data models</a></li>
 </ul>
   </nav></div>

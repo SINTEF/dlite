@@ -18,13 +18,13 @@ Storage plugins (drivers)
 
 | Driver      | Language | Kind                | Requires            | Key options |
 |-------------|----------|---------------------|---------------------|-------------|
-| [json](#json)       | C    | generic | —            | `mode`, `single`, `uri-key`, `with-uuid`, `with-meta`, `arrays` |
+| [json](#json)       | C    | generic | —            | `mode`, `single`, `uri-key`, `with-uuid`, `with-meta`, `listformat` |
 | [hdf5](#hdf5)       | C    | generic | HDF5 (source build) | `mode` |
 | [rdf](#rdf)         | C    | generic | Redland librdf (source build) | `mode`, `format` |
-| [yaml](#yaml)       | Python | generic | PyYAML | `mode`, `soft7`, `single`, `with-uuid`, `with-meta`, `with_parent`, `uri-key` |
+| [yaml](#yaml)       | Python | generic | PyYAML | `mode`, `listformat`, `single`, `with-uuid`, `with-meta`, `with_parent`, `uri-key` |
 | [table](#table)     | Python | generic (tables) | tablestack, openpyxl (Excel) | `mode`, `format`, `meta`, `infer`, `id`, `table`, `tables`, … |
 | [csv](#csv) (deprecated) | Python | generic | pandas | `mode`, `meta`, `infer`, `format`, `pandas_opts`, `path`, `id` |
-| [bson](#bson)       | Python | generic | pymongo | `mode`, `soft7` |
+| [bson](#bson)       | Python | generic | pymongo | `mode`, `listformat` |
 | [pyrdf](#pyrdf)     | Python | generic | rdflib | `mode`, `format` |
 | [postgresql](#postgresql) | Python | generic | psycopg | `database`, `user`, `password`, `mode` |
 | [mongodb](#mongodb) | Python | generic | pymongo | `mode`, `database`, `collection`, + `pymongo.MongoClient` options |
@@ -53,7 +53,7 @@ convenience methods (`from_json()`, `asjson()`).
 | `uri-key` | Whether to use the URI as JSON key (default: false). |
 | `with-uuid` | Whether to include the UUID in output. |
 | `with-meta` | Always include meta in output. |
-| `arrays` | Serialise metadata dimensions and properties as arrays. |
+| `listformat` | Whether to save data models in [list format](datamodels.md#dict-and-list-formats) instead of dict format (default).  `arrays` is a deprecated alias. |
 
 Example — storing multiple instances in one file:
 
@@ -86,7 +86,7 @@ Serialises instances to/from YAML.
 | Option | Description |
 |--------|-------------|
 | `mode` | `a`/`r`/`w` (see above). |
-| `soft7` | Whether to save using the SOFT7 format. |
+| `listformat` | Whether to save data models in [list format](datamodels.md#dict-and-list-formats) instead of dict format (default).  `soft7` is a deprecated alias with the opposite meaning. |
 | `single` | Whether to save in single-instance form. |
 | `with-uuid` | Whether to include UUID when saving. |
 | `with-meta` | Whether to always include "meta" (even for metadata). |
@@ -193,7 +193,7 @@ Serialises instances to/from BSON.  The BSON data is translated to JSON.
 | Option | Description |
 |--------|-------------|
 | `mode` | `a`/`r`/`w` (see above). |
-| `soft7` | Whether to save using the SOFT7 format. |
+| `listformat` | Whether to save data models in [list format](datamodels.md#dict-and-list-formats) instead of dict format (default).  `soft7` is a deprecated alias with the opposite meaning. |
 
 ### pyrdf
 

@@ -248,7 +248,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/environment_variables.html">Environment variables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/features.html">Features</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/vocabulary.html">Short vocabulary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../user_guide/history.html">History</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/history.html">Background and motivation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../contributors_guide/index.html">Contributor’s Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -714,7 +714,7 @@
 </p>
 <p>The column “pointer” shows the C type of the <code class="docutils literal notranslate"><span class="pre">ptr</span></code> argument for functions like dlite_instance_get_property() and dlite_instance_set_property(). Note that this pointer type is the same regardless we are referring to a scalar or an array. For arrays the pointer points to the first element.</p>
 <p>The column “examples names” shows examples of how these types whould be written when specifying the type of a property.<ul class="simple">
-<li><p>The type names in parenthesis are included for portability with SOFT5, but not encouraged because their may vary between platforms.</p></li>
+<li><p>The type names in parenthesis are included for portability with older code, but not encouraged because they may vary between platforms.</p></li>
 <li><p>The type names in curly brackets may not be defined on all platforms. The headers “integers.h” and “floats.h” provides macros like <code class="docutils literal notranslate"><span class="pre">HAVE_INT64_T</span></code>, <code class="docutils literal notranslate"><span class="pre">HAVE_FLOAT128_T</span></code>… that can be used to check for availability.</p></li>
 </ul>
 </p>

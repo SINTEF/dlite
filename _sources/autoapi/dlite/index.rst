@@ -994,7 +994,8 @@ Attributes
 
       Returns a dict representation of self.
 
-      :param soft7: Whether to use new SOFT7 format.
+      :param soft7: Whether to use the `shape` key (default) instead of the
+                    old `dims` key.
       :param exclude_name: Whether to exclude "name" from the returned dict.
 
 
@@ -1622,19 +1623,21 @@ Attributes
    .. py:method:: __reduce__()
 
 
-   .. py:method:: asdict(soft7=True, uuid=None, single=None)
+   .. py:method:: asdict(soft7=None, uuid=None, single=None, listformat=False)
 
       Returns a dict representation of self.
 
-      :param soft7: Whether to structure metadata as SOFT7.
+      :param soft7: Deprecated alias for `listformat` (negated).
       :param uuid: Whether to include UUID in the dict.  The default is true
                    if `single=True` and URI is None, otherwise it is false.
       :param single: Whether to return in single-entity format.
                      If None, single-entity format is used for metadata and
                      multi-entity format for data instances.
+      :param listformat: Whether to represent metadata dimensions and
+                         properties in list format instead of dict format (default).
 
 
-   .. py:method:: asjson(indent=0, single=None, urikey=False, with_uuid=False, with_meta=False, with_arrays=False, no_parent=False, soft7=None, uuid=None)
+   .. py:method:: asjson(indent=0, single=None, urikey=False, with_uuid=False, with_meta=False, with_arrays=None, no_parent=False, soft7=None, uuid=None, listformat=False)
 
       Returns a JSON representation of self.
 
@@ -1645,15 +1648,15 @@ Attributes
       :param urikey: Use uri (if it exists) as JSON key in multi-entity format.
       :param with_uuid: Whether to include UUID in output.
       :param with_meta: Always include "meta" field, even for entities.
-      :param with_arrays: Write metadata dimensions and properties as jSON
-                          arrays (old format).
+      :param with_arrays: Deprecated alias for `listformat`.
       :param no_parent: Do not include transaction parent info.
-      :param soft7: Whether to structure metadata as SOFT7. Deprecated.
-                    Use `with_arrays=False` instead.
-      :param uuid: Alias for `with_uuid`. Deprecated.
+      :param soft7: Deprecated alias for `listformat` (negated).
+      :param uuid: Deprecated alias for `with_uuid`.
+      :param listformat: Whether to write metadata dimensions and
+                         properties in list format instead of dict format (default).
 
 
-   .. py:method:: tojson(indent=0, single=False, urikey=False, with_uuid=False, with_meta=False, with_arrays=False, no_parent=False, soft7=None, uuid=None)
+   .. py:method:: tojson(indent=0, single=False, urikey=False, with_uuid=False, with_meta=False, with_arrays=None, no_parent=False, soft7=None, uuid=None, listformat=False)
 
       Deprecated alias for asjson().
 
@@ -2162,7 +2165,7 @@ Attributes
    Store for JSON data.
 
 
-.. py:function:: format_dict(d, id=None, soft7=True, single=None, with_uuid=None, with_meta=False, with_parent=True, urikey=False)
+.. py:function:: format_dict(d, id=None, soft7=None, single=None, with_uuid=None, with_meta=False, with_parent=True, urikey=False, listformat=False)
 
    Return a copy of `d` formatted according to the given options.
 
@@ -2170,7 +2173,7 @@ Attributes
              instance.
    :param id: If given, return dict-representation of this id.
               Otherwise, return dict-representation of the store.
-   :param soft7: Whether to use soft7 formatting.
+   :param soft7: Deprecated alias for `listformat` (negated).
    :param single: Whether to return in single-instance format.
                   If None, single-instance format is used for metadata and
                   multi-instance format for data instances.
@@ -2181,6 +2184,8 @@ Attributes
    :param with_parent: Whether to include parent info for transactions.
    :param urikey: Whether the URI is the preferred keys in multi-instance
                   format.
+   :param listformat: Whether to represent metadata dimensions and
+                      properties in list format instead of dict format (default).
 
    .. admonition:: Notes
 

@@ -248,7 +248,7 @@
 <li class="toctree-l2"><a class="reference internal" href="environment_variables.html">Environment variables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="features.html">Features</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vocabulary.html">Short vocabulary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="history.html">History</a></li>
+<li class="toctree-l2"><a class="reference internal" href="history.html">Background and motivation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../contributors_guide/index.html">Contributor’s Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -626,7 +626,7 @@ plugins.</p>
 <td><p>C</p></td>
 <td><p>generic</p></td>
 <td><p>—</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">single</span></code>, <code class="docutils literal notranslate"><span class="pre">uri-key</span></code>, <code class="docutils literal notranslate"><span class="pre">with-uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">with-meta</span></code>, <code class="docutils literal notranslate"><span class="pre">arrays</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">single</span></code>, <code class="docutils literal notranslate"><span class="pre">uri-key</span></code>, <code class="docutils literal notranslate"><span class="pre">with-uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">with-meta</span></code>, <code class="docutils literal notranslate"><span class="pre">listformat</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#hdf5">hdf5</a></p></td>
 <td><p>C</p></td>
@@ -644,7 +644,7 @@ plugins.</p>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>PyYAML</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">soft7</span></code>, <code class="docutils literal notranslate"><span class="pre">single</span></code>, <code class="docutils literal notranslate"><span class="pre">with-uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">with-meta</span></code>, <code class="docutils literal notranslate"><span class="pre">with_parent</span></code>, <code class="docutils literal notranslate"><span class="pre">uri-key</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">listformat</span></code>, <code class="docutils literal notranslate"><span class="pre">single</span></code>, <code class="docutils literal notranslate"><span class="pre">with-uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">with-meta</span></code>, <code class="docutils literal notranslate"><span class="pre">with_parent</span></code>, <code class="docutils literal notranslate"><span class="pre">uri-key</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#table">table</a></p></td>
 <td><p>Python</p></td>
@@ -662,7 +662,7 @@ plugins.</p>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>pymongo</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">soft7</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">listformat</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#pyrdf">pyrdf</a></p></td>
 <td><p>Python</p></td>
@@ -754,8 +754,8 @@ convenience methods (<code class="docutils literal notranslate"><span class="pre
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">with-meta</span></code></p></td>
 <td><p>Always include meta in output.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arrays</span></code></p></td>
-<td><p>Serialise metadata dimensions and properties as arrays.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">listformat</span></code></p></td>
+<td><p>Whether to save data models in <a class="reference internal" href="datamodels.html#dict-and-list-formats"><span class="std std-ref">list format</span></a> instead of dict format (default).  <code class="docutils literal notranslate"><span class="pre">arrays</span></code> is a deprecated alias.</p></td>
 </tr>
 </tbody>
 </table>
@@ -805,8 +805,8 @@ For the RDF format when installing DLite from PyPI, use the Python-based
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">a</span></code>/<code class="docutils literal notranslate"><span class="pre">r</span></code>/<code class="docutils literal notranslate"><span class="pre">w</span></code> (see above).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">soft7</span></code></p></td>
-<td><p>Whether to save using the SOFT7 format.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">listformat</span></code></p></td>
+<td><p>Whether to save data models in <a class="reference internal" href="datamodels.html#dict-and-list-formats"><span class="std std-ref">list format</span></a> instead of dict format (default).  <code class="docutils literal notranslate"><span class="pre">soft7</span></code> is a deprecated alias with the opposite meaning.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">single</span></code></p></td>
 <td><p>Whether to save in single-instance form.</p></td>
@@ -972,8 +972,8 @@ inferred from the data source or provided explicitly.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">a</span></code>/<code class="docutils literal notranslate"><span class="pre">r</span></code>/<code class="docutils literal notranslate"><span class="pre">w</span></code> (see above).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">soft7</span></code></p></td>
-<td><p>Whether to save using the SOFT7 format.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">listformat</span></code></p></td>
+<td><p>Whether to save data models in <a class="reference internal" href="datamodels.html#dict-and-list-formats"><span class="std std-ref">list format</span></a> instead of dict format (default).  <code class="docutils literal notranslate"><span class="pre">soft7</span></code> is a deprecated alias with the opposite meaning.</p></td>
 </tr>
 </tbody>
 </table>

@@ -248,7 +248,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/environment_variables.html">Environment variables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/features.html">Features</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/vocabulary.html">Short vocabulary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../user_guide/history.html">History</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/history.html">Background and motivation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../contributors_guide/index.html">Contributor’s Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -667,7 +667,7 @@
 <p>The storage plugin search path is initialised from the environment variable <code class="docutils literal notranslate"><span class="pre">DLITE_STORAGE_PLUGIN_DIRS</span></code>.</p>
 <p><em>Two APIs </em></p>
 <p>Storage plugins may choose to implement either the datamodel API or the instance API.</p>
-<p>The datamodel API is the original API resembling SOFT5. It provides a generic abstract layer between the data representation in the storage and the DLite instances.</p>
+<p>The datamodel API is the original storage plugin API. It provides a generic abstract layer between the data representation in the storage and the DLite instances.</p>
 <p>Since DLite now offers an abstract datamodel-like API for all instances, the need for the datamodel layer seems to be gone. DLite therefore offers an alternative and simpler API for storage plugins that works directly on DLite instances and only contains two functions; <a class="reference internal" href="#dlite-storage-plugins_8h_1a83f2b663e57f31e15722fef3020f66e8"><span class="std std-ref">LoadInstance()</span></a> and <a class="reference internal" href="#dlite-storage-plugins_8h_1a7b3f36c6d3633fc6396bae218c067c70"><span class="std std-ref">SaveInstance()</span></a>. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-plugin-frontend">Plugin frontend</p>

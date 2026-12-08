@@ -9,9 +9,8 @@ the data in different formats and storages, as well as bindings to popular
 languages like Python, mappings to ontological concepts for enhanced
 semantics and a set of tools.
 
-DLite is a C implementation of the [SINTEF Open Framework and Tools
-(SOFT)], which is a set of concepts and tools for using data
-models to efficiently describe and work with scientific data.
+The ideas and motivation behind this design are described in
+[Background and motivation].
 
 
 The main components of DLite are shown in Figure 1, including bindings
@@ -304,7 +303,7 @@ corresponding UUIDs (or normalised IRI).
 
 
 
-[SINTEF Open Framework and Tools (SOFT)]: history.md
+[Background and motivation]: history.md
 [features]: features.md
 [collections]: collections.md
 [dcat:Distribution]: https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution
@@ -315,5 +314,4 @@ corresponding UUIDs (or normalised IRI).
 [RFC 3986]: https://datatracker.ietf.org/doc/html/rfc3986
 [valid URI]: https://en.wikipedia.org/wiki/Uniform_Resource_Identifier#syntax
 [RDF]: https://en.wikipedia.org/wiki/Semantic_triple
-[fig1]: SOFT-metadata-structure.png "Figure 1. Metadata structure."
 [tripper]: https://github.com/EMMC-ASBL/tripper
