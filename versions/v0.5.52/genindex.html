@@ -1,0 +1,1973 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; DLite  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/version-switcher.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/toggleprompt.js?v=5801b3bb"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=5029451f"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/version-switcher.js"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.51" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This documentation is under development!</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.svg" class="logo__image only-light" alt="DLite  documentation - Home"/>
+    <img src="_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite  documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="getting_started/index.html">Getting started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/about.html">About DLite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/installation.html">Installing DLite</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="getting_started/build/index.html">Build from source</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="getting_started/build/build.html">Build from source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started/build/build_dependencies.html">Installing build dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started/build/runtime_dependencies.html">Installing runtime dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started/build/build_against_python_env.html">Build against Python environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started/build/build_with_vs.html">Build with Visual Studio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started/build/patch_activate.html">Patch activate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started/build/cmake_variables.html">CMake variables</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/tutorial.html">Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/more_advanced_example.html">More advanced example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/features.html">Full feature list</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="user_guide/index.html">User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/concepts.html">DLite Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/datamodels.html">Representing a datamodel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/type-system.html">Type system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/exceptions.html">Errors and exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/collections.html">Collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/plugin_system.html">The DLite plugin system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/storage_plugins.html">Storage plugins / Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/storage_plugins_mongodb.html">MongoDB storage plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/protocol_plugins.html">Protocol plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/plugin_reference.html">Plugin reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/search_paths.html">Search paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/mappings.html">Mappings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/transactions.html">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/tools.html">Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/code_generation.html">Code generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/configure_behavior_changes.html">Configure behavior changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/environment_variables.html">Environment variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/vocabulary.html">Short vocabulary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/history.html">History</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="contributors_guide/index.html">Contributor’s Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="contributors_guide/coding_guideline.html">Coding guideline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributors_guide/documentation_contributors.html">Guideline for contributing documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributors_guide/documentation_testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributors_guide/release_instructions.html">Creating a new release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributors_guide/code_changes.html">Code changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributors_guide/tips_and_tricks.html">Tips and Tricks</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="autoapi/dlite/index.html">Python API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/datamodel/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.datamodel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/dataset/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.dataset</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/dlite/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.dlite</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/factory/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.factory</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/mappings/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.mappings</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/options/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.options</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/paths/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.paths</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/protocol/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.protocol</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/quantity/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.quantity</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/rdf/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.rdf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/table/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.table</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/testutils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.testutils</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/dlite/utils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.utils</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="c-api/src.html">C-API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-arrays.html">dlite-arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-behavior.html">dlite-behavior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-bson.html">dlite-bson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-codegen.html">dlite-codegen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-collection.html">dlite-collection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-datamodel.html">dlite-datamodel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-entity.html">dlite-entity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-errors.html">dlite-errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-getlicense.html">dlite-getlicense</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-json.html">dlite-json</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-macros.html">dlite-macros</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-mapping-plugins.html">dlite-mapping-plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-mapping.html">dlite-mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-misc.html">dlite-misc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-schemas.html">dlite-schemas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-storage-plugins.html">dlite-storage-plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-storage.html">dlite-storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-store.html">dlite-store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-type-cast.html">dlite-type-cast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite-type.html">dlite-type</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/dlite.html">dlite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/pathshash.html">pathshash</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/triple.html">triple</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c-api/src/triplestore.html">triplestore</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="c-api/src/pyembed.html">pyembed</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/pyembed/dlite-pyembed-utils.html">dlite-pyembed-utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/pyembed/dlite-pyembed.html">dlite-pyembed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/pyembed/dlite-python-mapping.html">dlite-python-mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/pyembed/dlite-python-path.html">dlite-python-path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/pyembed/dlite-python-protocol.html">dlite-python-protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/pyembed/dlite-python-singletons.html">dlite-python-singletons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/pyembed/dlite-python-storage.html">dlite-python-storage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="c-api/src/utils.html">utils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/bson.html">bson</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/clp2.html">clp2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/compat.html">compat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/dsl.html">dsl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/err.html">err</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/execprocess.html">execprocess</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/fileinfo.html">fileinfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/fileutils.html">fileutils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/globmatch.html">globmatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/infixcalc.html">infixcalc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/jsmnx.html">jsmnx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/jstore.html">jstore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/map.html">map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/md5.html">md5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/plugin.html">plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/rng.html">rng</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/session.html">session</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/sha1.html">sha1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/sha3.html">sha3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/strtob.html">strtob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/strutils.html">strutils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/tgen.html">tgen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/tmpfileplus.html">tmpfileplus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/unicode.html">unicode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/uri_encode.html">uri_encode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/urlsplit.html">urlsplit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/uuid.html">uuid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api/src/utils/uuid4.html">uuid4</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="c-api/src/utils/compat-src.html">compat-src</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="c-api/src/utils/compat-src/dirent.html">dirent</a></li>
+<li class="toctree-l4"><a class="reference internal" href="c-api/src/utils/compat-src/getopt.html">getopt</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/SINTEF/dlite" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/SINTEF/dlite/issues/new?title=Issue%20on%20page%20%2Fgenindex.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#_"><strong>_</strong></a>
+ | <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#J"><strong>J</strong></a>
+ | <a href="#K"><strong>K</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ | <a href="#Z"><strong>Z</strong></a>
+ 
+</div>
+<h2 id="_">_</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Metadata.__call__">__call__() (dlite.Metadata method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.__call__">(dlite.quantity.QuantityHelper method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.__contains__">__contains__() (dlite.Collection method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.FUPath.__contains__">(dlite.FUPath method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.__contains__">(dlite.Instance method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.__del__">__del__() (dlite.protocol.Protocol method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.__delitem__">__delitem__() (dlite.Collection method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.FUPath.__delitem__">(dlite.FUPath method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.__dir__">__dir__() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.errctl.__enter__">__enter__() (dlite.errctl method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.HideDLiteWarnings.__enter__">(dlite.HideDLiteWarnings method)</a>
+</li>
+        <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.__enter__">(dlite.protocol.Protocol method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Storage.__enter__">(dlite.Storage method)</a>
+</li>
+        <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.raises.__enter__">(dlite.testutils.raises method)</a>
+</li>
+        <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.skip_on_service_mismatch.__enter__">(dlite.testutils.skip_on_service_mismatch method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Dimension.__eq__">__eq__() (dlite.Dimension method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.__eq__">(dlite.Instance method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Property.__eq__">(dlite.Property method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Relation.__eq__">(dlite.Relation method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.errctl.__exit__">__exit__() (dlite.errctl method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.HideDLiteWarnings.__exit__">(dlite.HideDLiteWarnings method)</a>
+</li>
+        <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.__exit__">(dlite.protocol.Protocol method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Storage.__exit__">(dlite.Storage method)</a>
+</li>
+        <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.raises.__exit__">(dlite.testutils.raises method)</a>
+</li>
+        <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.skip_on_service_mismatch.__exit__">(dlite.testutils.skip_on_service_mismatch method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.__getattr__">__getattr__() (dlite.Instance method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/options/index.html#dlite.options.Options.__getattr__">(dlite.options.Options method)</a>
+</li>
+        <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.__getattr__">(dlite.quantity.QuantityHelper method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.__getitem__">__getitem__() (dlite.Collection method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.FUPath.__getitem__">(dlite.FUPath method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.__getitem__">(dlite.Instance method)</a>
+</li>
+        <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.__getitem__">(dlite.quantity.QuantityHelper method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.__hash__">__hash__() (dlite.Instance method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.__iter__">__iter__() (dlite.Collection method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.FUPath.__iter__">(dlite.FUPath method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Storage.__iter__">(dlite.Storage method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.StorageIterator.__iter__">(dlite.StorageIterator method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.StoragePluginIter.__iter__">(dlite.StoragePluginIter method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.__len__">__len__() (dlite.Collection method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.FUPath.__len__">(dlite.FUPath method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.__len__">(dlite.Instance method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.StorageIterator.__next__">__next__() (dlite.StorageIterator method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.StoragePluginIter.__next__">(dlite.StoragePluginIter method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.__reduce__">__reduce__() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.__repr__">__repr__() (dlite.Collection method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.FUPath.__repr__">(dlite.FUPath method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.__repr__">(dlite.Instance method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Metadata.__repr__">(dlite.Metadata method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.__setattr__">__setattr__() (dlite.Instance method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/options/index.html#dlite.options.Options.__setattr__">(dlite.options.Options method)</a>
+</li>
+        <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.__setattr__">(dlite.quantity.QuantityHelper method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.__setitem__">__setitem__() (dlite.Collection method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.FUPath.__setitem__">(dlite.FUPath method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.__setitem__">(dlite.Instance method)</a>
+</li>
+        <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.__setitem__">(dlite.quantity.QuantityHelper method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.__str__">__str__() (dlite.Instance method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/options/index.html#dlite.options.Options.__str__">(dlite.options.Options method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Dimension.__swig_destroy__">__swig_destroy__ (dlite.Dimension attribute)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.FUPath.__swig_destroy__">(dlite.FUPath attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.__swig_destroy__">(dlite.Instance attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Property.__swig_destroy__">(dlite.Property attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Relation.__swig_destroy__">(dlite.Relation attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Storage.__swig_destroy__">(dlite.Storage attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.StorageIterator.__swig_destroy__">(dlite.StorageIterator attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.StoragePluginIter.__swig_destroy__">(dlite.StoragePluginIter attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.__version__">__version__ (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/factory/index.html#dlite.factory.BaseExtension._dlite__new__">_dlite__new__() (dlite.factory.BaseExtension class method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.add">add() (dlite.Collection method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/utils/index.html#dlite.utils.DictStore.add">(dlite.utils.DictStore method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.add_data">add_data() (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.add_dataset">add_dataset() (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.add_dimension">add_dimension() (dlite.datamodel.DataModel method)</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.add_property">add_property() (dlite.datamodel.DataModel method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.add_relation">add_relation() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.FUPath.append">append() (dlite.FUPath method)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.archive_add">archive_add() (in module dlite.protocol)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.archive_check">archive_check() (in module dlite.protocol)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.archive_extract">archive_extract() (in module dlite.protocol)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.archive_names">archive_names() (in module dlite.protocol)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.asbool">asbool() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.asbson">asbson() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Dimension.asdict">asdict() (dlite.Dimension method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.asdict">(dlite.Instance method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Property.asdict">(dlite.Property method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Relation.asdict">(dlite.Relation method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.asjson">asjson() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.FUPath.aslist">aslist() (dlite.FUPath method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Relation.aspreferred">aspreferred() (dlite.Relation method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Dimension.asstrings">asstrings() (dlite.Dimension method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Property.asstrings">(dlite.Property method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Relation.asstrings">(dlite.Relation method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/factory/index.html#dlite.factory.BaseExtension">BaseExtension (class in dlite.factory)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.BASIC_METADATA_SCHEMA">BASIC_METADATA_SCHEMA (in module dlite)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Behavior">Behavior (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.BlobType">BlobType (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.BoolType">BoolType (in module dlite)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.call">call() (in module dlite.protocol)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.CannotInferDimensionError">CannotInferDimensionError (class in dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.chk_semver">chk_semver() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.classfactory">classfactory() (in module dlite)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/factory/index.html#dlite.factory.classfactory">(in module dlite.factory)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.close">close() (dlite.protocol.Protocol method)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.closed">closed (dlite.protocol.Protocol attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.cmp_semver">cmp_semver() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection">Collection (class in dlite)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.COLLECTION_ENTITY">COLLECTION_ENTITY (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.conn">conn (dlite.protocol.Protocol attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.copy">copy() (dlite.Instance method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Relation.copy">(dlite.Relation method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.create_from_location">create_from_location() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.create_from_metaid">create_from_metaid() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.create_from_storage">create_from_storage() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.create_from_url">create_from_url() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.create_metadata">create_metadata() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.csvsniff">csvsniff() (in module dlite.table)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Relation.d">d (dlite.Relation attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.DATA_NS">DATA_NS (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel">DataModel (class in dlite.datamodel)</a>
+</li>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.DMTable.datamodel_mappings">datamodel_mappings (dlite.table.DMTable attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModelError">DataModelError (class in dlite.datamodel)</a>
+</li>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.DEFAULT_DATAMODEL_MAPPINGS">DEFAULT_DATAMODEL_MAPPINGS (in module dlite.table)</a>
+</li>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.DEFAULT_PROPERTY_MAPPINGS">DEFAULT_PROPERTY_MAPPINGS (in module dlite.table)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.delete">delete() (dlite.protocol.Protocol method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Storage.delete">(dlite.Storage method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.deprecation_warning">deprecation_warning() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.description">description (dlite.datamodel.DataModel attribute)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Dimension.description">(dlite.Dimension attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Property.description">(dlite.Property attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.DictStore">DictStore (class in dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Dimension">Dimension (class in dlite)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.Dimension">(in module dlite.dataset)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.dimensional_string">dimensional_string() (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.dimensions">dimensions (dlite.datamodel.DataModel attribute)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.dimensions">(dlite.Instance property)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.DimensionType">DimensionType (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Metadata.dimnames">dimnames() (dlite.Metadata method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.dims">dims (dlite.Property attribute)</a>
+</li>
+      <li>
+    dlite
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#module-dlite">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.datamodel
+
+      <ul>
+        <li><a href="autoapi/dlite/datamodel/index.html#module-dlite.datamodel">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.dataset
+
+      <ul>
+        <li><a href="autoapi/dlite/dataset/index.html#module-dlite.dataset">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.dlite
+
+      <ul>
+        <li><a href="autoapi/dlite/dlite/index.html#module-dlite.dlite">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.factory
+
+      <ul>
+        <li><a href="autoapi/dlite/factory/index.html#module-dlite.factory">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.mappings
+
+      <ul>
+        <li><a href="autoapi/dlite/mappings/index.html#module-dlite.mappings">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.options
+
+      <ul>
+        <li><a href="autoapi/dlite/options/index.html#module-dlite.options">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.paths
+
+      <ul>
+        <li><a href="autoapi/dlite/paths/index.html#module-dlite.paths">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    dlite.protocol
+
+      <ul>
+        <li><a href="autoapi/dlite/protocol/index.html#module-dlite.protocol">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.quantity
+
+      <ul>
+        <li><a href="autoapi/dlite/quantity/index.html#module-dlite.quantity">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.rdf
+
+      <ul>
+        <li><a href="autoapi/dlite/rdf/index.html#module-dlite.rdf">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.table
+
+      <ul>
+        <li><a href="autoapi/dlite/table/index.html#module-dlite.table">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.testutils
+
+      <ul>
+        <li><a href="autoapi/dlite/testutils/index.html#module-dlite.testutils">module</a>
+</li>
+      </ul></li>
+      <li>
+    dlite.utils
+
+      <ul>
+        <li><a href="autoapi/dlite/utils/index.html#module-dlite.utils">module</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.dlite2emmotype">dlite2emmotype() (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/factory/index.html#dlite.factory.BaseExtension.dlite_assign">dlite_assign() (dlite.factory.BaseExtension method)</a>
+</li>
+      <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_BUILD_ROOT">dlite_BUILD_ROOT (in module dlite.paths)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.dlite_INSTALL_ROOT">dlite_INSTALL_ROOT (in module dlite)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_INSTALL_ROOT">(in module dlite.paths)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_LD_LIBRARY_PATH">dlite_LD_LIBRARY_PATH (in module dlite.paths)</a>
+</li>
+      <li><a href="autoapi/dlite/factory/index.html#dlite.factory.BaseExtension.dlite_load">dlite_load() (dlite.factory.BaseExtension method)</a>
+</li>
+      <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_MAPPING_PLUGINS">dlite_MAPPING_PLUGINS (in module dlite.paths)</a>
+</li>
+      <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_PATH">dlite_PATH (in module dlite.paths)</a>
+</li>
+      <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_PYTHON_MAPPING_PLUGINS">dlite_PYTHON_MAPPING_PLUGINS (in module dlite.paths)</a>
+</li>
+      <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_PYTHON_PROTOCOL_PLUGINS">dlite_PYTHON_PROTOCOL_PLUGINS (in module dlite.paths)</a>
+</li>
+      <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_PYTHON_STORAGE_PLUGINS">dlite_PYTHON_STORAGE_PLUGINS (in module dlite.paths)</a>
+</li>
+      <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_PYTHONPATH">dlite_PYTHONPATH (in module dlite.paths)</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.DLITE_QUANTITY_TYPES">DLITE_QUANTITY_TYPES (in module dlite.quantity)</a>
+</li>
+      <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_STORAGE_PLUGINS">dlite_STORAGE_PLUGINS (in module dlite.paths)</a>
+</li>
+      <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_STORAGES">dlite_STORAGES (in module dlite.paths)</a>
+</li>
+      <li><a href="autoapi/dlite/paths/index.html#dlite.paths.dlite_TEMPLATES">dlite_TEMPLATES (in module dlite.paths)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.DLiteMappingBase">DLiteMappingBase (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.DLiteProtocolBase">DLiteProtocolBase (class in dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.DLiteSearchError">DLiteSearchError (class in dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.DLiteStorageBase">DLiteStorageBase (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/rdf/index.html#dlite.rdf.DM">DM (in module dlite.rdf)</a>
+</li>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.DMTable.dmdicts">dmdicts (dlite.table.DMTable attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.DMTable">DMTable (class in dlite.table)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.driver">driver (dlite.Storage attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.dtype">dtype (dlite.Property property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.EMMO">EMMO (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.emmo2dlitetype">emmo2dlitetype() (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.EMMO_TYPES">EMMO_TYPES (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.EMMO_VERSIONIRI">EMMO_VERSIONIRI (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.ENTITY_SCHEMA">ENTITY_SCHEMA (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.err_get_levelname">err_get_levelname() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.err_get_stream">err_get_stream() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.err_set_file">err_set_file() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.err_set_levelname">err_set_levelname() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.err_set_stream">err_set_stream() (in module dlite)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.errcheck">errcheck() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.errclr">errclr() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.errctl">errctl (class in dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.errgetexc">errgetexc() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.errmsg">errmsg() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.errval">errval() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.exc">exc (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.raises.exceptions">exceptions (dlite.testutils.raises attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.MissingDependencyError.exit_code">exit_code (dlite.utils.MissingDependencyError attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.skip_on_service_mismatch.exitcode">exitcode (dlite.testutils.skip_on_service_mismatch attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.FUPath.extend">extend() (dlite.FUPath method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/factory/index.html#dlite.factory.FactoryError">FactoryError</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.failed_plugins">failed_plugins() (dlite.protocol.Protocol class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.errctl.filename">filename (dlite.errctl attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.FixStringType">FixStringType (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.flags">flags (dlite.Storage attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.FloatType">FloatType (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.flush">flush() (dlite.Storage method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.format_dict">format_dict() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.freeze">freeze() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.from_bson">from_bson() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.from_bytes">from_bytes() (dlite.Instance class method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.DMTable.from_csv">from_csv() (dlite.table.DMTable static method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.from_dict">from_dict() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.DMTable.from_excel">from_excel() (dlite.table.DMTable static method)</a>
+</li>
+      <li><a href="autoapi/dlite/rdf/index.html#dlite.rdf.from_graph">from_graph() (in module dlite.rdf)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.from_json">from_json() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.from_location">from_location() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.from_metaid">from_metaid() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/rdf/index.html#dlite.rdf.from_rdf">from_rdf() (in module dlite.rdf)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.from_storage">from_storage() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.from_typename">from_typename() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.from_url">from_url() (dlite.Instance class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.FUPath">FUPath (class in dlite)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.generic">generic (dlite.Storage attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.get">get() (dlite.Collection method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.get">(dlite.datamodel.DataModel method)</a>
+</li>
+        <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.get">(dlite.quantity.QuantityHelper method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.get_alignment">get_alignment() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.get_cachedir">get_cachedir() (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.get_collection">get_collection() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_copy">get_copy() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.get_data">get_data() (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.get_dataclass_entity_schema">get_dataclass_entity_schema() (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.DMTable.get_datamodels">get_datamodels() (dlite.table.DMTable method)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.get_dataset">get_dataset() (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_dimension_size">get_dimension_size() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_dimension_size_by_index">get_dimension_size_by_index() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_dimensions">get_dimensions() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.get_driver">get_driver() (dlite.Storage method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.get_dtype">get_dtype() (dlite.Property method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.get_first_relation">get_first_relation() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_hash">get_hash() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.get_id">get_id() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.get_idtype">get_idtype() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.get_instance">get_instance() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.get_instances">get_instances() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.get_labels">get_labels() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.get_license">get_license() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_meta">get_meta() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.get_missing_dimensions">get_missing_dimensions() (dlite.datamodel.DataModel method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.get_objects">get_objects() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.get_package_paths">get_package_paths() (in module dlite.utils)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.FUPath.get_pathsep">get_pathsep() (dlite.FUPath method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.FUPath.get_platform">get_platform() (dlite.FUPath method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.get_predicates">get_predicates() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_property">get_property() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_property_as_string">get_property_as_string() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_property_by_index">get_property_by_index() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_property_descr">get_property_descr() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.get_pydantic_entity_schema">get_pydantic_entity_schema() (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_quantity">get_quantity() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.get_quantity_helper">get_quantity_helper() (in module dlite.quantity)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.get_referred_instances">get_referred_instances() (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.get_relations">get_relations() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.get_shape">get_shape() (dlite.Property method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.get_shape">(in module dlite.dataset)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_snapshot">get_snapshot() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.get_subjects">get_subjects() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.get_type">get_type() (dlite.Property method)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.get_unit_iri">get_unit_iri() (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.get_unit_symbol">get_unit_symbol() (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.get_unused_dimensions">get_unused_dimensions() (dlite.datamodel.DataModel method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_uri">get_uri() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.get_uuid">get_uuid() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.get_uuids">get_uuids() (dlite.Instance class method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Storage.get_uuids">(dlite.Storage method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.get_version">get_version() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.get_warnings_hide">get_warnings_hide() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.FUPath.getitem">getitem() (dlite.FUPath method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Metadata.getprop">getprop() (dlite.Metadata method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.globmatch">globmatch() (in module dlite)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.has">has() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.has_dimension">has_dimension() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.has_dimension_by_index">has_dimension_by_index() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.has_id">has_id() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.has_instance">has_instance() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.has_property">has_property() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.has_property_by_index">has_property_by_index() (dlite.Instance method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.hasDimension">hasDimension (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.hasScalarData">hasScalarData (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.HAVE_DATACLASSES">HAVE_DATACLASSES (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.HAVE_PYDANTIC">HAVE_PYDANTIC (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.HAVE_TRIPPER">HAVE_TRIPPER (in module dlite.table)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.help">help() (dlite.Storage method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.HideDLiteWarnings.hide">hide (dlite.HideDLiteWarnings attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.HideDLiteWarnings">HideDLiteWarnings (class in dlite)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Relation.id">id (dlite.Relation attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.idflag">idflag (dlite.Storage attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.IDKeepID">IDKeepID (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.IDRequireUUID">IDRequireUUID (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.IDTranslateToUUID">IDTranslateToUUID (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.importcheck">importcheck() (in module dlite.testutils)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.importskip">importskip() (in module dlite.testutils)</a>
+</li>
+      <li><a href="autoapi/dlite/factory/index.html#dlite.factory.IncompatibleClassError">IncompatibleClassError</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.infer_dimensions">infer_dimensions() (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.FUPath.insert">insert() (dlite.FUPath method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance">Instance (class in dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.instance_cast">instance_cast() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.instance_from_dict">instance_from_dict() (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/mappings/index.html#dlite.mappings.instance_routes">instance_routes() (in module dlite.mappings)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.instancefactory">instancefactory() (in module dlite)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/factory/index.html#dlite.factory.instancefactory">(in module dlite.factory)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.instances">instances() (dlite.Storage method)</a>
+</li>
+      <li><a href="autoapi/dlite/mappings/index.html#dlite.mappings.instantiate">instantiate() (in module dlite.mappings)</a>
+</li>
+      <li><a href="autoapi/dlite/mappings/index.html#dlite.mappings.instantiate_all">instantiate_all() (in module dlite.mappings)</a>
+</li>
+      <li><a href="autoapi/dlite/mappings/index.html#dlite.mappings.instantiate_from_routes">instantiate_from_routes() (in module dlite.mappings)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.IntType">IntType (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.InvalidNumberOfDimensionsError">InvalidNumberOfDimensionsError (class in dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.is_archive">is_archive() (in module dlite.protocol)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.is_conda_base">is_conda_base (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.is_data">is_data (dlite.Instance property)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.is_frozen">is_frozen() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.is_meta">is_meta (dlite.Instance property)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.is_metameta">is_metameta (dlite.Instance property)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.is_valid_url">is_valid_url() (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.istore_get_uuids">istore_get_uuids() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.items">items() (dlite.quantity.QuantityHelper method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.StoragePluginIter.iter">iter (dlite.StoragePluginIter attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="J">J</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.join_meta_uri">join_meta_uri() (in module dlite)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.join_url">join_url() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.JStore">JStore() (in module dlite)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="K">K</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.KBError">KBError</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.load">load() (dlite.Collection class method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.load">(dlite.Instance class method)</a>
+</li>
+        <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.load">(dlite.protocol.Protocol method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Storage.load">(dlite.Storage method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.load_path">load_path() (in module dlite.protocol)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.load_plugins">load_plugins() (dlite.protocol.Protocol class method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Storage.load_plugins">(dlite.Storage class method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.loaded_plugins">loaded_plugins() (dlite.protocol.Protocol class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.location">location (dlite.Storage attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/options/index.html#dlite.options.make_query">make_query() (in module dlite.options)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.mapping">mapping() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.mapping_plugin_path">mapping_plugin_path (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.mapping_plugin_unload">mapping_plugin_unload() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.meta">meta (dlite.Instance property)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Metadata">Metadata (class in dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.metadata_to_rdf">metadata_to_rdf() (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.MetadataNotDefinedError">MetadataNotDefinedError (class in dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/factory/index.html#dlite.factory.MetaExtension">MetaExtension (class in dlite.factory)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.MissingDependencyError">MissingDependencyError (class in dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.MissingDimensionError">MissingDimensionError (class in dlite.datamodel)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.MissingUnitError">MissingUnitError (class in dlite.dataset)</a>
+</li>
+      <li>
+    module
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#module-dlite">dlite</a>
+</li>
+        <li><a href="autoapi/dlite/datamodel/index.html#module-dlite.datamodel">dlite.datamodel</a>
+</li>
+        <li><a href="autoapi/dlite/dataset/index.html#module-dlite.dataset">dlite.dataset</a>
+</li>
+        <li><a href="autoapi/dlite/dlite/index.html#module-dlite.dlite">dlite.dlite</a>
+</li>
+        <li><a href="autoapi/dlite/factory/index.html#module-dlite.factory">dlite.factory</a>
+</li>
+        <li><a href="autoapi/dlite/mappings/index.html#module-dlite.mappings">dlite.mappings</a>
+</li>
+        <li><a href="autoapi/dlite/options/index.html#module-dlite.options">dlite.options</a>
+</li>
+        <li><a href="autoapi/dlite/paths/index.html#module-dlite.paths">dlite.paths</a>
+</li>
+        <li><a href="autoapi/dlite/protocol/index.html#module-dlite.protocol">dlite.protocol</a>
+</li>
+        <li><a href="autoapi/dlite/quantity/index.html#module-dlite.quantity">dlite.quantity</a>
+</li>
+        <li><a href="autoapi/dlite/rdf/index.html#module-dlite.rdf">dlite.rdf</a>
+</li>
+        <li><a href="autoapi/dlite/table/index.html#module-dlite.table">dlite.table</a>
+</li>
+        <li><a href="autoapi/dlite/testutils/index.html#module-dlite.testutils">dlite.testutils</a>
+</li>
+        <li><a href="autoapi/dlite/utils/index.html#module-dlite.utils">dlite.utils</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.msg">msg (in module dlite)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.FUPath.n">n (dlite.FUPath attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Dimension.name">name (dlite.Dimension attribute)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Property.name">(dlite.Property attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.names">names() (dlite.quantity.QuantityHelper method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.ndims">ndims (dlite.Property attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.StorageIterator.next">next() (dlite.StorageIterator method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.StoragePluginIter.next">(dlite.StoragePluginIter method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.normalise_id">normalise_id() (in module dlite)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Relation.o">o (dlite.Relation attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.objectfactory">objectfactory() (in module dlite)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/factory/index.html#dlite.factory.objectfactory">(in module dlite.factory)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/options/index.html#dlite.options.Options">Options (class in dlite.options)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.options">options (dlite.Storage attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Relation.p">p (dlite.Relation attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.parse">parse() (dlite.quantity.QuantityHelper method)</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.parse_expression">parse_expression() (dlite.quantity.QuantityHelper method)</a>
+</li>
+      <li><a href="autoapi/dlite/options/index.html#dlite.options.parse_query">parse_query() (in module dlite.options)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.HideDLiteWarnings.pattern">pattern (dlite.HideDLiteWarnings attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.PermissionWarning">PermissionWarning</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.pint">pint (in module dlite.quantity)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.plugin_help">plugin_help() (dlite.Storage class method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.properties">properties (dlite.Collection attribute)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.properties">(dlite.datamodel.DataModel attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.properties">(dlite.Instance property)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property">Property (class in dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.DMTable.property_mappings">property_mappings (dlite.table.DMTable attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.PropertyType">PropertyType (in module dlite)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Metadata.propnames">propnames() (dlite.Metadata method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Metadata.props">props (dlite.Metadata property)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol">Protocol (class in dlite.protocol)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.protocol">protocol (dlite.protocol.Protocol attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/rdf/index.html#dlite.rdf.PUBLIC_ID">PUBLIC_ID (in module dlite.rdf)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.pull_snapshot">pull_snapshot() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.push_snapshot">push_snapshot() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.pydantic_to_instance">pydantic_to_instance() (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.pydantic_to_metadata">pydantic_to_metadata() (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.pydantic_to_property">pydantic_to_property() (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.python_mapping_plugin_path">python_mapping_plugin_path (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.python_mapping_unload">python_mapping_unload() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.python_protocol_plugin_path">python_protocol_plugin_path (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.python_storage_plugin_path">python_storage_plugin_path (in module dlite)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.q">q (dlite.Instance property)</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.quantity">quantity() (dlite.quantity.QuantityHelper method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.quantity_helper">quantity_helper (in module dlite.quantity)</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper">QuantityHelper (class in dlite.quantity)</a>
+</li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.query">query() (dlite.protocol.Protocol method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.raises">raises (class in dlite.testutils)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.readable">readable (dlite.Storage attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.ref">ref (dlite.Property attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.RefType">RefType (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Relation">Relation (class in dlite)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.relations">relations (dlite.datamodel.DataModel attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.RelationType">RelationType (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.remove">remove() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.remove_relations">remove_relations() (dlite.Collection method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.run_file">run_file() (in module dlite)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Relation.s">s (dlite.Relation attribute)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.StorageIterator.s">(dlite.StorageIterator attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.save">save() (dlite.Collection method)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.save">(dlite.Instance method)</a>
+</li>
+        <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.Protocol.save">(dlite.protocol.Protocol method)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Storage.save">(dlite.Storage method)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.save_path">save_path() (in module dlite.protocol)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.save_to_storage">save_to_storage() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.save_to_url">save_to_url() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.schema">schema (dlite.datamodel.DataModel attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.serverskip">serverskip() (in module dlite.testutils)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.skip_on_service_mismatch.service">service (dlite.testutils.skip_on_service_mismatch attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.service_available">service_available() (in module dlite.testutils)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.service_config">service_config() (in module dlite.testutils)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.SERVICE_MISMATCH_PATTERNS">SERVICE_MISMATCH_PATTERNS (in module dlite.testutils)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.serviceskip">serviceskip() (in module dlite.testutils)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.set_parent">set_parent() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.FUPath.set_platform">set_platform() (dlite.FUPath method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.set_property">set_property() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.set_property_by_index">set_property_by_index() (dlite.Instance method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.set_property_from_string">set_property_from_string() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.set_quantity">set_quantity() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.set_shape">set_shape() (dlite.Property method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.set_warnings_hide">set_warnings_hide() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.shape">shape (dlite.Property property)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.raises.silent">silent (dlite.testutils.raises attribute)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.silent">(in module dlite)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.size">size (dlite.Property attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.skip_on_service_mismatch">skip_on_service_mismatch (class in dlite.testutils)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.snapshot">snapshot() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.split_meta_uri">split_meta_uri() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.split_url">split_url() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.standardise">standardise() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.StorageIterator.state">state (dlite.StorageIterator attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage">Storage (class in dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.storage_path">storage_path (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.storage_plugin_path">storage_plugin_path (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.StorageIterator">StorageIterator (class in dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.StoragePluginIter">StoragePluginIter (class in dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.StringPtrType">StringPtrType (in module dlite)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.template_path">template_path (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.TEST_SERVICES">TEST_SERVICES (in module dlite.testutils)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Dimension.thisown">thisown (dlite.Dimension attribute)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.FUPath.thisown">(dlite.FUPath attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.thisown">(dlite.Instance attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Property.thisown">(dlite.Property attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Relation.thisown">(dlite.Relation attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.Storage.thisown">(dlite.Storage attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.StorageIterator.thisown">(dlite.StorageIterator attribute)</a>
+</li>
+        <li><a href="autoapi/dlite/index.html#dlite.StoragePluginIter.thisown">(dlite.StoragePluginIter attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.title">title() (in module dlite.dataset)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.to_bytes">to_bytes() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.to_dict">to_dict() (dlite.quantity.QuantityHelper method)</a>
+</li>
+      <li><a href="autoapi/dlite/rdf/index.html#dlite.rdf.to_graph">to_graph() (in module dlite.rdf)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.to_metadata">to_metadata() (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/rdf/index.html#dlite.rdf.to_rdf">to_rdf() (in module dlite.rdf)</a>
+</li>
+      <li><a href="autoapi/dlite/table/index.html#dlite.table.DMTable.to_triplestore">to_triplestore() (dlite.table.DMTable method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.to_typename">to_typename() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.to_typenumber">to_typenumber() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.tojson">tojson() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.Triple">Triple (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.TS_EMMO">TS_EMMO (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.type">type (dlite.Property property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.UIntType">UIntType (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/utils/index.html#dlite.utils.uncaught_exception_hook">uncaught_exception_hook() (in module dlite.utils)</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.UnexpectedExceptionError">UnexpectedExceptionError</a>
+</li>
+      <li><a href="autoapi/dlite/testutils/index.html#dlite.testutils.UnexpectedSuccessError">UnexpectedSuccessError</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Property.unit">unit (dlite.Property attribute)</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.unit_cache">unit_cache (in module dlite.dataset)</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.unit_registry">unit_registry (dlite.quantity.QuantityHelper property)</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.units">units() (dlite.quantity.QuantityHelper method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.UnknownUnitWarning">UnknownUnitWarning</a>
+</li>
+      <li><a href="autoapi/dlite/dataset/index.html#dlite.dataset.UnsupportedTypeError">UnsupportedTypeError</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.UnusedDimensionError">UnusedDimensionError (class in dlite.datamodel)</a>
+</li>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.update">update() (dlite.quantity.QuantityHelper method)</a>
+</li>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.uri">uri (dlite.datamodel.DataModel attribute)</a>
+
+      <ul>
+        <li><a href="autoapi/dlite/index.html#dlite.Instance.uri">(dlite.Instance attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/dlite/index.html#dlite.uridecode">uridecode() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.uriencode">uriencode() (in module dlite)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.uuid">uuid (dlite.Instance attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/datamodel/index.html#dlite.datamodel.DataModel.validate">validate() (dlite.datamodel.DataModel method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Collection.value">value() (dlite.Collection method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/quantity/index.html#dlite.quantity.QuantityHelper.values">values() (dlite.quantity.QuantityHelper method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.verify_hash">verify_hash() (dlite.Instance method)</a>
+</li>
+      <li><a href="autoapi/dlite/index.html#dlite.Instance.verify_transaction">verify_transaction() (dlite.Instance method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/index.html#dlite.Storage.writable">writable (dlite.Storage attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Z">Z</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/dlite/protocol/index.html#dlite.protocol.zip_compressions">zip_compressions (in module dlite.protocol)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By SINTEF
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright © SINTEF 2024.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
