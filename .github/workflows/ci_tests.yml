@@ -82,11 +82,16 @@ jobs:
       # Run build_and_test.sh from the checked-out repo instead of the copy
       # baked into the image, so changes to the script are tested without
       # having to rebuild the image first.
+      #
+      # Test with the oldest and newest supported Python versions.  Their
+      # virtual environments are created in .github/docker/Dockerfile-ubuntu
+      # (see py_minors for the ubuntu image in docker-publish.yml).
       - name: Run tests inside the container
         run: |
           docker run --rm \
             --volume $PWD:/io \
             --network=host \
+            --env PY_MINORS="11 15" \
             ghcr.io/sintef/dlite/ubuntu_x86_64:latest \
             bash /io/.github/docker/build_and_test.sh
 

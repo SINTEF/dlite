@@ -11,4 +11,5 @@ Contributor's Guide
    release_instructions
    code_changes
    python_limited_api
+   docker_images
    tips_and_tricks

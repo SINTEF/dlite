@@ -159,21 +159,8 @@ version.  For the other versions, it reuses that wheel and only runs
 the tests.
 
 On Linux, the wheels are built in Docker images published by
-`docker-publish.yml`.  These images contain the system libraries that
-DLite is built against, but no installed Python packages.  The reason
-is that cibuildwheel installs the build requirements in an isolated
-environment and tests the wheels in a fresh virtual environment, so
-installed packages would not be used anyway.
-
-Instead, the images contain a wheelhouse (`/wheelhouse`) with NumPy
-wheels for all Python versions in the image, built by
-`.github/docker/build_wheelhouse.sh`.  The images set
-`PIP_FIND_LINKS=/wheelhouse` and `PIP_PREFER_BINARY=1`, such that pip
-installs NumPy from the wheelhouse.  This is important on platforms
-without NumPy wheels on PyPI (i686), where NumPy would otherwise be
-compiled from source in every build and test environment.  If more
-packages are needed for building or testing, add them to the
-wheelhouse instead of installing them in the image.
+`docker-publish.yml`.  See [Docker images used in CI] for how these
+images are set up.
 
 See [Debugging tests failing inside docker on GitHub] for how to run
 cibuildwheel locally.
@@ -182,5 +169,6 @@ cibuildwheel locally.
 [Python limited API]: https://docs.python.org/3/c-api/stable.html#limited-c-api
 [stable ABI]: https://docs.python.org/3/c-api/stable.html#stable-abi
 [abi3audit]: https://github.com/pypa/abi3audit
+[Docker images used in CI]: docker_images.md
 [cibuildwheel]: https://cibuildwheel.pypa.io/
 [Debugging tests failing inside docker on GitHub]: tips_and_tricks.md#debugging-tests-failing-inside-docker-on-github
