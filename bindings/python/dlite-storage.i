@@ -28,6 +28,9 @@ instances whos metadata URI matches `pattern` are returned.
     void *state;      /*!< Internal state managed by the storage plugin. */
   };
 %}
+/* Silence SWIG warning 321 (conflicts with a built-in name in python).
+   `next` is a method, so it doesn't shadow the builtin. */
+%namewarn("") StorageIterator::next;
 %extend StorageIterator {
   StorageIterator(struct _DLiteStorage *s, const char *pattern=NULL) {
     struct StorageIterator *iter;
@@ -104,6 +107,9 @@ struct _DLiteStorage {
   int idflag;               /*!< How to handle instance id's */
 };
 
+/* Silence SWIG warning 321 (conflicts with a built-in name in python).
+   `help` is a method, so it doesn't shadow the builtin. */
+%namewarn("") _DLiteStorage::help;
 %extend _DLiteStorage {
   _DLiteStorage(const char *driver_or_url, const char *location=NULL,
                 const char *options=NULL) {
@@ -206,6 +212,9 @@ Iterates over loaded storage plugins.
     DLiteStoragePluginIter *iter;
   };
 %}
+/* Silence SWIG warning 321 (conflicts with a built-in name in python).
+   `next` is a method, so it doesn't shadow the builtin. */
+%namewarn("") StoragePluginIter::next;
 %extend StoragePluginIter {
   StoragePluginIter(void) {
     //dlite_storage_plugin_load_all();
