@@ -63,7 +63,7 @@ if 'DLITETEST_MONGODB_AZURE' in os.environ:
     print(storage.options)
     instances = list(storage.instances())
     print('azure instances', len(instances))
-    assert len(instance) == int(os.environ['DLITETEST_MONGODB_AZURE_COUNT'])
+    assert len(instances) == int(os.environ['DLITETEST_MONGODB_AZURE_COUNT'])
 
 
 thisdir = Path(__file__).absolute().parent
