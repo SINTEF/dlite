@@ -3,10 +3,13 @@ name: "Reusable - Build wheels"
 "on":
   workflow_call:
     inputs:
-      matrix_json:
-        description: JSON array for strategy.matrix.include
-        required: true
-        type: string
+      release:
+        description: >-
+          Test the wheels with the Python versions for releases (PY_RELEASE
+          in .github/platforms.txt) instead of those for CI (PY_CI)
+        required: false
+        default: false
+        type: boolean
       container_registry:
         description: Container registry used for Linux wheel images
         required: false
@@ -34,13 +37,33 @@ name: "Reusable - Build wheels"
         type: string
 
 jobs:
+  # The platforms and Python versions are given in .github/platforms.txt
+  setup:
+    name: Read platforms
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v7
+      with:
+        sparse-checkout: .github
+
+    - name: Generate matrix
+      id: matrix
+      run: |
+        matrix=$(python3 .github/scripts/platforms.py wheels ${{ inputs.release && '--release' || '' }})
+        echo "$matrix" | python3 -m json.tool
+        echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
   build_wheels:
     name: Build wheels
+    needs: setup
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJson(inputs.matrix_json) }}
+        include: ${{ fromJson(needs.setup.outputs.matrix) }}
 
     steps:
     - name: Checkout repository
@@ -88,7 +111,9 @@ jobs:
         python -m pip install --upgrade pip
         python -m pip install --group wheels
 
-    # See pyproject.toml for cibuildwheel configuration
+    # See pyproject.toml for cibuildwheel configuration.  cibuildwheel
+    # checks abi3 wheels with `abi3audit --strict` (see audit-command in
+    # the cibuildwheel documentation).
     - name: Build wheels with cibuildwheel
       run: |
         python -m cibuildwheel --print-build-identifiers .

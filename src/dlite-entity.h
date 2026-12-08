@@ -307,7 +307,7 @@ struct _DLiteProperty {
   char *ref;          /*!< Reference to metadata URI for type=dliteRef. */
   int ndims;          /*!< Number of dimension of the described
                            data.  Zero if scalar. */
-  char **shape;        /*!< Array of dimension strings.  May be NULL. */
+  char **shape;       /*!< Array of dimension strings.  May be NULL. */
   char *unit;         /*!< Unit of the described data. May be NULL. */
   char *description;  /*!< Human described of the described data. */
 };

@@ -7,10 +7,10 @@ set -eu
 # Python minor versions to test.  Defaults to the newest Python for which
 # the docker image has a virtual environment (/tmp/cp3<minor>-venv), so
 # that this script doesn't need updating when the image's Python versions
-# change.  Set PY_MINORS (e.g. "9 15") to test other or several versions.
+# change.  Set PY_MINORS (e.g. "11 15") to test other or several versions.
 if [ -z "${PY_MINORS:-}" ]; then
     PY_MINORS=$(ls -d /tmp/cp3*-venv 2>/dev/null \
-                    | sed -E 's|^/tmp/cp3([0-9]+)-venv$|\1|' | sort -n | tail -1)
+                    | sed -nE 's|^/tmp/cp3([0-9]+)-venv$|\1|p' | sort -n | tail -1)
     if [ -z "$PY_MINORS" ]; then
         echo "No /tmp/cp3*-venv virtual environment found" >&2
         exit 1
@@ -28,6 +28,7 @@ run_ctest() {
 }
 
 
+ntested=0
 for minor in $PY_MINORS; do
     echo "======================================================="
     echo "===  Test for Python 3.$minor"
@@ -37,6 +38,17 @@ for minor in $PY_MINORS; do
     tmpdir=/tmp/cp3${minor}
     venvdir=$tmpdir-venv
     builddir=$tmpdir-build
+
+    # Skip Python versions without a virtual environment in the image.
+    # The virtual environments are created in Dockerfile-ubuntu, so adding
+    # a Python version requires that the image is rebuilt first.
+    if [ ! -d $venvdir ]; then
+        echo "WARNING: No virtual environment $venvdir in the image." >&2
+        echo "WARNING: Skip testing with Python 3.$minor." >&2
+        echo "::warning::Skip testing with Python 3.$minor, since the image has no $venvdir"
+        continue
+    fi
+    ntested=$((ntested + 1))
 
     # Activate virtual environment
     source $venvdir/bin/activate
@@ -77,10 +89,32 @@ for minor in $PY_MINORS; do
     wheelvenv=$tmpdir-wheel-venv
     $python -m pip wheel --no-deps -w $tmpdir/wheelhouse \
         -Cbuild-dir=$tmpdir/wheel-build /io
-    $python -m venv $wheelvenv
+    $python -m venv --clear $wheelvenv
     $wheelvenv/bin/python -m pip install $tmpdir/wheelhouse/*.whl
     (cd /tmp && $wheelvenv/bin/python /io/bindings/python/tests/test_python_bindings.py)
     $wheelvenv/bin/dlite-getuuid
     deactivate
 
+    # DLite is compiled against the Python limited API, so the wheel
+    # (tagged cp311-abi3) should also work with all other Python
+    # versions in the image, in particular the oldest one.
+    # Note that /tmp/cp3*-venv also matches the wheel venvs created here.
+    for other in $(ls -d /tmp/cp3*-venv | sed -nE 's|^/tmp/cp3([0-9]+)-venv$|\1|p'); do
+        [ "$other" = "$minor" ] && continue
+        # Skip Python versions older than requires-python in pyproject.toml
+        [ "$other" -lt 11 ] && continue
+        echo
+        echo "=== Python 3.$minor: Test wheel with Python 3.$other ==="
+        othervenv=/tmp/cp3${other}-wheel-venv
+        python3.$other -m venv --clear $othervenv
+        $othervenv/bin/python -m pip install $tmpdir/wheelhouse/*.whl
+        (cd /tmp && $othervenv/bin/python /io/bindings/python/tests/test_python_bindings.py)
+        $othervenv/bin/dlite-getuuid
+    done
+
 done
+
+if [ $ntested -eq 0 ]; then
+    echo "No virtual environment found for any of PY_MINORS=\"$PY_MINORS\"" >&2
+    exit 1
+fi

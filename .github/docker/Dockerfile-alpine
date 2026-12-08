@@ -1,37 +1,25 @@
 # -*- Mode: Dockerfile -*-
-# Dockerfile for building Python pypi package with Alpine
+# Dockerfile for building musllinux wheels with cibuildwheel
 #
-# Copy this template file and replace:
-# - `{{ SYSTEM }}` system, ex: musllinux
-# - `{{ ARCH }}` architecture, ex: x86_64
-# - `{{ PY_MINORS }}` minor Python3 version numbers, ex: "10 11 12 13 14 15"
-#
-# Examples
-# --------
-#
-# Generate dockerfile:
-#
-#     .github/docker/run dockerfile
-#
-# Build:
-#
-#     cd dlite  # cd to DLite root directory
-#     docker build -t dlite-musllinux_x86_64 \
-#         -f .github/docker/dockerfiles/Dockerfile-musllinux_x86_64 .
-#
-# Run (for debugging):
-#
-#     docker run --rm -it --volume $PWD:/io dlite-musllinux_x86_64 /bin/bash
-#
+# This is a template.  docker-publish.yml creates the Dockerfile by
+# replacing `{{ SYSTEM }}`, `{{ TYPE }}` and `{{ ARCH }}` with the values
+# in .github/platforms.txt.
+# See doc/contributors_guide/docker_images.md for how to build and run
+# the image locally.
 
 # Reference: https://github.com/pypa/manylinux
-FROM quay.io/pypa/musllinux_1_2_{{ ARCH }}:latest
+FROM quay.io/pypa/{{ SYSTEM }}{{ TYPE }}_{{ ARCH }}:latest
 
-# Do not use distutils distributed with setuptools
-# This is due to base changes in the distutils API, removing msvccompiler,
-# which is necessary for building the numpy wheel.
-#ENV SETUPTOOLS_USE_DISTUTILS="stdlib"
-
+# Install the system libraries that DLite is built against, and the
+# tools needed for building NumPy from source on platforms without NumPy
+# wheels (i686).
+#
+# DLite is compiled against the Python limited API and the wheels do not
+# link against libpython (see doc/contributors_guide/python_limited_api.md).
+# Hence, the image doesn't need any Python packages or the static Python
+# libraries.  cibuildwheel installs the build requirements in an isolated
+# environment and tests the wheels in a fresh virtual environment, so
+# Python packages installed in the image would not be used anyway.
 RUN \
   apk add -u \
     redland-dev \
@@ -39,56 +27,11 @@ RUN \
     hdf5-dev \
     openssl-dev \
     openblas-dev \
-    swig \
-    rust \
-    cargo && \
-  # Unpack static libraries
-  # It's necessary to be in /opt/_internal because the internal libraries
-  # exist here.
-  cd /opt/_internal && \
-  tar -Jxvf static-libs-for-embedding-only.tar.xz
+    swig
 
-ARG PY_MINORS="{{ PY_MINORS }}"
-
-COPY pyproject.toml tools/generate_requirements.py /tmp/
-
-# Generate pip requirements files in /tmp from pyproject.toml, using the
-# first Python version in PY_MINORS
-RUN python3.${PY_MINORS%% *} /tmp/generate_requirements.py \
-      --pyproject /tmp/pyproject.toml --outdir /tmp
-
-# Filter out challenging packages from requirements_full.txt
-    #-e 's/^pydantic.*/pydantic<2/' \
-RUN sed \
-    -e '/pandas/d' \
-    -e '/pyarrow/d' \
-    -e '/tables/d' \
-    -e '/jinja2/d' \
-    -e '/pydantic/d' \
-    -e '/matplotlib/d' \
-    -e '/scikit-image/d' \
-    -e '/ncempy/d' \
-    -e '/h5py/d' \
-    -e '/pymongo/d' \
-    -e '/fortran-language-server/d' \
-    -i /tmp/requirements_full.txt && \
-  sed \
-    -e '/mongomock/d' \
-    -i /tmp/requirements_dev.txt
-
-
-RUN \
-  # Install required Python packages
-  mkdir -p /ci/pip_cache && \
-  for minor in ${PY_MINORS}; do \
-    echo && \
-    echo "---------- Python 3.$minor - install requirements ------------" && \
-    python3.${minor} -m pip install --cache-dir=/ci/pip_cache -U pip && \
-    python3.${minor} -m pip install --cache-dir=/ci/pip_cache \
-      -r /tmp/requirements.txt \
-      -r /tmp/requirements_dev.txt \
-      -r /tmp/requirements_full.txt; \
-  done && \
-  rm -rf /ci/pip_cache
-
-#COPY .github/docker/run.sh .github/docker/IMAGES.txt /tmp/
+# Prebuild NumPy wheels for all Python versions in the image and let pip
+# find them.  This avoids compiling NumPy from source for every wheel
+# built and tested on platforms without NumPy wheels on PyPI (i686).
+COPY pyproject.toml .github/docker/build_wheelhouse.sh /tmp/
+RUN sh /tmp/build_wheelhouse.sh /tmp/pyproject.toml /wheelhouse
+ENV PIP_FIND_LINKS=/wheelhouse PIP_PREFER_BINARY=1

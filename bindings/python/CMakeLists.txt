@@ -61,6 +61,13 @@ include_directories(
   ${dlite-src-utils_BINARY_DIR}
   )
 
+# Oldest NumPy version that the Python extension supports at runtime.
+# Extensions built against newer NumPy headers (including NumPy 2) then
+# also work with this version.  Keep it in sync with the lower bound on
+# numpy in the `dependencies` of pyproject.toml.  Older NumPy headers
+# ignore this macro.
+add_compile_definitions(NPY_TARGET_VERSION=NPY_1_23_API_VERSION)
+
 set_source_files_properties(dlite.i
   PROPERTIES
     SWIG_FLAGS "${swig_flags}"

@@ -31,7 +31,10 @@
 [build-system]
 requires = [
   "scikit-build-core>=0.11",
-  "numpy>=1.14.5,<=2.5.4",
+  # Extensions built against NumPy 2 also work with NumPy 1.x (down to
+  # NPY_TARGET_VERSION in bindings/python/CMakeLists.txt), but not the
+  # other way around
+  "numpy>=2.0,<3",
   "swig==4.5.1",
 ]
 build-backend = "scikit_build_core.build"
@@ -64,7 +67,10 @@ classifiers = [
   "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-  "numpy>=1.14.5,<=2.5.4",
+  # The lower bound corresponds to NPY_TARGET_VERSION in
+  # bindings/python/CMakeLists.txt.  Avoid a tight upper bound, since the
+  # same abi3 wheel is used for many Python (and hence NumPy) versions.
+  "numpy>=1.23,<3",
 ]
 
 [project.optional-dependencies]
@@ -126,7 +132,7 @@ Issues = "https://github.com/SINTEF/dlite/issues"
 [dependency-groups]
 # Requirements for building DLite with CMake from source
 build = [
-  "numpy>=1.14.5,<=2.5.4",
+  "numpy>=2.0,<3",
   "swig==4.5.1",
   "cmake==4.5.1",
 ]
