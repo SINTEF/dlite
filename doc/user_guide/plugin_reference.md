@@ -86,7 +86,7 @@ Serialises instances to/from YAML.
 | Option | Description |
 |--------|-------------|
 | `mode` | `a`/`r`/`w` (see above). |
-| `soft7` | Whether to save using the SOFT7 format. |
+| `soft7` | Whether to save data models in dict format (default) instead of list format. See [Dict and list formats](datamodels.md#dict-and-list-formats). |
 | `single` | Whether to save in single-instance form. |
 | `with-uuid` | Whether to include UUID when saving. |
 | `with-meta` | Whether to always include "meta" (even for metadata). |
@@ -193,7 +193,7 @@ Serialises instances to/from BSON.  The BSON data is translated to JSON.
 | Option | Description |
 |--------|-------------|
 | `mode` | `a`/`r`/`w` (see above). |
-| `soft7` | Whether to save using the SOFT7 format. |
+| `soft7` | Whether to save data models in dict format (default) instead of list format. |
 
 ### pyrdf
 

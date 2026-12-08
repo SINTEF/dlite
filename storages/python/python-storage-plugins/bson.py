@@ -29,7 +29,8 @@ class bson(dlite.DLiteStorageBase):
                   - `r`: Open existing file for read-only.
                   - `w`: Truncate existing file or create new file.
 
-                - `soft7`: Whether to save using the SOFT7 format.
+                - `soft7`: Whether to save metadata in dict format (default)
+                    instead of list format.
 
         After the options are passed, this method may set attribute
         ``writable`` to ``True`` if it is writable and to ``False`` otherwise.

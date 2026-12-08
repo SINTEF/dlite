@@ -160,7 +160,8 @@ Arguments:
         - `a`: Open for writing, add to existing `location` (default).
         - `r`: Open existing `location` for reading.
         - `w`: Open for writing. If `location` exists, it is truncated.
-    - `soft7`: Whether to save using SOFT7 format.
+    - `soft7`: Whether to save metadata in dict format (default)
+        instead of list format.
     - `single`: Whether to save in single-instance form.
     - `with-uuid`: Whether to include UUID when saving.
     - `with-meta`: Whether to always include "meta" (even for

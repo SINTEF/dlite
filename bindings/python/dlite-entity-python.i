@@ -243,7 +243,8 @@ def get_instance(
         """Returns a dict representation of self.
 
         Args:
-            soft7: Whether to use new SOFT7 format.
+            soft7: Whether to use the `shape` key (default) instead of the
+                old `dims` key.
             exclude_name: Whether to exclude "name" from the returned dict.
         """
         d = {}
@@ -1003,7 +1004,8 @@ def get_instance(
         """Returns a dict representation of self.
 
         Arguments:
-            soft7: Whether to structure metadata as SOFT7.
+            soft7: Whether to represent metadata in dict format
+                (default) instead of list format.
             uuid: Whether to include UUID in the dict.  The default is true
                 if `single=True` and URI is None, otherwise it is false.
             single: Whether to return in single-entity format.
@@ -1063,7 +1065,9 @@ def get_instance(
             with_arrays: Write metadata dimensions and properties as jSON
                 arrays (old format).
             no_parent: Do not include transaction parent info.
-            soft7: Whether to structure metadata as SOFT7. Deprecated.
+            soft7: Whether to represent metadata in dict format
+                (default) instead of list format.
+                Deprecated.
                 Use `with_arrays=False` instead.
             uuid: Alias for `with_uuid`. Deprecated.
         """

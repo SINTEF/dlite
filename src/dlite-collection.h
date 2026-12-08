@@ -31,10 +31,6 @@
   The "_has-dimmap" relations links an instance label to a "_maps-to"
   relation that maps a dimension in the instance (`instdim`) to a
   common dimension in the collection (`colldim`).
-
-  Note that we compared to SOFT, have added "n-rel-items" as a dimension
-  such that the relations can be treated as an ordinary 2D array of
-  strings.
 */
 
 /** A specialised instance for collections */

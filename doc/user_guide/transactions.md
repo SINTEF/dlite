@@ -1,6 +1,6 @@
 Transactions
 ============
-The Transaction concept comes from SOFT. It allows to easily manage arbitrary long series of immutable (frozen) instances, while ensuring provenance.
+Transactions allow you to easily manage arbitrary long series of immutable (frozen) instances, while ensuring provenance.
 Conceptually, it shares many similarities with [git](https://git-scm.com).
 
 A basic usage for transactions is to take snapshots of the current state of your system.

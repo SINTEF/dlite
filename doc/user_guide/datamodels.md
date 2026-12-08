@@ -182,13 +182,20 @@ store all the datamodels in `t2` to the triplestore, representing them as proper
 
 
 
-The soft5 and soft7 formats
----------------------------
-For historical reasons are there two formats for the YAML and JSON representations.
-The examples above are represented in the `soft7` format.
-This format works well with pydantic models and is slightly less verbose than the older `soft5` format, which works well with JSON-LD and JSON-SCHEMA.
+Dict and list formats
+---------------------
+Data models can be represented in two formats in YAML and JSON:
 
-The above `http://onto-ns.com/meta/0.1/Person` datamodel has the following representation in the `soft5` format:
+- **Dict format** (default): dimensions and properties are mappings keyed by their name.
+  This is the format used in the examples above.
+  It is slightly less verbose and works well with pydantic models.
+- **List format**: dimensions and properties are lists of objects, each with a `name` field.
+  This format works well with JSON-LD and JSON Schema.
+
+Both formats are accepted when loading a data model.
+When saving, the format is selected with the `soft7` option of the storage plugins (and the `soft7` argument of `Instance.asdict()`): `soft7=true` selects the dict format and `soft7=false` the list format.
+
+The above `http://onto-ns.com/meta/0.1/Person` datamodel has the following representation in the list format:
 
 ```yaml
 uri: http://onto-ns.com/meta/0.1/Person

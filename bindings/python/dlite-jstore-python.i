@@ -18,7 +18,8 @@ def format_dict(
             instance.
         id: If given, return dict-representation of this id.
             Otherwise, return dict-representation of the store.
-        soft7: Whether to use soft7 formatting.
+        soft7: Whether to represent metadata in dict format
+            (default) instead of list format.
         single: Whether to return in single-instance format.
             If None, single-instance format is used for metadata and
             multi-instance format for data instances.
@@ -244,7 +245,8 @@ class _JSONEncoder(json.JSONEncoder):
           Arguments:
               id: If given, return dict-representation of this id.
                   Otherwise, return dict-representation of the store.
-              soft7: Whether to use soft7 formatting.
+              soft7: Whether to represent metadata in dict format
+                  (default) instead of list format.
               single: Whether to return in single-instance format.
                   If None, single-instance format is used for metadata and
                   multi-instance format for data instances.
