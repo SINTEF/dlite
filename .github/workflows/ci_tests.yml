@@ -9,9 +9,25 @@ name: CI tests
 # bindings/python/testutils.py.  These are only used for throw-away
 # containers that are reachable from the runner itself.
 
+# Pull requests are tested via the `pull_request` event.  This covers PRs
+# from branches in this repository, from forks (outside contributors) and
+# from dependabot.  The `push` event is limited to master to test the
+# result after merging.  Without this limitation, every push to a PR
+# branch would run the tests twice: once for `push` and once for
+# `pull_request`.  A branch without a PR can be tested by triggering the
+# workflow manually (workflow_dispatch) from the Actions tab.
 on:
   push:
+    branches:
+      - master
   pull_request:
+  workflow_dispatch:
+
+# Cancel a running PR test when new commits are pushed to the same PR.
+# Runs on master are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 
 jobs:
