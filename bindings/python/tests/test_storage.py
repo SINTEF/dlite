@@ -241,17 +241,19 @@ with raises(dlite.DLiteError):
 s = dlite.Storage("json", f"{indir}/persons.json", "mode=r")
 
 
-#assert len(list(s.instances())) == 5
-#assert len(list(s.instances("xxx"))) == 0
-#assert len(list(s.instances("http://onto-ns.com/meta/0.1/Person"))) == 3
-#assert len(list(s.instances("http://onto-ns.com/meta/0.1/SimplePerson"))) == 2
-#print(list(s.instances("http://onto-ns.com/meta/0.1/Person")))
+assert len(list(s.instances())) == 5
+assert len(list(s.instances("xxx"))) == 0
+assert len(list(s.instances("http://onto-ns.com/meta/0.1/Person"))) == 3
+assert len(list(s.instances("http://onto-ns.com/meta/0.1/SimplePerson"))) == 2
+for inst in s.instances("http://onto-ns.com/meta/0.1/SimplePerson"):
+    assert inst.meta.uri == "http://onto-ns.com/meta/0.1/SimplePerson"
 
-#for inst in s.instances("http://onto-ns.com/meta/0.1/SimplePerson"):
-#print("a")
-#for inst in s.instances():
-#    print("---")
-#    #print(inst)
+# The iterator returned by instances() must be its own iterator.  The
+# iterator keeps a reference to the storage, so if iter() returns a
+# new object, the original iterator may be freed while in use.
+it = s.instances()
+assert iter(it) is it
+del it
 
 iter = s.instances()
 #insts = list(iter)
