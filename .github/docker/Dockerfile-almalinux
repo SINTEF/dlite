@@ -32,7 +32,8 @@ FROM quay.io/pypa/manylinux_2_28_{{ ARCH }}:latest
 # link against libpython (see doc/contributors_guide/python_limited_api.md).
 # Hence, the image doesn't need any Python packages or the static Python
 # libraries.  cibuildwheel installs the build requirements in an isolated
-# environment and tests the wheels in a fresh virtual environment.
+# environment and tests the wheels in a fresh virtual environment, so
+# Python packages installed in the image would not be used anyway.
 RUN \
   dnf update -y && \
   dnf install -y epel-release && \
@@ -44,3 +45,10 @@ RUN \
     libxml2-devel \
     hdf5-devel && \
   dnf clean all
+
+# Prebuild NumPy wheels for all Python versions in the image and let pip
+# find them.  This avoids compiling NumPy from source for every wheel
+# built and tested on platforms without NumPy wheels on PyPI (i686).
+COPY pyproject.toml .github/docker/build_wheelhouse.sh /tmp/
+RUN sh /tmp/build_wheelhouse.sh /tmp/pyproject.toml /wheelhouse
+ENV PIP_FIND_LINKS=/wheelhouse PIP_PREFER_BINARY=1

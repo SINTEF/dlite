@@ -167,8 +167,6 @@ doc = [
 # Wheel building with cibuildwheel
 wheels = [
   "cibuildwheel==4.3.5",
-  # Checks that the wheels only use the Python limited API
-  "abi3audit==0.0.26",
   {include-group = "dev"},
 ]
 

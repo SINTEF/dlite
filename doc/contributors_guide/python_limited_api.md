@@ -116,10 +116,11 @@ Checking compliance
 
 Two checks are run in CI:
 
-- The wheel-building workflow (`.github/workflows/reusable_build_wheels.yml`)
-  runs [abi3audit] on all wheels.  It fails if any shared library in a
-  wheel uses symbols outside the stable ABI of Python 3.11.  The wheels
-  are then tested with all Python versions given in the workflow matrix.
+- When building wheels, [cibuildwheel] runs [abi3audit] on all abi3
+  wheels (its default `audit-command`).  It fails if any shared library
+  in a wheel uses symbols outside the stable ABI of Python 3.11.  The
+  wheels are then tested with all Python versions given in the workflow
+  matrix.
 - The CI tests (`.github/docker/build_and_test.sh`) build DLite and a
   wheel with the newest Python version in the Docker image.  The wheel
   is then tested with the other Python versions in the image, including
@@ -128,7 +129,7 @@ Two checks are run in CI:
 To do the same checks locally, build a wheel and run abi3audit on it:
 
 ```shell
-pip install --group wheels
+pip install abi3audit
 pip wheel --no-deps -w dist .
 abi3audit --strict --report dist/*.whl
 ```
@@ -158,12 +159,21 @@ version.  For the other versions, it reuses that wheel and only runs
 the tests.
 
 On Linux, the wheels are built in Docker images published by
-`docker-publish.yml`.  These images only contain the system libraries
-that DLite is built against.  They contain no Python packages, since
-cibuildwheel installs the build requirements in an isolated
-environment and tests the wheels in a fresh virtual environment.  The
-images therefore don't need to be rebuilt when the Python version or
-the Python requirements change.
+`docker-publish.yml`.  These images contain the system libraries that
+DLite is built against, but no installed Python packages.  The reason
+is that cibuildwheel installs the build requirements in an isolated
+environment and tests the wheels in a fresh virtual environment, so
+installed packages would not be used anyway.
+
+Instead, the images contain a wheelhouse (`/wheelhouse`) with NumPy
+wheels for all Python versions in the image, built by
+`.github/docker/build_wheelhouse.sh`.  The images set
+`PIP_FIND_LINKS=/wheelhouse` and `PIP_PREFER_BINARY=1`, such that pip
+installs NumPy from the wheelhouse.  This is important on platforms
+without NumPy wheels on PyPI (i686), where NumPy would otherwise be
+compiled from source in every build and test environment.  If more
+packages are needed for building or testing, add them to the
+wheelhouse instead of installing them in the image.
 
 See [Debugging tests failing inside docker on GitHub] for how to run
 cibuildwheel locally.
