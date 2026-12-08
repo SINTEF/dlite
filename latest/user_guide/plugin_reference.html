@@ -561,6 +561,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hdf5">hdf5</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rdf">rdf</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#yaml">yaml</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#table">table</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#csv">csv</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bson">bson</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyrdf">pyrdf</a></li>
@@ -643,67 +644,73 @@ plugins.</p>
 <td><p>PyYAML</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">soft7</span></code>, <code class="docutils literal notranslate"><span class="pre">single</span></code>, <code class="docutils literal notranslate"><span class="pre">with-uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">with-meta</span></code>, <code class="docutils literal notranslate"><span class="pre">with_parent</span></code>, <code class="docutils literal notranslate"><span class="pre">uri-key</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#csv">csv</a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#table">table</a></p></td>
+<td><p>Python</p></td>
+<td><p>generic (tables)</p></td>
+<td><p>tablestack, openpyxl (Excel)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">format</span></code>, <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">infer</span></code>, <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">table</span></code>, <code class="docutils literal notranslate"><span class="pre">tables</span></code>, …</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#csv">csv</a> (deprecated)</p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>pandas</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">infer</span></code>, <code class="docutils literal notranslate"><span class="pre">format</span></code>, <code class="docutils literal notranslate"><span class="pre">pandas_opts</span></code>, <code class="docutils literal notranslate"><span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#bson">bson</a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#bson">bson</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>pymongo</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">soft7</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pyrdf">pyrdf</a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyrdf">pyrdf</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>rdflib</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#postgresql">postgresql</a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#postgresql">postgresql</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>psycopg</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">user</span></code>, <code class="docutils literal notranslate"><span class="pre">password</span></code>, <code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#mongodb">mongodb</a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mongodb">mongodb</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>pymongo</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">collection</span></code>, + <code class="docutils literal notranslate"><span class="pre">pymongo.MongoClient</span></code> options</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#redis">redis</a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#redis">redis</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>redis</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">port</span></code>, <code class="docutils literal notranslate"><span class="pre">username</span></code>, <code class="docutils literal notranslate"><span class="pre">password</span></code>, <code class="docutils literal notranslate"><span class="pre">ssl</span></code>, <code class="docutils literal notranslate"><span class="pre">db</span></code>, <code class="docutils literal notranslate"><span class="pre">expire</span></code>, …</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#minio">minio</a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#minio">minio</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>minio</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bucket_name</span></code>, <code class="docutils literal notranslate"><span class="pre">access_key</span></code>, <code class="docutils literal notranslate"><span class="pre">secret_key</span></code>, <code class="docutils literal notranslate"><span class="pre">secure</span></code>, <code class="docutils literal notranslate"><span class="pre">region</span></code>, …</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#http">http</a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#http">http</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>requests</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">single</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#image">image</a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#image">image</a></p></td>
 <td><p>Python</p></td>
 <td><p>specific (<code class="docutils literal notranslate"><span class="pre">Image</span></code> entity)</p></td>
 <td><p>scikit-image</p></td>
 <td><p>—</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#blob">blob</a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#blob">blob</a></p></td>
 <td><p>Python</p></td>
 <td><p>specific (<code class="docutils literal notranslate"><span class="pre">Blob</span></code> entity)</p></td>
 <td><p>—</p></td>
 <td><p>—</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#template">template</a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#template">template</a></p></td>
 <td><p>Python</p></td>
 <td><p>specific (template files)</p></td>
 <td><p>jinja2 (optional)</p></td>
@@ -821,8 +828,96 @@ For the RDF format when installing DLite from PyPI, use the Python-based
 aliases for <code class="docutils literal notranslate"><span class="pre">with-uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">with-meta</span></code> and <code class="docutils literal notranslate"><span class="pre">uri-key</span></code>, respectively
 (see issue <a class="reference external" href="https://github.com/SINTEF/dlite/issues/886">#886</a>).</p>
 </section>
+<section id="table">
+<h3>table<a class="headerlink" href="#table" title="Link to this heading">#</a></h3>
+<p>Reads/writes tables, like CSV and Excel files, using
+<a class="reference external" href="https://github.com/MaterialsCommons/tablestack">tablestack</a>.  Each table
+(a CSV file or a sheet in an Excel workbook) is represented by an
+instance with one dimension, <code class="docutils literal notranslate"><span class="pre">nrows</span></code>, and one property per column.  The
+id of the instance is the name of the table, i.e. the file stem for CSV
+files and the sheet name for Excel files.</p>
+<p>Supported formats are CSV (read/write), Excel <code class="docutils literal notranslate"><span class="pre">.xlsx</span></code>/<code class="docutils literal notranslate"><span class="pre">.xlsm</span></code> (read/write,
+requires openpyxl), JSON (write only) and Markdown (write only).  Since a
+CSV file holds a single table, writing multiple tables to <code class="docutils literal notranslate"><span class="pre">data.csv</span></code>
+creates a directory <code class="docutils literal notranslate"><span class="pre">data/</span></code> with one CSV file per table.</p>
+<p>When loading, the metadata is inferred from the table, unless given with
+the <code class="docutils literal notranslate"><span class="pre">meta</span></code> option.  Units are read from column headers like
+<code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">[m]</span></code> or <code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">(m)</span></code>.  The type of a column is inferred from its
+values: integers become <code class="docutils literal notranslate"><span class="pre">int64</span></code>, numbers become <code class="docutils literal notranslate"><span class="pre">float64</span></code>, booleans become
+<code class="docutils literal notranslate"><span class="pre">bool</span></code> and everything else becomes <code class="docutils literal notranslate"><span class="pre">string</span></code>.  Missing values in numeric
+columns are represented by NaN (so an integer column with missing values
+becomes <code class="docutils literal notranslate"><span class="pre">float64</span></code>), and by empty strings in string columns.</p>
+<p>A list of tables is represented by an instance of
+<code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/meta/0.1/Tables</span></code>, which has a single property,
+<code class="docutils literal notranslate"><span class="pre">tables</span></code>, with references to the table instances.  It is returned by
+<code class="docutils literal notranslate"><span class="pre">load()</span></code> with the <code class="docutils literal notranslate"><span class="pre">tables=true</span></code> option, and saving it writes all its
+tables.</p>
+<p>Only instances whose properties all have the same one-dimensional shape
+can be saved.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a</span></code> (default), <code class="docutils literal notranslate"><span class="pre">r</span></code> or <code class="docutils literal notranslate"><span class="pre">w</span></code> (see above).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<td><p>Explicit format, e.g. <code class="docutils literal notranslate"><span class="pre">csv</span></code> or <code class="docutils literal notranslate"><span class="pre">xlsx</span></code>.  The default is inferred from the file extension.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">meta</span></code></p></td>
+<td><p>URI of metadata describing the loaded tables.  Columns are mapped to properties by name.  If the metadata cannot be found and <code class="docutils literal notranslate"><span class="pre">infer</span></code> is true, inferred metadata is created with this URI.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">infer</span></code></p></td>
+<td><p>Whether to infer metadata if it cannot be found (default: true).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td><p>Explicit id of the returned instance when loading without an id.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table</span></code></p></td>
+<td><p>Name of the table (e.g. Excel sheet) to load if no id is given.  Defaults to the first table.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tables</span></code></p></td>
+<td><p>Whether loading without an id returns a <code class="docutils literal notranslate"><span class="pre">Tables</span></code> instance referring to all tables (default: false).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">infer_types</span></code></p></td>
+<td><p>Whether to infer the types of the cells.  Otherwise all values are read as strings (default: true).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">delimiter</span></code></p></td>
+<td><p>CSV delimiter.  The default is to detect it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">encoding</span></code></p></td>
+<td><p>Encoding of CSV files (default: <code class="docutils literal notranslate"><span class="pre">utf-8</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cellrange</span></code></p></td>
+<td><p>Only read the cells within this range of an Excel sheet, e.g. <code class="docutils literal notranslate"><span class="pre">B2:D10</span></code>.  The first row is used as headers.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Examples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">inst</span> <span class="o">=</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Instance</span><span class="o">.</span><span class="n">from_location</span><span class="p">(</span><span class="s2">"table"</span><span class="p">,</span> <span class="s2">"data.csv"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s2">"mode=r"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tables</span> <span class="o">=</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Instance</span><span class="o">.</span><span class="n">from_location</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="s2">"table"</span><span class="p">,</span> <span class="s2">"workbook.xlsx"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s2">"mode=r;tables=true"</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Storage</span><span class="p">(</span><span class="s2">"table"</span><span class="p">,</span> <span class="s2">"workbook.xlsx"</span><span class="p">,</span> <span class="s2">"mode=r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">s</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">sheet</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"Sheet1"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tables</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"table"</span><span class="p">,</span> <span class="s2">"workbook.xlsx"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s2">"mode=w"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Note that instances are cached by id, so loading a table with the same
+name as an already loaded instance (e.g. <code class="docutils literal notranslate"><span class="pre">Sheet1</span></code> from another workbook)
+returns the already loaded instance.  Use the <code class="docutils literal notranslate"><span class="pre">id</span></code> option to give the
+loaded table another id.</p>
+</section>
 <section id="csv">
 <h3>csv<a class="headerlink" href="#csv" title="Link to this heading">#</a></h3>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 0.5.52: </span>Use the <a class="reference internal" href="#table">table</a> plugin instead.  The csv plugin will be removed in
+v0.7.0.</p>
+</div>
 <p>Reads/writes CSV (and other tabular formats supported by pandas, like
 Excel when <code class="docutils literal notranslate"><span class="pre">openpyxl</span></code> is installed).  When loading, the metadata can be
 inferred from the data source or provided explicitly.</p>
@@ -1216,7 +1311,7 @@ installation, where the only built-in storage plugins are <code class="docutils 
 (and <code class="docutils literal notranslate"><span class="pre">bson</span></code>/<code class="docutils literal notranslate"><span class="pre">rdf</span></code> when compiled against the corresponding libraries).</p></li>
 <li><p>Installing the optional requirements with
 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">dlite-python[full]</span></code> enables the full set of Python plugins
-listed above: <code class="docutils literal notranslate"><span class="pre">yaml</span></code>, <code class="docutils literal notranslate"><span class="pre">csv</span></code>, <code class="docutils literal notranslate"><span class="pre">postgresql</span></code>, <code class="docutils literal notranslate"><span class="pre">mongodb</span></code>, <code class="docutils literal notranslate"><span class="pre">redis</span></code>, <code class="docutils literal notranslate"><span class="pre">minio</span></code>,
+listed above: <code class="docutils literal notranslate"><span class="pre">yaml</span></code>, <code class="docutils literal notranslate"><span class="pre">table</span></code>, <code class="docutils literal notranslate"><span class="pre">csv</span></code>, <code class="docutils literal notranslate"><span class="pre">postgresql</span></code>, <code class="docutils literal notranslate"><span class="pre">mongodb</span></code>, <code class="docutils literal notranslate"><span class="pre">redis</span></code>, <code class="docutils literal notranslate"><span class="pre">minio</span></code>,
 <code class="docutils literal notranslate"><span class="pre">http</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">pyrdf</span></code>, <code class="docutils literal notranslate"><span class="pre">template</span></code>, <code class="docutils literal notranslate"><span class="pre">blob</span></code>, …</p></li>
 <li><p>The C plugins <code class="docutils literal notranslate"><span class="pre">hdf5</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf</span></code> are only available in installations
 built from source with HDF5/librdf enabled.</p></li>
@@ -1287,6 +1382,7 @@ docstring, which is the authoritative documentation:</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hdf5">hdf5</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rdf">rdf</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#yaml">yaml</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#table">table</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#csv">csv</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bson">bson</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyrdf">pyrdf</a></li>
