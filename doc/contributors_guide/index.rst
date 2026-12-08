@@ -10,4 +10,5 @@ Contributor's Guide
    documentation_testing
    release_instructions
    code_changes
+   python_limited_api
    tips_and_tricks

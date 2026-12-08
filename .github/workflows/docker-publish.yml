@@ -43,11 +43,14 @@ jobs:
       matrix:
         include:
 
+        # The manylinux and musllinux images only provide the system
+        # libraries.  The Python versions to build and test wheels for
+        # are given in ci_build_wheels.yml and cd_release.yml.
+
         # 64-bit manylinux
         - system: "manylinux"
           arch: "x86_64"
           distribution: "almalinux"
-          py_minors: "11 12 13 14 15"
 
         # 32-bit manylinux
         - system: "manylinux"
@@ -55,25 +58,24 @@ jobs:
           # manylinux2014 (centos) has GCC 10.2, but NumPy >= 2.5.2 (needed for
           # Python 3.15) requires GCC >= 10.3 and has no i686 wheels
           distribution: "almalinux"
-          py_minors: "11 12 13 14 15"
 
         # 64-bit musllinux
         - system: "musllinux"
           arch: "x86_64"
           distribution: "alpine"
-          py_minors: "11 12 13 14 15"
 
         # 32-bit musllinux
         - system: "musllinux"
           arch: "i686"
           distribution: "alpine"
-          py_minors: "11"
 
-        # ubuntu ci tests
+        # ubuntu ci tests.  DLite is built and tested with the newest
+        # Python version.  The wheel is also tested with the oldest
+        # supported Python version, to check the limited API (abi3).
         - system: "ubuntu"
           arch: "x86_64"
           distribution: "ubuntu"
-          py_minors: "9 15"
+          py_minors: "11 15"
 
     steps:
       - name: Define environment variables
@@ -101,7 +103,7 @@ jobs:
           sed \
             -e "s|{{ SYSTEM }}|${{ matrix.system }}|" \
             -e "s|{{ ARCH }}|${{ matrix.arch }}|" \
-            -e "s|{{ PY_MINORS }}|${{ matrix.py_minors }}|" \
+            -e "s|{{ PY_MINORS }}|${{ matrix.py_minors || '' }}|" \
             .github/docker/Dockerfile-${{ matrix.distribution }} \
             > ${DOCKERFILE}
 

@@ -83,4 +83,21 @@ for minor in $PY_MINORS; do
     $wheelvenv/bin/dlite-getuuid
     deactivate
 
+    # DLite is compiled against the Python limited API, so the wheel
+    # (tagged cp311-abi3) should also work with all other Python
+    # versions in the image, in particular the oldest one.
+    # Note that /tmp/cp3*-venv also matches the wheel venvs created here.
+    for other in $(ls -d /tmp/cp3*-venv | sed -nE 's|^/tmp/cp3([0-9]+)-venv$|\1|p'); do
+        [ "$other" = "$minor" ] && continue
+        # Skip Python versions older than requires-python in pyproject.toml
+        [ "$other" -lt 11 ] && continue
+        echo
+        echo "=== Python 3.$minor: Test wheel with Python 3.$other ==="
+        othervenv=/tmp/cp3${other}-wheel-venv
+        python3.$other -m venv $othervenv
+        $othervenv/bin/python -m pip install $tmpdir/wheelhouse/*.whl
+        (cd /tmp && $othervenv/bin/python /io/bindings/python/tests/test_python_bindings.py)
+        $othervenv/bin/dlite-getuuid
+    done
+
 done

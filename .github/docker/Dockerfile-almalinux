@@ -4,7 +4,6 @@
 # Copy this template file and replace:
 # - `{{ SYSTEM }}` system, ex: manylinux
 # - `{{ ARCH }}` architecture, ex: x86_64
-# - `{{ PY_MINORS }}` minor Python3 version numbers, ex: "11 12 13 14 15"
 #
 # Examples
 # --------
@@ -27,7 +26,13 @@
 # Reference: https://github.com/pypa/manylinux
 FROM quay.io/pypa/manylinux_2_28_{{ ARCH }}:latest
 
-# Enable rpmfusion for additional packages
+# Install the system libraries that DLite is built against.
+#
+# DLite is compiled against the Python limited API and the wheels do not
+# link against libpython (see doc/contributors_guide/python_limited_api.md).
+# Hence, the image doesn't need any Python packages or the static Python
+# libraries.  cibuildwheel installs the build requirements in an isolated
+# environment and tests the wheels in a fresh virtual environment.
 RUN \
   dnf update -y && \
   dnf install -y epel-release && \
@@ -38,47 +43,4 @@ RUN \
     libxslt-devel \
     libxml2-devel \
     hdf5-devel && \
-  # Unpack static libraries
-  # It's necessary to be in /opt/_internal because the internal libraries
-  # exist here.
-  cd /opt/_internal && \
-  tar -Jxvf static-libs-for-embedding-only.tar.xz
-  # Filter out challenging packages from requirements_full.txt
-  #sed \
-  #  -e '/pyarrow/d' \
-  #  -e '/tables/d' \
-  #  -e '/scikit-image/d' \
-  #  -i /tmp/requirements_full.txt && \
-    # Install required Python packages
-
-ARG PY_MINORS="{{ PY_MINORS }}"
-
-COPY pyproject.toml tools/generate_requirements.py /tmp/
-
-# Generate pip requirements files in /tmp from pyproject.toml, using the
-# first Python version in PY_MINORS
-RUN python3.${PY_MINORS%% *} /tmp/generate_requirements.py \
-      --pyproject /tmp/pyproject.toml --outdir /tmp
-
-# Most optional requirements (e.g. pyarrow) have no i686 wheels and cannot
-# be built here, so 32-bit images only get the base and dev requirements.
-RUN \
-  if [ "{{ ARCH }}" = "i686" ]; then \
-    sed -e '/mongomock/d' -i /tmp/requirements_dev.txt && \
-    REQ_FULL=""; \
-  else \
-    REQ_FULL="-r /tmp/requirements_full.txt"; \
-  fi && \
-  mkdir -p /ci/pip_cache && \
-  for minor in ${PY_MINORS}; do \
-    echo && \
-    echo "---------- Python 3.$minor - install requirements ------------" && \
-    python3.${minor} -m pip install --cache-dir=/ci/pip_cache -U pip && \
-    python3.${minor} -m pip install --cache-dir=/ci/pip_cache \
-      -r /tmp/requirements.txt \
-      -r /tmp/requirements_dev.txt \
-      ${REQ_FULL}; \
-  done && \
-  rm -rf /ci/pip_cache
-
-#COPY .github/docker/run.sh .github/docker/IMAGES.txt /tmp/
+  dnf clean all

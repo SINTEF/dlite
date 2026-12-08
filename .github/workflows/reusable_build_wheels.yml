@@ -110,6 +110,12 @@ jobs:
         CIBW_MUSLLINUX_X86_64_IMAGE: ${{ inputs.container_registry }}/sintef/dlite/musllinux_x86_64:latest
         CIBW_MUSLLINUX_I686_IMAGE:   ${{ inputs.container_registry }}/sintef/dlite/musllinux_i686:latest
 
+    # Check that the wheels only use the Python limited API (abi3), see
+    # doc/contributors_guide/python_limited_api.md
+    - name: Check wheels with abi3audit
+      shell: bash
+      run: python -m abi3audit --strict --report wheelhouse/*.whl
+
     - name: Store wheels for publishing
       if: inputs.upload_artifacts
       uses: actions/upload-artifact@v7
