@@ -88,6 +88,8 @@ full = [
 
   # Plugins
   "PyYAML>=5.4.1,<7",
+  "tablestack>=0.2.1,<0.3",
+  # pandas and pyarrow are only used by the deprecated csv plugin
   "pandas>=1.2,<3.2",
   "pyarrow>=14.0,<27.0.0",
   "openpyxl>=3.0.9,<3.2",

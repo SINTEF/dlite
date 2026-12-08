@@ -46,6 +46,11 @@ class csv(dlite.DLiteStorageBase):
                 - id: Explicit id of returned instance if reading. Optional.
 
         """
+        dlite.deprecation_warning(
+            "0.7.0",
+            "The csv storage plugin is deprecated.  Use the table storage "
+            "plugin instead, which doesn't depend on pandas.",
+        )
         self.options = Options(options, defaults="mode=r")
         self.mode = {"r": "rt", "w": "wt"}[self.options.mode]
         self.readable = "rt" in self.mode

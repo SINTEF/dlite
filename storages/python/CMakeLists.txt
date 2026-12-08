@@ -69,6 +69,7 @@ install(
   FILES
     python-storage-plugins/blob.json
     python-storage-plugins/Image.json
+    python-storage-plugins/Tables.json
   DESTINATION share/dlite/storages
   )
 
