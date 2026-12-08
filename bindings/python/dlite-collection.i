@@ -130,6 +130,9 @@ struct _DLiteCollection {
 %feature("docstring",
          "Iterator over instances in a collection."
          ) _CollectionIter;
+/* Silence SWIG warning 321 (conflicts with a built-in name in python).
+   `next` is a method, so it doesn't shadow the builtin. */
+%namewarn("") _CollectionIter::next;
 %extend struct _CollectionIter {
   _CollectionIter(struct _DLiteInstance *inst,
                   const char *s=NULL, const char *p=NULL, const char *o=NULL,
