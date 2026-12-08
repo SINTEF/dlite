@@ -24,6 +24,9 @@ struct _DLiteJStoreIter {};
 Iterates over instances in JSON store `js`.  If `pattern` is given, only
 instances whos metadata URI matches `pattern` are returned.
 ") _DLiteJStoreIter;
+/* Silence SWIG warning 321 (conflicts with a built-in name in python).
+   `next` is a method, so it doesn't shadow the builtin. */
+%namewarn("") _DLiteJStoreIter::next;
 %extend _DLiteJStoreIter {
   _DLiteJStoreIter(struct _JStore *js, const char *pattern=NULL) {
     return dlite_jstore_iter_create(js, pattern);
