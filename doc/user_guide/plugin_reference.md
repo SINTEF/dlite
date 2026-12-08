@@ -22,7 +22,8 @@ Storage plugins (drivers)
 | [hdf5](#hdf5)       | C    | generic | HDF5 (source build) | `mode` |
 | [rdf](#rdf)         | C    | generic | Redland librdf (source build) | `mode`, `format` |
 | [yaml](#yaml)       | Python | generic | PyYAML | `mode`, `soft7`, `single`, `with-uuid`, `with-meta`, `with_parent`, `uri-key` |
-| [csv](#csv)         | Python | generic | pandas | `mode`, `meta`, `infer`, `format`, `pandas_opts`, `path`, `id` |
+| [table](#table)     | Python | generic (tables) | tablestack, openpyxl (Excel) | `mode`, `format`, `meta`, `infer`, `id`, `table`, `tables`, … |
+| [csv](#csv) (deprecated) | Python | generic | pandas | `mode`, `meta`, `infer`, `format`, `pandas_opts`, `path`, `id` |
 | [bson](#bson)       | Python | generic | pymongo | `mode`, `soft7` |
 | [pyrdf](#pyrdf)     | Python | generic | rdflib | `mode`, `format` |
 | [postgresql](#postgresql) | Python | generic | psycopg | `database`, `user`, `password`, `mode` |
@@ -96,7 +97,74 @@ The option names `with_uuid`, `with_meta` and `urikey` are deprecated
 aliases for `with-uuid`, `with-meta` and `uri-key`, respectively
 (see issue [#886]).
 
+### table
+
+Reads/writes tables, like CSV and Excel files, using
+[tablestack](https://github.com/MaterialsCommons/tablestack).  Each table
+(a CSV file or a sheet in an Excel workbook) is represented by an
+instance with one dimension, `nrows`, and one property per column.  The
+id of the instance is the name of the table, i.e. the file stem for CSV
+files and the sheet name for Excel files.
+
+Supported formats are CSV (read/write), Excel `.xlsx`/`.xlsm` (read/write,
+requires openpyxl), JSON (write only) and Markdown (write only).  Since a
+CSV file holds a single table, writing multiple tables to `data.csv`
+creates a directory `data/` with one CSV file per table.
+
+When loading, the metadata is inferred from the table, unless given with
+the `meta` option.  Units are read from column headers like
+`length [m]` or `length (m)`.  The type of a column is inferred from its
+values: integers become `int64`, numbers become `float64`, booleans become
+`bool` and everything else becomes `string`.  Missing values in numeric
+columns are represented by NaN (so an integer column with missing values
+becomes `float64`), and by empty strings in string columns.
+
+A list of tables is represented by an instance of
+`http://onto-ns.com/meta/0.1/Tables`, which has a single property,
+`tables`, with references to the table instances.  It is returned by
+`load()` with the `tables=true` option, and saving it writes all its
+tables.
+
+Only instances whose properties all have the same one-dimensional shape
+can be saved.
+
+| Option | Description |
+|--------|-------------|
+| `mode` | `a` (default), `r` or `w` (see above). |
+| `format` | Explicit format, e.g. `csv` or `xlsx`.  The default is inferred from the file extension. |
+| `meta` | URI of metadata describing the loaded tables.  Columns are mapped to properties by name.  If the metadata cannot be found and `infer` is true, inferred metadata is created with this URI. |
+| `infer` | Whether to infer metadata if it cannot be found (default: true). |
+| `id` | Explicit id of the returned instance when loading without an id. |
+| `table` | Name of the table (e.g. Excel sheet) to load if no id is given.  Defaults to the first table. |
+| `tables` | Whether loading without an id returns a `Tables` instance referring to all tables (default: false). |
+| `infer_types` | Whether to infer the types of the cells.  Otherwise all values are read as strings (default: true). |
+| `delimiter` | CSV delimiter.  The default is to detect it. |
+| `encoding` | Encoding of CSV files (default: `utf-8`). |
+| `cellrange` | Only read the cells within this range of an Excel sheet, e.g. `B2:D10`.  The first row is used as headers. |
+
+Examples:
+
+```python
+>>> inst = dlite.Instance.from_location("table", "data.csv", options="mode=r")
+>>> tables = dlite.Instance.from_location(
+...     "table", "workbook.xlsx", options="mode=r;tables=true"
+... )
+>>> with dlite.Storage("table", "workbook.xlsx", "mode=r") as s:
+...     sheet = s.load("Sheet1")
+>>> tables.save("table", "workbook.xlsx", options="mode=w")
+```
+
+Note that instances are cached by id, so loading a table with the same
+name as an already loaded instance (e.g. `Sheet1` from another workbook)
+returns the already loaded instance.  Use the `id` option to give the
+loaded table another id.
+
 ### csv
+
+:::{deprecated} 0.5.52
+Use the [table](#table) plugin instead.  The csv plugin will be removed in
+v0.7.0.
+:::
 
 Reads/writes CSV (and other tabular formats supported by pandas, like
 Excel when `openpyxl` is installed).  When loading, the metadata can be
@@ -291,7 +359,7 @@ Which plugins are available depends on how DLite was installed:
   (and `bson`/`rdf` when compiled against the corresponding libraries).
 - Installing the optional requirements with
   `pip install dlite-python[full]` enables the full set of Python plugins
-  listed above: `yaml`, `csv`, `postgresql`, `mongodb`, `redis`, `minio`,
+  listed above: `yaml`, `table`, `csv`, `postgresql`, `mongodb`, `redis`, `minio`,
   `http`, `image`, `pyrdf`, `template`, `blob`, …
 - The C plugins `hdf5` and `rdf` are only available in installations
   built from source with HDF5/librdf enabled.

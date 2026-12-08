@@ -305,6 +305,13 @@ int saver(DLiteStorage *s, const DLiteInstance *inst)
   if (!(classname = dlite_pyembed_classname(class)))
     dlite_warnx("cannot get class name for storage plugin '%s'", s->api->name);
   v = PyObject_CallMethod(sp->obj, "save", "O", pyinst);
+
+  /* Release `pyinst` before checking for errors, since deallocating it
+     calls the SWIG-wrapped destructor, which clears the DLite error
+     indicator.  Otherwise errors from save() would not propagate. */
+  Py_XDECREF(pyinst);
+  pyinst = NULL;
+
   if (dlite_pyembed_err_check("calling save() in Python plugin '%s'%s",
                               classname, failmsg()))
     goto fail;

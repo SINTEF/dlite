@@ -12,6 +12,7 @@ set(python-tests
   test_template-jinja
   test_http
   test_image
+  test_table_storage
   )
 
 # Paths
@@ -36,6 +37,15 @@ if(NOT PY_PSYCOPG)
     COMMAND ${CMAKE_COMMAND} -E echo "disabled (no psycopg)")
   set_property(TEST test_postgresql_storage_python PROPERTY DISABLED True)
   list(REMOVE_ITEM python-tests test_postgresql_storage_python)
+endif()
+
+# Disable table test if tablestack is not installed
+find_python_module(tablestack)
+if(NOT PY_TABLESTACK)
+  add_test(NAME test_table_storage
+    COMMAND ${CMAKE_COMMAND} -E echo "disabled (no tablestack)")
+  set_property(TEST test_table_storage PROPERTY DISABLED True)
+  list(REMOVE_ITEM python-tests test_table_storage)
 endif()
 
 # Disable YAML test if PyYAML is not in installed

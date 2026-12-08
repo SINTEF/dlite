@@ -1,0 +1,14 @@
+{
+  "uri": "http://onto-ns.com/meta/0.1/Tables",
+  "description": "An ordered list of tables, e.g. the sheets of an Excel workbook.  Used by the table storage plugin.",
+  "dimensions": {
+    "ntables": "Number of tables."
+  },
+  "properties": {
+    "tables": {
+      "type": "ref",
+      "shape": ["ntables"],
+      "description": "References to the table instances, in order."
+    }
+  }
+}
