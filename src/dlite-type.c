@@ -207,15 +207,25 @@ int dlite_type_set_typename(DLiteType dtype, size_t size,
 }
 
 /*
-  Writes the fortran type name corresponding to `dtype` and `size` to
-  `typename`, which must be of size `n`.  Returns non-zero on error.
+  Writes the Fortran type declaration corresponding to `dtype` and `size`
+  to `ftype`, which must be of size `n`.  Returns non-zero on error.
+
+  The kinds refer to the named constants in the intrinsic module
+  `iso_fortran_env`.  Since Fortran has no unsigned integers, unsigned
+  integers are mapped to the next larger signed integer kind (uint64
+  is mapped to int64).  Strings are mapped to character variables and
+  references to instances to `type(dlite_instance)` from the `dlite`
+  module.  A blob is mapped to `integer(int8)`, with an extra dimension
+  of length equal to the blob size.
+
+  Dimension and property types have no Fortran representation.
 */
 int dlite_type_set_ftype(DLiteType dtype, size_t size,
                          char *ftype, size_t n)
 {
   switch (dtype) {
   case dliteBlob:
-    snprintf(ftype, n, "blob");
+    snprintf(ftype, n, "integer(int8)");
     break;
   case dliteBool:
     if (size != sizeof(bool))
@@ -224,31 +234,39 @@ int dlite_type_set_ftype(DLiteType dtype, size_t size,
     snprintf(ftype, n, "logical");
     break;
   case dliteInt:
-    snprintf(ftype, n, "integer(%lu)", (unsigned long)size);
+    if (size != 1 && size != 2 && size != 4 && size != 8)
+      return errx(dliteValueError, "invalid integer size: %lu",
+                  (unsigned long)size);
+    snprintf(ftype, n, "integer(int%lu)", (unsigned long)size*8);
     break;
   case dliteUInt:
-    snprintf(ftype, n, "integer(%lu)", (unsigned long)size);
+    if (size != 1 && size != 2 && size != 4 && size != 8)
+      return errx(dliteValueError, "invalid integer size: %lu",
+                  (unsigned long)size);
+    snprintf(ftype, n, "integer(int%lu)",
+             (unsigned long)((size < 8) ? size*16 : 64));
     break;
   case dliteFloat:
-    snprintf(ftype, n, "real(%lu)", (unsigned long)size);
+    if (size == 4)
+      snprintf(ftype, n, "real(real32)");
+    else
+      snprintf(ftype, n, "real(real64)");
     break;
   case dliteFixString:
     snprintf(ftype, n, "character(len=%lu)", (unsigned long)size-1);
     break;
   case dliteStringPtr:
-    snprintf(ftype, n, "character(*)");
+    snprintf(ftype, n, "character(len=:)");
     break;
   case dliteRef:
-    snprintf(ftype, n, "type(DLiteInstance)");
-    break;
-  case dliteDimension:
-    snprintf(ftype, n, "type(DLiteDimension)");
-    break;
-  case dliteProperty:
-    snprintf(ftype, n, "type(DLiteProperty)");
+    snprintf(ftype, n, "type(dlite_instance)");
     break;
   case dliteRelation:
-    snprintf(ftype, n, "type(DLiteRelation)");
+    snprintf(ftype, n, "type(dlite_relation)");
+    break;
+  case dliteDimension:
+  case dliteProperty:
+    snprintf(ftype, n, "unsupported");
     break;
   default:
     return errx(dliteValueError, "unknown dtype number: %d", dtype);
@@ -312,7 +330,6 @@ const char *dlite_type_get_native_typename(DLiteType dtype, size_t size)
 int dlite_type_set_isoctype(DLiteType dtype, size_t size,
                             char *isoctype, size_t n)
 {
-  const char* native = dlite_type_get_native_typename(dtype, size);
   switch (dtype) {
   case dliteBlob:
     snprintf(isoctype, n, "blob");
@@ -324,13 +341,23 @@ int dlite_type_set_isoctype(DLiteType dtype, size_t size,
     snprintf(isoctype, n, "logical(c_bool)");
     break;
   case dliteInt:
-    snprintf(isoctype, n, "integer(c_%s)", native);
-    break;
   case dliteUInt:
-    snprintf(isoctype, n, "integer(c_%s)", native);
+    /* Fortran has no unsigned integers, use the signed type of same size */
+    if (size != 1 && size != 2 && size != 4 && size != 8)
+      return errx(dliteValueError, "invalid integer size: %lu",
+                  (unsigned long)size);
+    snprintf(isoctype, n, "integer(c_int%lu_t)", (unsigned long)size*8);
     break;
   case dliteFloat:
-    snprintf(isoctype, n, "real(c_%s)", native);
+    if (size == sizeof(float))
+      snprintf(isoctype, n, "real(c_float)");
+    else if (size == sizeof(double))
+      snprintf(isoctype, n, "real(c_double)");
+    else if (size == sizeof(long double))
+      snprintf(isoctype, n, "real(c_long_double)");
+    else
+      return errx(dliteValueError, "no ISO C type for float%lu",
+                  (unsigned long)size*8);
     break;
   case dliteFixString:
     snprintf(isoctype, n, "character(kind=c_char)");

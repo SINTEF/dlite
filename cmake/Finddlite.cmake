@@ -13,6 +13,9 @@
 #   DLITE_PYTHON_STORAGE_PLUGINS - Directory path for Python storage plugins
 #   DLITE_PYTHON_MAPPING_PLUGINS - Directory path for Python mapping plugins
 #   DLITE_ROOT - Root of install directory
+#   DLITE_FORTRAN_MODULE_DIR - Directory with the Fortran module files
+#                              (only if DLite is built with Fortran)
+#   DLITE_FORTRAN_LIBRARIES - Link these to use the DLite Fortran bindings
 #
 # Additionally the following variables will be defined, used for setting
 # up the environment for DLite
@@ -104,6 +107,17 @@ else()
   list(APPEND DLITE_LIBRARIES
     ${HDF5_LIBRARIES}
     )
+
+  # Fortran bindings (only if DLite was built with them)
+  find_library(DLITE_FORTRAN_LIBRARY
+    NAMES dlite-fortran
+    PATHS ${DLITE_LIBRARY_DIR}
+    NO_DEFAULT_PATH
+    )
+  if(DLITE_FORTRAN_LIBRARY AND EXISTS ${DLITE_ROOT}/include/dlite/fortran)
+    set(DLITE_FORTRAN_MODULE_DIR ${DLITE_ROOT}/include/dlite/fortran)
+    set(DLITE_FORTRAN_LIBRARIES ${DLITE_FORTRAN_LIBRARY} ${DLITE_LIBRARIES})
+  endif()
 
   # Append to CMAKE_MODULE_PATH
   list(APPEND CMAKE_MODULE_PATH ${DLITE_ROOT}/share/dlite/cmake)

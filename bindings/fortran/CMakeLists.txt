@@ -1,62 +1,103 @@
-project(dlite-bindings-fortran Fortran)
+# -*- Mode: cmake -*-
+#
+# Fortran bindings for DLite
+#
+project(dlite-bindings-fortran Fortran C)
 
-configure_file(dlite_config.f90.in dlite_config.f90)
-
-set(sources
-  c_interface.f90
-  ${CMAKE_CURRENT_BINARY_DIR}/dlite_config.f90
-  dlite.f90
-  )
-
-add_library(dlite-fortran SHARED ${sources})
-
-target_link_libraries(dlite-fortran
-  dlite
-  dlite-utils
-  )
-
-# LIBRARY RPATH/ RUNPATH: dlite-fortran
-# =====================================
-# 
-# At build, set absolute RPATHS to the other libraries.
-# 
-# At install the library will be loaded from the directory:
-# 
-#   ${CMAKE_INSTALL_PREFIX}/lib/python${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}/site-packages/dlite
-#   - OR - using CMake dlite directory variables:
-#   ${DLITE_PYTHONPATH}/dlite
-# 
-# The two linked libraries will be copied into the above noted folder at install.
-
-if(APPLE)
-  set_target_properties(dlite-fortran PROPERTIES
-    BUILD_WITH_INSTALL_RPATH FALSE
-    BUILD_RPATH "${dlite_BINARY_DIR}/src;${dlite_BINARY_DIR}/src/utils"
-    # TODO: The linker seems to include "@loader_path" itself; can't determine how, not in link.txt
-    # Not sure if the linker brings in RPATHS from linked libraries or not
-    # INSTALL_RPATH "@loader_path"
-    )
+# The bindings rely on Fortran 2008 finalization of function results and
+# impure elemental finalizers, which are only correctly implemented in
+# recent compilers.
+if(CMAKE_Fortran_COMPILER_ID STREQUAL "GNU")
+  if(CMAKE_Fortran_COMPILER_VERSION VERSION_LESS 13)
+    message(FATAL_ERROR
+      "The DLite Fortran bindings require gfortran 13 or newer, but "
+      "gfortran ${CMAKE_Fortran_COMPILER_VERSION} was found.  "
+      "Upgrade the compiler or configure with -DWITH_FORTRAN=OFF")
+  endif()
+elseif(CMAKE_Fortran_COMPILER_ID STREQUAL "IntelLLVM")
+  if(CMAKE_Fortran_COMPILER_VERSION VERSION_LESS 2023)
+    message(FATAL_ERROR
+      "The DLite Fortran bindings require ifx 2023 or newer, but "
+      "ifx ${CMAKE_Fortran_COMPILER_VERSION} was found.")
+  endif()
 else()
-  set_target_properties(dlite-fortran PROPERTIES
-    BUILD_WITH_INSTALL_RPATH FALSE
-    BUILD_RPATH "${dlite_BINARY_DIR}/src;${dlite_BINARY_DIR}/src/utils"
-    INSTALL_RPATH "$ORIGIN"
-    )
+  message(WARNING
+    "The DLite Fortran bindings are only tested with gfortran (>= 13) "
+    "and ifx (>= 2023), not with ${CMAKE_Fortran_COMPILER_ID} "
+    "${CMAKE_Fortran_COMPILER_VERSION}")
 endif()
 
-## create list of modules to install from ${sources}
-set(modules "")
-foreach(source ${sources})
-    get_filename_component(barename ${source} NAME)
-    string(REPLACE ".f90" ".mod" module ${barename})
-    list(APPEND modules ${CMAKE_CURRENT_BINARY_DIR}/${module})
-endforeach()
-set_target_properties(dlite-fortran PROPERTIES PUBLIC_HEADER "${modules}")
+# Maximum rank of Fortran arrays supported by get(), set(), get_string()
+# and get_pointer()
+set(DLITE_FORTRAN_MAXRANK 4 CACHE STRING
+  "Maximum rank of arrays supported by the Fortran bindings")
+mark_as_advanced(DLITE_FORTRAN_MAXRANK)
 
-## Install modules in 
-install(TARGETS dlite-fortran
-  PUBLIC_HEADER DESTINATION include/dlite
+# Generate specific procedures for typed property access
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/GenerateTypedAccess.cmake)
+generate_typed_access(${CMAKE_CURRENT_BINARY_DIR} ${DLITE_FORTRAN_MAXRANK})
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  ${CMAKE_CURRENT_SOURCE_DIR}/cmake/GenerateTypedAccess.cmake)
+
+set(module_dir ${CMAKE_CURRENT_BINARY_DIR}/modules)
+
+add_library(dlite-fortran SHARED
+  dlite-fortran.c
+  dlite_capi.f90
+  dlite_strings.f90
+  dlite.f90
 )
 
+set_target_properties(dlite-fortran PROPERTIES
+  Fortran_MODULE_DIRECTORY ${module_dir}
+)
+
+target_include_directories(dlite-fortran
+  PRIVATE
+    ${CMAKE_CURRENT_BINARY_DIR}
+    ${dlite_SOURCE_DIR}/src
+    ${dlite_SOURCE_DIR}/src/utils
+    ${dlite_BINARY_DIR}/src
+    ${dlite_BINARY_DIR}/src/utils
+  PUBLIC
+    $<BUILD_INTERFACE:${module_dir}>
+    $<INSTALL_INTERFACE:include/dlite/fortran>
+)
+
+target_link_libraries(dlite-fortran
+  PUBLIC
+    dlite
+    dlite-utils
+)
+
+# RPATH: at build time, use absolute paths to the DLite libraries.  When
+# installed, the libraries are in the same directory.
+if(APPLE)
+  set(_origin "@loader_path")
+else()
+  set(_origin "$ORIGIN")
+endif()
+set_target_properties(dlite-fortran PROPERTIES
+  BUILD_WITH_INSTALL_RPATH FALSE
+  BUILD_RPATH "${dlite_BINARY_DIR}/src;${dlite_BINARY_DIR}/src/utils"
+  INSTALL_RPATH "${_origin}"
+)
+
+# Install next to the DLite libraries (see src/CMakeLists.txt)
+install(
+  TARGETS dlite-fortran
+  LIBRARY DESTINATION lib
+  ARCHIVE DESTINATION lib
+  RUNTIME DESTINATION bin
+)
+
+# Fortran module files are compiler-specific
+install(
+  FILES
+    ${module_dir}/dlite.mod
+    ${module_dir}/dlite_capi.mod
+    ${module_dir}/dlite_strings.mod
+  DESTINATION include/dlite/fortran
+)
 
 add_subdirectory(tests)
