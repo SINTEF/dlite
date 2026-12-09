@@ -63,15 +63,15 @@
 
   The following table summarises the memory layout of an instance:
 
-  | segment         | nmemb             | size                  | offset                  |
-  | --------------- | ----------------- | --------------------- | ----------------------- |
-  | header          | 1                 | meta->headersize      | 0                       |
-  | dimensions      | meta->ndimensions | sizeof(size_t)        | meta->dimoffset         |
-  | properties      | meta->nproperties | [a]                   | meta->propoffsets       |
-  | relations       | meta->nrelations  | sizeof(DLiteRelation) | meta->reloffset         |
-  | propdims        | meta->npropdims   | sizeof(size_t)        | meta->propdimsoffset    |
-  | propdiminds [b] | nproperties       | sizeof(size_t)        | meta->propdimindsoffset |
-  | propoffsets [b] | nproperties       | sizeof(size_t)        | PROPOFFSETSOFFSET(meta) |
+  | segment         | nmemb             | size                  | offset                        |
+  | --------------- | ----------------- | --------------------- | ----------------------------- |
+  | header          | 1                 | meta->headersize      | 0                             |
+  | dimensions      | meta->ndimensions | sizeof(size_t)        | meta->dimoffset               |
+  | properties      | meta->nproperties | [a]                   | meta->propoffsets             |
+  | relations       | meta->nrelations  | sizeof(DLiteRelation) | meta->reloffset               |
+  | propdims        | meta->npropdims   | sizeof(size_t)        | meta->propdimsoffset          |
+  | propdiminds [b] | nproperties       | sizeof(size_t)        | meta->propdimindsoffset       |
+  | propoffsets [b] | nproperties       | sizeof(size_t)        | DLITE_PROPOFFSETSOFFSET(meta) |
 
     [a]: The size of properties depends on their `size` and whether
          they are dimensional or not.
@@ -129,6 +129,7 @@
 
 #include <stddef.h>
 #include "utils/boolean.h"
+#include "utils/integers.h"
 #include "utils/jsmnx.h"
 #include "dlite-misc.h"
 #include "dlite-type.h"
@@ -151,6 +152,14 @@ typedef int (*DLiteInit)(struct _DLiteInstance *inst);
     dlite_instance_free().
     Returns non-zero on error. */
 typedef int (*DLiteDeInit)(struct _DLiteInstance *inst);
+
+/** Function used by extended metadata to replace the standard hash
+    calculation in dlite_instance_get_hash().  The calculated hash is
+    stored in `hash`, where `hashsize` is the size of `hash` in bytes.
+    It should be 32, 48 or 64.
+    Returns non-zero on error. */
+typedef int (*DLiteGetHash)(const DLiteInstance *inst, unsigned char *hash,
+                            int hashsize);
 
 /** Function for accessing internal dimension sizes of extended
     metadata.  If provided it will be called by dlite_instance_save(),
@@ -180,18 +189,40 @@ typedef int (*DLiteLoadProperty)(const DLiteInstance *inst, size_t i);
 typedef int (*DLiteSaveProperty)(DLiteInstance *inst, size_t i);
 
 
+/** Flags for describing the state of an instance.  This should be as
+    minimalistic as possible, but a flag for immutability is needed. */
+typedef enum _DLiteFlag {
+  dliteImmutable=1  /*!< Whether instance is immutable. */
+} DLiteFlag;
+
+/** The size in bytes of sha3 hash used by transactions.
+    Should be 32, 48 or 64. */
+#define DLITE_HASH_SIZE 32
+
+/** Reference to parent instance.  Used by transactions. */
+typedef struct _DLiteParent {
+  const struct _DLiteInstance *parent;  /*!< Pointer to parent instance.
+                                       May be NULL, in which case the
+                                       parent must be accessed via uuid. */
+  char uuid[DLITE_UUID_LENGTH+1]; /*!< UUID of parent instance. */
+  uint8_t hash[DLITE_HASH_SIZE];  /*!< Hash of parent instance. */
+} DLiteParent;
+
 
 /**
   Initial segment of all DLite instances.
 */
 #define DLiteInstance_HEAD                                              \
   char uuid[DLITE_UUID_LENGTH+1]; /* UUID for this instance. */         \
+  uint8_t _flags;                 /* OR'ed sum of DLiteFlag. */         \
   const char *uri;                /* Unique uri for this instance. */   \
                                   /* May be NULL. */                    \
   int _refcount;                  /* Number of references to this */    \
                                   /* instance. */                       \
   const struct _DLiteMeta *meta;  /* Pointer to the metadata descri- */ \
-                                  /* bing this instance. */
+                                  /* bing this instance. */             \
+  DLiteParent *_parent;           /* For transactions, reference to */  \
+                                  /* parent instance. May be NULL. */
 
 
 /**
@@ -224,6 +255,7 @@ typedef int (*DLiteSaveProperty)(DLiteInstance *inst, size_t i);
                           /* sizeof(DLiteMeta). */                      \
   DLiteInit _init;        /* Function initialising an instance. */      \
   DLiteDeInit _deinit;    /* Function deinitialising an instance. */    \
+  DLiteGetHash _gethash;  /* Function calculating instance hash. */     \
   DLiteGetDimension _getdim;   /* Gets dim. size from internal state.*/ \
   DLiteSetDimension _setdim;   /* Sets dim. size of internal state. */  \
   DLiteLoadProperty _loadprop; /* Loads internal state from prop. */    \
@@ -275,7 +307,7 @@ struct _DLiteProperty {
   char *ref;          /*!< Reference to metadata URI for type=dliteRef. */
   int ndims;          /*!< Number of dimension of the described
                            data.  Zero if scalar. */
-  char **dims;        /*!< Array of dimension strings.  May be NULL. */
+  char **shape;       /*!< Array of dimension strings.  May be NULL. */
   char *unit;         /*!< Unit of the described data. May be NULL. */
   char *description;  /*!< Human described of the described data. */
 };
@@ -409,7 +441,7 @@ void dlite_instance_debug(const DLiteInstance *inst);
 
   Returns -1 on error.
  */
-size_t dlite_instance_size(const DLiteMeta *meta, const size_t *dims);
+size_t dlite_instance_size(const DLiteMeta *meta, const size_t *shape);
 
 /**
   Returns a newly allocated NULL-terminated array of string pointers
@@ -430,7 +462,7 @@ char** dlite_istore_get_uuids(int* nuuids);
 
 /**
   Returns a new dlite instance from Entiry `meta` and dimensions
-  `dims`.  The lengths of `dims` is found in `meta->ndims`.
+  `dims`.  The lengths of `dims` is found in `meta->_ndimensions`.
 
   The `id` argment may be NULL, a valid UUID or an unique identifier
   to this instance (e.g. an uri).  In the first case, a random UUID
@@ -591,6 +623,33 @@ int dlite_instance_save_url(const char *url, const DLiteInstance *inst);
 
 
 /**
+  Loads instance `id` from memory buffer `buf` of size `size` and return it.
+  Returns NULL on error.
+ */
+DLiteInstance *dlite_instance_memload(const char *driver,
+                                      const unsigned char *buf, size_t size,
+                                      const char *id, const char *options,
+                                      const char *metaid);
+
+/**
+  Stores instance `inst` to memory buffer `buf` of size `size`.
+
+  Returns number of bytes written to `buf` (or would have been written
+  to `buf` if `buf` is not large enough).
+  Returns a negative error code on error.
+ */
+int dlite_instance_memsave(const char *driver, unsigned char *buf, size_t size,
+                           const DLiteInstance *inst, const char *options);
+
+/**
+  Saves instance to a newly allocated memory buffer.
+  Returns NULL on error.
+ */
+unsigned char *dlite_instance_to_memory(const char *driver,
+                                        const DLiteInstance *inst,
+                                        const char *options);
+
+/**
   Returns a pointer to instance UUID.
  */
 const char *dlite_instance_get_uuid(const DLiteInstance *inst);
@@ -655,10 +714,10 @@ int dlite_instance_get_property_ndims_by_index(const DLiteInstance *inst,
                                                size_t i);
 
 /**
-  Returns size of dimension `j` in property `i` or -1 on error.
+  Returns size of shape `j` in property `i` or -1 on error.
  */
-int dlite_instance_get_property_dimsize_by_index(const DLiteInstance *inst,
-                                                 size_t i, size_t j);
+int dlite_instance_get_property_shape_by_index(const DLiteInstance *inst,
+                                               size_t i, size_t j);
 
 /**
   Returns a malloc'ed array of dimensions of property `i` or NULL on error.
@@ -838,9 +897,9 @@ int dlite_instance_sync_from_properties(DLiteInstance *inst);
 
 /**
   Updates the size of all dimensions in `inst`.  The new dimension
-  sizes are provided in `dims`, which must be of length
+  sizes are provided in `shape`, which must be of length
   `inst->ndimensions`.  Dimensions corresponding to negative elements
-  in `dims` will remain unchanged.
+  in `shape` will remain unchanged.
 
   All properties whos dimension are changed will be reallocated and
   new memory will be zeroed.  The values of properties with two or
@@ -934,7 +993,7 @@ int dlite_instance_copy_property_by_index(const DLiteInstance *inst, int i,
 /**
   Copies and possible type-cast value of property number `i` to memory
   pointed to by `dest` using `castfun`.  The destination memory is
-  described by arguments `type`, `size` `dims` and `strides`.  It must
+  described by arguments `type`, `size` `shape` and `strides`.  It must
   be large enough to hole all the data.
 
   If `castfun` is NULL, it defaults to dlite_type_copy_cast().
@@ -945,7 +1004,7 @@ int dlite_instance_cast_property_by_index(const DLiteInstance *inst,
                                           int i,
                                           DLiteType type,
                                           size_t size,
-                                          const size_t *dims,
+                                          const size_t *shape,
                                           const int *strides,
                                           void *dest,
                                           DLiteTypeCast castfun);
@@ -966,7 +1025,7 @@ int dlite_instance_assign_property(const DLiteInstance *inst, const char *name,
 /**
   Assigns property `i` by copying and possible type-cast memory
   pointed to by `src` using `castfun`.  The memory pointed to by `src`
-  is described by arguments `type`, `size` `dims` and `strides`.
+  is described by arguments `type`, `size` `shape` and `strides`.
 
   If `castfun` is NULL, it defaults to dlite_type_copy_cast().
 
@@ -976,10 +1035,19 @@ int dlite_instance_assign_casted_property_by_index(const DLiteInstance *inst,
                                                    int i,
                                                    DLiteType type,
                                                    size_t size,
-                                                   const size_t *dims,
+                                                   const size_t *shape,
                                                    const int *strides,
                                                    const void *src,
                                                    DLiteTypeCast castfun);
+
+/**
+  Return a newly allocated default instance URI constructed from
+  the metadata URI and the UUID of the instance, as `<meta_uri>/<uuid>`.
+
+  Returns NULL on error.
+ */
+char *dlite_instance_default_uri(const DLiteInstance *inst);
+
 
 /**
   Calculates a hash of instance `inst`.  The calculated hash is stored
@@ -990,6 +1058,152 @@ int dlite_instance_assign_casted_property_by_index(const DLiteInstance *inst,
  */
 int dlite_instance_get_hash(const DLiteInstance *inst,
                             unsigned char *hash, int hashsize);
+
+
+/** @} */
+/* ================================================================= */
+/**
+ * @name Transactions
+ */
+/* ================================================================= */
+/** @{ */
+
+/**
+  Make instance immutable.  This can never be reverted.
+
+  **Note**
+  Immutability of the underlying data cannot be enforced in
+  C as long as the someone has a pointer to the instance.  However,
+  functions like dlite_instance_set_property() and
+  dlite_instance_set_dimension_size() will refuse to change the
+  instance if it is immutable.  Furthermore, if the instance is used
+  as a parent in a transaction, any changes to the underlying data
+  will be detected by calling dlite_instance_verify_transaction().
+ */
+void dlite_instance_freeze(DLiteInstance *inst);
+
+/**
+  Returns non-zero if instance is immutable (frozen).
+ */
+int dlite_instance_is_frozen(const DLiteInstance *inst);
+
+/**
+  Make a snapshop of mutable instance `inst`.
+
+  The `inst` will be a transaction whos parent is the snapshot.  If
+  `inst` already has a parent, that will now be the parent of the
+  snapshot.
+
+  The reason that `inst` must be mutable, is that its hash will change
+  due to change in its parent.
+
+  The snapshot will be assigned an URI of the form
+  "snapshot-XXXXXXXXXXXX" (or inst->uri#snapshot-XXXXXXXXXXXX if
+  inst->uri is not NULL) where each X is replaces with a random
+  character.
+
+  On error non-zero is returned and `inst` is unchanged.
+ */
+int dlite_instance_snapshot(DLiteInstance *inst);
+
+/**
+  Returns a borrowed reference to shapshot number `n` of `inst`, where
+  `n` counts backward from `inst`.  Hence, `n=0` returns `inst`, `n=1`
+  returns the parent of `inst`, etc...
+
+  Snapshots may be pulled back into memory using dlite_instance_get().
+  Use dlite_instance_pull() if you know the storage that the snapshots
+  are stored in.
+
+  Returns NULL on error.
+ */
+const DLiteInstance *dlite_instance_get_snapshot(const DLiteInstance *inst,
+                                                 int n);
+
+/**
+  Like dlite_instance_get_snapshot(), except that stored snapshots are pulled
+  from `s` to memory.
+
+  Returns a borrowed reference to snapshot `n` or NULL on error.
+ */
+const DLiteInstance *dlite_instance_pull_snapshot(const DLiteInstance *inst,
+                                                  DLiteStorage *s, int n);
+
+/**
+  Push all ancestors of snapshot `n` from memory to storage `s`,
+  where `n=0` corresponds to `inst`, `n=1` to the parent of `inst`, etc...
+
+  No snapshot is pulled back from storage, so if the snapshots are
+  already in storage, this function has no effect.
+
+  This function starts pushing closest to the root to ensure that the
+  transaction is in a consistent state at all times.
+
+  Returns zero on success or the (positive) index of the snapshot that
+  fails to push.
+*/
+int dlite_instance_push_snapshot(const DLiteInstance *inst,
+                                 DLiteStorage *s, int n);
+
+/**
+  Prints transaction to stdout.  Returns non-zero on error.
+ */
+int dlite_instance_print_transaction(const DLiteInstance *inst);
+
+/**
+  Turn instance `inst` into a transaction node with parent `parent`.
+
+  This require that `inst` is mutable, and `parent` is immutable.
+
+  If `inst` already has a parent, it will be replaced.
+
+  Use dlite_instance_freeze() and dlite_instance_is_frozen() to make
+  and check that an instance is immutable, respectively.
+
+  Returns non-zero on error.
+ */
+int dlite_instance_set_parent(DLiteInstance *inst, const DLiteInstance *parent);
+
+/**
+  Returns non-zero if `inst` has a parent.
+ */
+int dlite_instance_has_parent(const DLiteInstance *inst);
+
+/**
+  Verify that the hash of instance `inst`.
+
+  If `hash` is not NULL, this function verifies that the hash of
+  `inst` corresponds to the memory pointed to by `hash`.  The size of
+  the memory should be `DLITE_HASH_SIZE` bytes.
+
+  If `hash` is NULL and `inst` has a parent, this function will
+  instead verify that the parent hash stored in `inst` corresponds to
+  the value of the parent.
+
+  If `recursive` is non-zero, all ancestors of `inst` are also
+  included in the verification.
+
+  Returns zero if the hash is valid.  Otherwise non-zero is returned
+  and an error message is issued.
+
+  @todo
+  If `recursive` is non-zero and `inst` is a collection or has
+  properties of type `dliteRef`, we should also verify the instances
+  that are referred to.  This is currently not implemented, because
+  we have to detect cyclic references to avoid infinite recursion.
+ */
+int dlite_instance_verify_hash(const DLiteInstance *inst, uint8_t *hash,
+                               int recursive);
+
+/**
+  Verifies a transaction.
+
+  Equivalent to calling `dlite_instance_very_hash(inst, NULL, 1)`.
+
+  Returns zero if the hash is valid.  Otherwise non-zero is returned
+  and an error message is issued.
+ */
+int dlite_instance_verify_transaction(const DLiteInstance *inst);
 
 
 /** @} */
@@ -1181,6 +1395,13 @@ DLiteProperty *dlite_property_create(const char *name,
                                      const char *description);
 
 /**
+  Clear DLiteProperty.
+
+  Free all memory referred to by the property and it, but free `prop` itself.
+ */
+void dlite_property_clear(DLiteProperty *prop);
+
+/**
   Frees a DLiteProperty.
 */
 void dlite_property_free(DLiteProperty *prop);
@@ -1197,9 +1418,9 @@ int dlite_property_add_dim(DLiteProperty *prop, const char *expr);
 
   The pointer `ptr` should point to the memory where the data is stored.
   The meaning and layout of the data is described by property `p`.
-  The actual sizes of the property dimension is provided by `dims`.  Use
+  The actual sizes of the property dimension is provided by `shape`.  Use
   dlite_instance_get_property_dims_by_index() or the DLITE_PROP_DIMS macro
-  for accessing `dims`.
+  for accessing `shape`.
 
   No more than `n` bytes are written to `dest` (incl. the terminating
   NUL).  Arrays will be written with a JSON-like syntax.
@@ -1215,7 +1436,7 @@ int dlite_property_add_dim(DLiteProperty *prop, const char *expr);
   negative value is returned.
  */
 int dlite_property_print(char *dest, size_t n, const void *ptr,
-                         const DLiteProperty *p, const size_t *dims,
+                         const DLiteProperty *p, const size_t *shape,
                          int width, int prec, DLiteTypeFlag flags);
 
 /**
@@ -1227,7 +1448,7 @@ int dlite_property_print(char *dest, size_t n, const void *ptr,
   Returns number or bytes written or a negative number on error.
  */
 int dlite_property_aprint(char **dest, size_t *n, size_t pos, const void *ptr,
-                          const DLiteProperty *p, const size_t *dims,
+                          const DLiteProperty *p, const size_t *shape,
                           int width, int prec, DLiteTypeFlag flags);
 
 
@@ -1237,7 +1458,7 @@ int dlite_property_aprint(char **dest, size_t *n, size_t pos, const void *ptr,
   The property is described by `p`.
 
   For arrays, `ptr` should points to the first element and will not be
-  not dereferenced.  Evaluated dimension sizes are given by `dims`.
+  not dereferenced.  Evaluated dimension sizes are given by `shape`.
 
   The `flags` provides some format options.  If zero (default) bools
   and strings are expected to be quoted.
@@ -1246,7 +1467,7 @@ int dlite_property_aprint(char **dest, size_t *n, size_t pos, const void *ptr,
   number on error.
  */
 int dlite_property_scan(const char *src, void *ptr, const DLiteProperty *p,
-                        const size_t *dims, DLiteTypeFlag flags);
+                        const size_t *shape, DLiteTypeFlag flags);
 
 
 /**
@@ -1262,7 +1483,7 @@ int dlite_property_scan(const char *src, void *ptr, const DLiteProperty *p,
         For arrays, `ptr` should points to the first element and will not
         be not dereferenced.
     - p: DLite property describing the data to scan.
-    - dims: Evaluated shape of property to scan.
+    - shape: Evaluated shape of property to scan.
     - flags: Format options.  If zero (default) strings are expected to be
         quoted.
 
@@ -1271,7 +1492,7 @@ int dlite_property_scan(const char *src, void *ptr, const DLiteProperty *p,
  */
 int dlite_property_jscan(const char *src, const jsmntok_t *item,
                          const char *key, void *ptr, const DLiteProperty *p,
-                         const size_t *dims, DLiteTypeFlag flags);
+                         const size_t *shape, DLiteTypeFlag flags);
 
 
 /** @} */

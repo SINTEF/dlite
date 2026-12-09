@@ -1,0 +1,20 @@
+"""Example Python script for loading and storing Measurement instances."""
+from importlib.resources import files
+
+import dlite
+from dlite.testutils import importskip
+
+mypackage = importskip("mypackage")
+
+
+datamodels = files('mypackage.datamodels')
+datadir = files('mypackage.data')
+
+
+# Create instance from dataset
+inst = dlite.Instance.from_location("tempprofile", datadir / "dataset.txt",
+                                    options="mode=r", id="ex:dataset")
+print(inst)
+#
+# # Save instance to new dataset
+# inst.save("tempprofile", "newdata.txt", "mode=w")

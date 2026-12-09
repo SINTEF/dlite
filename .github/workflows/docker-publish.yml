@@ -1,0 +1,157 @@
+name: Publish docker images
+
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+on:
+  schedule:
+    - cron: '22 4 * * 1'
+  push:
+    branches: [ "master" ]
+    tags: [ 'v*.*.*' ]
+    # Only rebuild on pushes to master that change what goes into the
+    # images.  Path filters are ignored for tag pushes, so releases always
+    # rebuild.  The weekly schedule picks up new base images and packages.
+    paths:
+      - ".github/docker/**"
+      - ".github/platforms.txt"
+      - ".github/scripts/platforms.py"
+      - "pyproject.toml"
+      - "tools/generate_requirements.py"
+      - ".github/workflows/docker-publish.yml"
+  #pull_request:
+  #  branches: [ "master" ]
+  workflow_dispatch:  # Allow to trigger the workflow manually
+
+env:
+  # Use docker.io for Docker Hub if empty
+  REGISTRY: ghcr.io
+
+jobs:
+  # The images to build are given in .github/platforms.txt
+  setup:
+    name: Read platforms
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github
+
+      - name: Generate matrix
+        id: matrix
+        run: |
+          matrix=$(python3 .github/scripts/platforms.py docker)
+          echo "$matrix" | python3 -m json.tool
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: setup
+    name: Build and publish docker image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      # This is used to complete the identity challenge
+      # with sigstore/fulcio when running outside of PRs.
+      id-token: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.setup.outputs.matrix) }}
+
+    steps:
+      - name: Define environment variables
+        run: |
+          # System string
+          SYSTEM="${{ matrix.system }}_${{ matrix.arch }}"
+          echo "SYSTEM=$SYSTEM" >> "$GITHUB_ENV"
+          # Docker template
+          echo "TEMPLATE=Dockerfile-${{ matrix.distribution }}" >> "$GITHUB_ENV"
+          # Relative path to Dockerfile to build
+          echo "DOCKERFILE=docker_build/Dockerfile-${SYSTEM}" >> "$GITHUB_ENV"
+          # The base image to use when building the docker container
+          echo "IMAGE=ghcr.io/sintef/dlite/${SYSTEM}" >> "$GITHUB_ENV"
+          # Filename to store SHA hash of the Dockerfile
+          #echo "SHA_FILENAME=${SYSTEM}.sha.txt" >> "$GITHUB_ENV"
+          # Cache directory for checking whether to (re)build docker container
+          #echo "CACHE_DIR=.buildx-cache-${SYSTEM}" >> "$GITHUB_ENV"
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Create docker file
+        run: |
+          mkdir -p docker_build
+          sed \
+            -e "s|{{ SYSTEM }}|${{ matrix.system }}|" \
+            -e "s|{{ ARCH }}|${{ matrix.arch }}|" \
+            -e "s|{{ TYPE }}|${{ matrix.type }}|" \
+            -e "s|{{ PY_MINORS }}|${{ matrix.py_minors }}|" \
+            .github/docker/Dockerfile-${{ matrix.distribution }} \
+            > ${DOCKERFILE}
+
+#      # Install the cosign tool except on PR
+#      # https://github.com/sigstore/cosign-installer
+      - name: Install cosign
+        if: github.event_name != 'pull_request'
+        uses: sigstore/cosign-installer@v4.1.4
+
+      # Set up BuildKit Docker container builder to be able to build
+      # multi-platform images and export cache
+      # https://github.com/docker/setup-buildx-action
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      # Login against a Docker registry except on PR
+      # https://github.com/docker/login-action
+      - name: Log into registry ${{ env.REGISTRY }}
+        #if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Extract metadata (tags, labels) for Docker
+      # https://github.com/docker/metadata-action
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v6.2.0
+        with:
+          images: ${{ env.IMAGE }}
+          flavor: latest=true
+
+      # Build and push Docker image with Buildx (don't push on PR)
+      # https://github.com/docker/build-push-action
+      - name: Build and push Docker image
+        id: build-and-push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ${{ env.DOCKERFILE }}
+          push: true
+          tags: ${{ env.IMAGE }}:latest
+          #labels: ${{ steps.meta.outputs.labels }}
+          #cache-from: type=gha
+          #cache-to: type=gha,mode=max
+
+      # Sign the resulting Docker image digest except on PRs.
+      # This will only write to the public Rekor transparency log when the Docker
+      # repository is public to avoid leaking data.  If you would like to publish
+      # transparency data even for private images, pass --force to cosign below.
+      # https://github.com/sigstore/cosign
+      - name: Sign the published Docker image
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          # https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-an-intermediate-environment-variable
+          TAGS: ${{ steps.meta.outputs.tags }}
+          DIGEST: ${{ steps.build-and-push.outputs.digest }}
+        # This step uses the identity token to provision an ephemeral certificate
+        # against the sigstore community Fulcio instance.
+        run: echo "${TAGS}" | xargs -I {} cosign sign --yes {}@${DIGEST}

@@ -1,0 +1,231 @@
+# Python packaging for DLite
+# ==========================
+#
+# This file is the single source of truth for the Python package
+# metadata and for all Python requirements.  Install requirements with
+#
+#     pip install DLite-Python[full]  # optional runtime requirements
+#     pip install --group dev         # development requirements (pip>=25.1)
+#
+# If you need plain pip requirements files, generate them with
+#
+#     python tools/generate_requirements.py
+#
+# The package is built with scikit-build-core, which runs CMake and
+# installs the "python-wheel" CMake component into the wheel.  Any
+# standards-compliant frontend can be used, e.g.:
+#
+#     pip install .                 # install from source
+#     pip wheel -w dist .           # build a wheel
+#     python -m build               # build sdist and wheel
+#     uv build                      # build sdist and wheel with uv
+#     uv pip install .              # install from source with uv
+#     uv pip install --group dev    # development requirements with uv
+#
+# Extra CMake options can be given with -C, e.g.
+#
+#     pip install . -Ccmake.define.WITH_HDF5=YES
+#
+# or with the SKBUILD_CMAKE_DEFINE environment variable (semicolon-separated).
+
+[build-system]
+requires = [
+  "scikit-build-core>=0.11",
+  # Extensions built against NumPy 2 also work with NumPy 1.x (down to
+  # NPY_TARGET_VERSION in bindings/python/CMakeLists.txt), but not the
+  # other way around
+  "numpy>=2.0,<3",
+  "swig==4.5.1",
+]
+build-backend = "scikit_build_core.build"
+
+
+[project]
+name = "DLite-Python"
+dynamic = ["version"]
+description = "Lightweight data-centric framework for working with scientific data"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "SINTEF", email = "jesper.friis@sintef.no"}]
+requires-python = ">=3.11"
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: Science/Research",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: MacOS",
+  "Programming Language :: C",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+  # The lower bound corresponds to NPY_TARGET_VERSION in
+  # bindings/python/CMakeLists.txt.  Avoid a tight upper bound, since the
+  # same abi3 wheel is used for many Python (and hence NumPy) versions.
+  "numpy>=1.23,<3",
+]
+
+[project.optional-dependencies]
+# Requirements for property mappings
+mappings = [
+  "rdflib>=4.2.1,<8",
+  #"tripper @ git+https://github.com/EMMC-ASBL/tripper.git@master",
+  "tripper>=0.5.6,<0.6",
+  "pint>=0.15,<1",
+]
+# All optional runtime requirements, used by the storage plugins and
+# additional features like property mappings
+full = [
+  "DLite-Python[mappings]",
+
+  # Plugins
+  "PyYAML>=5.4.1,<7",
+  "tablestack>=0.2.1,<0.3",
+  # pandas and pyarrow are only used by the deprecated csv plugin
+  "pandas>=1.2,<3.2",
+  "pyarrow>=14.0,<27.0.0",
+  "openpyxl>=3.0.9,<3.2",
+  "jinja2>=3.0,<4",
+  "paramiko>=4.0.0,<=5.1.0",
+  "requests>=2.10,<3",
+  "redis>=5.0,<9",
+  "minio>=6.0,<8",
+  "pymongo>=4.4.0,<5",
+  "urllib3>=1.0.0,<3",
+  "psycopg>=2,<4",
+
+  # Utilities
+  # Bug in pydantic 2.10.0, 2.10.1: See https://github.com/pydantic/pydantic/issues/9898
+  "annotated-types>=0.5.0,<0.9.0",
+  "pydantic>=1.10.0,!=2.10.0,!=2.10.1,<=2.14.4",
+  "pydantic-core>=0.42,<=2.50.5",
+  # No stable scikit-image release has wheels for Python 3.15 yet (first is 0.27.0rc1).
+  # Only used by the image storage plugin, so skip it on 3.15 for now.
+  "scikit-image>=0.19,<1; python_version<'3.15'",
+
+  # Requirements for running tests
+  "mongomock==4.3.0",
+]
+
+[project.scripts]
+dlite-codegen = "dlite._tools:codegen"
+dlite-env = "dlite._tools:env"
+dlite-getuuid = "dlite._tools:getuuid"
+
+[project.urls]
+Homepage = "https://github.com/SINTEF/dlite"
+Documentation = "https://sintef.github.io/dlite/"
+Repository = "https://github.com/SINTEF/dlite"
+Issues = "https://github.com/SINTEF/dlite/issues"
+
+
+# Dependency groups (PEP 735) for development.  Install with
+# `pip install --group dev` (pip>=25.1) or `uv pip install --group dev`.
+[dependency-groups]
+# Requirements for building DLite with CMake from source
+build = [
+  "numpy>=2.0,<3",
+  "swig==4.5.1",
+  "cmake==4.5.1",
+]
+dev = [
+  {include-group = "build"},
+  # Used by patch-activate.sh
+  "virtualenvwrapper==6.1.1",
+]
+doc = [
+  "beautifulsoup4==4.15.0",
+  "breathe==5.1.0",
+  # Sphinx 9.0 requires docutils<0.23.  Sphinx>=9.2, which allows
+  # docutils 0.23, requires Python>=3.13, but the Dockerfile installs
+  # these requirements on Ubuntu 24.04 with Python 3.12.
+  "docutils==0.22.4",
+  "lxml==6.2.1",
+  "myst-nb==1.4.0",
+  "nbclient==0.11.0",
+  "Sphinx==9.0.4",
+  "sphinx-autoapi==3.9.0",
+  "sphinx-autobuild==2025.8.25",
+  "sphinx-book-theme==1.4.0",
+  "sphinx-copybutton==0.5.2",
+  "sphinx-toggleprompt==0.6.0",
+  "sphinx_design==0.8.0",
+  "sphinxcontrib-applehelp==2.0.0",
+  "sphinxcontrib-devhelp==2.0.0",
+  "sphinxcontrib-htmlhelp==2.1.0",
+  "sphinxcontrib-jsmath==2.0.0",
+  "sphinxcontrib-plantuml==0.31",
+  "sphinxcontrib-qthelp==2.0.0",
+  "sphinxcontrib-serializinghtml==2.0.0",
+]
+# Wheel building with cibuildwheel
+wheels = [
+  "cibuildwheel==4.3.5",
+  {include-group = "dev"},
+]
+
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+# CMake >= 3.18 is needed for the Development.Module component of FindPython
+cmake.version = ">=3.18"
+build-dir = "build-python/{wheel_tag}"
+# Only install the parts of the CMake project that belong in the wheel
+install.components = ["python-wheel"]
+# Only build the target that assembles the Python package (and the
+# targets it depends on), not the tests
+build.targets = ["dlitepy"]
+# The package is installed by CMake, not auto-discovered
+wheel.packages = []
+# DLite is compiled against the Python limited API (see Py_LIMITED_API in
+# CMakeLists.txt), so a single wheel per platform supports all Python
+# versions >= 3.11.
+wheel.py-api = "cp311"
+sdist.exclude = [
+  "/examples/",
+  "/doc/",
+  "/build*/",
+  "/install*/",
+  "/dist/",
+  "/wheelhouse/",
+  "/python/",
+  ".github/",
+]
+
+[tool.scikit-build.metadata.version]
+provider = "scikit_build_core.metadata.regex"
+input = "CMakeLists.txt"
+regex = 'project\(dlite\s+VERSION\s+(?P<value>[0-9.]+)'
+
+[tool.scikit-build.cmake.define]
+WITH_DOC = "OFF"
+WITH_EXAMPLES = "OFF"
+WITH_HDF5 = "OFF"
+WITH_FORTRAN = "OFF"
+ALLOW_WARNINGS = "ON"
+dlite_PYTHON_BUILD_REDISTRIBUTABLE_PACKAGE = "YES"
+
+[tool.cibuildwheel]
+enable = ["pypy"]
+archs = ["auto32", "auto64"]
+build-frontend = "build"
+build-verbosity = 1
+test-command = [
+  "python {project}/bindings/python/tests/test_python_bindings.py",
+  "dlite-codegen --version",
+  "dlite-getuuid abc",
+]
+
+[tool.cibuildwheel.macos]
+repair-wheel-command = "delocate-wheel --require-archs {delocate_archs} -w {dest_dir} -v {wheel} --dylibs-only"
+
+[tool.cibuildwheel.linux]
+environment-pass = ["CI_PIP_CACHE_DIR"]

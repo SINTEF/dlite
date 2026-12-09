@@ -26,18 +26,29 @@
 #include <stdarg.h>
 #include <string.h>
 #include <ctype.h>
+#ifdef HAVE_ACCESS
+#include <unistd.h>
+#endif
+#ifdef HAVE__ACCESS
+#include <io.h>
+#endif
 
 #include "compat.h"
 #include "err.h"
 #include "globmatch.h"
+#include "strutils.h"
 #include "fileinfo.h"
+#include "urlsplit.h"
 #include "fileutils.h"
 
-/** Convenient macros for failing */
+/* Convenient macros for failing */
 #define FAIL(msg) do { \
     err(1, msg); goto fail; } while (0)
 #define FAIL1(msg, a1) do { \
     err(1, msg, a1); goto fail; } while (0)
+
+/* Expands to `a`, if `a` is positive, otherwise to zero. */
+#define POS(a) (((a) > 0) ? (a) : 0)
 
 
 /* Paths iterator */
@@ -66,11 +77,11 @@ static char *_platform_names[] = {"Native", "Unix", "Windows", "Apple", NULL};
 */
 FUPlatform fu_native_platform(void)
 {
-#if defined POSIX
+#if defined POSIX && !defined(__APPLE__)
   return fuUnix;
 #elif defined WINDOWS
   return fuWindows;
-#elif defined __APPLE__
+#elif (defined __APPLE__ && defined __MACH__)
   return fuApple;
 #else
   return fuUnknownPlatform;
@@ -86,6 +97,7 @@ int fu_supported_platform(FUPlatform platform)
   switch (platform) {
   case fuUnix:
   case fuWindows:
+  case fuApple:
     return 1;
   default:
     return 0;
@@ -122,8 +134,11 @@ const char *fu_dirsep(FUPlatform platform)
 {
   if (platform == fuNative) platform = fu_native_platform();
   switch (platform) {
-  case fuUnix: return "/";
-  case fuWindows: return "\\";
+  case fuUnix:
+  case fuApple:
+    return "/";
+  case fuWindows:
+    return "\\";
   default: return err(1, "unsupported platform: %d", platform), NULL;
   }
 }
@@ -135,8 +150,11 @@ const char *fu_pathsep(FUPlatform platform)
 {
   if (platform == fuNative) platform = fu_native_platform();
   switch (platform) {
-  case fuUnix: return ":";
-  case fuWindows: return ";";
+  case fuUnix:
+  case fuApple:
+    return ":";
+  case fuWindows:
+    return ";";
   default: return err(1, "unsupported platform: %d", platform), NULL;
   }
 }
@@ -168,6 +186,25 @@ int fu_isabs(const char *path)
   return 0;
 }
 
+/*
+  Returns non-zero if `path`, of length `len`, is a Windows path.
+
+  A Windows path must start with a drive letter and colon (ex "C:"),
+  but not followed by two forward slashes (ex "c://", which is
+  interpreted as an URL).
+
+  Alternatively a Windows path can start with two backward slashes
+  indicating a network (UNC) path.
+ */
+int fu_iswinpath(const char *path, int len)
+{
+  int n = (len >= 0) ? len : (int)strlen(path);
+  if (n > 2 && path[0] == '\\' && path[1] == '\\' && path[2] != '\\')
+    return 1;
+  if (n < 2 || !isalpha(path[0]) || path[1] != ':') return 0;
+  if (n >= 4 && path[2] == '/' && path[3] == '/') return 0;
+  return 1;
+}
 
 /*
   Joins a set of pathname components, inserting '/' as needed.  The
@@ -260,11 +297,11 @@ char *fu_vjoin_sep(int sep, const char *a, va_list ap)
 char *fu_lastsep(const char *path)
 {
 #ifdef WINDOWS
-  char *p = strrchr(path, '/');
-  char *q = strrchr(path, '\\');
-  return (p > q) ? p : q;
+  const char *p = strrchr(path, '/');
+  const char *q = strrchr(path, '\\');
+  return (char *)((p > q) ? p : q);
 #else
-  return strrchr(path, DIRSEP[0]);
+  return (char *)strrchr(path, DIRSEP[0]);
 #endif
 }
 
@@ -292,12 +329,28 @@ char *fu_basename(const char *path)
 }
 
 /*
+  Returns the final component of `path` without extension as a newly
+  allocated string.
+*/
+char *fu_stem(const char *path)
+{
+  char *p;
+  if ((p = fu_lastsep(path)) && *p) {
+    p++;
+    const char *ext = fu_fileext(p);
+    if (ext && *ext) return strndup(p, ext - p - 1);
+    return strdup(p);
+  }
+  return strdup(path);
+}
+
+/*
   Returns a pointer to file extension of `path` (what follows after
   the last ".").
 */
 const char *fu_fileext(const char *path)
 {
-  char *q, *p = strrchr(path, '.');
+  const char *q, *p = strrchr(path, '.');
   if (!p || (q = fu_lastsep(path)) > p) return path + strlen(path);
   return p+1;
 }
@@ -356,7 +409,7 @@ char *fu_friendly_dirsep(char *path)
     - it is the second character in the path preceded by an alphabetic
       character and followed by forward or backward slash. Ex: C:\xxx..
     - it is preceded by only alphabetic characters and followed by
-      two foreard slashes and a alphabetic character.  Ex: http://xxx...
+      two forward slashes and a alphabetic character.  Ex: http://xxx...
 
   Repeated path separators will be treated as a single path separator.
 
@@ -458,14 +511,19 @@ char *fu_winpath(const char *path, char *dest, size_t size, const char *pathsep)
   }
   while ((p = fu_nextpath(path, &endptr, pathsep))) {
     int len = endptr - p;
-    if (globmatch("/[a-zA-Z]/*", p) == 0) {
-      n += snprintf(dest+n, size-n, "%c:\\%.*s", toupper(p[1]), len-3, p+3);
+    if (!fu_iswinpath(p, len) && isurln(p, len)) {
+      n += snprintf(dest+n, POS(size-n), "%.*s", len, p);
     } else {
-      n += snprintf(dest+n, size-n, "%.*s", len, p);
+      if (globmatch("/[a-zA-Z]/*", p) == 0) {
+        n += snprintf(dest+n, POS(size-n), "%c:\\%.*s", toupper(p[1]),
+                      len-3, p+3);
+      } else {
+        n += snprintf(dest+n, POS(size-n), "%.*s", len, p);
+      }
+      if (*endptr) n += snprintf(dest+n, POS(size-n), ";");
+      for (q=dest; *q; q++) if (*q == '/') *q = '\\';
     }
-    if (*endptr) n += snprintf(dest+n, size-n, ";");
   }
-  for (q=dest; *q; q++) if (*q == '/') *q = '\\';
 
   /* Remove repeated dirsep's */
   for (d=q=dest; *q; d++, q++) {
@@ -489,13 +547,15 @@ char *fu_winpath(const char *path, char *dest, size_t size, const char *pathsep)
   If `dest` is NULL, sufficient memory is allocated for performing the
   full convertion and a pointer to it is returned.
 
-  Returns NULL on error.
+  Returns a pointer to `dest` or NULL on error.
  */
 char *fu_unixpath(const char *path, char *dest, size_t size,
                   const char *pathsep)
 {
-  char *q, *d, *endptr=NULL;
+  char *endptr=NULL;
   const char *p;
+  char sep = (pathsep) ? (strchr(pathsep, ':')) ? ':' : pathsep[0] : ':';
+
   int n=0;
   if (!dest) {
     size = strlen(path) + 1;
@@ -503,24 +563,31 @@ char *fu_unixpath(const char *path, char *dest, size_t size,
   }
   while ((p = fu_nextpath(path, &endptr, pathsep))) {
     int len = endptr - p;
-    if (len > 3 && isalpha(p[0]) && p[1] == ':' && strchr("\\/", p[2])) {
-      n += snprintf(dest+n, size-n, "/%c/%.*s", tolower(p[0]), len-3, p+3);
-    } else if (len > 2 && isalpha(p[0]) && p[1] == ':' &&
-               !strchr("\\/", p[2])) {
-      warn("relative path prefixed with drive: '%s'. Drive is ignored, "
-           "please use absolute paths in combination with drive", p);
-      n +=snprintf(dest+n, size-n, "%.*s", len-2, p+2);
-    } else {
-      n += snprintf(dest+n, size-n, "%.*s", len, p);
-    }
-    if (*endptr) n += snprintf(dest+n, size-n, ":");
-  }
-  for (q=dest; *q; q++) if (*q == '\\') *q = '/';
 
-  /* Remove repeated dirsep's */
-  for (d=q=dest; *q; d++, q++) {
-    while (*q == '/' && *(q+1) == '/') q++;
-    *d = *q;
+    if (isurln(p, len)) {
+      n += snprintf(dest+n, POS(size-n), "%.*s", len, p);
+    } else {
+      char *start=dest+n, *q, *d;
+      if (len > 3 && isalpha(p[0]) && p[1] == ':' && strchr("\\/", p[2])) {
+        n += snprintf(dest+n, POS(size-n), "/%c/%.*s", tolower(p[0]),
+                      len-3, p+3);
+      } else if (len > 2 && isalpha(p[0]) && p[1] == ':' &&
+                 !strchr("\\/", p[2])) {
+        warn("relative path prefixed with drive: '%s'. Drive is ignored, "
+             "please use absolute paths in combination with drive", p);
+        n +=snprintf(dest+n, POS(size-n), "%.*s", len-2, p+2);
+      } else {
+        n += snprintf(dest+n, POS(size-n), "%.*s", len, p);
+      }
+      /* Convert backward to forward slashes and remove repeated dirsep's */
+      for (q=start; *q; q++) if (*q == '\\') *q = '/';
+      for (d=q=dest; *q; d++, q++) {
+        while (*q == '/' && *(q+1) == '/') q++, n--;
+        *d = *q;
+      }
+    }
+    /* add separator */
+    if (*endptr) n += snprintf(dest+n, POS(size-n), "%c", sep);
   }
 
   return dest;
@@ -536,6 +603,7 @@ char *fu_nativepath(const char *path, char *dest, size_t size,
 {
   switch (fu_native_platform()) {
   case fuUnix:
+  case fuApple:
     return fu_unixpath(path, dest, size, pathsep);
   case fuWindows:
     return fu_winpath(path, dest, size, pathsep);
@@ -543,6 +611,33 @@ char *fu_nativepath(const char *path, char *dest, size_t size,
     return err(1, "don't know how to convert path - current platform is "
                "neither Unix or Windows"), NULL;
   }
+}
+
+
+/* Returns zero if path exists. */
+int fu_exists(const char *path)
+{
+#ifdef HAVE_ACCESS
+  return access(path, F_OK);
+#endif
+
+#ifdef HAVE__ACCESS
+  return _access(path, 0);
+#endif
+
+#if defined(HAVE_PathFileExistsW) && defined(HAVE_MBSTOWCS_S)
+  size_t wlen;
+  wchar_t wpath[MAX_PATH+1];
+  if (mbstowcs_s(&wlen, wpath, MAX_PATH+1, path, MAX_PATH+1))
+    return err(-1, "cannot convert path to wide char: %s", path);
+  return (PathFileExistsW(wpath) == TRUE) ? 0 : 1;
+#endif
+
+  // Fallback
+  FILE *fp;
+  if (!(fp = fopen(path, "rb"))) return 1;
+  fclose(fp);
+  return 0;
 }
 
 
@@ -729,6 +824,7 @@ int fu_paths_init_sep(FUPaths *paths, const char *envvar, const char *pathsep)
   const char *p;
   char *endptr=NULL, *s = (envvar) ? getenv(envvar) : NULL;
   memset(paths, 0, sizeof(FUPaths));
+  if (pathsep) paths->pathsep = strdup(pathsep);
   paths->platform = fu_native_platform();
   while ((p = fu_nextpath(s, &endptr, pathsep)))
     fu_paths_appendn(paths, p, endptr - p);
@@ -751,10 +847,12 @@ FUPlatform fu_paths_set_platform(FUPaths *paths, FUPlatform platform)
   if (platform == paths->platform)
     return 0;
   paths->platform = platform;
+  if (paths->pathsep) free((void *)paths->pathsep);
+  paths->pathsep = strdup(fu_pathsep(platform));
 
   for (i=0; i < paths->n; i++) {
     const char *p = paths->paths[i];
-    if (platform == fuUnix)
+    if (platform == fuUnix || platform == fuApple)
       paths->paths[i] = fu_unixpath(p, NULL, 0, ":");
     else if (platform == fuWindows)
       paths->paths[i] = fu_winpath(p, NULL, 0, ";");
@@ -786,6 +884,7 @@ void fu_paths_deinit(FUPaths *paths)
     for (n=0; n<paths->n; n++) free((char *)paths->paths[n]);
     free((void *)paths->paths);
   }
+  if (paths->pathsep) free((void *)(paths->pathsep));
   memset(paths, 0, sizeof(FUPaths));
 }
 
@@ -800,7 +899,9 @@ char *fu_paths_string(const FUPaths *paths)
 {
   size_t i, seplen, size=0;
   char *s, *string;
-  const char *pathsep = fu_pathsep(paths->platform);
+  if (!paths->n) return strdup("");
+  const char *pathsep = (paths->pathsep) ?
+    paths->pathsep : fu_pathsep(paths->platform);
   seplen = strlen(pathsep);
   for (i=0; i<paths->n; i++) size += strlen(paths->paths[i]);
   size += (paths->n - 1) * seplen;
@@ -882,8 +983,11 @@ int fu_paths_insertn(FUPaths *paths, const char *path, size_t len, int n)
   if (!fu_supported_platform(platform))
     FAIL1("unsupported platform: %d", platform);
   switch (platform) {
-  case fuUnix:     p = fu_unixpath(path, NULL, 0, NULL);  break;
-  case fuWindows:  p = fu_winpath(path, NULL, 0, NULL);   break;
+  case fuUnix:
+  case fuApple:
+    p = fu_unixpath(path, NULL, 0, paths->pathsep);
+    break;
+  case fuWindows:  p = fu_winpath(path, NULL, 0, paths->pathsep);   break;
   default: assert(0);  // should never happen
   }
   if (!p) FAIL("allocation failure");
@@ -1113,11 +1217,31 @@ FUIter *fu_startmatch(const char *pattern, const FUPaths *paths)
 const char *fu_nextmatch(FUIter *iter)
 {
   const char *filename;
+  char *tmppath=NULL;
   char dirsep[2] = { iter->dirsep, 0 };
+  int iswin = iter->paths->platform == fuWindows ||
+    (iter->paths->platform == fuNative && fu_native_platform() == fuNative);
   if (iter->i >= iter->origlen) return NULL;
 
   while (iter->i < iter->origlen) {
+    UrlComponents comp;
     const char *path = iter->origpaths[iter->i];
+    tmppath = NULL;
+
+    if (!(iswin && fu_iswinpath(path, -1)) && urlsplit(path, &comp)) {
+      if (strncmp(comp.scheme, "file", comp.scheme_len) == 0) {
+        if (!(tmppath = strndup(comp.path, comp.path_len)))
+          FAIL("allocation failure");
+        path = (const char *)tmppath;
+      } else if (globmatch(iter->pattern, path) == 0) {
+        iter->i++;
+        return path;
+      } else {
+        iter->i++;
+        continue;
+      }
+    }
+
     if (!iter->dir) {
       if (iter->i >= iter->origlen) return NULL;
       if (!path[0]) path = ".";
@@ -1140,7 +1264,7 @@ const char *fu_nextmatch(FUIter *iter)
         if (n > iter->pathsize) {
           iter->pathsize = n;
           if (!(iter->path = realloc(iter->path, iter->pathsize)))
-            return err(1, "allocation failure"), NULL;
+            FAIL("allocation failure");
         }
         iter->filename = filename;
         strcpy(iter->path, path);
@@ -1157,7 +1281,11 @@ const char *fu_nextmatch(FUIter *iter)
       iter->i++;
       iter->dir = NULL;
     }
+    if (tmppath) free(tmppath);
+    tmppath = NULL;
   }
+ fail:
+  if (tmppath) free(tmppath);
   return NULL;
 }
 
@@ -1208,7 +1336,7 @@ FUIter *fu_pathsiter_init(const FUPaths *paths, const char *pattern)
 }
 
 /*
-  Help function for fu_paths_iter_nextfile(), which does not take `pattern`
+  Help function for fu_pathsiter_next(), which does not take `pattern`
   into account.
  */
 const char *_fu_pathsiter_next(FUIter *iter)
@@ -1279,7 +1407,7 @@ const char *_fu_pathsiter_next(FUIter *iter)
     }
 
     /* Check if `path` is a glob pattern... */
-    if ((iter->globiter = fu_glob(path))) continue;
+    if ((iter->globiter = fu_glob(path, iter->paths->pathsep))) continue;
     assert(0);  /* this should never be reached */
   }
   return NULL;
@@ -1310,7 +1438,7 @@ const char *fu_pathsiter_next(FUIter *iter)
 }
 
 /*
-  Deallocates iterator created with fu_paths_iter_init().
+  Deallocates iterator created with fu_pathsiter_init().
   Returns non-zero on error.
  */
 int fu_pathsiter_deinit(FUIter *iter)
@@ -1336,23 +1464,39 @@ int fu_pathsiter_deinit(FUIter *iter)
   Use fu_globnext() and fu_globend() to iterate over matching files
   and end iteration, respectively.
  */
-FUIter *fu_glob(const char *pattern)
+FUIter *fu_glob(const char *pattern, const char *pathsep)
 {
   FUIter *iter=NULL;
   FUPaths *paths=NULL;
   char *dirname=NULL, *basename=NULL;
+  UrlComponents comp;
+  int len = strlen(pattern);
   if (!(paths = malloc(sizeof(FUPaths)))) FAIL("allocation failure");
-  if (!(dirname = fu_dirname(pattern))) goto fail;
-  if (!(basename = fu_basename(pattern))) goto fail;
+  fu_paths_init_sep(paths, NULL, pathsep);
+  if (!fu_iswinpath(pattern, len) && urlsplitn(pattern, len, &comp) == len) {
+    if (strncmp(comp.scheme, "file", comp.scheme_len) == 0) {
+      if (!(basename = fu_basename(comp.path))) goto fail;
+      if (!(dirname = fu_dirname(comp.path))) goto fail;
+    } else {
+      if (!(basename = strdup(pattern))) goto fail;
+      if (!(dirname = strdup(pattern))) goto fail;
+    }
+  } else {
+    if (!(basename = fu_basename(pattern))) goto fail;
+    if (!(dirname = fu_dirname(pattern))) goto fail;
+  }
   if (!*dirname) {
     free(dirname);
     dirname = strdup(".");
   }
-  fu_paths_init(paths, NULL);
   fu_paths_append(paths, dirname);
   iter = fu_startmatch(basename, paths);
  fail:
   if (dirname) free(dirname);
+  if (!iter) {
+    fu_paths_deinit(paths);
+    free(paths);
+  }
   return iter;
 }
 

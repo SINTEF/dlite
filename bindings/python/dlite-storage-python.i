@@ -7,8 +7,11 @@
   %pythoncode %{
       # Override default __init__()
       def __init__(self, driver_or_url, location=None, options=None):
+          from dlite.options import make_query
+          if options and not isinstance(options, str):
+              options = make_query(options)
           loc = str(location) if location else None
-          _dlite.Instance_swiginit(self, _dlite.new_Storage(
+          _dlite.Storage_swiginit(self, _dlite.new_Storage(
               driver_or_url=driver_or_url, location=loc, options=options))
 
       def __enter__(self):
@@ -41,15 +44,19 @@
       )
 
       @classmethod
-      def create_from_url(cls, url):
-          """Create a new storage from `url`."""
-          return cls(url)
+      def load_plugins(cls):
+          """Load all storage plugins."""
+          _dlite._load_all_storage_plugins()
 
+      @classmethod
+      def plugin_help(cls, name):
+          """Return documentation of storage plogin with this name."""
+          return _dlite._storage_plugin_help(name)
 
       def instances(self, pattern=None):
           """Returns an iterator over all instances in storage whos
           metadata URI matches `pattern`."""
-          return StorageIterator(pattern)
+          return StorageIterator(self, pattern=pattern)
 
       def load(self, id, metaid=None):
           """Loads instance `id` from this storage and return it.
@@ -65,22 +72,53 @@
 
       driver = property(get_driver,
                         doc='Name of driver associated with this storage')
+
   %}
 }
 
 %extend StorageIterator {
   %pythoncode %{
+
+      # Override default __init__()
+      def __init__(self, s, pattern=None):
+          """Iterates over instances in storage `s`.
+
+          If `pattern` is given, only instances whos metadata URI
+          matches glob pattern `pattern` are returned.
+          """
+          _dlite.StorageIterator_swiginit(
+              self, _dlite.new_StorageIterator(s, pattern))
+
+      # The default __iter__() returns a new proxy object that doesn't
+      # own the C iterator.  If the owning object is garbage-collected
+      # during iteration, the C iterator would be freed while in use.
+      # Return self instead.
+      def __iter__(self):
+          return self
+
       def __next__(self):
           inst = self.next()
           if not inst:
               raise StopIteration()
-          return inst
+          return instance_cast(inst)
   %}
 }
 
-
 %extend StoragePluginIter {
   %pythoncode %{
+      # Override default __init__()
+      def __init__(self):
+          """Iterator over loaded storage plugins."""
+          _dlite.StoragePluginIter_swiginit(
+              self, _dlite.new_StoragePluginIter())
+
+      # The default __iter__() returns a new proxy object that doesn't
+      # own the C iterator.  If the owning object is garbage-collected
+      # during iteration, the C iterator would be freed while in use.
+      # Return self instead.
+      def __iter__(self):
+          return self
+
       def __next__(self):
           name = self.next()
           if not name:

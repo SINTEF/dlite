@@ -45,10 +45,10 @@ extern "C" {
  */
 typedef enum {
   JSMN_UNDEFINED = 0,
-  JSMN_OBJECT = 1,
-  JSMN_ARRAY = 2,
-  JSMN_STRING = 3,
-  JSMN_PRIMITIVE = 4
+  JSMN_OBJECT = 1 << 0,
+  JSMN_ARRAY = 1 << 1,
+  JSMN_STRING = 1 << 2,
+  JSMN_PRIMITIVE = 1 << 3
 } jsmntype_t;
 
 enum jsmnerr {
@@ -87,7 +87,7 @@ typedef struct jsmn_parser {
 } jsmn_parser;
 
 /**
- * Create JSON parser over an array of tokens
+ * Initializes a JSON parser.
  */
 JSMN_API void jsmn_init(jsmn_parser *parser);
 
@@ -197,9 +197,9 @@ static int jsmn_parse_string(jsmn_parser *parser, const char *js,
 
   int start = parser->pos;
 
+  /* Skip starting quote */
   parser->pos++;
 
-  /* Skip starting quote */
   for (; parser->pos < len && js[parser->pos] != '\0'; parser->pos++) {
     char c = js[parser->pos];
 
@@ -395,7 +395,10 @@ JSMN_API int jsmn_parse(jsmn_parser *parser, const char *js, const size_t len,
       }
       break;
 #ifdef JSMN_STRICT
-    /* In strict mode primitives are: numbers and booleans */
+    /* In strict mode primitives are: numbers and booleans.
+       We also allow "NaN", "Infinity" and "-Infinity" as valid
+       primitive values, since these are the representations used by
+       e.g. Python's json module for non-finite numbers. */
     case '-':
     case '0':
     case '1':
@@ -410,6 +413,8 @@ JSMN_API int jsmn_parse(jsmn_parser *parser, const char *js, const size_t len,
     case 't':
     case 'f':
     case 'n':
+    case 'N':
+    case 'I':
       /* And they must not be keys of the object */
       if (tokens != NULL && parser->toksuper != -1) {
         const jsmntok_t *t = &tokens[parser->toksuper];

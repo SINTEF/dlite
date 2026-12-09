@@ -23,7 +23,7 @@
   Storage plugins may choose to implement either the datamodel API
   or the instance API.
 
-  The datamodel API is the original API resembling SOFT5. It provides a
+  The datamodel API is the original storage plugin API. It provides a
   generic abstract layer between the data representation in the storage
   and the DLite instances.
 
@@ -47,9 +47,10 @@
   const DLiteStoragePlugin *api;  /*!< Pointer to plugin api */            \
   char *location;           /*!< Location passed to dlite_storage_open() */\
   char *options;            /*!< Options passed to dlite_storage_open() */ \
-  DLiteMapInstance cache;   /*!< Map to loaded instances */                \
+  DLiteMapInstance cache;   /*!< Instances being loaded (breaks recursion) */                \
   DLiteStorageFlags flags;  /*!< Storage flags */                          \
-  DLiteIDFlag idflag;       /*!< How to handle instance id's */
+  DLiteIDFlag idflag;       /*!< How to handle instance id's */            \
+  int refcount;             /*!< Number of references to this storage */
 
 
 /** Initial segment of all DLiteDataModel plugin data structures. */
@@ -68,9 +69,10 @@ typedef struct _DLiteStoragePluginIter DLiteStoragePluginIter;
 
 /** Storage flags */
 typedef enum _DLiteStorageFlags {
-  dliteReadable=1,  /*!< Whether the storage is readable */
-  dliteWritable=2,  /*!< Whether the storage is writable */
-  dliteGeneric=4    /*!< Whether the storage may hold both data and metadata */
+  dliteReadable=1,    /*!< Whether storage is readable */
+  dliteWritable=2,    /*!< Whether storage is writable */
+  dliteGeneric=4,     /*!< Whether storage may hold both data and metadata */
+  dliteTransaction=8, /*!< Whether storage supports transactions */
 } DLiteStorageFlags;
 
 /** Base definition of a DLite storage, that all plugin storage
@@ -128,11 +130,6 @@ const DLiteStoragePlugin *dlite_storage_plugin_get(const char *name);
 int dlite_storage_plugin_load_all();
 
 /**
-  Unloads and unregisters all storage plugins.
-*/
-void dlite_storage_plugin_unload_all();
-
-/**
   Returns a pointer to a new plugin iterator or NULL on error.  It
   should be free'ed with dlite_storage_plugin_iter_free().
  */
@@ -151,12 +148,6 @@ dlite_storage_plugin_iter_next(DLiteStoragePluginIter *iter);
  */
 void dlite_storage_plugin_iter_free(DLiteStoragePluginIter *iter);
 
-
-/**
-  Unloads and unregisters storage plugin with the given name.
-  Returns non-zero on error.
-*/
-int dlite_storage_plugin_unload(const char *name);
 
 /**
   Returns a pointer to the underlying FUPaths object for storage plugins
@@ -226,7 +217,8 @@ int dlite_storage_plugin_path_remove(const char *path);
 
 /**
  * @name Basic API
- * Signatures of functions that must be defined by all plugins.
+ * Signatures of basic functions.
+ * Open() and Close() must always be defined. Flush() is optional.
  * @{
  */
 
@@ -261,11 +253,23 @@ typedef DLiteStorage *
  */
 typedef int (*Close)(DLiteStorage *s);
 
+/**
+  Flush storage `s`.  Optional.  Returns non-zero on error.
+ */
+typedef int (*Flush)(DLiteStorage *s);
+
+/**
+  Returns a malloc'ed string with plugin documentation or NULL on error.
+  Optional.
+ */
+typedef char *(*Help)(const DLiteStoragePlugin *api);
+
 /** @} */
 
 
+
 /**
- * @name Queue API
+ * @name Query API
  * Function for querying the content of a plugin.  The new IterCreate(),
  * IterNext() and IterFree() are preferred in front of the old GetUUIDs()
  * function.
@@ -317,25 +321,66 @@ typedef char **(*GetUUIDs)(const DLiteStorage *s);
 
 /**
  * @name Instance API
- * New API for loading and saving instances that works direct on
+ * New API for loading, saving and deleting instances that works direct on
  * instances themselves.
  *
- * Both LoadInstance() and SaveInstance() are optional for the plugin
- * to implement.  If one is not implemented, the old datamodel API will
- * be attempted.
+ * These are all optional for the plugin to implement.  If
+ * LoadInstance() or SaveInstance() are not implemented, the old
+ * datamodel API will be attempted.
+ *
  * @{
  */
 
 /**
-  Returns a new instance from `uuid` in storage `s`.  NULL is returned
+  Returns a new instance from `id` in storage `s`.  NULL is returned
   on error.
  */
-typedef DLiteInstance *(*LoadInstance)(const DLiteStorage *s, const char *uuid);
+typedef DLiteInstance *(*LoadInstance)(const DLiteStorage *s, const char *id);
 
 /**
   Stores instance `inst` to storage `s`.  Returns non-zero on error.
+
  */
 typedef int (*SaveInstance)(DLiteStorage *s, const DLiteInstance *inst);
+
+/**
+  Delete instance `uuid` from storage `s`.  Returns non-zero on error.
+ */
+typedef int (*DeleteInstance)(DLiteStorage *s, const char *id);
+
+/** @} */
+
+
+
+
+/**
+ * @name In-memory API
+
+ * These optional functions does not operate on the storage, but
+ * rather on a pointer to a memory buffer.
+ *
+ * @{
+ */
+
+/**
+  Returns a new instance from memory buffer `buf` of size `size`.
+  NULL is returned on error.
+ */
+typedef DLiteInstance *(*MemLoadInstance)(const DLiteStoragePlugin *api,
+                                          const unsigned char *buf, size_t size,
+                                          const char *id, const char *options);
+
+/**
+  Stores instance `inst` to memory buffer `buf` of size `size`.
+
+  Returns number of bytes written to `buf` (or would have been written
+  to `buf` if `buf` is not large enough).
+  Returns a negative error code on error.
+ */
+typedef int (*MemSaveInstance)(const DLiteStoragePlugin *api,
+                               unsigned char *buf, size_t size,
+                               const DLiteInstance *inst,
+                               const char *options);
 
 /** @} */
 
@@ -397,13 +442,13 @@ typedef int (*GetDimensionSize)(const DLiteDataModel *d, const char *name);
 
   The expected type, size, number of dimensions and size of each
   dimension of the memory is described by `type`, `size`, `ndims` and
-  `dims`, respectively.
+  `shape`, respectively.
 
   Returns non-zero on error.
  */
 typedef int (*GetProperty)(const DLiteDataModel *d, const char *name,
                            void *ptr, DLiteType type, size_t size,
-                           size_t ndims, const size_t *dims);
+                           size_t ndims, const size_t *shape);
 
 
 /** @} */
@@ -433,13 +478,13 @@ typedef int (*SetDimensionSize)(DLiteDataModel *d, const char *name,
 
   The expected type, size, number of dimensions and size of each
   dimension of the memory is described by `type`, `size`, `ndims` and
-  `dims`, respectively.
+  `shape`, respectively.
 
   Returns non-zero on error.
  */
 typedef int (*SetProperty)(DLiteDataModel *d, const char *name,
                            const void *ptr, DLiteType type, size_t size,
-                           size_t ndims, const size_t *dims);
+                           size_t ndims, const size_t *shape);
 
 
 /**
@@ -498,17 +543,27 @@ struct _DLiteStoragePlugin {
   /* Basic API (required) */
   Open               open;             /*!< Open storage */
   Close              close;            /*!< Close storage */
+  Flush              flush;            /*!< Flush storage */
+  Help               help;             /*!< Returns plugin documentation */
 
-  /* Queue API */
+  /* Query API */
   IterCreate         iterCreate;       /*!< Creates iterator over storage */
   IterNext           iterNext;         /*!< Returns next UUID */
   IterFree           iterFree;         /*!< Free's iterator */
 
-  GetUUIDs           getUUIDs;         /*!< Returns all UUIDs in storage */
-
   /* Instance API */
   LoadInstance       loadInstance;     /*!< Returns new instance from storage */
   SaveInstance       saveInstance;     /*!< Stores an instance */
+  DeleteInstance     deleteInstance;   /*!< Delete an instance */
+
+  /* In-memory API */
+  MemLoadInstance    memLoadInstance;  /*!< Load instance from memory */
+  MemSaveInstance    memSaveInstance;  /*!< Save instance to memory */
+
+
+  /* ======================== API to deprecate ========================== */
+  GetUUIDs           getUUIDs;         /*!< Returns all UUIDs in storage */
+
 
   /* DataModel API */
   DataModel          dataModel;        /*!< Creates new data model */

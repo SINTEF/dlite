@@ -33,8 +33,10 @@ typedef struct {
   FUPaths mapping_paths;
   int mapping_paths_initialised;
   unsigned char mapping_plugin_path_hash[32];
-
   PyObject *loaded_mappings;  /* A cache with all loaded plugins */
+  char **failed_paths;  /* NULL-terminated array of paths to storages
+                           that fail to load. */
+  size_t failed_len;    /* Allocated length of `failed_paths`. */
 } Globals;
 
 
@@ -56,7 +58,7 @@ static Globals *get_globals(void)
   Globals *g = dlite_globals_get_state(GLOBALS_ID);
   if (!g) {
     if (!(g = calloc(1, sizeof(Globals))))
-      return dlite_err(1, "allocation failure"), NULL;
+      return dlite_err(dliteMemoryError, "allocation failure"), NULL;
     dlite_globals_add_state(GLOBALS_ID, g, free_globals);
   }
   return g;
@@ -84,7 +86,7 @@ FUPaths *dlite_python_mapping_paths(void)
       s = fu_paths_extend(&g->mapping_paths,
                           dlite_PYTHON_MAPPING_PLUGINS, NULL);
     else
-      s = fu_paths_extend_prefix(&g->mapping_paths, dlite_root_get(),
+      s = fu_paths_extend_prefix(&g->mapping_paths, dlite_pkg_root_get(),
                                  DLITE_PYTHON_MAPPING_PLUGIN_DIRS, NULL);
     if (s < 0) return dlite_err(1, "error initialising dlite python mapping "
                                 "plugin dirs"), NULL;
@@ -192,7 +194,9 @@ void *dlite_python_mapping_load(void)
              sizeof(g->mapping_plugin_path_hash)) != 0) {
     if (g->loaded_mappings) dlite_python_mapping_unload();
     g->loaded_mappings = dlite_pyembed_load_plugins((FUPaths *)paths,
-                                                    mappingbase);
+                                                    mappingbase,
+                                                    &g->failed_paths,
+                                                    &g->failed_len);
     memcpy(g->mapping_plugin_path_hash, hash,
            sizeof(g->mapping_plugin_path_hash));
   }
@@ -252,7 +256,7 @@ static DLiteInstance *mapper(const DLiteMappingPlugin *api,
      C instance */
   if (!(pyuuid = PyObject_GetAttrString(outinst, "uuid")))
     FAIL("output instance has no such attribute: uuid");
-  if (!PyUnicode_Check(pyuuid) || !(uuid = PyUnicode_AsUTF8(pyuuid)))
+  if (!PyUnicode_Check(pyuuid) || !(uuid = PyUnicode_AsUTF8AndSize(pyuuid, NULL)))
     FAIL("cannot convert uuid");
   if (!(inst = dlite_instance_get(uuid)))
     FAIL1("no such instance: %s", uuid);
@@ -263,7 +267,6 @@ static DLiteInstance *mapper(const DLiteMappingPlugin *api,
   Py_XDECREF(outinst);
   Py_XDECREF(insts);
   Py_XDECREF(map);
-  for (i=0; i<n; i++) dlite_instance_decref((DLiteInstance *)instances[i]);
   return inst;
 }
 
@@ -273,8 +276,10 @@ static DLiteInstance *mapper(const DLiteMappingPlugin *api,
 static void freeapi(PluginAPI *api)
 {
   DLiteMappingPlugin *p = (DLiteMappingPlugin *)api;
+  int i;
   free(p->name);
   free((char *)p->output_uri);
+  for (i=0; i<p->ninput; i++) free((char *)(p->input_uris[i]));
   free((char **)p->input_uris);
   Py_XDECREF(p->data);
   free(p);
@@ -371,7 +376,7 @@ const DLiteMappingPlugin *get_dlite_mapping_api(void *state, int *iter)
     FAIL1("attribute 'input_uris' of '%s' is not a sequence", classname);
 
   if (!(input_uris = calloc(PySequence_Length(in_uris), sizeof(char *))))
-    FAIL("allocation failure");
+    FAILCODE(dliteMemoryError, "allocation failure");
   for (i=0; i < PySequence_Length(in_uris); i++) {
     PyObject *in_uri = PySequence_GetItem(in_uris, i);
     if (!in_uri || !PyUnicode_Check(in_uri)) {
@@ -379,7 +384,7 @@ const DLiteMappingPlugin *get_dlite_mapping_api(void *state, int *iter)
       FAIL2("item %d of attribute 'input_uris' of '%s' is not a string",
             i, classname);
     }
-    input_uris[i] = PyUnicode_AsUTF8(in_uri);
+    input_uris[i] = strdup(PyUnicode_AsUTF8AndSize(in_uri, NULL));
     Py_DECREF(in_uri);
   }
 
@@ -392,10 +397,10 @@ const DLiteMappingPlugin *get_dlite_mapping_api(void *state, int *iter)
     cost = PyLong_AsLong(pcost);
 
   if (!(api = calloc(1, sizeof(DLiteMappingPlugin))))
-    FAIL("allocation failure");
+    FAILCODE(dliteMemoryError, "allocation failure");
 
-  apiname = strdup(PyUnicode_AsUTF8(name));
-  output_uri = strdup(PyUnicode_AsUTF8(out_uri));
+  apiname = strdup(PyUnicode_AsUTF8AndSize(name, NULL));
+  output_uri = strdup(PyUnicode_AsUTF8AndSize(out_uri, NULL));
 
   api->name = apiname;
   api->freeapi = freeapi;

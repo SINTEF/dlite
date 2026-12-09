@@ -25,7 +25,7 @@ static DLiteProperty basic_metadata_schema_properties[] = {
    sizeof(char *),                            /* size */
    NULL,                                      /* ref */
    0,                                         /* ndims */
-   NULL,                                      /* dims */
+   NULL,                                      /* shape */
    NULL,                                      /* unit */
    "Schema name."                             /* description */
   },
@@ -35,7 +35,7 @@ static DLiteProperty basic_metadata_schema_properties[] = {
    sizeof(char *),                            /* size */
    NULL,                                      /* ref */
    0,                                         /* ndims */
-   NULL,                                      /* dims */
+   NULL,                                      /* shape */
    NULL,                                      /* unit */
    "Schema version."                          /* description */
   },
@@ -45,7 +45,7 @@ static DLiteProperty basic_metadata_schema_properties[] = {
    sizeof(char *),                            /* size */
    NULL,                                      /* ref */
    0,                                         /* ndims */
-   NULL,                                      /* dims */
+   NULL,                                      /* shape */
    NULL,                                      /* unit */
    "Schema namespace."                        /* description */
   },
@@ -55,7 +55,7 @@ static DLiteProperty basic_metadata_schema_properties[] = {
    sizeof(char *),                            /* size */
    NULL,                                      /* ref */
    0,                                         /* ndims */
-   NULL,                                      /* dims */
+   NULL,                                      /* shape */
    NULL,                                      /* unit */
    "Description of schema."                   /* description */
   },
@@ -65,7 +65,7 @@ static DLiteProperty basic_metadata_schema_properties[] = {
    sizeof(DLiteDimension),                    /* size */
    NULL,                                      /* ref */
    1,                                         /* ndims */
-   basic_metadata_schema_prop_dimensions_dims,/* dims */
+   basic_metadata_schema_prop_dimensions_dims,/* shape */
    NULL,                                      /* unit */
    "Schema dimensions."                       /* description */
   },
@@ -75,7 +75,7 @@ static DLiteProperty basic_metadata_schema_properties[] = {
    sizeof(DLiteProperty),                     /* size */
    NULL,                                      /* ref */
    1,                                         /* ndims */
-   basic_metadata_schema_prop_properties_dims,/* dims */
+   basic_metadata_schema_prop_properties_dims,/* shape */
    NULL,                                      /* unit */
    "Schema properties."                       /* description */
   },
@@ -85,7 +85,7 @@ static DLiteProperty basic_metadata_schema_properties[] = {
    sizeof(DLiteRelation),                     /* size */
    NULL,                                      /* ref */
    1,                                         /* ndims */
-   basic_metadata_schema_prop_relations_dims, /* dims */
+   basic_metadata_schema_prop_relations_dims, /* shape */
    NULL,                                      /* unit */
    "Schema relations."                        /* description */
   }
@@ -115,9 +115,11 @@ static struct _BasicMetadataSchema {
 } basic_metadata_schema = {
   /* -- header */
   "a8194052-7d3b-530f-ba1e-7e82fd51bf31",        /* uuid (corresponds to uri) */
+  0,                                             /* _flags */
   DLITE_BASIC_METADATA_SCHEMA,                   /* uri */
   1,                                             /* _refcount, never free */
   (DLiteMeta *)&basic_metadata_schema,           /* meta */
+  NULL,                                          /* _parent */
 
   3,                                             /* _ndimensions */
   7,                                             /* _nproperties */
@@ -130,6 +132,7 @@ static struct _BasicMetadataSchema {
   0,                                             /* _headersize */
   NULL,                                          /* _init */
   NULL,                                          /* _deinit */
+  NULL,                                          /* _gethash */
   NULL,                                          /* _getdim */
   NULL,                                          /* _setdim */
   NULL,                                          /* _loadprop */
@@ -190,7 +193,7 @@ static DLiteProperty entity_schema_properties[] = {
    sizeof(char *),                            /* size */
    NULL,                                      /* ref */
    0,                                         /* ndims */
-   NULL,                                      /* dims */
+   NULL,                                      /* shape */
    NULL,                                      /* unit */
    "Entity name."                             /* description */
   },
@@ -200,7 +203,7 @@ static DLiteProperty entity_schema_properties[] = {
    sizeof(char *),                            /* size */
    NULL,                                      /* ref */
    0,                                         /* ndims */
-   NULL,                                      /* dims */
+   NULL,                                      /* shape */
    NULL,                                      /* unit */
    "Entity version."                          /* description */
   },
@@ -210,7 +213,7 @@ static DLiteProperty entity_schema_properties[] = {
    sizeof(char *),                            /* size */
    NULL,                                      /* ref */
    0,                                         /* ndims */
-   NULL,                                      /* dims */
+   NULL,                                      /* shape */
    NULL,                                      /* unit */
    "Entity namespace."                        /* description */
   },
@@ -220,7 +223,7 @@ static DLiteProperty entity_schema_properties[] = {
    sizeof(char *),                            /* size */
    NULL,                                      /* ref */
    0,                                         /* ndims */
-   NULL,                                      /* dims */
+   NULL,                                      /* shape */
    NULL,                                      /* unit */
    "Description of entity."                   /* description */
   },
@@ -230,7 +233,7 @@ static DLiteProperty entity_schema_properties[] = {
    sizeof(DLiteDimension),                    /* size */
    NULL,                                      /* ref */
    1,                                         /* ndims */
-   entity_schema_prop_dimensions_dims,        /* dims */
+   entity_schema_prop_dimensions_dims,        /* shape */
    NULL,                                      /* unit */
    "Entity dimensions."                       /* description */
   },
@@ -240,7 +243,7 @@ static DLiteProperty entity_schema_properties[] = {
    sizeof(DLiteProperty),                     /* size */
    NULL,                                      /* ref */
    1,                                         /* ndims */
-   entity_schema_prop_properties_dims,        /* dims */
+   entity_schema_prop_properties_dims,        /* shape */
    NULL,                                      /* unit */
    "Entity properties."                       /* description */
   }
@@ -270,9 +273,11 @@ static struct _EntitySchema {
 } entity_schema = {
   /* -- header */
   "46168985-705c-5029-b856-3ee1cccccefc",     /* uuid (corresponds to uri) */
+  0,                                          /* _flags */
   DLITE_ENTITY_SCHEMA,                        /* uri */
   1,                                          /* _refcount, never free */
   (DLiteMeta *)&basic_metadata_schema,        /* meta */
+  NULL,                                       /* _parent */
 
   2,                                          /* _ndimensions */
   6,                                          /* _nproperties */
@@ -285,6 +290,7 @@ static struct _EntitySchema {
   0,                                          /* _headersize */
   NULL,                                       /* _init */
   NULL,                                       /* _deinit */
+  NULL,                                       /* _gethash */
   NULL,                                       /* _getdim */
   NULL,                                       /* _setdim */
   NULL,                                       /* _loadprop */
@@ -339,7 +345,7 @@ static DLiteProperty collection_entity_properties[] = {
     sizeof(DLiteRelation),                     /* size */
     NULL,                                      /* ref */
     1,                                         /* ndims */
-    collection_entity_prop_relations_dims,     /* dims */
+    collection_entity_prop_relations_dims,     /* shape */
     NULL,                                      /* unit */
     "Array of relations (s-p-o triples)."      /* description */
   }
@@ -367,9 +373,11 @@ static struct _CollectionEntity {
 } collection_entity = {
   /* -- header */
   "96f31fc3-3838-5cb8-8d90-eddee6ff59ca",        /* uuid (corresponds to uri) */
+  0,                                             /* _flags */
   DLITE_COLLECTION_ENTITY,                       /* uri */
   1,                                             /* _refcount, never free */
-  (DLiteMeta *)&entity_schema,                   /* meta */
+  (DLiteMeta *)&entity_schema,                   /* _meta */
+  NULL,                                          /* _parent */
 
   1,                                             /* _ndimensions */
   1,                                             /* _nproperties */
@@ -382,6 +390,7 @@ static struct _CollectionEntity {
   offsetof(DLiteCollection, nrelations),         /* _headersize */
   dlite_collection_init,                         /* _init */
   dlite_collection_deinit,                       /* _deinit */
+  dlite_collection_gethash,                      /* _gethash */
   dlite_collection_getdim,                       /* _getdim */
   NULL,                                          /* _setdim */
   dlite_collection_loadprop,                     /* _loadprop */
@@ -442,7 +451,7 @@ const DLiteMeta *dlite_get_entity_schema()
 const DLiteMeta *dlite_get_collection_entity()
 {
   dlite_get_uuid(collection_entity.uuid, DLITE_COLLECTION_ENTITY);
-  if (!collection_entity._headersize)
+  if (!collection_entity._npropdims)
     dlite_meta_init((DLiteMeta *)&collection_entity);
   return (DLiteMeta *)&collection_entity;
 }

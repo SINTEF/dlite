@@ -2,8 +2,18 @@
 
 %{
 #include "dlite.h"
+#include "dlite-errors.h"
 #include "dlite-storage.h"
 #include "dlite-storage-plugins.h"
+
+char *_storage_plugin_help(const char *name) {
+  const DLiteStoragePlugin *api = dlite_storage_plugin_get(name);
+  if (!api) return NULL;
+  if (api->help) return api->help(api);
+  return dlite_err(dliteUnsupportedError,
+                   "\"%s\" storage does not support help", name), NULL;
+}
+
 %}
 
 
@@ -18,6 +28,9 @@ instances whos metadata URI matches `pattern` are returned.
     void *state;      /*!< Internal state managed by the storage plugin. */
   };
 %}
+/* Silence SWIG warning 321 (conflicts with a built-in name in python).
+   `next` is a method, so it doesn't shadow the builtin. */
+%namewarn("") StorageIterator::next;
 %extend StorageIterator {
   StorageIterator(struct _DLiteStorage *s, const char *pattern=NULL) {
     struct StorageIterator *iter;
@@ -34,15 +47,18 @@ instances whos metadata URI matches `pattern` are returned.
     dlite_storage_iter_free($self->s, $self->state);
     free($self);
   }
+
   %feature("docstring", "\
-Returns UUID of next instance or None if exhausted.") next;
+Returns next instance or None if exhausted.") next;
   %newobject next;
   struct _DLiteInstance *next(void) {
     char uuid[DLITE_UUID_LENGTH+1];
-    if (dlite_storage_iter_next($self->s, $self->state, uuid) == 0)
+    if (dlite_storage_iter_next($self->s, $self->state, uuid) == 0) {
       return dlite_instance_load($self->s, uuid);
+    }
     return NULL;
   }
+
   struct StorageIterator *__iter__(void) {
     return $self;
   }
@@ -57,7 +73,7 @@ enum _DLiteIDFlag {
                                  a (version 5) UUID (default). */
   dliteIDRequireUUID=1,     /*!< Require that `id` is a valid UUID. */
   dliteIDKeepID=2           /*!< Store data under the given id, even if it
-                                 is not a valid UUID.  Not SOFT compatible,
+                                 is not a valid UUID.  Not recommended,
                                  but may be useful for input files. */
 };
 
@@ -66,8 +82,8 @@ enum _DLiteIDFlag {
 %feature("docstring", "\
 Represents a data storage.
 
-Parameters
-----------
+Arguments
+---------
 driver_or_url : string
     Name of driver used to connect to the storage or, if `location` is not
     given, the URL to the storage:
@@ -75,15 +91,11 @@ driver_or_url : string
         driver://location?options
 
 location : string
-    The location to the storage.  For file storages, this is the file name.
+    The location to the storage. For file storages, this is the file name.
 options : string
     Additional options passed to the driver as a list of semicolon-separated
-    ``key=value`` pairs.  Each driver may have their own options.  Some
-    common options are:
-      - mode={'append','r','w'}: 'append': append to existing storage or
-        create a new one (hdf5,json).
-      - compact={'yes','no'}: Whether to store in a compact format (json).
-      - meta={'yes','no'}: Whether to format output as metadata (json).
+    ``key=value`` pairs. See the documentation of the individual drivers to
+    see which options they support.
 ") _DLiteStorage;
 %rename(Storage) _DLiteStorage;
 
@@ -95,6 +107,9 @@ struct _DLiteStorage {
   int idflag;               /*!< How to handle instance id's */
 };
 
+/* Silence SWIG warning 321 (conflicts with a built-in name in python).
+   `help` is a method, so it doesn't shadow the builtin. */
+%namewarn("") _DLiteStorage::help;
 %extend _DLiteStorage {
   _DLiteStorage(const char *driver_or_url, const char *location=NULL,
                 const char *options=NULL) {
@@ -106,20 +121,36 @@ struct _DLiteStorage {
   ~_DLiteStorage(void) {
     dlite_storage_close($self);
   }
-  %feature("docstring", "\
-Returns name of driver for this storage.") get_driver;
+
+  %feature("docstring", "Flush storage.") flush;
+  void flush(void) {
+    dlite_storage_flush($self);
+  }
+
+  %feature("docstring", "Delete instance with given `id`.") delete;
+  void delete(const char *id) {
+    dlite_storage_delete($self, id);
+  }
+
+  %feature("docstring", "Returns name of driver for this storage.") get_driver;
   const char *get_driver(void) {
     return dlite_storage_get_driver($self);
+  }
+
+  %feature("docstring", "Returns documentation for storage plugin.") help;
+  %newobject help;
+  char *help(void) {
+    return dlite_storage_help($self);
   }
 
   //void set_idflag(enum _DLiteIDFlags idflag) {
   //  dlite_storage_set_idflag($self, idflag);
   //}
 
-  %feature("docstring", "\
-Returns a list of UUIDs of all instances in the storage whos metadata
-matches `pattern`.  If `pattern` is None, all UUIDs will be returned.
-") get_uuids;
+  %feature("docstring",
+           "Returns a list of UUIDs of all instances in the storage whos "
+           "metadata matches `pattern`. If `pattern` is None, all UUIDs "
+           "will be returned.") get_uuids;
   char **get_uuids(const char *pattern=NULL) {
     return dlite_storage_uuids($self, pattern);
   }
@@ -181,9 +212,12 @@ Iterates over loaded storage plugins.
     DLiteStoragePluginIter *iter;
   };
 %}
-%feature("docstring", "") new_StoragePluginIter;
+/* Silence SWIG warning 321 (conflicts with a built-in name in python).
+   `next` is a method, so it doesn't shadow the builtin. */
+%namewarn("") StoragePluginIter::next;
 %extend StoragePluginIter {
   StoragePluginIter(void) {
+    //dlite_storage_plugin_load_all();
     DLiteStoragePluginIter *iter = dlite_storage_plugin_iter_create();
     return (struct StoragePluginIter *)iter;
   }
@@ -204,8 +238,10 @@ Iterates over loaded storage plugins.
 }
 
 
-%rename(storage_unload) dlite_storage_plugin_unload;
-int dlite_storage_plugin_unload(const char *name);
+%rename(_load_all_storage_plugins) dlite_storage_plugin_load_all;
+int dlite_storage_plugin_load_all();
+
+char *_storage_plugin_help(const char *name);
 
 
 /* -----------------------------------

@@ -6,7 +6,10 @@ set(tests
   test_snprintf
   test_err
   test_map
+  test_clp2
+  test_unicode
   test_strutils
+  test_urlsplit
   test_tmpfileplus
   test_strtob
   test_fileinfo
@@ -24,7 +27,10 @@ set(tests
   test_infixcalc
   test_jsmnx
   test_jstore
+  test_bson
   test_session
+  test_rng
+  test_uri_encode
 
   tgen_example
   )
@@ -56,8 +62,8 @@ foreach(test ${tests})
     COMMAND ${RUNNER} ${test}
     )
   set_property(TEST ${test} PROPERTY
-    ENVIRONMENT "PATH=${dlite_PATH_NATIVE}")
-  if (NOT WIN32)
+    ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<JOIN:${dlite_PATH_NATIVE},\\\;>")
+  if (UNIX AND NOT APPLE)
   set_property(TEST ${test} APPEND PROPERTY
     ENVIRONMENT "LD_LIBRARY_PATH=${dlite_LD_LIBRARY_PATH_NATIVE}")
   endif()

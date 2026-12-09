@@ -1,16 +1,14 @@
 # -*- Mode: cmake -*-
 #
-# The test_postgresql_storage test require local configurations of the
-# PostgreSQL server.  The test is only enabled if a file pgconf.h can be
-# found in the source directory with the following content:
+# The test_postgresql_storage tests require a running PostgreSQL server.
+# Start it with
 #
-#     #define HOST "pg_server_host"
-#     #define USER "my_username"
-#     #define DATABASE "my_database"
-#     #define PASSWORD "my_password"
+#     docker compose -f test-services/compose.yaml up -d postgres
 #
-# Depending on how the server is set up, or if you have a ~/.pgpass
-# file, PASSWORD can be left undefined.
+# The server and credentials can be configured with the
+# DLITE_TEST_POSTGRESQL_* environment variables (see pgtestconf.h).
+# The tests are skipped if the server is not running.
+
 
 set(tests
   test_yaml_storage
@@ -18,13 +16,13 @@ set(tests
   test_bson_storage
   test_postgresql_storage
   test_postgresql_storage2
-  )
+)
 
 add_definitions(
   -DDLITE_ROOT=${dlite_SOURCE_DIR}
   -DCURRENT_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}
   -DCURRENT_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}
-  )
+)
 
 include(FindPythonModule)
 
@@ -46,10 +44,9 @@ if(NOT PY_PYMONGO)
   list(REMOVE_ITEM tests test_bson_storage)
 endif()
 
-# Disable postgresql tests if psycopg2 is not installed or if pgconf.h
-# cannot be found
-find_python_module(psycopg2)
-if(NOT PY_PSYCOPG2 OR NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/pgconf.h)
+# Disable postgresql tests if psycopg is not installed
+find_python_module(psycopg)
+if(NOT PY_PSYCOPG)
   add_test(NAME test_postgresql_storage
     COMMAND ${CMAKE_COMMAND} -E echo "disabled")
   add_test(NAME test_postgresql_storage2
@@ -71,31 +68,43 @@ add_custom_target(
     ${dlite_BINARY_DIR}/storages/python/c-tests
   )
 
-# Copy metadata def. to working directory
-file(COPY Person.json DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
-
 # Compile and add tests
 foreach(test ${tests})
   add_executable(${test} ${test}.c)
   target_link_libraries(${test}
     dlite-plugins-python
-    -Xlinker -export-dynamic
-    ${Python3_STATIC_LIBS}
-    )
+    ${extra_link_libraries}
+  )
   target_include_directories(${test} PRIVATE
     ${dlite_SOURCE_DIR}/storages/python
     ${dlite-src_SOURCE_DIR}/tests
-    )
+  )
   add_dependencies(${test} copy-dlite-plugins-python)
+
+  # TEST RPATH/ RUNPATH
+  # ===================
+  #
+  # These tests will be run from the Build directory only.
+  # Set absolute RPATHS to the other libraries.
+  # TODO: Change all paths to generators e.g. for dlite, dlite-utils etc as easier to maintain
+
+  set_target_properties(${test} PROPERTIES
+    BUILD_WITH_INSTALL_RPATH FALSE
+    BUILD_RPATH "${dlite_BINARY_DIR}/src;${dlite_BINARY_DIR}/src/utils;$<TARGET_FILE_DIR:dlite-plugins-python>"
+    )
 
   add_test(
     NAME ${test}
     COMMAND ${RUNNER} ${test}
-    )
+  )
 
 
+  if(WIN32)
+    set_property(TEST ${test} PROPERTY
+      ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:${dlite_BINARY_DIR}/src")
+  endif()
   set_property(TEST ${test} PROPERTY
-    ENVIRONMENT "PATH=${dlite_PATH_NATIVE}")
+    ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<JOIN:${dlite_PATH_NATIVE},\\\;>")
   if (WIN32 AND PYTHON_IS_ANACONDA)
     set_property(TEST ${test} APPEND PROPERTY
       ENVIRONMENT "PYTHONHOME=${Python3_RUNTIME_LIBRARY_DIRS}")
@@ -108,16 +117,35 @@ foreach(test ${tests})
     ENVIRONMENT "PYTHONPATH=${dlite_PYTHONPATH_NATIVE}")
   set_property(TEST ${test} APPEND PROPERTY
     ENVIRONMENT "DLITE_USE_BUILD_ROOT=YES")
-  if (NOT WIN32)
-  set_property(TEST ${test} APPEND PROPERTY
+  if (UNIX AND NOT APPLE)
+    set_property(TEST ${test} APPEND PROPERTY
     ENVIRONMENT "LD_LIBRARY_PATH=${dlite_LD_LIBRARY_PATH_NATIVE}")
   endif()
   set_property(TEST ${test} APPEND PROPERTY
     ENVIRONMENT "DLITE_STORAGES=${CMAKE_CURRENT_SOURCE_DIR}/*.json|${dlite_SOURCE_DIR}/storages/python/python-storage-plugins/*.json")
 
+  # Skip tests that exit with return code 44
+  set_property(TEST ${test} PROPERTY SKIP_RETURN_CODE 44)
+
+endforeach()
+
+# Skip the postgresql tests if the server is not running or doesn't
+# accept the test configuration (should agree with
+# SERVICE_MISMATCH_PATTERNS in bindings/python/testutils.py)
+foreach(test test_postgresql_storage test_postgresql_storage2)
+  if(TEST ${test})
+    set_property(TEST ${test} PROPERTY SKIP_REGULAR_EXPRESSION
+      "Connection refused"
+      "password authentication failed"
+      "role \".*\" does not exist"
+      "database \".*\" does not exist"
+    )
+    # Don't run tests using the same PostgreSQL database concurrently
+    set_property(TEST ${test} APPEND PROPERTY RESOURCE_LOCK postgresql)
+  endif()
 endforeach()
 
 
 # Set dependencies
 set_property(TEST test_postgresql_storage2 APPEND
-  PROPERTY DEPEND test_postgresql_storage)
+  PROPERTY DEPENDS test_postgresql_storage)

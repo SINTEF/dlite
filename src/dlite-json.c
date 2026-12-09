@@ -57,7 +57,7 @@ static const jsmntok_t *nexttok(DLiteJsonIter *iter, int *length);
 
 
 /*
-  Serialise instance `inst` to `dest`, formatted as JSON.
+  Help function for serialise instance `inst` to `dest`, formatted as JSON.
 
   No more than `size` bytes are written to `dest` (incl. the
   terminating NUL).
@@ -67,13 +67,17 @@ static const jsmntok_t *nexttok(DLiteJsonIter *iter, int *length);
   have been written if `size` was large enough is returned.  On error, a
   negative value is returned.
 */
-int dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
-                      int indent, DLiteJsonFlag flags)
+int _dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
+                       int indent, DLiteJsonFlag flags)
 {
-  DLiteTypeFlag f = dliteFlagQuoted;
   int n=0, ok=0, m, j;
   size_t i;
-  char *in = malloc(indent + 1);
+  char *in;
+  char *prop_comma = (inst->_parent && !(flags & dliteJsonNoParent)) ? "," : "";
+  DLiteTypeFlag f = dliteFlagQuoted;
+  if (!(in = malloc(indent + 1)))
+    return err(dliteMemoryError, "Allocation failure");
+  if (flags & dliteJsonCompactRel) f |= dliteFlagCompactRel;
   memset(in, ' ', indent);
   in[indent] = '\0';
 
@@ -102,16 +106,16 @@ int dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
       char *c = (i < inst->meta->_nproperties - 1) ? "," : "";
       DLiteProperty *p = inst->meta->_properties + i;
       void *ptr = dlite_instance_get_property_by_index(inst, i);
-      size_t *dims = DLITE_PROP_DIMS(inst, i);
+      size_t *shape= DLITE_PROP_DIMS(inst, i);
       PRINT2("%s    \"%s\": ", in, p->name);
-      m = dlite_property_print(dest+n, PDIFF(size, n), ptr, p, dims, 0, -2, f);
+      m = dlite_property_print(dest+n, PDIFF(size, n), ptr, p, shape, 0, -2, f);
       if (m < 0) return -1;
       n += m;
       PRINT1("%s\n", c);
     }
-    PRINT1("%s  }\n", in);
+    PRINT2("%s  }%s\n", in, prop_comma);
 
-  } else if (flags & dliteJsonArrays) {  // metadata: soft5 format
+  } else if (flags & dliteJsonListFormat) {  // metadata: list format
     DLiteMeta *met = (DLiteMeta *)inst;
     char *description =
       *((char **)dlite_instance_get_property(inst, "description"));
@@ -142,10 +146,10 @@ int dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
       if (p->ref)
         PRINT2(",\n%s      \"$ref\": \"%s\"", in, p->ref);
       if (p->ndims) {
-        PRINT1(",\n%s      \"dims\": [", in);
+        PRINT1(",\n%s      \"shape\": [", in);
         for (j=0; j < p->ndims; j++) {
           char *cc = (j < p->ndims - 1) ? ", " : "";
-          PRINT2("\"%s\"%s", p->dims[j], cc);
+          PRINT2("\"%s\"%s", p->shape[j], cc);
         }
         PRINT("]");
       }
@@ -160,13 +164,27 @@ int dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
     if (dlite_instance_get_property((DLiteInstance *)inst->meta, "relations")) {
       PRINT1("%s  \"relations\": [\n", in);
       for (i=0; i < met->_nrelations; i++) {
+        int m;
         DLiteRelation *r = met->_relations + i;
-        PRINT4("%s    [\"%s\", \"%s\", \"%s\"]\n", in, r->s, r->p, r->o);
+        PRINT1("%s    [", in);
+        m = strquote(dest+n, PDIFF(size, n), r->s);
+        if (m < 0) goto fail;
+        n += m;
+        PRINT(", ");
+        m = strquote(dest+n, PDIFF(size, n), r->p);
+        if (m < 0) goto fail;
+        n += m;
+        PRINT(", ");
+        m = strquote(dest+n, PDIFF(size, n), r->o);
+        if (m < 0) goto fail;
+        n += m;
+        PRINT("]\n");
+
       }
-      PRINT1("%s  ]\n", in);
+      PRINT2("%s  ]%s\n", in, prop_comma);
     }
 
-  } else {  // metadata: soft7 format
+  } else {  // metadata: dict format
     DLiteMeta *met = (DLiteMeta *)inst;
     char *description =
       *((char **)dlite_instance_get_property(inst, "description"));
@@ -196,7 +214,7 @@ int dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
         PRINT1(",\n%s      \"shape\": [", in);
         for (j=0; j < p->ndims; j++) {
           char *cc = (j < p->ndims - 1) ? ", " : "";
-          PRINT2("\"%s\"%s", p->dims[j], cc);
+          PRINT2("\"%s\"%s", p->shape[j], cc);
         }
         PRINT("]");
       }
@@ -211,12 +229,38 @@ int dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
     if (dlite_instance_get_property((DLiteInstance *)inst->meta, "relations")) {
       PRINT1("%s  \"relations\": [\n", in);
       for (i=0; i < met->_nrelations; i++) {
+        int m;
         DLiteRelation *r = met->_relations + i;
-        PRINT4("%s    [\"%s\", \"%s\", \"%s\"]\n", in, r->s, r->p, r->o);
+        PRINT1("%s    [", in);
+        m = strquote(dest+n, PDIFF(size, n), r->s);
+        if (m < 0) goto fail;
+        n += m;
+        PRINT(", ");
+        m = strquote(dest+n, PDIFF(size, n), r->p);
+        if (m < 0) goto fail;
+        n += m;
+        PRINT(", ");
+        m = strquote(dest+n, PDIFF(size, n), r->o);
+        if (m < 0) goto fail;
+        n += m;
+        PRINT("]\n");
       }
-      PRINT1("%s  ]\n", in);
+      PRINT2("%s  ]%s\n", in, prop_comma);
     }
   }
+
+  if (inst->_parent && !(flags & dliteJsonNoParent)) {
+    char hex[DLITE_HASH_SIZE*2 + 1];
+    if (strhex_encode(hex, sizeof(hex),
+                      inst->_parent->hash, DLITE_HASH_SIZE) < 0)
+      FAILCODE1(dliteValueError,
+                "cannot encode hash of parent: %s", inst->_parent->uuid);
+    PRINT1("%s  \"parent\": {\n", in);
+    PRINT2("%s    \"uuid\": \"%s\",\n", in, inst->_parent->uuid);
+    PRINT2("%s    \"hash\": \"%s\"\n", in, hex);
+    PRINT1("%s  }\n", in);
+  }
+
   PRINT1("%s}", in);
 
   ok = 1;
@@ -227,32 +271,101 @@ int dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
 
 
 /*
+  Serialise instance `inst` to `dest`, formatted as JSON.
+
+  No more than `size` bytes are written to `dest` (incl. the
+  terminating NUL).
+
+  Returns number of bytes written to `dest`.  If the output is
+  truncated because it exceeds `size`, the number of bytes that would
+  have been written if `size` was large enough is returned.  On error, a
+  negative value is returned.
+*/
+int dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
+                      int indent, DLiteJsonFlag flags)
+{
+  char *in=NULL;
+  int m, n=0;
+  if (flags & dliteJsonSingle) {
+    n = _dlite_json_sprint(dest, size, inst, indent, flags);
+  } else {
+    if (!(in = malloc(indent + 1))) FAIL("allocation failure");
+    memset(in, ' ', indent);
+    in[indent] = '\0';
+    PRINT1("%s{\n", in);
+    PRINT2("%s  \"%s\":", in,
+           (flags & dliteJsonUriKey && inst->uri) ? inst->uri : inst->uuid);
+    if ((m = _dlite_json_sprint(dest+n, PDIFF(size, n), inst, indent+2, flags)) < 0)
+      goto fail;
+    n += m;
+    PRINT1("\n%s}", in);
+    free(in);
+  }
+  return n;
+ fail:
+  if (in) free(in);
+  return -1;
+}
+
+
+/*
   Like dlite_json_sprint(), but prints to allocated buffer.
 
   Prints to position `pos` in `*dest`, which should point to a buffer
-  of size `*size`.  `*dest` is reallocated if needed.
+  of size `*size`. Bytes at position less than `pos` are not changed.
 
-  Returns number or bytes written or a negative number on error.
+  If `*dest` is NULL or `*size` is less than needed, `*dest` is
+  reallocated and `*size` updated to the new buffer size.
+
+  If `pos` is larger than `*size` the bytes at index `i` are
+  initialized to space (' '), where ``*size <= i < pos``.
+
+  Returns number or bytes written (not including terminating NUL) or a
+  negative number on error.
 */
 int dlite_json_asprint(char **dest, size_t *size, size_t pos,
                        const DLiteInstance *inst, int indent,
                        DLiteJsonFlag flags)
 {
   int m;
-  void *q;
+  char *q;
   size_t newsize;
-  if (!dest && !*dest) *size = 0;
-  m = dlite_json_sprint(*dest + pos, PDIFF(*size, pos), inst, indent, flags);
-  if (m < 0) return m;
-  if (m < (int)PDIFF(*size, pos)) return m;
+
+  if (!dest || !*dest || !*size) {
+    /* Just count number of bytes to write */
+    m = dlite_json_sprint(*dest, 0, inst, indent, flags);
+    if (m < 0) return m;
+  } else {
+    /* Try to write to existing buffer */
+    m = dlite_json_sprint(*dest + pos, PDIFF(*size, pos), inst, indent, flags);
+    if (m < (int)PDIFF(*size, pos)) return m;
+  }
 
   /* Reallocate buffer to required size. */
-  newsize = m + pos + 1;
-  if (!(q = realloc(*dest, newsize))) return -1;
+
+  // FIXME: newsize should really be `newsize = m + pos + 1;`.
+  // If `inst` is a collection with relations, then
+  // dlite_json_sprint() seems to report one byte too little when
+  // called with size=0.
+  //
+  // Update: Added dedicated test for collection to test_json.c.
+  // That test is not able to reproduce this error.
+  newsize = m + pos + 2;
+  if (!(q = realloc(*dest, newsize)))
+    return err(dliteMemoryError, "allocation failure");
+
+  /* Fill bytes from *size to pos with space */
+  if (pos > *size) memset(q + *size, ' ', pos - *size);
+
+  /* Update `*dest` and `*size` */
   *dest = q;
   *size = newsize;
-  m = dlite_json_sprint(*dest + pos, PDIFF(*size, pos), inst, indent, flags);
-  assert(0 <= m && m < (int)*size);
+
+  /* Write */
+  m = dlite_json_sprint(q + pos, PDIFF(newsize, pos), inst, indent, flags);
+  if (m < 0) return m;
+  assert(m+pos < newsize);
+
   return m;
 }
 
@@ -311,16 +424,7 @@ int dlite_json_printfile(const char *filename, const DLiteInstance *inst,
   int m;
   if (!(fp = fopen(filename, "wt")))
     return err(1, "cannot write json to \"%s\"", filename);
-
-  if (flags & dliteJsonSingle) {
-    m = dlite_json_fprint(fp, inst, 0, flags);
-  } else {
-    fprintf(fp, "{\n");
-    fprintf(fp, "  \"%s\":",
-            (flags & dliteJsonUriKey && inst->uri) ? inst->uri : inst->uuid);
-    m = dlite_json_fprint(fp, inst, 2, flags);
-    fprintf(fp, "}\n");
-  }
+  m = dlite_json_fprint(fp, inst, 0, flags);
   fclose(fp);
   return m;
 }
@@ -387,6 +491,8 @@ static char *get_uri(const char *src, const jsmntok_t *obj)
   const jsmntok_t *t, *t1, *t2, *t3;
   if ((t = jsmn_item(src, obj, "uri")))
     return strndup(src + t->start, t->end - t->start);
+  if ((t = jsmn_item(src, obj, "identity")))
+    return strndup(src + t->start, t->end - t->start);
   if ((t1 = jsmn_item(src, obj, "name")) &&
       (t2 = jsmn_item(src, obj, "version")) &&
       (t3 = jsmn_item(src, obj, "namespace"))) {
@@ -424,18 +530,33 @@ static char *get_meta_uri(const char *src, const jsmntok_t *obj)
   return buf;
 }
 
+/* Writes the UUID of the instance represented by `obj` to `uuid`.
+   Returns 0 on success, 1 if UUID is not found and -1 otherwise. */
+static int get_uuid(char uuid[DLITE_UUID_LENGTH+1], const char *src,
+                    const jsmntok_t *obj)
+{
+  const jsmntok_t *item;
+  if (!(item = jsmn_item(src, (jsmntok_t *)obj, "uuid"))) return 1;
+  if (item->end - item->start != DLITE_UUID_LENGTH)
+    return err(dliteParseError, "UUID should have length %d, got %d",
+               item->end - item->start, DLITE_UUID_LENGTH);
+  if (dlite_get_uuidn(uuid, src+item->start, item->end-item->start) < 0)
+    return -1;
+  return 0;
+}
+
 /* Writes the UUID of the metadata of the instance represented by
    `obj` to `uuid`.  Returns non-zero on error. */
 static int get_meta_uuid(char uuid[DLITE_UUID_LENGTH+1], const char *src,
                          const jsmntok_t *obj)
 {
   int retval=1;
-  char *buf;
+  char *buf=NULL;
   if (!(buf = get_meta_uri(src, obj))) goto fail;
   if (dlite_get_uuid(uuid, buf) < 0) goto fail;
   retval = 0;
  fail:
-  free(buf);
+  if (buf) free(buf);
   return retval;
 }
 
@@ -479,11 +600,15 @@ static DLiteInstance *parse_instance(const char *src, jsmntok_t *obj,
   if (id && *id) {
     char uuid2[DLITE_UUID_LENGTH+1];
     if (dlite_get_uuid(uuid2, id) < 0) goto fail;
-    if (strcmp(uuid, uuid2) != 0)
-      FAIL3("instance has id \"%s\", expected \"%s\" (%s)", uuid, uuid2, id);
-  } else {
-    id = (uri) ? uri : uuid;
+    if (strcmp(uuid, uuid2) != 0) {
+      dlite_warn("Instance \"%s\" include an URI \"%s\" whos UUID (%s) is "
+                 "inconsistent with the instance UUID (%s). "
+                 "This may be due to the namespacedID behavior change. "
+                 "Ignoring the URI.", id, uri, uuid, uuid2);
+      uri = NULL;
+    }
   }
+  if (uri) id = uri;
 
   /* Get metadata */
   if ((item = jsmn_item(src, obj, "meta"))) {
@@ -500,20 +625,19 @@ static DLiteInstance *parse_instance(const char *src, jsmntok_t *obj,
 
   /* Allocate dimensions */
   if (!(dims = calloc(meta->_ndimensions, sizeof(size_t))))
-    FAIL("allocation failure");
+    FAILCODE(dliteMemoryError, "allocation failure");
 
   /* Parse dimensions */
   if (dlite_meta_is_metameta(meta)) {
-    /* For metadata, dimension sizes are inferred from the size of
-       "dimensions", "propertis" and "relations". */
-    size_t n=0;
-    if ((t = jsmn_item(src, obj, "dimensions"))) dims[n++] = t->size;
-    if ((t = jsmn_item(src, obj, "properties"))) dims[n++] = t->size;
-    if ((t = jsmn_item(src, obj, "relations")))  dims[n++] = t->size;
-    if (n != meta->_ndimensions)
-      FAIL3("expected %d dimensions, got %d: %s",
-            (int)meta->_ndimensions, (int)n, id);
-
+    /* For metadata are dimension sizes inferred from the size of
+       "dimensions", "properties" and "relations". */
+    for (i=0; i < meta->_ndimensions; i++) {
+      DLiteDimension *d = meta->_dimensions + i;
+      if (d->name[0] != 'n')
+        FAILCODE2(dliteParseError, "dimension name '%s' of metadata '%s' "
+                  "does not start with 'n'", d->name, id);
+      if ((t = jsmn_item(src, obj, d->name+1))) dims[i] = t->size;
+    }
   } else {
     if (meta->_ndimensions > 0) {
       if (!(item = jsmn_item(src, obj, "dimensions")))
@@ -528,24 +652,11 @@ static DLiteInstance *parse_instance(const char *src, jsmntok_t *obj,
           DLiteDimension *d = meta->_dimensions + i;
           if (!(t = jsmn_item(src, item, d->name)))
             FAIL2("missing dimension \"%s\" in %s", d->name, id);
-          if (dlite_meta_is_metameta(meta)) {
-            const jsmntok_t *tt;
-            if (t->type != JSMN_STRING)
-              FAIL1("expected dimension description, got: %.6s...",
-                    src + t->start);
-            if (d->name[0] != 'n')
-              FAIL1("meta-metadata dimension names should start with \"n\": %s",
-                    d->name);
-            if (!(tt = jsmn_item(src, obj, d->name+1)))
-              FAIL1("no metadata array named %s", d->name+1);
-            dims[i] = tt->size;
-          } else {
-            if (t->type == JSMN_PRIMITIVE)
-              dims[i] = atoi(src + t->start);
-            else
-              FAIL3("value '%.*s' of dimension should be an integer: %s",
-                    t->end-t->start, src+t->start, id);
-          }
+          if (t->type == JSMN_PRIMITIVE)
+            dims[i] = atoi(src + t->start);
+          else
+            FAIL3("value '%.*s' of dimension should be an integer: %s",
+                  t->end-t->start, src+t->start, id);
         }
       } else {
         FAIL1("\"dimensions\" of data instances must be a json object: %s", id);
@@ -584,10 +695,9 @@ static DLiteInstance *parse_instance(const char *src, jsmntok_t *obj,
 
     /* -- assign uri */
     if (!inst->uri) {
-      char uuid2[DLITE_UUID_LENGTH+1];
       if (uri)
         inst->uri = strdup(uri);
-      else if (id && dlite_get_uuid(uuid2, id) > 0)
+      else if (id && !dlite_isuuid(id))
         inst->uri = strdup(id);
     }
 
@@ -597,17 +707,17 @@ static DLiteInstance *parse_instance(const char *src, jsmntok_t *obj,
       size_t *pdims = DLITE_PROP_DIMS(inst, i);
       void *ptr = DLITE_PROP(inst, i);
       if (DLITE_PROP_NDIM(inst, i) > 0) ptr = *(void **)ptr;
+
       if ((t = jsmn_item(src, base, p->name))) {
         if (t->type == JSMN_ARRAY) {
           if (dlite_property_jscan(src, t, NULL, ptr, p, pdims, 0) < 0)
             goto fail;
         } else if (t->type == JSMN_OBJECT) {
-          if (dlite_instance_is_meta(inst)) {
-            if (dlite_property_jscan(src, t, p->name, ptr, p, pdims, 0) < 0)
-              goto fail;
-          } else
-            FAIL1("missing key \"%s\" in JSON object", p->name);
+          if (dlite_property_jscan(src, t, p->name, ptr, p, pdims, 0) < 0)
+            goto fail;
         } else {
+          if (!ptr)
+            FAIL1("cannot assign property with NULL destination: %s", p->name);
           if (dlite_type_scan(src+t->start, t->end - t->start, ptr, p->type,
                               p->size, 0) < 0)
             goto fail;
@@ -620,10 +730,12 @@ static DLiteInstance *parse_instance(const char *src, jsmntok_t *obj,
           if (dlite_property_scan(version, ptr, p, pdims, 0) < 0) goto fail;
         } else if (strcmp(p->name, "namespace") == 0) {
           if (dlite_property_scan(namespace, ptr, p, pdims, 0) < 0) goto fail;
-        } else
+        } else if (!p->ndims) {
           warnx("missing property \"%s\" in %s", p->name, id);
-      } else
+        }
+      } else {
         FAIL2("missing property \"%s\" in %s", p->name, id);
+      }
 
       if (meta->_loadprop) meta->_loadprop(inst, i);
     }
@@ -639,7 +751,9 @@ static DLiteInstance *parse_instance(const char *src, jsmntok_t *obj,
   if (uri) free(uri);
   if (metauri) free(metauri);
   if (!ok && inst) {
-    dlite_instance_decref(inst);
+    /* Metadata has an extra refcount, so loop until refcount is zero.
+       Use the return value, since `inst` is freed by the last decref. */
+    while (dlite_instance_decref(inst) > 0) ;
     inst = NULL;
   }
   if (meta) dlite_meta_decref((DLiteMeta *)meta);
@@ -836,13 +950,13 @@ DLiteJsonFormat dlite_json_check(const char *src, const jsmntok_t *tokens,
   }
 
   if (!(flg & dliteJsonSingle)) {
-    int ver;
+    int idtype;
     key = item - 1;
-    if ((ver = dlite_get_uuidn(uuid, src + key->start,
+    if ((idtype = dlite_get_uuidn(uuid, src + key->start,
                                key->end - key->start)) < 0)
       FAIL2("cannot calculate uuid for key: \"%.*s\"",
             key->end - key->start, src + key->start);
-    if (ver > 0) flg |= dliteJsonUriKey;
+    if (idtype == dliteIdHash) flg |= dliteJsonUriKey;
   }
 
   if (!(props = jsmn_item(src, item, "properties")))
@@ -850,9 +964,10 @@ DLiteJsonFormat dlite_json_check(const char *src, const jsmntok_t *tokens,
           item->end - item->start, src + item->start);
   if (props->type == JSMN_ARRAY) {
     fmt = dliteJsonMetaFormat;
-    flg |= dliteJsonArrays;
+    flg |= dliteJsonListFormat;
   } else if (props->type == JSMN_OBJECT) {
     prop = props + 1;
+    assert(prop);
     if (prop->type == JSMN_OBJECT)
       fmt = (jsmn_item(src, item, "type")) ?
         dliteJsonMetaFormat : dliteJsonDataFormat;
@@ -996,11 +1111,11 @@ static const jsmntok_t *nexttok(DLiteJsonIter *iter, int *length)
 DLiteJsonIter *dlite_json_iter_create(const char *src, int length,
                                       const char *metaid)
 {
-  int r, ok=0;
+  int r;
   DLiteJsonIter *iter=NULL;
   jsmn_parser parser;
 
-  if (!(iter = calloc(1, sizeof(DLiteJsonIter)))) FAIL("allocation failure");
+  if (!(iter = calloc(1, sizeof(DLiteJsonIter)))) FAILCODE(dliteMemoryError, "allocation failure");
 
   if (length <= 0) length = strlen(src);
   jsmn_init(&parser);
@@ -1013,10 +1128,10 @@ DLiteJsonIter *dlite_json_iter_create(const char *src, int length,
   iter->size = iter->tokens->size;
   if (metaid && dlite_get_uuid(iter->metauuid, metaid) < 0) goto fail;
 
-  ok=1;
- fail:
-  if (!ok) dlite_json_iter_free(iter);
   return iter;
+ fail:
+  if (iter) dlite_json_iter_free(iter);
+  return NULL;
 }
 
 /*
@@ -1076,7 +1191,7 @@ DLiteJsonFormat dlite_jstore_loads(JStore *js, const char *src, int len)
   unsigned int ntokens=0;
   char uuid[DLITE_UUID_LENGTH+1], *uri=NULL;
   int r;
-  DLiteJsonFormat format=-1;
+  DLiteJsonFormat retval=-1, format;
   DLiteJsonFlag flags=0;
   char *dots = (len > 30) ? "..." : "";
 
@@ -1090,10 +1205,20 @@ DLiteJsonFormat dlite_jstore_loads(JStore *js, const char *src, int len)
   if ((format = dlite_json_check(src, tokens, NULL, &flags)) < 0) goto fail;
 
   if (flags & dliteJsonSingle) {
-    if (!(uri = get_uri(src, tokens)))
-      FAIL2("missing uri in single-entity formatted json data: \"%.30s%s\"",
-            src, dots);
-    if (dlite_get_uuid(uuid, uri) < 0) goto fail;
+    uuid[0] = '\0';
+    if (get_uuid(uuid, src, tokens) < 0) goto fail;
+    if (!(uri = get_uri(src, tokens)) && !uuid[0])
+      FAILCODE2(dliteParseError,
+                "missing UUID and URI in json data: \"%.30s%s\"", src, dots);
+    if (uri) {
+      char uuid2[DLITE_UUID_LENGTH+1];
+      if (dlite_get_uuid(uuid2, uri) < 0) goto fail;
+      if (uuid[0] && strcmp(uuid, uuid2))
+        FAILCODE2(dliteParseError,
+                  "inconsistent URI and UUID in json data: uri=%s, uuid=%s",
+                  uri, uuid);
+      if (!uuid[0]) strncpy(uuid, uuid2, sizeof(uuid));
+    }
     jstore_addn(js, uuid, DLITE_UUID_LENGTH, src, len);
   } else {
     jsmntok_t *t = tokens + 1;
@@ -1105,10 +1230,9 @@ DLiteJsonFormat dlite_jstore_loads(JStore *js, const char *src, int len)
          uuid to the jstore */
       const char *id = src + t->start;
       int len = t->end - t->start;
-      int uuidver = dlite_get_uuidn(uuid, id, len);
-      if (uuidver < 0)
+      if (dlite_get_uuidn(uuid, id, len) < 0)
         goto fail;
-      else if (uuidver > 0)
+      else if (len != DLITE_UUID_LENGTH || !dlite_isuuid(id))
         jstore_set_labeln(js, uuid, id, len);
 
       if (jstore_addn(js, uuid, DLITE_UUID_LENGTH,
@@ -1116,11 +1240,12 @@ DLiteJsonFormat dlite_jstore_loads(JStore *js, const char *src, int len)
       t += jsmn_count(v) + 2;
     }
   }
+  retval = format;
 
  fail:
   if (tokens) free(tokens);
   if (uri) free(uri);
-  return format;
+  return retval;
 }
 
 /*
@@ -1132,7 +1257,8 @@ DLiteJsonFormat dlite_jstore_loadf(JStore *js, const char *filename)
 {
   char *buf = jstore_readfile(filename);
   int fmt;
-  if (!buf) return err(1, "cannot load json file \"%s\"", filename);
+  if (!buf) return err(dliteStorageLoadError, "cannot load JSON file \"%s\"",
+                       filename);
   fmt = dlite_jstore_loads(js, buf, strlen(buf));
   free(buf);
   return fmt;
@@ -1146,7 +1272,8 @@ DLiteJsonFormat dlite_jstore_loadf(JStore *js, const char *filename)
 int dlite_jstore_add(JStore *js, const DLiteInstance *inst, DLiteJsonFlag flags)
 {
   char *buf;
-  if (!(buf = dlite_json_aprint(inst, 2, flags))) return -1;
+  if (!(buf = dlite_json_aprint(inst, 2, flags | dliteJsonSingle)))
+    return -1;
   return jstore_addstolen(js, inst->uuid, buf);
 }
 
@@ -1161,6 +1288,27 @@ int dlite_jstore_remove(JStore *js, const char *id)
 }
 
 /*
+  Returns instance with given id from json store `js` or NULL on error.
+*/
+DLiteInstance *dlite_jstore_get(JStore *js, const char *id)
+{
+  char uuid[DLITE_UUID_LENGTH+1];
+  const char *buf=NULL, *scanid=id;
+  DLiteIdType idtype = dlite_get_uuid(uuid, id);
+  if (idtype < 0 || idtype == dliteIdRandom)
+    return errx(dliteKeyError, "cannot derive UUID from id: '%s'", id), NULL;
+  if (!(buf = jstore_get(js, uuid)) &&
+      !(buf = jstore_get(js, id)))
+    return errx(dliteKeyError, "no such id in store: '%s'", id), NULL;
+
+  /* If `id` is an UUID, check if `id` has been associated with a label */
+  if (idtype == dliteIdCopy && !(scanid = jstore_get_label(js, id)))
+    scanid = id;
+
+  return dlite_json_sscan(buf, scanid, NULL);
+}
+
+/*
   Initiate iterator `init` from json store `js`.
   If `metaid` is provided, the iterator will only iterate over instances
   of this metadata.
@@ -1169,11 +1317,12 @@ int dlite_jstore_remove(JStore *js, const char *id)
  */
 DLiteJStoreIter *dlite_jstore_iter_create(JStore *js, const char *metaid)
 {
-  DLiteJStoreIter *iter;
+  DLiteJStoreIter *iter=NULL;
   if (!(iter = calloc(1, sizeof(DLiteJStoreIter))))
-    return err(1, "allocation failure"), NULL;
-  if (jstore_iter_init(js, &iter->jiter)) return NULL;
-  if (metaid && dlite_get_uuid(iter->metauuid, metaid) < 0) return NULL;
+    FAILCODE(dliteMemoryError, "allocation failure");
+  if (jstore_iter_init(js, &iter->jiter)) goto fail;
+  if (metaid && dlite_get_uuid(iter->metauuid, metaid) < 0) goto fail;
+ fail:
   return iter;
 }
 
@@ -1197,18 +1346,24 @@ const char *dlite_jstore_iter_next(DLiteJStoreIter *iter)
   const char *iid;
   JStore *js = iter->jiter.js;
   jsmn_parser parser;
-  jsmn_init(&parser);
   while ((iid = jstore_iter_next(&iter->jiter))) {
     if (iter->metauuid[0]) {
       char metauuid[DLITE_UUID_LENGTH+1];
       const char *val = jstore_get(js, iid);
-      if (jsmn_parse_alloc(&parser, val, strlen(val),
-                           &iter->tokens, &iter->ntokens) < 0) {
-        err(-1, "invalid json input: \"%s\"", val);
+      int r;
+
+      jsmn_init(&parser);
+      if ((r = jsmn_parse_alloc(&parser, val, strlen(val),
+                                &iter->tokens, &iter->ntokens)) < 0) {
+        if (r == JSMN_ERROR_INVAL)
+          err(dliteParseError, "invalid json input: \"%s\"", val);
+        else
+          err(dliteParseError, "json parse error: \"%s\"", jsmn_strerror(r));
         continue;
       }
       if (get_meta_uuid(metauuid, val, iter->tokens)) {
-        err(-1, "json input has no meta uri: \"%s\"", val);
+        err(dliteMissingMetadataError,
+            "json input has no meta uri: \"%s\"", val);
         continue;
       }
       if (strcmp(metauuid, iter->metauuid)) continue;

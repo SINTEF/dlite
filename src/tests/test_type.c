@@ -11,6 +11,7 @@
 #include "utils/strutils.h"
 #include "utils/err.h"
 #include "dlite.h"
+#include "dlite-errors.h"
 
 
 /***************************************************************
@@ -62,6 +63,11 @@ MU_TEST(test_set_typename)
                                               sizeof(DLiteInstance *),
                                               typename, 32));
   mu_assert_string_eq("ref", typename);
+
+  int n;
+  n = dlite_type_set_typename(dliteBool, 13, typename, 32);
+  mu_assert_int_eq(dliteValueError, n);
+  err_clear();
 }
 
 MU_TEST(test_set_cdecl)
@@ -110,7 +116,15 @@ MU_TEST(test_set_dtype_and_size)
   mu_assert_int_eq(dliteFixString, type);
   mu_assert_int_eq(11, size);
 
+  mu_assert_int_eq(0, dlite_type_set_dtype_and_size("str5", &type, &size));
+  mu_assert_int_eq(dliteFixString, type);
+  mu_assert_int_eq(6, size);
+
   mu_assert_int_eq(0, dlite_type_set_dtype_and_size("string", &type, &size));
+  mu_assert_int_eq(dliteStringPtr, type);
+  mu_assert_int_eq(sizeof(char *), size);
+
+  mu_assert_int_eq(0, dlite_type_set_dtype_and_size("str", &type, &size));
   mu_assert_int_eq(dliteStringPtr, type);
   mu_assert_int_eq(sizeof(char *), size);
 
@@ -124,20 +138,28 @@ MU_TEST(test_set_dtype_and_size)
   mu_assert_int_eq(sizeof(DLiteInstance *), size);
 
   // invalid type
+  FILE *ferr = dlite_err_set_stream(NULL);  // hide errors
   mu_check(dlite_type_set_dtype_and_size("git://meta/0.1/Data", &type, &size));
+  mu_check(dlite_type_set_dtype_and_size("", &type, &size));
+  mu_check(dlite_type_set_dtype_and_size("st3", &type, &size));
+  dlite_err_set_stream(ferr);  // show errors
 
   mu_assert_int_eq(0, dlite_type_set_dtype_and_size("property", &type, &size));
   mu_assert_int_eq(dliteProperty, type);
   mu_assert_int_eq(sizeof(DLiteProperty), size);
 
-  // ok with comma following the type string
+  // ok with comma or space following the type string
   mu_assert_int_eq(0, dlite_type_set_dtype_and_size("string8,", &type, &size));
   mu_assert_int_eq(dliteFixString, type);
   mu_assert_int_eq(9, size);
 
+  mu_assert_int_eq(0, dlite_type_set_dtype_and_size("string6 abc", &type, &size));
+  mu_assert_int_eq(dliteFixString, type);
+  mu_assert_int_eq(7, size);
+
   mu_check(dlite_type_set_dtype_and_size("blob5a", &type, &size)); // fails
   mu_assert_int_eq(dliteFixString, type);
-  mu_assert_int_eq(9, size);  // unchanged
+  mu_assert_int_eq(7, size);  // unchanged
   err_clear();
 }
 
@@ -190,6 +212,9 @@ MU_TEST(test_print)
   double v=3.141592;
   char *p=NULL, s[]="my source string", *q=s;
   DLiteInstance *inst = (DLiteInstance *)dlite_collection_create("myid");
+  DLiteDimension d = {"name", "descr"};
+  DLiteRelation r1 = {"subject", "predicate", "object", NULL,       NULL};
+  DLiteRelation r2 = {"subject", "predicate", "object", "datatype", NULL};
 
   mu_assert_int_eq(7, dlite_type_print(buf, sizeof(buf), &v, dliteFloat,
                                        sizeof(double), 0, -2, 0));
@@ -219,6 +244,25 @@ MU_TEST(test_print)
   mu_assert_int_eq(4, dlite_type_print(buf, sizeof(buf), &inst, dliteRef,
                                         sizeof(DLiteInstance *), -1, -1, 0));
   mu_assert_string_eq("myid", buf);
+
+  mu_assert_int_eq(40, dlite_type_print(buf, sizeof(buf), &d, dliteDimension,
+                                       sizeof(DLiteDimension *), -1, -1, 0));
+  mu_assert_string_eq("{\"name\": \"name\", \"description\": \"descr\"}", buf);
+
+
+  mu_assert_int_eq(34, dlite_type_print(buf, sizeof(buf), &r1, dliteRelation,
+                                       sizeof(DLiteRelation *), -1, -1, 0));
+  mu_assert_string_eq("[\"subject\", \"predicate\", \"object\"]", buf);
+
+  mu_assert_int_eq(46, dlite_type_print(buf, sizeof(buf), &r2, dliteRelation,
+                                       sizeof(DLiteRelation *), -1, -1, 0));
+  mu_assert_string_eq("[\"subject\", \"predicate\", \"object\", \"datatype\"]",
+                      buf);
+
+  buf[0] = '\0';
+  mu_assert_int_eq(34, dlite_type_print(buf, 0, &r1, dliteRelation,
+                                       sizeof(DLiteRelation *), -1, -1, 0));
+  mu_assert_int_eq(0, buf[0]);
 
   n = dlite_type_aprint(&ptr, &size, 0, &q, dliteStringPtr, sizeof(char **),
                         -1, -1, dliteFlagQuoted);
@@ -327,7 +371,7 @@ MU_TEST(test_scan)
   mu_assert_int_eq((uint16_t)-35, uint16);
 
   n = dlite_type_scan("-", -1, &uint16, dliteUInt, sizeof(uint16), 0);
-  mu_assert_int_eq(-1, n);
+  mu_assert_int_eq(dliteValueError, n);
   err_clear();
 
   /* float */
@@ -363,7 +407,7 @@ MU_TEST(test_scan)
   free(s);
 
   /* ref */
-  DLiteInstance *inst=(DLiteInstance *)dlite_collection_create("instid");
+  DLiteInstance *inst=(DLiteInstance *)dlite_collection_create("http://data.org/collid");
   DLiteInstance *inst2=inst;
 
   n = dlite_type_scan(" null  ", -1, &inst2,
@@ -371,7 +415,7 @@ MU_TEST(test_scan)
   mu_assert_int_eq(5, n);
   mu_assert_ptr_eq(NULL, inst2);
 
-  n = dlite_type_scan("\"d04b56b9-d451-5c87-b34e-1b6fe96a9ade\"", -1, &inst2,
+  n = dlite_type_scan("\"11832981-7097-566e-8e14-51d41b461648\"", -1, &inst2,
                       dliteRef, sizeof(DLiteInstance **), dliteFlagQuoted);
   mu_assert_int_eq(38, n);
   mu_assert_ptr_eq(inst, inst2);
@@ -396,7 +440,7 @@ MU_TEST(test_scan)
 
   n = dlite_type_scan("{\"namex\": \"ntokens\"}", -1, &dim, dliteDimension,
                       sizeof(DLiteDimension), 0);
-  mu_assert_int_eq(-1, n);
+  mu_assert_int_eq(dliteValueError, n);
   err_clear();
 
   s = "{\"name\": \"M\", \"xxx\": \"this is an array\"}";
@@ -414,41 +458,119 @@ MU_TEST(test_scan)
   s = "{"
     "\"name\": \"field\", "
     "\"type\": \"blob3\", "
-    "\"dims\": [\"N+1\", \"M\"], "
+    "\"shape\": [\"N+1\", \"M\"], "
     "\"unit\": \"m\""
     "}";
   n = dlite_type_scan(s, -1, &prop, dliteProperty, sizeof(DLiteProperty), 0);
-  mu_assert_int_eq(69, n);
+  mu_assert_int_eq(70, n); //69
   mu_assert_string_eq("field", prop.name);
   mu_assert_int_eq(dliteBlob, prop.type);
   mu_assert_int_eq(3, prop.size);
   mu_assert_int_eq(2, prop.ndims);
-  mu_assert_string_eq("N+1", prop.dims[0]);
-  mu_assert_string_eq("M", prop.dims[1]);
+  mu_assert_string_eq("N+1", prop.shape[0]);
+  mu_assert_string_eq("M", prop.shape[1]);
   mu_assert_string_eq("m", prop.unit);
   mu_assert_string_eq(NULL, prop.description);
 
   if (prop.name) free(prop.name);
-  for (n=0; n < prop.ndims; n++) free(prop.dims[n]);
-  if (prop.dims) free(prop.dims);
+  for (n=0; n < prop.ndims; n++) free(prop.shape[n]);
+  if (prop.shape) free(prop.shape);
   if (prop.unit) free(prop.unit);
   if (prop.description) free(prop.description);
 
   /* dliteRelation */
   memset(&rel, 0, sizeof(DLiteRelation));
-
   s = "[\"subject\", \"predicate\", \"object\"]";
   n = dlite_type_scan(s, -1, &rel, dliteRelation, sizeof(DLiteRelation), 0);
   mu_assert_int_eq(34, n);
   mu_assert_string_eq("subject",   rel.s);
   mu_assert_string_eq("predicate", rel.p);
   mu_assert_string_eq("object",    rel.o);
+  mu_assert_string_eq(NULL,        rel.d);
   mu_assert_string_eq(NULL,        rel.id);
+  triple_clean(&rel);
 
-  if (rel.s) free(rel.s);
-  if (rel.p) free(rel.p);
-  if (rel.o) free(rel.o);
-  if (rel.id) free(rel.id);
+  s = "[\"subject\", \"predicate\", \"object\", \"datatype\"]";
+  n = dlite_type_scan(s, -1, &rel, dliteRelation, sizeof(DLiteRelation), 0);
+  mu_assert_int_eq(46, n);
+  mu_assert_string_eq("subject",   rel.s);
+  mu_assert_string_eq("predicate", rel.p);
+  mu_assert_string_eq("object",    rel.o);
+  mu_assert_string_eq("datatype",  rel.d);
+  mu_assert_string_eq(NULL,        rel.id);
+  triple_clean(&rel);
+
+  s = "[\"subject\", \"predicate\", \"object\", \"datatype\", \"id\"]";
+  n = dlite_type_scan(s, -1, &rel, dliteRelation, sizeof(DLiteRelation), 0);
+  mu_assert_int_eq(52, n);
+  mu_assert_string_eq("subject",   rel.s);
+  mu_assert_string_eq("predicate", rel.p);
+  mu_assert_string_eq("object",    rel.o);
+  mu_assert_string_eq("datatype",  rel.d);
+  mu_assert_string_eq("id",        rel.id);
+  triple_clean(&rel);
+
+  s = "[\"subject\", \"predicate\", \"object\", \"\"]";
+  n = dlite_type_scan(s, -1, &rel, dliteRelation, sizeof(DLiteRelation), 0);
+  mu_assert_int_eq(38, n);
+  mu_assert_string_eq("subject",   rel.s);
+  mu_assert_string_eq("predicate", rel.p);
+  mu_assert_string_eq("object",    rel.o);
+  mu_assert_string_eq(NULL,        rel.d);
+  mu_assert_string_eq(NULL,        rel.id);
+  triple_clean(&rel);
+
+  s = "[\"subject\", \"predicate\", \"object\", \"\", \"\"]";
+  n = dlite_type_scan(s, -1, &rel, dliteRelation, sizeof(DLiteRelation), 0);
+  mu_assert_int_eq(42, n);
+  mu_assert_string_eq("subject",   rel.s);
+  mu_assert_string_eq("predicate", rel.p);
+  mu_assert_string_eq("object",    rel.o);
+  mu_assert_string_eq(NULL,        rel.d);
+  mu_assert_string_eq(NULL,        rel.id);
+  triple_clean(&rel);
+
+  s = "[\"subject\", \"predicate\", \"object\", \"\", \"id\"]";
+  n = dlite_type_scan(s, -1, &rel, dliteRelation, sizeof(DLiteRelation), 0);
+  mu_assert_int_eq(44, n);
+  mu_assert_string_eq("subject",   rel.s);
+  mu_assert_string_eq("predicate", rel.p);
+  mu_assert_string_eq("object",    rel.o);
+  mu_assert_string_eq(NULL,        rel.d);
+  mu_assert_string_eq("id",        rel.id);
+  triple_clean(&rel);
+
+  s = "{\"s\": \"subject\", \"p\": \"predicate\", \"o\": \"object\"}";
+  n = dlite_type_scan(s, -1, &rel, dliteRelation, sizeof(DLiteRelation), 0);
+  mu_assert_int_eq(49, n);
+  mu_assert_string_eq("subject",   rel.s);
+  mu_assert_string_eq("predicate", rel.p);
+  mu_assert_string_eq("object",    rel.o);
+  mu_assert_string_eq(NULL,        rel.d);
+  mu_assert_string_eq(NULL,        rel.id);
+  triple_clean(&rel);
+
+  s = "{\"s\": \"subject\", \"p\": \"predicate\", \"o\": \"object\", "
+    "\"d\": \"datatype\"}";
+  n = dlite_type_scan(s, -1, &rel, dliteRelation, sizeof(DLiteRelation), 0);
+  mu_assert_int_eq(66, n);
+  mu_assert_string_eq("subject",   rel.s);
+  mu_assert_string_eq("predicate", rel.p);
+  mu_assert_string_eq("object",    rel.o);
+  mu_assert_string_eq("datatype",  rel.d);
+  mu_assert_string_eq(NULL,        rel.id);
+  triple_clean(&rel);
+
+  s = "{\"s\": \"subject\", \"p\": \"predicate\", \"o\": \"object\", "
+    "\"d\": \"datatype\", \"id\": \"id\"}";
+  n = dlite_type_scan(s, -1, &rel, dliteRelation, sizeof(DLiteRelation), 0);
+  mu_assert_int_eq(78, n);
+  mu_assert_string_eq("subject",   rel.s);
+  mu_assert_string_eq("predicate", rel.p);
+  mu_assert_string_eq("object",    rel.o);
+  mu_assert_string_eq("datatype",  rel.d);
+  mu_assert_string_eq("id",        rel.id);
+  triple_clean(&rel);
 }
 
 
@@ -500,24 +622,27 @@ MU_TEST(test_update_sha3)
   hash = "22bceddf404e46d56d0d3770553d3b88745675ea98806dd2adedbad333ff2e9c";
   mu_assert_string_eq(hash, gethash(s, &s2, dliteStringPtr, sizeof(s2)));
 
-  DLiteDimension d1 = {"dimname", "dimdescr"};
+  DLiteDimension d = {"dimname", "dimdescr"};
+  hash = "5aff904f6bed85011648cc1ab16025e3c4900364efdf404005e89bf32b814fc4";
+  mu_assert_string_eq(hash, gethash(s, &d, dliteDimension, sizeof(d)));
+
+  d.description = NULL;  // hash depends on description
   hash = "fc28849f70bcc72785d7f8d89ccbd9b1ffb71674bdd4d8dd327c78c7052c3bdb";
-  mu_assert_string_eq(hash, gethash(s, &d1, dliteDimension, sizeof(d1)));
+  mu_assert_string_eq(hash, gethash(s, &d, dliteDimension, sizeof(d)));
 
-  DLiteDimension d2 = {"dimname", "???"};  // hash independent of description
-  mu_assert_string_eq(hash, gethash(s, &d2, dliteDimension, sizeof(d2)));
-
-  char *dims[] = {"dim1", "dim2"};
-  DLiteProperty p = {"propname", dliteStringPtr, sizeof(char *), NULL, 2, dims,
+  char *shape[] = {"dim1", "dim2"};
+  DLiteProperty p = {"propname", dliteStringPtr, sizeof(char *), NULL, 2, shape,
     "m/s", NULL};
-  hash = "f52af54cb773ec8a7499ae44f3499c58fba40203d870c0c52842d10cbbcdc13a";
+  //hash = "f52af54cb773ec8a7499ae44f3499c58fba40203d870c0c52842d10cbbcdc13a";
+  hash = "5d2b98da4531f9a5b519cdebcc5ef181a46a25372d0774869bb98c631b68dce6";
   mu_assert_string_eq(hash, gethash(s, &p, dliteProperty, sizeof(p)));
 
-  p.description = "Some description...";  // hash independent of description
+  p.description = "Some description...";  // hash depends on description
+  hash = "ba830a4ffc8cf9472363c892a5346565dd05fa9f7aad03b317609e32295939a7";
   mu_assert_string_eq(hash, gethash(s, &p, dliteProperty, sizeof(p)));
 
-  p.unit = "m";
-  hash = "f92e79baa064d9eefc1e0790bf6332678a792a5e1cb28d94a237abee42de1505";
+  p.unit = "m";  // hash depends on unit
+  hash = "ab378fe9afa100e56e4eed2c564460db18ec8872d5aedfa6d1d0a10a31c8ccff";
   mu_assert_string_eq(hash, gethash(s, &p, dliteProperty, sizeof(p)));
 }
 

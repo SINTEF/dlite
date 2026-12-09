@@ -7,10 +7,10 @@
 /* A typemap that allows using pathlib as input to paths */
 %typemap(in) (const char *path) {
   if (PyUnicode_Check($input)) {
-    $1 = (char *)PyUnicode_AsUTF8($input);
+    $1 = (char *)PyUnicode_AsUTF8AndSize($input, NULL);
   } else {
     PyObject *s = PyObject_Str($input);
-    $1 = (char *)PyUnicode_AsUTF8(s);
+    $1 = (char *)PyUnicode_AsUTF8AndSize(s, NULL);
     Py_DECREF(s);
   }
 }
@@ -24,8 +24,10 @@
   //#include "utils/compat.h"
 #include "utils/fileutils.h"
   //#include "dlite-macros.h"
+#include "dlite-codegen.h"
 #include "pyembed/dlite-python-storage.h"
 #include "pyembed/dlite-python-mapping.h"
+#include "pyembed/dlite-python-protocol.h"
 
 const char *platforms[] = {"native", "unix", "windows", "apple"};
 %}
@@ -46,16 +48,20 @@ Creates a _Path instance of type `pathtype`.
 ") _FUPaths;
 %extend struct _FUPaths {
   _FUPaths(const char *pathtype) {
-    if (strcmp(pathtype, "storages") == 0) {
+    if (strcmp(pathtype, "storage_path") == 0) {
       return dlite_storage_paths();
-    } else if (strcmp(pathtype, "storage-plugins") == 0) {
+    } else if (strcmp(pathtype, "template_path") == 0) {
+      return dlite_codegen_path_get();
+    } else if (strcmp(pathtype, "storage_plugin_path") == 0) {
       return dlite_storage_plugin_paths_get();
-    } else if (strcmp(pathtype, "mapping-plugins") == 0) {
+    } else if (strcmp(pathtype, "mapping_plugin_path") == 0) {
       return dlite_mapping_plugin_paths_get();
-    } else if (strcmp(pathtype, "python-storage-plugins") == 0) {
+    } else if (strcmp(pathtype, "python_storage_plugin_path") == 0) {
       return dlite_python_storage_paths();
-    } else if (strcmp(pathtype, "python-mapping-plugins") == 0) {
+    } else if (strcmp(pathtype, "python_mapping_plugin_path") == 0) {
       return dlite_python_mapping_paths();
+    } else if (strcmp(pathtype, "python_protocol_plugin_path") == 0) {
+      return dlite_python_protocol_paths();
     } else {
       return dlite_err(1, "invalid pathtype: %s", pathtype), NULL;
     }
@@ -63,7 +69,7 @@ Creates a _Path instance of type `pathtype`.
 
   ~_FUPaths(void) {
     (void)$self;
-    dlite_warnx("Paths objects are not destroyed...");
+    //dlite_warnx("Paths objects are not destroyed...");
   }
 
   char *__repr__(void) {
@@ -99,6 +105,10 @@ Creates a _Path instance of type `pathtype`.
   }
   void extend(const char *paths, const char *pathsep=NULL) {
     fu_paths_extend($self, paths, pathsep);
+  }
+
+  const char *get_pathsep(void) {
+    return $self->pathsep;
   }
 
   const char *get_platform(void) {

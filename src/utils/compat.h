@@ -4,16 +4,16 @@
  *
  * Distributed under terms of the MIT license.
  */
+#ifndef _COMPAT_H
+#define _COMPAT_H
 
 /**
   @file
   @brief auxiliary compatibility functions
 
-  Note that the declarations for the functions found in the compat/
+  Note that the declarations for the functions found in the compat-src/
   subdirectory are provided in config.h.in.
 */
-#ifndef _COMPAT_H
-#define _COMPAT_H
 
 #include <stdlib.h>
 #ifdef WIN32
@@ -31,7 +31,14 @@
 #ifdef HAVE_STDLIB_H
 # include <stdlib.h>
 #elif !defined HAVE_SIZE_T
+// cppcheck-suppress preprocessorErrorDirective
 #error "system is missing definition of size_t"
+#endif
+
+/** setenv() - change or add an environment variable */
+#if !defined(HAVE_SETENV) && defined(HAVE__PUTENV_S)
+#define HAVE_SETENV
+int setenv(const char *name, const char *value, int overwrite);
 #endif
 
 /*
@@ -45,7 +52,7 @@ char *realpath(const char *path, char *resolved);
 
 
 /*
- * compat/snprintf.c
+ * compat-src/snprintf.c
  */
 
 /** snprintf() - write formatted output to sized buffer */

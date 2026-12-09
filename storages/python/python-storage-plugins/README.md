@@ -1,38 +1,90 @@
 Python storage plugins distributed with DLite
 =============================================
-This directory contains additional storage plugins written in Python,
-including
+This directory contains additional storage plugins written in Python.
 
-* blob - a plugin for Binary Large OBjects (BLOBs).
 
-* bson - a plugin for BSON (binary JSON). Requires the pymongo package.
+Generic plugins
+---------------
+Generic plugins supports all types of DLite instances (including data
+instances, metadata, collections, etc).
 
-* csv - a plugin for CSV files.
+- **bson**: Plugin for BSON (binary JSON). Requires the pymongo package.
+  Requires: bson
 
-* postgresql - a PostgreSQL plugin that allows to serialise all types
-  of dlite instances (including data instances, metadata, collections,
-  etc) to a PostgreSQL database.  See below for how to enable the tests.
+- **csv**: Plugin for CSV and Excel files.  Deprecated, use **table** instead.
+  Requires: pandas
 
-* yaml - a YAML plugin that is very similar to the json plugin
-  implemented in C, except that it uses YAML instead of JSON.
+- **http**: Plugin for fetching instances with HTTP GET requests.
+  Requires: requests
 
-  Including documentation, this plugin is only 72 lines of Python
-  code.  Compare that to the more than 2800 codelines for the JSON
-  plugin implemented in C.
+- **minio**: Plugin for storing/retrieving instances from high-performance
+  MinIO and Amazon S3 object storages.
+  Requires: minio
 
-Enabling the postgresql storage tests
--------------------------------------
-The test_postgresql_storage test require local configurations of the
-PostgreSQL server.  The tests are only enabled if a file pgconf.h can
-be found in the [storage/python/tests](../tests) source directory.
+- **mongodb**: Plugin for storing/retrieving instances from a MongoDB database.
+  Requires: pymongo
 
-Hence, to enable the postgresql storage tests, you should add the file
-`storage/python/tests/pgconf.h` with the following content:
+- **postgresql**: A generic PostgreSQL plugin.  See below for how to enable the
+  tests.
+  Requires: psycopg
 
-    #define HOST "pg_server_host"
-    #define USER "my_username"
-    #define DATABASE "my_database"
-    #define PASSWORD "my_password"
+- **pyrdf**: Plugin for serialising to/deserialising from RDF using rdflib.
+  Requires: rdflib
 
-Depending on how the server is set up, or if you have a ~/.pgpass
-file, PASSWORD can be left undefined.
+- **redis**: Plugin for storing/retrieving instances from a Redis database.
+  Requires: redis
+
+- **table**: Plugin for tables, like CSV and Excel files.  Each table is
+  represented by an instance with one property per column.  A list of tables
+  is represented by an instance of the http://onto-ns.com/meta/0.1/Tables
+  data model.
+  Requires: tablestack (and openpyxl for Excel)
+
+- **template**: Plugin for serialising instances using a template. Both the
+  built-in [format specification mini-language] and [Jinja] are supported.
+
+- **yaml**: Plugin for serialising/deserialising YAML.  This is very similar to
+  the built-in json plugin implemented in C, except that it uses YAML
+  instead of JSON.
+  Requires: PyYAML
+
+
+Specialised plugins
+-------------------
+Specialised plugins supports storing/retrieving instances of a specific data model.
+
+- **blob**: Plugin for storing blob (binary large object) instances described by
+  the http://onto-ns.com/meta/0.1/Blob data model.
+
+- **image**: Plugin for loading/saving images to/from instances of the
+  http://onto-ns.com/meta/0.1/Image data model.  It supports additional operations
+  like resizing, cropping, equalising the histogram, etc. when loading and/or saving
+  an image.
+  Requires: scikit-image
+
+
+Running the storage tests that need a server
+--------------------------------------------
+The tests of the postgresql, redis, minio and mongodb storages require
+running servers.  The easiest way to start them is with the
+[compose.yaml](../../../test-services/compose.yaml) file in the
+[test-services](../../../test-services) directory:
+
+    docker compose -f test-services/compose.yaml up -d
+
+Tests that need a server that is not running are skipped.  The
+credentials are defined by `TEST_SERVICES` in
+[testutils.py](../../../bindings/python/testutils.py) and can be
+overridden with environment variables named
+`DLITE_TEST_<SERVICE>_<KEY>`, e.g.
+
+    export DLITE_TEST_POSTGRESQL_HOST=pg_server_host
+    export DLITE_TEST_POSTGRESQL_PORT=5432
+    export DLITE_TEST_POSTGRESQL_USER=my_username
+    export DLITE_TEST_POSTGRESQL_PASSWORD=my_password
+    export DLITE_TEST_POSTGRESQL_DATABASE=my_database
+
+
+
+[format specification mini-language]: https://docs.python.org/3/library/string.html#formatspec
+[Jinja]: https://jinja.palletsprojects.com/en/3.1.x/

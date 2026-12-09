@@ -23,6 +23,7 @@
   label   | "_is-a"         | "Instance"
   label   | "_has-uuid"     | uuid
   label   | "_has-meta"     | metadata uri
+  label   | "_has-hash"     | hash of instance
   label   | "_has-dimmap"   | relation-id  -> (instdim, "_maps-to", coldim)
   instdim | "_maps-to"      | colldim
   coldim  | "_has-size"     | size
@@ -30,10 +31,6 @@
   The "_has-dimmap" relations links an instance label to a "_maps-to"
   relation that maps a dimension in the instance (`instdim`) to a
   common dimension in the collection (`colldim`).
-
-  Note that we compared to SOFT, have added "n-rel-items" as a dimension
-  such that the relations can be treated as an ordinary 2D array of
-  strings.
 */
 
 /** A specialised instance for collections */
@@ -76,6 +73,19 @@ int dlite_collection_init(DLiteInstance *inst);
   Returns non-zero on error.
  */
 int dlite_collection_deinit(DLiteInstance *inst);
+
+/**
+  Resets `state` already initialised with dlite_collection_init_state().
+*/
+void dlite_collection_reset_state(DLiteCollectionState *state);
+
+/**
+  Calculate hash of a collection.
+
+  Returns non-zero on error.
+*/
+int dlite_collection_gethash(const DLiteInstance *inst, uint8_t *hash,
+                             int hashsize);
 
 /**
   Returns size of dimension number `i` or -1 on error.
@@ -159,11 +169,12 @@ int dlite_collection_save_url(DLiteCollection *coll, const char *url);
 
 
 /**
-  Adds subject-predicate-object relation to collection.  Returns non-zero
-  on error.
+  Adds subject-predicate-object relation to collection.  `d` is the
+  datatype of literal object. Returns non-zero on error.
  */
 int dlite_collection_add_relation(DLiteCollection *coll, const char *s,
-                                  const char *p, const char *o);
+                                  const char *p, const char *o,
+                                  const char *d);
 
 
 /**
@@ -171,7 +182,8 @@ int dlite_collection_add_relation(DLiteCollection *coll, const char *s,
   multiple matches.  Returns the number of relations removed, or -1 on error.
  */
 int dlite_collection_remove_relations(DLiteCollection *coll, const char *s,
-                                      const char *p, const char *o);
+                                      const char *p, const char *o,
+                                      const char *d);
 
 
 /**
@@ -206,7 +218,7 @@ void dlite_collection_deinit_state(DLiteCollectionState *state);
 const DLiteRelation *dlite_collection_find(const DLiteCollection *coll,
 					   DLiteCollectionState *state,
 					   const char *s, const char *p,
-					   const char *o);
+					   const char *o, const char *d);
 
 /**
   Like dlite_collection_find(), but returns only a pointer to the
@@ -214,7 +226,7 @@ const DLiteRelation *dlite_collection_find(const DLiteCollection *coll,
  */
 const DLiteRelation *dlite_collection_find_first(const DLiteCollection *coll,
                                                  const char *s, const char *p,
-                                                 const char *o);
+                                                 const char *o, const char *d);
 
 
 /**
@@ -299,5 +311,25 @@ DLiteInstance *dlite_collection_next_new(DLiteCollection *coll,
 */
 int dlite_collection_count(DLiteCollection *coll);
 
+
+/**
+  Return pointer to the value for a pair of two criteria.
+
+  Useful if one knows that there may only be one value.  The returned
+  value is held by the collection and should be copied by the user
+  since it may be overwritten by later calls to the collection.
+
+  Parameters:
+      s, p, o: Criteria to match. Two of these must be non-NULL.
+      d: If not NULL, the required datatype of literal objects.
+      fallback: Value to return if no matches are found.
+      any: If non-zero, return first matching value.
+
+  Returns a pointer to the value of the `s`, `p` or `o` that is NULL.
+  On error NULL is returned.
+ */
+const char *dlite_collection_value(DLiteCollection *coll, const char *s,
+                                   const char *p, const char *o, const char *d,
+                                   const char *fallback, int any);
 
 #endif /* _DLITE_COLLECTION_H */

@@ -46,7 +46,8 @@ static void free_globals(void *globals)
 static Globals *get_globals(void) {
   Globals *g = dlite_globals_get_state(GLOBALS_ID);
   if (!g) {
-    if (!(g = calloc(1, sizeof(Globals)))) FAIL("allocation failure");
+    if (!(g = calloc(1, sizeof(Globals))))
+     FAILCODE(dliteMemoryError, "allocation failure");
 
     g->mapping_plugin_info = plugin_info_create("mapping-plugin",
                                                 "get_dlite_mapping_api",
@@ -56,7 +57,7 @@ static Globals *get_globals(void) {
     fu_paths_set_platform(&g->mapping_plugin_info->paths, dlite_get_platform());
     if (dlite_use_build_root())
       plugin_path_extend(g->mapping_plugin_info, dlite_MAPPING_PLUGINS, NULL);
-    plugin_path_extend_prefix(g->mapping_plugin_info, dlite_root_get(),
+    plugin_path_extend_prefix(g->mapping_plugin_info, dlite_pkg_root_get(),
                               DLITE_ROOT "/" DLITE_MAPPING_PLUGIN_DIRS, NULL);
 
     /* Make sure that dlite DLLs are added to the library search path */
@@ -131,16 +132,17 @@ const DLiteMappingPlugin *dlite_mapping_plugin_get(const char *name)
 {
   const DLiteMappingPlugin *api;
   PluginInfo *info;
+  int code = dliteMappingError;
 
   if (!(info = get_mapping_plugin_info())) return NULL;
-  if ((api = (DLiteMappingPlugin *)plugin_get_api(info, name))) return api;
+  if ((api = (DLiteMappingPlugin *)plugin_get_api(info, name, code))) return api;
   load_mapping_plugins();
-  if ((api = (DLiteMappingPlugin *)plugin_get_api(info, name))) return api;
+  if ((api = (DLiteMappingPlugin *)plugin_get_api(info, name, code))) return api;
 #ifdef WITH_PYTHON
   if ((api = dlite_python_mapping_get_api(name))) return api;
 #endif
   /* Cannot find API */
-  int i, j=2, m=0;
+  int i=0, j=2, m=0;
   char *buf=NULL;
   size_t size=0;
   const char **paths;

@@ -2,15 +2,26 @@
 
 #include "dlite.h"
 #include "dlite-macros.h"
+#include "pyembed/dlite-pyembed-utils.h"
 #include "dlite-storage-plugins.h"
+
+
+// Not really a unit test, but check that the Python package "bson" is
+// available.  If not, exit with code 44, indicating that the test
+// should be skipped
+MU_TEST(test_for_bson)
+{
+  if (!dlite_pyembed_has_module("bson")) exit(44);
+}
 
 MU_TEST(test_save)
 {
   DLiteStorage* s = NULL;
 
   // Load JSON metadata
-  char* url
-	  = "json://" STRINGIFY(DLITE_ROOT) "/src/tests/test-entity.json?mode=r";
+  char* url =
+    "json://" STRINGIFY(DLITE_ROOT)  // cppcheck-suppress unknownMacro
+    "/src/tests/test-entity.json?mode=r";
   DLiteInstance* meta = (DLiteInstance*)dlite_meta_load_url(url);
   mu_check(meta);
   mu_check(dlite_instance_is_meta(meta));
@@ -28,7 +39,7 @@ MU_TEST(test_save)
 	  = dlite_instance_load(s, "204b05b2-4c89-43f4-93db-fd1cb70f54ef");
   mu_check(dlite_instance_is_data(data1));
   DLiteInstance* data2
-	  = dlite_instance_load(s, "e076a856-e36e-5335-967e-2f2fd153c17d");
+	  = dlite_instance_load(s, "117a8bb9-df2e-5c77-a84d-3ac45add03f0");
   mu_check(dlite_instance_is_data(data2));
   mu_assert_int_eq(0, dlite_storage_close(s));
 
@@ -65,7 +76,7 @@ MU_TEST(test_load)
   dlite_instance_decref(json_data1);
 
   DLiteInstance *json_data2 =
-    dlite_instance_load(s, "e076a856-e36e-5335-967e-2f2fd153c17d");
+    dlite_instance_load(s, "117a8bb9-df2e-5c77-a84d-3ac45add03f0");
   mu_check(json_data2);
   char *json_str2 = dlite_json_aprint(json_data2, 0, 1);
   dlite_instance_decref(json_data2);
@@ -98,7 +109,7 @@ MU_TEST(test_load)
   dlite_instance_decref(bson_data1);
 
   DLiteInstance *bson_data2 =
-    dlite_instance_load(s, "e076a856-e36e-5335-967e-2f2fd153c17d");
+    dlite_instance_load(s, "117a8bb9-df2e-5c77-a84d-3ac45add03f0");
   mu_check(bson_data2);
   char* bson_str2 = dlite_json_aprint(bson_data2, 0, 1);
   dlite_instance_decref(bson_data2);
@@ -106,24 +117,24 @@ MU_TEST(test_load)
   // Compare JSON and BSON data
   mu_assert_string_eq(json_str1, bson_str1);
   mu_assert_string_eq(json_str2, bson_str2);
+  free(json_str1);
+  free(json_str2);
+  free(bson_str1);
+  free(bson_str2);
 
   stat = dlite_storage_close(s);
   mu_assert_int_eq(0, stat);
   while (dlite_instance_decref(bson_meta)); // Remove all json_meta references
 }
 
-MU_TEST(test_unload_plugins)
-{
-  dlite_storage_plugin_unload_all();
-}
 
 /****************************************************************************/
 
 MU_TEST_SUITE(test_suite)
 {
+  MU_RUN_TEST(test_for_bson);
   MU_RUN_TEST(test_save);
   MU_RUN_TEST(test_load);
-  MU_RUN_TEST(test_unload_plugins);
 }
 
 int main()

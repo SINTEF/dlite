@@ -10,7 +10,7 @@
   data point).
 
   Note that the type (`dtype` and `size`) concerns a single data
-  point.  The dimensionality (`ndims` and `dims`) of a property comes
+  point.  The dimensionality (`ndims` and `shape`) of a property comes
   in addition and is not treated by the functions in this file.
 
   The properties can have most of the basic types found in C, with
@@ -25,7 +25,7 @@
   float     | dliteFloat     | 4, 8, {10, 16}          | float32_t *, float64_t *, ... | floating point                   | (float), (double), float32, float64, {float80, float128}
   fixstring | dliteFixString | any                     | char *                        | fix-sized NUL-terminated string  | string20
   string    | dliteStringPtr | sizeof(char *)          | char **                       | pointer to NUL-terminated string | string
-  ref       | dliteRef       | sizeof(DLiteInstance *) | DLiteInstance **              | UUID to another instance         | http://onto-ns.com/meta/0.1/Person
+  ref       | dliteRef       | sizeof(DLiteRef)        | DLiteRef *                    | pointer to instance pointer      | http://onto-ns.com/meta/0.1/Person
   dimension | dliteDimension | sizeof(DLiteDimension)  | DLiteDimension *              | only intended for metadata       | dimension
   property  | dliteProperty  | sizeof(DLiteProperty)   | DLiteProperty *               | only intended for metadata       | property
   relation  | dliteRelation  | sizeof(DLiteRelation)   | DLiteRelation *               | subject-predicate-object triple  | relation
@@ -39,7 +39,8 @@
   The column "examples names" shows examples of how these types whould
   be written when specifying the type of a property.
     - The type names in parenthesis are included for portability with
-      SOFT5, but not encouraged because their may vary between platforms.
+      older code, but not encouraged because they may vary between
+      platforms.
     - The type names in curly brackets may not be defined on all
       platforms.  The headers "integers.h" and "floats.h" provides
       macros like `HAVE_INT64_T`, `HAVE_FLOAT128_T`... that can be
@@ -83,9 +84,10 @@
   ((alignof(type) - ((offset) & (alignof(type) - 1))) & (alignof(type) - 1))
 
 
-typedef struct _DLiteProperty  DLiteProperty;
-typedef struct _DLiteDimension DLiteDimension;
-typedef struct _Triple         DLiteRelation;
+typedef struct _DLiteProperty   DLiteProperty;
+typedef struct _DLiteDimension  DLiteDimension;
+typedef struct _Triple          DLiteRelation;
+typedef struct _DLiteInstance*  DLiteRef;
 
 
 /** Basic data types */
@@ -106,10 +108,11 @@ typedef enum _DLiteType {
 
 /** Some flags for printing or scanning dlite types */
 typedef enum _DLiteTypeFlag {
-  dliteFlagDefault = 0,  /*!< Default (json) */
+  dliteFlagDefault=0,    /*!< Default (json) */
   dliteFlagRaw=1,        /*!< Raw unquoted input/output */
   dliteFlagQuoted=2,     /*!< Quoted input/output */
-  dliteFlagStrip=8       /*!< Strip initial and final spaces */
+  dliteFlagStrip=4,      /*!< Strip initial and final spaces */
+  dliteFlagCompactRel=8  /*!< Write relations with no newlines */
 } DLiteTypeFlag;
 
 

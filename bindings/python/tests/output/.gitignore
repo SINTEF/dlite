@@ -1,2 +1,6 @@
 *.json
 *.yaml
+*.ttl
+*.txt
+*.stamp
+db.xml

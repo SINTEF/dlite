@@ -31,7 +31,7 @@ typedef enum _DLiteIDFlag {
                                  a (version 5) UUID (default). */
   dliteIDRequireUUID=1,     /*!< Require that `id` is a valid UUID. */
   dliteIDKeepID=2           /*!< Store data under the given id, even if it
-                                 is not a valid UUID.  Not SOFT compatible,
+                                 is not a valid UUID.  Not recommended,
                                  but may be useful for input files. */
 } DLiteIDFlag;
 
@@ -67,6 +67,12 @@ DLiteStorage *dlite_storage_open_url(const char *url);
 int dlite_storage_close(DLiteStorage *s);
 
 
+/**
+  Flush storage `s`. Returns non-zero on error.
+*/
+int dlite_storage_flush(DLiteStorage *s);
+
+
 
 /**
   Returns the current mode of how to handle instance IDs.
@@ -94,12 +100,6 @@ int dlite_storage_is_writable(const DLiteStorage *s);
  */
 const char *dlite_storage_get_driver(const DLiteStorage *s);
 
-
-/* Dublicated declarations from dlite-storage-plugins.h */
-int dlite_storage_plugin_unload(const char *name);
-const char **dlite_storage_plugin_paths(void);
-int dlite_storage_plugin_path_insert(int n, const char *path);
-int dlite_storage_plugin_path_append(const char *path);
 
 /**
  * @name Querying content of a storage
@@ -129,6 +129,16 @@ int dlite_storage_iter_next(DLiteStorage *s, void *iter, char *buf);
  */
 void dlite_storage_iter_free(DLiteStorage *s, void *iter);
 
+/**
+  Delete instance from storage `s` using the deleteInstance api.
+  Returns non-zero on error or if deleteInstance is not supported.
+ */
+int dlite_storage_delete(DLiteStorage *s, const char *id);
+
+/**
+  Returns a malloc'ed string with plugin documentation or NULL on error.
+ */
+char *dlite_storage_help(DLiteStorage *s);
 
 
 /**

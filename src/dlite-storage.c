@@ -13,7 +13,6 @@
 #include "dlite-macros.h"
 #include "dlite-datamodel.h"
 #include "dlite-storage-plugins.h"
-#include "getuuid.h"
 
 #define GLOBALS_ID "dlite-storage-id"
 #define HOTLIST_CHUNK_LENGTH 8
@@ -54,7 +53,8 @@ static Globals *get_globals(void)
 {
   Globals *g = dlite_globals_get_state(GLOBALS_ID);
   if (!g) {
-    if (!(g = calloc(1, sizeof(Globals)))) FAIL("allocation failure");
+    if (!(g = calloc(1, sizeof(Globals))))
+     FAILCODE(dliteMemoryError, "allocation failure");
     dlite_globals_add_state(GLOBALS_ID, g, free_globals);
   }
   return g;
@@ -88,14 +88,17 @@ DLiteStorage *dlite_storage_open(const char *driver, const char *location,
   if (!(api = dlite_storage_plugin_get(driver))) goto fail;
   if (!(s = api->open(api, location, options))) goto fail;
   s->api = api;
-  if (!(s->location = strdup(location))) FAIL(NULL);
-  if (options && !(s->options = strdup(options))) FAIL(NULL);
+  if (!(s->location = strdup(location)))
+   FAILCODE(dliteMemoryError, "allocation failure");
+  if (options && !(s->options = strdup(options)))
+   FAILCODE(dliteMemoryError, "allocation failure");
 
   map_init(&s->cache);
 
   if (s->flags & dliteReadable && s->flags& dliteGeneric)
     dlite_storage_hotlist_add(s);
 
+  s->refcount = 1;
   return s;
  fail:
   if (s) free(s);
@@ -135,17 +138,33 @@ DLiteStorage *dlite_storage_open_url(const char *url)
 */
 int dlite_storage_close(DLiteStorage *s)
 {
-  int stat;
+  int stat=0;
   assert(s);
-  if (s->flags & dliteReadable && s->flags& dliteGeneric)
+  if (s->api->flush) stat = s->api->flush(s);
+
+  /* Only free the storage when there are no more references to it. */
+  if (--s->refcount > 0) return 0;
+
+  if (s->flags & dliteReadable && s->flags & dliteGeneric)
     dlite_storage_hotlist_remove(s);
 
-  stat = s->api->close(s);
+  stat |= s->api->close(s);
   free(s->location);
   if (s->options) free(s->options);
   map_deinit(&s->cache);
   free(s);
   return stat;
+}
+
+/*
+   Flush storage `s`. Returns non-zero on error.
+*/
+int dlite_storage_flush(DLiteStorage *s)
+{
+  assert(s);
+  if (s->api->flush) return s->api->flush(s);
+  return err(dliteUnsupportedError, "storage does not support flush: %s",
+             s->api->name);
 }
 
 
@@ -165,27 +184,6 @@ void dlite_storage_set_idflag(DLiteStorage *s, DLiteIDFlag idflag)
   s->idflag = idflag;
 }
 
-/*
-  Loads instance from storage `s` using the loadInstance api.
-  Returns NULL on error or if loadInstance is not supported.
- */
-DLiteInstance *dlite_storage_load(const DLiteStorage *s, const char *id)
-{
-  char uuid[DLITE_UUID_LENGTH+1];
-  DLiteInstance **ptr, *inst=NULL;
-  if (getuuid(uuid, id) < 0) return NULL;
-  if ((ptr = map_get(&(((DLiteStorage *)s)->cache), uuid))) return *ptr;
-
-  if (s->api->loadInstance) {
-    /* Add NULL to cache to mark that we are about to load the instance and
-       break recursive calls */
-    map_set(&(((DLiteStorage *)s)->cache), uuid, NULL);
-    inst = s->api->loadInstance(s, id);
-    map_set(&(((DLiteStorage *)s)->cache), uuid, inst);
-  }
-  return inst;
-}
-
 
 /*
   Returns a new iterator over all instances in storage `s` who's metadata
@@ -195,10 +193,14 @@ DLiteInstance *dlite_storage_load(const DLiteStorage *s, const char *id)
  */
 void *dlite_storage_iter_create(DLiteStorage *s, const char *pattern)
 {
+  void *iter;
   if (!s->api->iterCreate)
-    return errx(1, "driver '%s' does not support iterCreate()",
+    return errx(dliteUnsupportedError,
+                "driver '%s' does not support iterCreate()",
                 s->api->name), NULL;
-  return s->api->iterCreate(s, pattern);
+  if ((iter = s->api->iterCreate(s, pattern)))
+    s->refcount++;  // increase refcount on storage
+  return iter;
 }
 
 /*
@@ -212,7 +214,8 @@ void *dlite_storage_iter_create(DLiteStorage *s, const char *pattern)
 int dlite_storage_iter_next(DLiteStorage *s, void *iter, char *buf)
 {
   if (!s->api->iterNext)
-    return errx(-1, "driver '%s' does not support iterNext()", s->api->name);
+    return errx(dliteUnsupportedError,
+                "driver '%s' does not support iterNext()", s->api->name);
   return s->api->iterNext(iter, buf);
 }
 
@@ -221,10 +224,65 @@ int dlite_storage_iter_next(DLiteStorage *s, void *iter, char *buf)
  */
 void dlite_storage_iter_free(DLiteStorage *s, void *iter)
 {
+  // Do not call iterFree() during atexit(), since it may lead to segfault
   if (!s->api->iterFree)
-    errx(1, "driver '%s' does not support iterFree()", s->api->name);
-  else
+    errx(dliteUnsupportedError,
+         "driver '%s' does not support iterFree()", s->api->name);
+  else if (!dlite_globals_in_atexit() || getenv("DLITE_ATEXIT_FREE"))
     s->api->iterFree(iter);
+
+  /* dlite_storage_close() decreases the refcount on `s` which was
+     increased by dlite_storage_iter_create(). */
+  dlite_storage_close(s);
+}
+
+
+/*
+  Loads instance from storage `s` using the loadInstance api.
+  Returns NULL on error or if loadInstance is not supported.
+ */
+DLiteInstance *dlite_storage_load(const DLiteStorage *s, const char *id)
+{
+  char uuid[DLITE_UUID_LENGTH+1];
+  DLiteMapInstance *cache = &(((DLiteStorage *)s)->cache);
+  DLiteInstance *inst=NULL;
+  if (dlite_get_uuid(uuid, id) < 0) return NULL;
+
+  /* Break recursive calls if `id` is already being loaded */
+  if (map_get(cache, uuid)) return NULL;
+
+  if (s->api->loadInstance) {
+    /* Mark that we are loading the instance while calling loadInstance().
+       Don't keep the instance in the cache afterwards, since it holds no
+       reference to it.  Already loaded instances are found in the
+       instance store. */
+    map_set(cache, uuid, NULL);
+    inst = s->api->loadInstance(s, id);
+    map_remove(cache, uuid);
+  }
+  return inst;
+}
+
+
+/*
+  Delete instance from storage `s` using the deleteInstance api.
+  Returns non-zero on error or if deleteInstance is not supported.
+ */
+int dlite_storage_delete(DLiteStorage *s, const char *id)
+{
+  if (s->api->deleteInstance) return s->api->deleteInstance(s, id);
+  return err(dliteUnsupportedError, "storage does not support delete: %s",
+             s->api->name);
+}
+
+/*
+  Returns a malloc'ed string with plugin documentation or NULL on error.
+ */
+char *dlite_storage_help(DLiteStorage *s)
+{
+  if (s->api->help) return s->api->help(s->api);
+  return err(dliteUnsupportedError, "storage does not support help: %s",
+             s->api->name), NULL;
 }
 
 
@@ -238,7 +296,7 @@ void dlite_storage_iter_free(DLiteStorage *s, void *iter)
   dlite_storage_uuids_free().
 
   Not all plugins may implement this function.  In that case, NULL is
-  returned.
+  returned.  NULL is also returned on error.
  */
 char **dlite_storage_uuids(const DLiteStorage *s, const char *pattern)
 {
@@ -247,12 +305,14 @@ char **dlite_storage_uuids(const DLiteStorage *s, const char *pattern)
     char buf[DLITE_UUID_LENGTH+1];
     void *ptr, *iter = s->api->iterCreate(s, pattern);
     int n=0, len=0;
+
+    if (!iter) return NULL;
     while (s->api->iterNext(iter, buf) == 0) {
       if (n >= len) {
         len += 32;
         if (!(ptr = realloc(p, len*sizeof(char *)))) {
           free(p);
-          return err(1, "allocation failure"), NULL;
+          return err(dliteMemoryError, "allocation failure"), NULL;
         }
         p = ptr;
       }
@@ -262,7 +322,7 @@ char **dlite_storage_uuids(const DLiteStorage *s, const char *pattern)
     if (p) {
       if (!(ptr = realloc(p, (n+1)*sizeof(char *)))) {
         free(p);
-        return err(1, "allocation failure"), NULL;
+        return err(dliteMemoryError, "allocation failure"), NULL;
       }
       p = ptr;
       p[n] = NULL;
@@ -318,15 +378,18 @@ FUPaths *dlite_storage_paths(void)
   if (!(g = get_globals())) return NULL;
   if (!g->storage_paths) {
     if (!(g->storage_paths = calloc(1, sizeof(FUPaths))))
-      return err(1, "allocation failure"), NULL;
+      return err(dliteMemoryError, "allocation failure"), NULL;
     fu_paths_init_sep(g->storage_paths, "DLITE_STORAGES", "|");
     fu_paths_set_platform(g->storage_paths, dlite_get_platform());
 
-    if (dlite_use_build_root())
+    if (dlite_use_build_root()) {
+      fu_paths_append(g->storage_paths, dlite_BUILD_ROOT
+                      "/bindings/python/dlite/share/dlite/storages");
       fu_paths_extend(g->storage_paths, dlite_STORAGES, "|");
-    else
-      fu_paths_extend_prefix(g->storage_paths, dlite_root_get(),
-                             DLITE_ROOT "/" DLITE_STORAGES, "|");
+    } else {
+      fu_paths_extend_prefix(g->storage_paths, dlite_pkg_root_get(),
+                             DLITE_STORAGES, "|");
+    }
   }
   return g->storage_paths;
 }
@@ -405,7 +468,7 @@ DLiteStoragePathIter *dlite_storage_paths_iter_start()
 {
   DLiteStoragePathIter *iter=NULL;
   if (!(iter = calloc(1, sizeof(DLiteStoragePathIter))))
-    return err(1, "Allocation failure"), NULL;
+    return err(dliteMemoryError, "Allocation failure"), NULL;
   if (!(iter->pathiter = fu_pathsiter_init(dlite_storage_paths(), NULL))) {
     free(iter);
     return err(1, "Failure initiating storage path iterator"), NULL;
@@ -447,7 +510,7 @@ int dlite_storage_hotlist_clear()
   DLiteStorageHotlist *h;
   if (!(g = get_globals())) return -1;
   h = &g->hotlist;
-  if (h->storages) free(h->storages);
+  if (h->storages) free((void *)h->storages);
   memset(h, 0, sizeof(DLiteStorageHotlist));
   return 0;
 }
@@ -463,9 +526,9 @@ int dlite_storage_hotlist_add(const DLiteStorage *s)
   h = &g->hotlist;
   if (h->length <= h->nmemb) {
     size_t newlength = h->length + HOTLIST_CHUNK_LENGTH;
-    const DLiteStorage **storages = realloc(h->storages,
+    const DLiteStorage **storages = realloc((DLiteStorage **)h->storages,
                                             newlength*sizeof(DLiteStorage *));
-    if (!storages) return err(1, "allocation failure");
+    if (!storages) return err(dliteMemoryError, "allocation failure");
     h->length = newlength;
     h->storages = storages;
   }
@@ -500,7 +563,8 @@ int dlite_storage_hotlist_remove(const DLiteStorage *s)
   length = (h->nmemb / HOTLIST_CHUNK_LENGTH + 2)*HOTLIST_CHUNK_LENGTH;
   assert(length > h->nmemb);
   if (h->length > length) {
-    const DLiteStorage **storages = realloc(h->storages, length);
+    const DLiteStorage **storages = realloc((DLiteStorage **)h->storages,
+                                            length);
     assert(storages);  // redusing allocated memory should always be successful
     h->length = length;
     h->storages = storages;

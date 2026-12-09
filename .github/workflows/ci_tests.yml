@@ -1,77 +1,122 @@
 name: CI tests
 
-on: [push]
+# This CI builds DLite and runs (almost) all tests.
+#
+# The services needed by the storage plugin tests (postgresql, redis,
+# minio and mongodb) are started from test-services/compose.yaml, so
+# that CI and local testing use the same configuration.  The tests
+# connect to them with the default credentials defined in
+# bindings/python/testutils.py.  These are only used for throw-away
+# containers that are reachable from the runner itself.
+
+# Pull requests are tested via the `pull_request` event.  This covers PRs
+# from branches in this repository, from forks (outside contributors) and
+# from dependabot.  The `push` event is limited to master to test the
+# result after merging.  Without this limitation, every push to a PR
+# branch would run the tests twice: once for `push` and once for
+# `pull_request`.  A branch without a PR can be tested by triggering the
+# workflow manually (workflow_dispatch) from the Actions tab.
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+# Cancel a running PR test when new commits are pushed to the same PR.
+# Runs on master are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 
 jobs:
-  build:
-    runs-on: ubuntu-20.04
+
+  # Pull the Docker images of the test services once and store them with
+  # actions/cache, such that the pytest jobs don't pull from Docker Hub,
+  # whose rate limit for anonymous pulls may otherwise make CI fail.
+  # The cache key changes when the image tags in compose.yaml change.
+  docker-images:
+    name: Cache Docker images for test services
+    runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - name: Checkout repo
+      uses: actions/checkout@v7
 
-    - name: Update submodules
+    - name: Look up cached Docker images
+      id: cache
+      uses: actions/cache@v6
+      with:
+        path: ~/docker-images.tar
+        key: docker-images-${{ hashFiles('test-services/compose.yaml') }}
+        lookup-only: true
+
+    - name: Pull and save Docker images
+      if: steps.cache.outputs.cache-hit != 'true'
       run: |
-        git submodule init
-        git submodule update
-    - name: Get Cmake version
-      run: |
-        cmake --version
-    - name: Install dependencies
-      run: |
-        sudo apt-get update --fix-missing
-        sudo apt-get install \
-          libjansson-dev \
-          libhdf5-dev \
-          swig3.0 \
-          doxygen \
-          graphviz \
-          python3 \
-          python3-pip \
-          python3-dev \
-          python3-numpy \
-          python3-yaml \
-          python3-psycopg2
-    - name: Install Python dependencies
-      run: |
-        pip install --upgrade pip -r requirements.txt
-    - name: check numpy
-      run: |
-        which python3
-        python3 --version
-        pip3 --version
-        python3 -c 'import numpy as np; print(np.get_include())'
-    - name: configure
-      run: |
-        mkdir build
-        cd build
-        Python3_ROOT=$(python3 -c 'import sys; print(sys.exec_prefix)') \
-          CFLAGS='-Wno-missing-field-initializers' \
-          cmake .. -DFORCE_EXAMPLES=ON
-        cd -
-    - name: make
-      run: |
-        cd build
-        make
-        cd -
-    - name: install
-      run: |
-        cd build
-        make install
-        cd -
-    - name: make test
-      run: |
-        cd build
-        ctest || ctest --rerun-failed --output-on-failure -V
-        cd -
-    - name: build Linux wheel
-      run: |
-        cd python
-        pip install numpy wheel
-        python3 setup.py bdist_wheel
-        cd -
-    - name: Install python package via setup.py and test the installation
-      run: |
-        cd python
-        python3 setup.py install --user
-        cd ../bindings/python/tests
-        python3 __main__.py
+        images=$(docker compose -f test-services/compose.yaml config --images)
+        for image in $images; do
+          for attempt in 1 2 3 4 5; do
+            docker pull "$image" && break
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            echo "Pull of $image failed, retrying in $((attempt * 30)) s"
+            sleep $((attempt * 30))
+          done
+        done
+        docker save -o ~/docker-images.tar $images
+
+  test:
+    needs: docker-images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Restore Docker images
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/docker-images.tar
+          key: docker-images-${{ hashFiles('test-services/compose.yaml') }}
+          fail-on-cache-miss: true
+
+      - name: Load Docker images
+        run: docker load -i ~/docker-images.tar
+
+      - name: Start services
+        run: |
+          docker compose -f test-services/compose.yaml up -d --wait --pull never
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Run build_and_test.sh from the checked-out repo instead of the copy
+      # baked into the image, so changes to the script are tested without
+      # having to rebuild the image first.
+      #
+      # The Python versions to test with are given by PY_CI for the
+      # USE=test row in .github/platforms.txt.  Their virtual environments
+      # are created in .github/docker/Dockerfile-ubuntu.
+      - name: Run tests inside the container
+        run: |
+          PY_MINORS="$(python3 .github/scripts/platforms.py py-minors)"
+          echo "Test with Python versions: $PY_MINORS"
+          docker run --rm \
+            --volume $PWD:/io \
+            --network=host \
+            --env PY_MINORS="$PY_MINORS" \
+            ghcr.io/sintef/dlite/ubuntu_x86_64:latest \
+            bash /io/.github/docker/build_and_test.sh
+
+      - name: Show service logs
+        if: failure()
+        run: docker compose -f test-services/compose.yaml logs
+
+      - name: Stop services
+        if: always()
+        run: docker compose -f test-services/compose.yaml down

@@ -1,9 +1,21 @@
 # -*- Mode: cmake -*-
 #
-cmake_minimum_required(VERSION 3.14)
+cmake_minimum_required(VERSION 3.16)
+
+# macOS SDK 10.13 is supported by Xcode 15.0.1
+set(
+  CMAKE_OSX_DEPLOYMENT_TARGET "10.13"
+  CACHE STRING "Minimum macOS deployment version"
+  FORCE
+)
+# macOS version SDK: https://developer.apple.com/support/xcode/
+# (macOS in Deployment Targets column)
+# XCode version:
+# https://github.com/actions/runner-images?tab=readme-ov-file#available-images
+# (version supported by GitHub Runner images)
 
 project(dlite
-  VERSION 0.3.12
+  VERSION 0.5.52
   DESCRIPTION "Lightweight data-centric framework for semantic interoperability"
   HOMEPAGE_URL "https://github.com/SINTEF/dlite"
   LANGUAGES C
@@ -60,19 +72,23 @@ option(WITH_PYTHON      "Whether to build Python 3 bindings"               YES)
 option(WITH_FORTRAN     "Whether to build Fortran bindings"                 NO)
 option(WITH_HDF5        "Whether to build with HDF5 support"               YES)
 option(WITH_REDLAND     "Whether to build with RDF support (using librdf)" YES)
-option(WITH_THREADS     "Whether to build with threading support"           NO)
-option(WITH_DOC         "Whether to build documentation using doxygen"     YES)
+option(WITH_THREADS     "Whether to build with threading support"          YES)
+option(WITH_DOC         "Whether to build documentation (sphinx+doxygen)"   NO)
 option(WITH_EXAMPLES    "Whether to build/run examples during testing"     YES)
 option(FORCE_EXAMPLES   "Whether to force building/running examples"        NO)
 option(ALLOW_WARNINGS   "Whether to not fail on compilation warnings"      YES)
 option(WITH_STATIC_PYTHON "Whether to compile with static python libraries" NO)
 
-
 # Append our cmake-modules to CMAKE_MODULE_PATH
 list(APPEND CMAKE_MODULE_PATH ${dlite_SOURCE_DIR}/cmake)
 
-# Enable C99
-set(CMAKE_C_STANDARD 99)
+# Select C standard to be consistent with Python.  Default to c11
+if(WIN32)
+  set(CMAKE_C_STANDARD 99)
+else()
+  set(CMAKE_C_STANDARD 11)
+endif()
+message(STATUS "CMAKE_C_STANDARD=${CMAKE_C_STANDARD}")
 
 # Set default cmake configurations
 include(SetDefaults)
@@ -92,20 +108,37 @@ include(SetCompilerFlags)
 
 enable_c_compiler_flag_if_supported("-m64")
 
-# Enable compiler warnings
-if(CMAKE_COMPILER_IS_GNUCC)
+
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
   add_definitions(-D_GNU_SOURCE)
+  execute_process(COMMAND gcc -dumpfullversion OUTPUT_VARIABLE gcc_version)
+endif()
+
+# Enable compiler warnings
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU" OR
+  CMAKE_C_COMPILER_ID STREQUAL "Clang" OR
+  CMAKE_C_COMPILER_ID STREQUAL "AppleClang"
+)
   enable_c_compiler_flag_if_supported("-Wall")
   enable_c_compiler_flag_if_supported("-Wextra")
   enable_c_compiler_flag_if_supported("-Wpedantic")
-  execute_process(COMMAND gcc -dumpfullversion OUTPUT_VARIABLE gcc_version)
   if(NOT ALLOW_WARNINGS AND "${gcc_version}" VERSION_GREATER_EQUAL 9.0)
     enable_c_compiler_flag_if_supported("-Werror")
+  endif()
+
+  # Remove optimisations for Debug / allow debug info
+  # FIXME: Doesn't deal with multi-config generators
+  # Sets CMAKE_C_FLAGS
+  if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    enable_c_compiler_flag_if_supported("-g")
+    enable_c_compiler_flag_if_supported("-O0")
+    # enable_c_compiler_flag_if_supported("-Og")
+    # add_definitions(-DWITH_DEBUG -D_DEBUG)
   endif()
 endif()
 
 # Define MINGW if we are running a GNU compiler on a Windows system
-if(CMAKE_COMPILER_IS_GNUCC AND CMAKE_SYSTEM_NAME STREQUAL "Windows")
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CMAKE_SYSTEM_NAME STREQUAL "Windows")
   set(MINGW TRUE)
   enable_c_compiler_flag_if_supported("-Wno-pragmas")
   enable_c_compiler_flag_if_supported("-Wno-unknown-pragmas")
@@ -119,6 +152,11 @@ if(MSVC)
   # Do not complain about strdup() and similar POSIX functions to be
   # deprecated in MSVC
   add_definitions("-D_CRT_NONSTDC_NO_DEPRECATE")
+
+  # Do not complain about standard library functions
+  add_definitions("-D_CRT_SECURE_NO_WARNINGS")
+
+  set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
 endif()
 
 # Uncomment the lines below to compile with AddressSanitizer
@@ -126,82 +164,60 @@ endif()
 #set (CMAKE_LINKER_FLAGS_DEBUG "${CMAKE_LINKER_FLAGS_DEBUG} -fno-omit-frame-pointer -fsanitize=address")
 
 
-# Install paths
-# -------------
-# DLite install paths (CMAKE_INSTALL_PREFIX) is prepended to these
-set(DLITE_TEMPLATE_DIRS              "share/dlite/templates")
-set(DLITE_STORAGE_PLUGIN_DIRS        "share/dlite/storage-plugins")
-set(DLITE_MAPPING_PLUGIN_DIRS        "share/dlite/mapping-plugins")
-set(DLITE_PYTHON_MAPPING_PLUGIN_DIRS "share/dlite/python-mapping-plugins")
-set(DLITE_PYTHON_STORAGE_PLUGIN_DIRS "share/dlite/python-storage-plugins")
-set(DLITE_STORAGES                   "share/dlite/storages")
+# Linker RPATH / RUNPATH
+# ----------------------
+#
+# Note: lib can be lib64 on some Linux platforms e.g. Fedora and SuSE.
+#   This includes the Python lib as per the documentation below:
+#   https://docs.python.org/3/using/configure.html#cmdoption-with-platlibdir
+#
+# Note: Ubuntu & Debian use 'Multipath' triplet subdirectories for libraries
+#   The compiler's target machine triplet can be obtained with `gcc -dumpmachine`
+#
+# Useful info at:
+# https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
 
-# Install path for CMake files
-if(WIN32 AND NOT CYGWIN)
-  set(DLITE_INSTALL_CMAKE_DIR "cmake")
-else()
-  set(DLITE_INSTALL_CMAKE_DIR "share/dlite/cmake")
+set(CMAKE_SKIP_RPATH FALSE)
+set(CMAKE_SKIP_BUILD_RPATH FALSE)
+set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
+set(CMAKE_INSTALL_RPATH "")
+set(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
+if(APPLE)
+  # macOS needs full paths hence use of @loader_path in the target properties for *_RPATH
+  # @loader_path is replaced at runtime by the directory the target is loaded from.
+  set(CMAKE_MACOSX_RPATH TRUE)
+endif()
+  # Linux uses DT_RUNPATH which can be overridden by the environment variable LD_LIBRARY_PATH
+  # $ORIGIN is replaced at runtime by the directory the target is loaded from.
+
+
+# On some 32-bit systems (like manylinux2014_i686) we have to manually
+# link against -lutil -lm
+if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+  list(APPEND extra_link_libraries util m)
 endif()
 
-# Variables to include in dliteConfig.cmake
-set(DLITE_CONFIG_VARS
-  dlite_VERSION
-  DLITE_ROOT
-  DLITE_INCLUDE_DIRS
-  DLITE_LIBRARY_DIR
-  DLITE_RUNTIME_DIR
-  DLITE_TEMPLATE_DIRS
-  DLITE_STORAGE_PLUGIN_DIRS
-  DLITE_MAPPING_PLUGIN_DIRS
-  )
-if(WITH_HDF5)
-  list(APPEND DLITE_CONFIG_VARS HDF5_LIBRARIES)
-endif()
-if(WITH_PYTHON)
-  #FIME: Python3_LIBRARIES is undefined here
-  list(APPEND DLITE_CONFIG_VARS
-    Python3_LIBRARIES
-    DLITE_PYTHON_STORAGE_PLUGIN_DIRS
-    DLITE_PYTHON_MAPPING_PLUGIN_DIRS
-    )
-endif()
 
-# ------------------------
-# Installation environment
-# ------------------------
-
-# Define installation directory names according to the GNU standards
-include(GNUInstallDirs)
-
-# Installation paths
-set(DLITE_ROOT ${CMAKE_INSTALL_PREFIX})
-set(DLITE_INCLUDE_DIRS include/dlite)
-set(DLITE_LIBRARY_DIR  lib)
-set(DLITE_RUNTIME_DIR  bin)
-set(DLITE_DATA_DIR     share/dlite)
-
-include(MakePlatformPaths)
-make_platform_paths(
-  PATHS
-    DLITE_ROOT
-    DLITE_INCLUDE_DIRS
-    DLITE_LIBRARY_DIR
-    DLITE_RUNTIME_DIR
-    DLITE_DATA_DIR
-  )
-
+# ---------------------
+# Optional dependencies
+# ---------------------
 
 #
 # hdf5
 # ====
 if(WITH_HDF5)
-  find_package(HDF5 1.8.20 COMPONENTS C REQUIRED)
-  if(WIN32)
-    list(APPEND HDF5_LIBRARIES Kernel32)
+  find_package(HDF5 1.8.20 COMPONENTS C)
+  if(HDF5_FOUND)
+    if(WIN32)
+      list(APPEND HDF5_LIBRARIES Kernel32)
+    else()
+      list(APPEND HDF5_LIBRARIES m dl)
+    endif()
   else()
-    list(APPEND HDF5_LIBRARIES m dl)
+    set(WITH_HDF5 OFF)
   endif()
 endif()
+
 
 #
 # Redland
@@ -229,6 +245,33 @@ endif()
 # Python
 # ======
 if(WITH_PYTHON)
+  # Oldest supported Python version.  DLite is compiled against the
+  # limited API of this version (as a hex number for Py_LIMITED_API)
+  set(DLITE_PYTHON_MIN_VERSION "3.11")
+  set(DLITE_PY_LIMITED_API "0x030B0000")
+
+  # Whether to link against the Python library.
+  #
+  # Python wheels (built with scikit-build-core, see pyproject.toml) do
+  # not link against libpython on Linux and macOS.  The Python symbols
+  # are instead provided by the interpreter that loads DLite.  Together
+  # with the limited API, this allows the same wheel to be used with
+  # all Python versions >= DLITE_PYTHON_MIN_VERSION.  The command-line
+  # tools in the wheel are then built as shared libraries that are
+  # called from the running interpreter (see tools/CMakeLists.txt).
+  if(SKBUILD AND NOT WIN32)
+    set(link_python_default OFF)
+  else()
+    set(link_python_default ON)
+  endif()
+  option(DLITE_LINK_PYTHON "Whether to link against the Python library"
+    ${link_python_default})
+  if(DLITE_LINK_PYTHON)
+    set(python_dev_component Development)
+  else()
+    set(python_dev_component Development.Module)
+  endif()
+
   message(STATUS "Looking for Python3")
   if(CROSS_TARGET AND MINGW)
     set(Python3_FIND_REGISTRY NEVER)
@@ -242,36 +285,177 @@ if(WITH_PYTHON)
     set(Python3_USE_STATIC_LIBS TRUE)
   endif()
 
-  # Find Python package
-  set(CMAKE_CROSSCOMPILING_EMULATOR ${RUNNER})
-  #find_package(Python3 REQUIRED COMPONENTS Interpreter Development NumPy)
-  find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
-  find_package(NumPy REQUIRED)
-  unset(CMAKE_CROSSCOMPILING_EMULATOR)
+  # Find Python version
+  if(DEFINED ENV{VIRTUAL_ENV})
+    message(STATUS "Detected virtual environment $ENV{VIRTUAL_ENV}")
 
-  # Link libraries when compiling against static Python (e.g. manylinux)
-  if(WITH_STATIC_PYTHON)
-    execute_process(
-      COMMAND ${Python3_EXECUTABLE}-config --ldflags
-      OUTPUT_VARIABLE Python3_LDFLAGS
-      OUTPUT_STRIP_TRAILING_WHITESPACE
+    if(NOT Python3_FIND_VIRTUALENV)
+      message(STATUS "Setting Python3_FIND_VIRTUALENV=ONLY")
+      set(Python3_FIND_VIRTUALENV=ONLY)
+    endif()
+
+    if(NOT PYTHON_VERSION)
+      find_program(
+        python_exe
+        NAMES python python3
+        PATHS $ENV{VIRTUAL_ENV}/bin
+        REQUIRED
+        NO_DEFAULT_PATH
       )
-    # TODO: find a more portable way to add the "-Xlinker -export-dynamic" options.
-    # They are needed to ensure that the linker include all symbols in
-    # the static Python library.
-    set(Python3_STATIC_LIBS
-      ${Python3_LDFLAGS}
-      -Xlinker -export-dynamic
-      ${Python3_LIBRARY}
+      execute_process(
+        COMMAND ${python_exe} -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}', end='')"
+        OUTPUT_VARIABLE pyversion
       )
+      message(STATUS "Setting PYTHON_VERSION=${pyversion}")
+      set(PYTHON_VERSION "${pyversion}")
+    endif()
   endif()
 
+  # Find Python package
+  set(CMAKE_CROSSCOMPILING_EMULATOR ${RUNNER})
+  if (PYTHON_VERSION)
+    find_package(Python3 ${PYTHON_VERSION} EXACT
+      REQUIRED COMPONENTS Interpreter ${python_dev_component} NumPy)
+  else()
+    find_package(Python3 ${DLITE_PYTHON_MIN_VERSION}
+      REQUIRED COMPONENTS Interpreter ${python_dev_component} NumPy)
+  endif()
+  unset(CMAKE_CROSSCOMPILING_EMULATOR)
+
+  if(Python3_VERSION VERSION_LESS DLITE_PYTHON_MIN_VERSION)
+    message(FATAL_ERROR
+      "DLite requires Python ${DLITE_PYTHON_MIN_VERSION} or newer, "
+      "found Python ${Python3_VERSION}")
+  endif()
+
+  # Compile against the Python limited API, such that the same binaries
+  # can be used with all Python versions >= DLITE_PYTHON_MIN_VERSION.
+  # See https://docs.python.org/3/c-api/stable.html
+  add_compile_definitions(Py_LIMITED_API=${DLITE_PY_LIMITED_API})
+
+  # Python3_LIBRARIES is not defined when only Development.Module is
+  # found, but it is exported to dliteConfig.cmake
+  if(NOT DEFINED Python3_LIBRARIES)
+    set(Python3_LIBRARIES "")
+  endif()
+
+  # Python library to link against.  With MSVC, link against the stable
+  # ABI library python3.lib instead of the version-specific python3X.lib
+  set(DLITE_PYTHON_LIBRARY "")
+  if(DLITE_LINK_PYTHON)
+    set(DLITE_PYTHON_LIBRARY ${Python3_LIBRARIES})
+    if(MSVC)
+      find_file(Python3_SABI_LIB python3.lib
+        PATHS ${Python3_LIBRARY_DIRS} NO_DEFAULT_PATH)
+      mark_as_advanced(Python3_SABI_LIB)
+      if(Python3_SABI_LIB)
+        set(DLITE_PYTHON_LIBRARY ${Python3_SABI_LIB})
+      endif()
+      # pyconfig.h adds python3.lib to the libraries to link with a
+      # `#pragma comment(lib, ...)`, so the linker must be able to find it
+      link_directories(${Python3_LIBRARY_DIRS})
+    endif()
+  elseif(APPLE)
+    # Leave the Python symbols to be resolved at runtime
+    string(APPEND CMAKE_SHARED_LINKER_FLAGS " -undefined dynamic_lookup")
+    string(APPEND CMAKE_MODULE_LINKER_FLAGS " -undefined dynamic_lookup")
+  endif()
+
+  file(TO_CMAKE_PATH "${Python3_SITEARCH}" Python3_SITEARCH)
+
+  if(NOT DLITE_PKG_ROOT)
+    set(DLITE_PKG_ROOT "${Python3_SITEARCH}/dlite")
+  endif()
+
+  # Add linker flags for linking against Python
+  # Returns 'None' on Windows
+  execute_process(
+    COMMAND ${Python3_EXECUTABLE} -c "import sysconfig; print(sysconfig.get_config_var('PY_LDFLAGS'))"
+    OUTPUT_VARIABLE Python3_LDFLAGS
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+  )
+
+  message(STATUS "Python3_LDFLAGS = ${Python3_LDFLAGS}")
+
+  if(Python3_LDFLAGS AND NOT Python3_LDFLAGS STREQUAL "None")
+    if(APPLE)
+      # Strip out `-arch xyz` flags if present. On macOS multi-architecture is common
+      # leading to it needing to be compiled on multiple architectures.
+      # The correct generators/ toolkits are not setup to handle this.
+      # GitHub macOS runner images tend to have universal binaries with e.g. -arch x86_64;arm64
+      separate_arguments(Python3_LDFLAGS_ARGS UNIX_COMMAND ${Python3_LDFLAGS})
+      set(skip_next FALSE)
+      set(Python3_LDFLAGS "")
+      foreach(arg ${Python3_LDFLAGS_ARGS})
+        if(${arg} STREQUAL "-arch")
+          set(skip_next TRUE)
+        elseif(${skip_next})
+          set(skip_next FALSE)
+        elseif(${arg} MATCHES "[ ]+")
+          list(APPEND Python3_LDFLAGS "\"${arg}\"")
+        else()
+          list(APPEND Python3_LDFLAGS ${arg})
+        endif()
+      endforeach()
+      string(JOIN " " Python3_LDFLAGS ${Python3_LDFLAGS})
+      string(STRIP "${Python3_LDFLAGS}" Python3_LDFLAGS)
+      unset(skip_next)
+      unset(Python3_LDFLAGS_ARGS)
+    endif()
+    list(APPEND extra_link_libraries ${Python3_LDFLAGS})
+  endif()
+
+  # Find python-config
+  find_program(
+    Python3_config
+    NAMES ${Python3_EXECUTABLE}-config python3-config python-config
+    HINTS ${CMAKE_INSTALL_PREFIX}/bin
+  )
+
+  # Link libraries when compiling against static Python (e.g. manylinux)
+  if(WITH_STATIC_PYTHON AND DLITE_LINK_PYTHON)
+    execute_process(
+      COMMAND ${Python3_config} --ldflags --embed
+      OUTPUT_VARIABLE Python3_LDFLAGS
+      OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+
+    # Linker flags "-Xlinker -export-dynamic" are needed to ensure that
+    # the linker include all symbols in the static Python library.
+    include(CheckLinkerFlag)
+    check_linker_flag(C "-Xlinker -export-dynamic" HAVE_linker_dynexport)
+    if(HAVE_linker_dynexport)
+      list(APPEND Python3_LDFLAGS "-Xlinker" "-export-dynamic")
+    endif()
+
+    set(Python3_STATIC_LIBS
+      ${Python3_LDFLAGS}
+      ${Python3_LIBRARY}
+    )
+    if(Python3_STATIC_LIBS)
+      list(APPEND extra_link_libraries ${Python3_STATIC_LIBS})
+    endif()
+  endif()
+
+  add_custom_target(wheel
+    COMMAND ${Python3_EXECUTABLE} -m pip wheel --no-deps -w dist
+        ${dlite_SOURCE_DIR}
+    DEPENDS ${dlite}
+    COMMENT "Build Python wheels"
+  )
+
+  message(STATUS "Python3_SITEARCH = ${Python3_SITEARCH}")
   message(STATUS "Python3_LIBRARIES = ${Python3_LIBRARIES}")
   message(STATUS "Python3_EXECUTABLE = ${Python3_EXECUTABLE}")
   message(STATUS "Python3_INCLUDE_DIRS = ${Python3_INCLUDE_DIRS}")
+  message(STATUS "Python3_NumPy_VERSION=${Python3_NumPy_VERSION}")
   message(STATUS "Python3_NumPy_INCLUDE_DIRS = ${Python3_NumPy_INCLUDE_DIRS}")
   message(STATUS "Python3_STATIC_LIBS = ${Python3_STATIC_LIBS}")
-
+  message(STATUS "DLITE_LINK_PYTHON = ${DLITE_LINK_PYTHON}")
+  message(STATUS "DLITE_PYTHON_LIBRARY = ${DLITE_PYTHON_LIBRARY}")
+  message(STATUS "Python3_LINK_OPTIONS = ${Python3_LINK_OPTIONS}")
+  #message(STATUS "Python3_LIBRARY_DIRS = ${Python3_LIBRARY_DIRS}")
+  #message(STATUS "Python3_RUNTIME_LIBRARY_DIRS = ${Python3_RUNTIME_LIBRARY_DIRS}")
 
   if (WIN32)
     # Prepare to workaround Anaconda issues on Windows
@@ -294,11 +478,9 @@ if(WITH_PYTHON)
   mark_as_advanced(ffi)
   get_filename_component(dlite_PATH_EXTRA ${ffi} DIRECTORY)
 
-  set(DLITE_PYTHONPATH
-    ${DLITE_LIBRARY_DIR}/python${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}/site-packages)
-
-
+  set(DLITE_PYTHONPATH ${Python3_SITEARCH})
 else()
+  set(DLITE_PKG_ROOT "${DLITE_ROOT}")
   set(Python3_LIBRARIES "")
 endif()
 
@@ -318,12 +500,112 @@ if(WITH_FORTRAN)
 endif()
 
 
+# Unset extra_link_libraries if it is empty
+message(STATUS "extra_link_libraries = ${extra_link_libraries}")
+if(extra_link_libraries MATCHES "^[ \t\n\r;]*$")
+  unset(extra_link_libraries)
+endif()
+
+
+# ------------------------
+# Installation environment
+# ------------------------
+
+# Define installation directory names according to the GNU standards
+include(GNUInstallDirs)
+
+# Installation paths
+set(DLITE_ROOT ${CMAKE_INSTALL_PREFIX})
+set(DLITE_BUILD_ROOT ${dlite_BINARY_DIR})
+set(DLITE_INCLUDE_DIRS include/dlite)
+set(DLITE_LIBRARY_DIR  lib)
+set(DLITE_RUNTIME_DIR  bin)
+set(DLITE_DATA_DIR     share/dlite)
+
+# Install path for CMake files
+if(WIN32 AND NOT CYGWIN)
+  set(DLITE_INSTALL_CMAKE_DIR "cmake")
+else()
+
+  if(Python3_FIND_VIRTUALENV)
+    set(DLITE_INSTALL_CMAKE_DIR "share/cmake")
+  else()
+    set(DLITE_INSTALL_CMAKE_DIR "${CMAKE_INSTALL_PREFIX}/share/cmake")
+  endif()
+message(STATUS "DLITE_INSTALL_CMAKE_DIR = ${DLITE_INSTALL_CMAKE_DIR}")
+
+
+endif()
+
+
+include(MakePlatformPaths)
+make_platform_paths(
+  PATHS
+    DLITE_ROOT
+    DLITE_BUILD_ROOT
+    DLITE_INCLUDE_DIRS
+    DLITE_LIBRARY_DIR
+    DLITE_RUNTIME_DIR
+    DLITE_DATA_DIR
+    DLITE_INSTALL_CMAKE_DIR
+  )
+
+
+message(STATUS "CMAKE_INSTALL_PREFIX = ${CMAKE_INSTALL_PREFIX}")
+message(STATUS "DLITE_ROOT = ${DLITE_ROOT}")
+message(STATUS "DLITE_PKG_ROOT = ${DLITE_PKG_ROOT}")
+
+
+
+# DLite install paths relative to DLITE_PKG_ROOT
+set(DLITE_TEMPLATE_DIRS               "share/dlite/templates")
+set(DLITE_STORAGE_PLUGIN_DIRS         "share/dlite/storage-plugins")
+set(DLITE_MAPPING_PLUGIN_DIRS         "share/dlite/mapping-plugins")
+set(DLITE_PYTHON_MAPPING_PLUGIN_DIRS  "share/dlite/python-mapping-plugins")
+set(DLITE_PYTHON_STORAGE_PLUGIN_DIRS  "share/dlite/python-storage-plugins")
+set(DLITE_PYTHON_PROTOCOL_PLUGIN_DIRS "share/dlite/python-protocol-plugins")
+set(DLITE_STORAGES                    "share/dlite/storages")
+
+
+
+# Variables to include in dliteConfig.cmake
+# -----------------------------------------
+set(DLITE_CONFIG_VARS
+  dlite_VERSION
+  DLITE_ROOT
+  DLITE_PKG_ROOT
+  DLITE_INCLUDE_DIRS
+  DLITE_LIBRARY_DIR
+  DLITE_RUNTIME_DIR
+  DLITE_TEMPLATE_DIRS
+  DLITE_STORAGE_PLUGIN_DIRS
+  DLITE_MAPPING_PLUGIN_DIRS
+  )
+if(WITH_HDF5)
+  list(APPEND DLITE_CONFIG_VARS HDF5_LIBRARIES)
+endif()
+if(WITH_PYTHON)
+  #FIME: Python3_LIBRARIES is undefined here
+  list(APPEND DLITE_CONFIG_VARS
+    Python3_LIBRARIES
+    DLITE_PYTHON_STORAGE_PLUGIN_DIRS
+    DLITE_PYTHON_MAPPING_PLUGIN_DIRS
+    DLITE_PYTHON_PROTOCOL_PLUGIN_DIRS
+  )
+endif()
+
+
 # Testing
 # -------
-set(logfile "${CMAKE_CURRENT_BINARY_DIR}/valgrind_python.log")
-set(suppfile "${CMAKE_CURRENT_BINARY_DIR}/valgrind_python.supp")
-set(dlite_supp "${dlite_SOURCE_DIR}/cmake/valgrind-dlite.supp")
-set(python_supp "${dlite_SOURCE_DIR}/cmake/valgrind-python.supp")
+if(WITH_PYTHON)
+  set(logfile "${CMAKE_CURRENT_BINARY_DIR}/valgrind_python.log")
+  set(suppfile "${CMAKE_CURRENT_BINARY_DIR}/valgrind_python.supp")
+  set(dlite_supp "${dlite_SOURCE_DIR}/cmake/valgrind-dlite.supp")
+  set(python_supp "${dlite_SOURCE_DIR}/cmake/valgrind-python.supp")
+else()
+  set(logfile "${CMAKE_CURRENT_BINARY_DIR}/valgrind.log")
+  set(suppfile "${dlite_SOURCE_DIR}/cmake/valgrind-dlite.supp")
+endif()
 
 # Must be assigned before including CTest
 set(MEMORYCHECK_COMMAND_OPTIONS "-q --tool=memcheck --leak-check=yes --show-leak-kinds=definite,indirect --errors-for-leak-kinds=definite --num-callers=200 --keep-debuginfo=yes --suppressions=${suppfile} --gen-suppressions=all")
@@ -334,13 +616,12 @@ find_program(MEMORYCHECK_COMMAND NAMES valgrind)
 
 if(MEMORYCHECK_COMMAND)
   if(WITH_PYTHON)
-    set(suppressions ${suppfile})
-
     # Generate platform-specific suppressions file for Python
     add_custom_command(
       OUTPUT ${logfile}
       COMMAND ${CMAKE_COMMAND}
-        -E env PYTHONMALLOC=malloc ${MEMORYCHECK_COMMAND}
+        -E env PYTHONMALLOC=malloc DLITE_ATEXIT_FREE=
+        -- ${MEMORYCHECK_COMMAND}
         --leak-check=yes
         --show-leak-kinds=all
         --keep-debuginfo=yes
@@ -348,7 +629,10 @@ if(MEMORYCHECK_COMMAND)
         --gen-suppressions=all
         --log-file=${logfile}
         ${Python3_EXECUTABLE} ${dlite_SOURCE_DIR}/cmake/valgrind_python.py
-      MAIN_DEPENDENCY ${dlite_SOURCE_DIR}/cmake/valgrind_python.py
+      MAIN_DEPENDENCY ${dlite_supp}
+      DEPENDS
+        ${python_supp}
+        ${dlite_SOURCE_DIR}/cmake/valgrind_python.py
       COMMENT "Generating valgrind suppressions log file for Python"
       )
     add_custom_command(
@@ -366,23 +650,34 @@ if(MEMORYCHECK_COMMAND)
         ${CMAKE_CURRENT_SOURCE_DIR}/cmake/valgrind-log2supp.py
       COMMENT "Convert valgrind log file to suppressions for Python"
       )
-  else()
-    set(suppressions ${dlite_supp})
   endif()
 
   set(MEMORYCHECK_SUPPRESSIONS_FILE
-    ${suppressions}
+    ${suppfile}
     CACHE FILEPATH "File that contains suppressions for the memory checker"
-    )
+  )
+
+  # Generate a wrapper for ctest that allows to passing arguments from the
+  # environment to ctest.  Useful for running a single test, like
+  #
+  #     CTEST_ARGS="-R test_compat" make memcheck
+  #
+  configure_file(
+    ${dlite_SOURCE_DIR}/cmake/ctest.sh
+    ${dlite_BINARY_DIR}/ctest.sh
+    @ONLY
+    #USE_SOURCE_PERMISSIONS  # available from cmake 3.20
+  )
 
   add_custom_target(memcheck
     COMMAND ${CMAKE_COMMAND}
-        -E env PYTHONMALLOC=malloc ${CMAKE_CTEST_COMMAND}
+        -E env PYTHONMALLOC=malloc DLITE_ATEXIT_FREE=
+            -- ${dlite_BINARY_DIR}/ctest.sh
             --exclude-regex static-code-analysis
             --force-new-ctest-process
             --output-on-failure
             --test-action memcheck
-    DEPENDS ${suppressions}
+    DEPENDS ${suppfile}
     COMMENT "Runs memory check with valgrind"
     )
 endif()
@@ -390,15 +685,41 @@ endif()
 
 find_program(CPPCHECK cppcheck)
 if(CPPCHECK)
+
+  # Create cppcheck-build-dir
+  file(MAKE_DIRECTORY ${dlite_BINARY_DIR}/cppcheck)
+
+  # Ignore all directories matching "build-*"
+  file(GLOB builddirs build-*)
+  foreach(dir ${builddirs})
+    set(cppcheck_ignore_options "${cppcheck_ignore_options} -i ${dir}")
+  endforeach()
+
+  # Bug in cppcheck 2.18.3
+  # We have to use --check-level=exhaustive to get rid of information output.
+  # Otherwise there will be a lot of information output which will make the
+  # test failing.
   add_test(
     NAME static-code-analysis
-    COMMAND ${CPPCHECK} ${CMAKE_CURRENT_SOURCE_DIR}
-      --language=c -q --force --error-exitcode=2 --inline-suppr
-      -i build -i python
-      -I${dlite_SOURCE_DIR}/src ${NUMBER_OF_CPUS_OPTION}
+    COMMAND ${CPPCHECK}
+      --language=c -q --error-exitcode=2 --inline-suppr --force
+      --disable=information --check-level=exhaustive
+      --cppcheck-build-dir=${dlite_BINARY_DIR}/cppcheck
+      -i build -i python ${cppcheck_ignore_options}
+      -I${dlite_SOURCE_DIR}/src -I${dlite_BINARY_DIR}/src
+      ${NUMBER_OF_CPUS_OPTION}
+      ${dlite_SOURCE_DIR}/src
+      ${dlite_SOURCE_DIR}/storages
+      ${dlite_SOURCE_DIR}/tools
+      ${dlite_SOURCE_DIR}/bindings
+      ${dlite_SOURCE_DIR}/examples
+      ${dlite_BINARY_DIR}/src
+      ${dlite_BINARY_DIR}/storages
+      ${dlite_BINARY_DIR}/tools
+      ${dlite_BINARY_DIR}/bindings
+      #${dlite_BINARY_DIR}/examples
     )
 endif()
-
 
 
 # -------------------------------------------
@@ -438,6 +759,15 @@ macro(build_append lst)
   endforeach()
 endmacro()
 
+# Directory and path separators
+if(WIN32)
+  set(DIRSEP "\\")
+  set(PATHSEP ";")
+else()
+  set(DIRSEP "/")
+  set(PATHSEP ":")
+endif()
+
 # PATH - path to runtime directories (.exe and .dll)
 set(dlite_PATH "")
 if(WIN32)
@@ -464,6 +794,7 @@ if(WIN32)
   if(HAVE_REDLAND)
     list(APPEND dlite_PATH ${REDLAND_RUNTIME_DIR})
   endif()
+  list(APPEND dlite_PATH "${CMAKE_INSTALL_PREFIX}/bin")
 endif()
 list(REMOVE_DUPLICATES dlite_PATH)
 
@@ -497,24 +828,40 @@ endif()
 
 # LD_LIBRARY_PATH - path to shared library directories (Linux only)
 set(dlite_LD_LIBRARY_PATH "")
-build_append(dlite_LD_LIBRARY_PATH
+set(dlite_TEMP_LIBRARY_PATH "")
+build_append(dlite_TEMP_LIBRARY_PATH
   ${dlite_BINARY_DIR}/src
   ${dlite_BINARY_DIR}/src/utils
   )
 if(WITH_PYTHON)
-  build_append(dlite_LD_LIBRARY_PATH ${dlite_BINARY_DIR}/src/pyembed)
+  build_append(dlite_TEMP_LIBRARY_PATH ${dlite_BINARY_DIR}/src/pyembed)
 endif()
+
 #list(APPEND dlite_LD_LIBRARY_PATH
 #  ${HDF5_RUNTIME_DIR}
 #  )
-list(REMOVE_DUPLICATES dlite_LD_LIBRARY_PATH)
 
 # PYTHONPATH - Python search path for modules and packages
 set(dlite_PYTHONPATH
   ${dlite_BINARY_DIR}/bindings/python
-  )
+  $ENV{PYTHONPATH}
+)
+
+# MacOS cannot use LD_LIBRARY_PATH on versions with System Integrity Protection (SIP)
+# so add to PYTHONPATH instead
+if(APPLE)
+  list(APPEND dlite_PYTHONPATH ${dlite_TEMP_LIBRARY_PATH})
+elseif(UNIX)
+  set(dlite_LD_LIBRARY_PATH ${dlite_TEMP_LIBRARY_PATH})
+  list(REMOVE_DUPLICATES dlite_LD_LIBRARY_PATH)
+endif()
+unset(dlite_TEMP_LIBRARY_PATH)
+
 if(dlite_PYTHONPATH)
   list(REMOVE_DUPLICATES dlite_PYTHONPATH)
+endif()
+if(NOT dlite_PYTHONPATH MATCHES "\\\\")
+  list(TRANSFORM dlite_PYTHONPATH REPLACE "\\\\" "\\\\\\\\")
 endif()
 
 # DLITE_STORAGE_PLUGIN_DIRS - search path for DLite storage plugins
@@ -529,46 +876,36 @@ endif()
 if(WITH_PYTHON)
   build_append(dlite_STORAGE_PLUGINS ${dlite_BINARY_DIR}/storages/python)
 endif()
-list(REMOVE_DUPLICATES dlite_STORAGE_PLUGINS)
 
 # DLITE_MAPPING_PLUGIN_DIRS - search path for DLite mapping plugins
 set(dlite_MAPPING_PLUGINS "")
-list(REMOVE_DUPLICATES dlite_MAPPING_PLUGINS)
 
 # DLITE_PYTHON_STORAGE_PLUGIN_DIRS - search path for Python storage plugins
 set(dlite_PYTHON_STORAGE_PLUGINS
   ${dlite_SOURCE_DIR}/storages/python/python-storage-plugins
-  )
-list(REMOVE_DUPLICATES dlite_PYTHON_STORAGE_PLUGINS)
+)
 
 # DLITE_PYTHON_MAPPING_PLUGIN_DIRS - search path for Python mapping plugins
 set(dlite_PYTHON_MAPPING_PLUGINS
   ${dlite_SOURCE_DIR}/bindings/python/python-mapping-plugins
-  )
-list(REMOVE_DUPLICATES dlite_PYTHON_MAPPING_PLUGINS)
+)
+
+# DLITE_PYTHON_PROTOCOL_PLUGIN_DIRS - search path for Python protocol plugins
+set(dlite_PYTHON_PROTOCOL_PLUGINS
+  ${dlite_SOURCE_DIR}/bindings/python/python-protocol-plugins
+)
 
 # DLITE_TEMPLATE_DIRS - search path for DLite templates
 set(dlite_TEMPLATES
   ${dlite_SOURCE_DIR}/tools/templates
-  )
-list(REMOVE_DUPLICATES dlite_TEMPLATES)
+)
 
 # DLITE_STORAGES - DLite storages (inc. metadata)
 set(dlite_STORAGES
   ${dlite_SOURCE_DIR}/examples/storages/*.json
-  )
-list(REMOVE_DUPLICATES dlite_STORAGES)
+  ${dlite_SOURCE_DIR}/src/datamodels/*.json
+)
 
-#if(UNIX)
-#  string(REPLACE ";" ":" dlite_PATH             "${dlite_PATH}")
-#  string(REPLACE ";" ":" dlite_LD_LIBRARY_PATH  "${dlite_LD_LIBRARY_PATH}")
-#  string(REPLACE ";" ":" dlite_PYTHONPATH       "${dlite_PYTHONPATH}")
-#  string(REPLACE ";" ":" dlite_STORAGE_PLUGINS  "${dlite_STORAGE_PLUGINS}")
-#  string(REPLACE ";" ":" dlite_MAPPING_PLUGINS  "${dlite_MAPPING_PLUGINS}")
-#  string(REPLACE ";" ":" dlite_PYTHON_STORAGE_PLUGINS  "${dlite_PYTHON_STORAGE_PLUGINS}")
-#  string(REPLACE ";" ":" dlite_PYTHON_MAPPING_PLUGINS  "${dlite_PYTHON_MAPPING_PLUGINS}")
-#  string(REPLACE ";" ":" dlite_TEMPLATES        "${dlite_TEMPLATES}")
-#endif()
 
 make_platform_paths(
   PATHS
@@ -576,13 +913,13 @@ make_platform_paths(
     dlite_PYTHONPATH
     dlite_PYTHON_STORAGE_PLUGINS
     dlite_PYTHON_MAPPING_PLUGINS
+    dlite_PYTHON_PROTOCOL_PLUGINS
     dlite_TEMPLATES
     dlite_STORAGES
   MULTI_CONFIG_PATHS
     dlite_PATH
     dlite_STORAGE_PLUGINS
     dlite_MAPPING_PLUGINS
-  #PATHSEP0
   )
 
 # Workaround for cross-compiling for Windows on Linux using MinGW.
@@ -599,16 +936,6 @@ if(CROSS_TARGET AND MINGW)
 endif()
 
 
-set(dlite_PATH_NATIVE1 "${CMAKE_INSTALL_PREFIX}/bin")
-foreach(path ${dlite_PATH})
-  list(APPEND dlite_PATH_NATIVE1 $<SHELL_PATH:${path}>)
-endforeach()
-if(WIN32)
-  string(REPLACE ";" "\\\\;" dlite_PATH_NATIVE "${dlite_PATH_NATIVE1}")
-else()
-  string(REPLACE ";" ":" dlite_PATH_NATIVE "${dlite_PATH_NATIVE1}")
-endif()
-
 # Note, DLITE_STORAGES uses "|" as separator on all systems
 string(REPLACE ";" "|" dlite_STORAGES         "${dlite_STORAGES}")
 string(REPLACE ";" "|" dlite_STORAGES_NATIVE  "${dlite_STORAGES_NATIVE}")
@@ -618,41 +945,58 @@ string(REPLACE ";" "|" dlite_STORAGES_WINDOWS "${dlite_STORAGES_WINDOWS}")
 
 # Add target "show" for showing test environment
 set(test_env
+  " "
+  "========== Paths relative to DLITE_ROOT =========="
+  "DLITE_ROOT:         ${DLITE_ROOT}"
+  "DLITE_INCLUDE_DIRS: ${DLITE_INCLUDE_DIRS}"
+  "DLITE_LIBRARY_DIR:  ${DLITE_LIBRARY_DIR}"
+  "DLITE_RUNTIME_DIR:  ${DLITE_RUNTIME_DIR}"
+  "DLITE_PYTHONPATH:   ${DLITE_PYTHONPATH}"
+  " "
+  "========== Paths relative to DLITE_PKG_ROOT =========="
+  "DLITE_PKG_ROOT:                    ${DLITE_PKG_ROOT}"
+  "DLITE_STORAGE_PLUGIN_DIRS:         ${DLITE_STORAGE_PLUGIN_DIRS}"
+  "DLITE_MAPPING_PLUGIN_DIRS:         ${DLITE_MAPPING_PLUGIN_DIRS}"
+  "DLITE_PYTHON_STORAGE_PLUGIN_DIRS:  ${DLITE_PYTHON_STORAGE_PLUGIN_DIRS}"
+  "DLITE_PYTHON_MAPPING_PLUGIN_DIRS:  ${DLITE_PYTHON_MAPPING_PLUGIN_DIRS}"
+  "DLITE_PYTHON_PROTOCOL_PLUGIN_DIRS: ${DLITE_PYTHON_PROTOCOL_PLUGIN_DIRS}"
+  "DLITE_TEMPLATE_DIRS:               ${DLITE_TEMPLATE_DIRS}"
+  "DLITE_STORAGES:                    ${DLITE_STORAGES}"
+  " "
   "========== Test environment ========="
-  "export DLITE_ROOT=${DLITE_ROOT}"
-  "export PATH=${dlite_PATH}"
-  "dlite_PATH_NATIVE=${dlite_PATH_NATIVE}"
-  "export LD_LIBRARY_PATH=${dlite_LD_LIBRARY_PATH}"
-  "export PYTHONPATH=${dlite_PYTHONPATH}"
-  "PYTHONPATH_NATIVE=${dlite_PYTHONPATH_NATIVE}"
-  "export DLITE_STORAGE_PLUGIN_DIRS=${dlite_STORAGE_PLUGINS}"
-  "export DLITE_MAPPING_PLUGIN_DIRS=${dlite_MAPPING_PLUGINS}"
-  "export DLITE_PYTHON_STORAGE_PLUGIN_DIRS=${dlite_PYTHON_STORAGE_PLUGINS}"
-  "export DLITE_PYTHON_MAPPING_PLUGIN_DIRS=${dlite_PYTHON_MAPPING_PLUGINS}"
-  "export DLITE_TEMPLATE_DIRS=${dlite_TEMPLATES}"
-  "export DLITE_STORAGES='${dlite_STORAGES}'"
-  ""
+  "PATH=${dlite_PATH_NATIVE}"
+  "dlite_PATH=${dlite_PATH}"
+  "PYTHONPATH=${dlite_PYTHONPATH}"
+  " "
+  "DLITE_STORAGE_PLUGIN_DIRS=${dlite_STORAGE_PLUGINS}"
+  "DLITE_MAPPING_PLUGIN_DIRS=${dlite_MAPPING_PLUGINS}"
+  "DLITE_PYTHON_STORAGE_PLUGIN_DIRS=${dlite_PYTHON_STORAGE_PLUGINS}"
+  "DLITE_PYTHON_MAPPING_PLUGIN_DIRS=${dlite_PYTHON_MAPPING_PLUGINS}"
+  "DLITE_PYTHON_PROTOCOL_PLUGIN_DIRS=${dlite_PYTHON_PROTOCOL_PLUGINS}"
+  "DLITE_TEMPLATE_DIRS=${dlite_TEMPLATES}"
+  "DLITE_STORAGES='${dlite_STORAGES}'"
+  " "
   "========== Python ==================="
   "Python3_LIBRARIES:          ${Python3_LIBRARIES}"
   "Python3_LIBRARY_DIRS:       ${Python3_LIBRARY_DIRS}"
   "Python3_INCLUDE_DIRS:       ${Python3_INCLUDE_DIRS}"
   "Python3_NumPy_INCLUDE_DIRS: ${Python3_NumPy_INCLUDE_DIRS}"
   "Python3_NumPy_LIBRARY_DIRS: ${Python3_NumPy_LIBRARY_DIRS}"
-  ""
+  " "
   "========== Redland =================="
   "REDLAND_INCLUDE_DIRS: ${REDLAND_INCLUDE_DIRS}"
   "REDLAND_LIBRARIES:    ${REDLAND_LIBRARIES}"
   "REDLAND_LIBRARY_DIR:  ${REDLAND_LIBRARY_DIR}"
   "REDLAND_RUNTIME_DIR:  ${REDLAND_RUNTIME_DIR}"
-  ""
+  " "
   "RASQAL_INCLUDE_DIRS: ${RASQAL_INCLUDE_DIRS}"
   "RASQAL_LIBRARIES:    ${RASQAL_LIBRARIES}"
   "RASQAL_DEFINITIONS:  ${RASQAL_DEFINITIONS}"
-  ""
+  " "
   "RAPTOR_INCLUDE_DIRS: ${RAPTOR_INCLUDE_DIRS}"
   "RAPTOR_LIBRARIES:    ${RAPTOR_LIBRARIES}"
   "RAPTOR_DEFINITIONS:  ${RAPTOR_DEFINITIONS}"
-  ""
+  " "
   "========== HDF5 ====================="
   "HDF5_INCLUDE_DIRS:    ${HDF5_INCLUDE_DIRS}"
   "HDF5_LIBRARIES:       ${HDF5_LIBRARIES}"
@@ -702,6 +1046,7 @@ endif()
 if(WITH_DOC)
   add_subdirectory(doc)
 endif()
+
 
 #################################################################
 
@@ -768,6 +1113,7 @@ configure_package_config_file(
   PATH_VARS ${DLITE_CONFIG_VARS}
   )
 
+
 #################################################################
 
 # Install
@@ -799,8 +1145,25 @@ install(
   DESTINATION "share/cmake/Modules"
   )
 
-if(CROSS_TARGET)
-  # When cross-compiling, include the python in the distribution
+# Patch virtualenv activate.sh script
+if(DEFINED ENV{VIRTUAL_ENV})
+  find_program(BASH bash)
+  find_program(PATCH patch)
+  install(
+    CODE "execute_process(
+              COMMAND ${BASH} ${dlite_SOURCE_DIR}/cmake/patch-activate.sh
+              OUTPUT_QUIET
+         )"
+  )
+  install(
+    PROGRAMS ${dlite_SOURCE_DIR}/cmake/patch-activate.sh
+    TYPE BIN
+  )
+endif()
+
+
+# When cross-compiling, include Python binaries in the distribution
+if(CROSS_TARGET AND HAVE_PYTHON)
   set(pyver "${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}")
   install(
     FILES
@@ -814,4 +1177,48 @@ if(CROSS_TARGET)
     DIRECTORY ${TOOLCHAIN_LIBDIR}/python${pyver}
     DESTINATION "lib"
     )
+endif()
+
+
+# Uninstall
+if(NOT TARGET uninstall)
+  configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/uninstall.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/uninstall.cmake"
+    IMMEDIATE @ONLY)
+
+  add_custom_target(uninstall
+    COMMAND ${CMAKE_COMMAND}
+      -DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}
+      -P ${CMAKE_CURRENT_BINARY_DIR}/uninstall.cmake
+    )
+endif()
+
+
+# Relocatable Python wheel
+# ------------------------
+# When building a Python wheel with scikit-build-core (see pyproject.toml),
+# the self-contained Python package assembled in the build directory is
+# copied into the wheel.  Append the relative install RPATHs to the
+# build RPATHs, such that the libraries, plugins and tools in the
+# package find each other when the build directory is gone.
+if(SKBUILD)
+  foreach(target
+      dlite dlitepy
+      dlite-plugins-json dlite-plugins-python
+      dlite-plugins-hdf5 dlite-plugins-rdf
+      dlite-codegen dlite-env dlite-getuuid
+    )
+    if(TARGET ${target})
+      get_target_property(build_rpath ${target} BUILD_RPATH)
+      get_target_property(install_rpath ${target} INSTALL_RPATH)
+      if(NOT build_rpath)
+        set(build_rpath "")
+      endif()
+      if(install_rpath)
+        list(APPEND build_rpath ${install_rpath})
+        set_target_properties(${target} PROPERTIES BUILD_RPATH "${build_rpath}")
+      endif()
+    endif()
+  endforeach()
 endif()

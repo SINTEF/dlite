@@ -7,6 +7,7 @@
 #include "utils/tgen.h"
 #include "utils/fileutils.h"
 
+#include "config.h"
 #include "config-paths.h"
 
 #include "dlite.h"
@@ -48,7 +49,8 @@ static Globals *get_globals(void)
 {
   Globals *g = dlite_globals_get_state(GLOBALS_ID);
   if (!g) {
-    if (!(g = calloc(1, sizeof(Globals)))) FAIL("allocation failure");
+    if (!(g = calloc(1, sizeof(Globals))))
+     FAILCODE(dliteMemoryError, "allocation failure");
 
     dlite_globals_add_state(GLOBALS_ID, g, free_globals);
   }
@@ -159,7 +161,7 @@ static int list_dims(TGenBuf *s, const char *template, int len,
   if (tgen_subs_copy(&psubs, subs)) goto fail;
   psubs.parent = subs;
   for (i=0; i < p->ndims; i++) {
-    tgen_subs_set(&psubs, "dim.name",  p->dims[i] , NULL);
+    tgen_subs_set(&psubs, "dim.name",  p->shape[i] , NULL);
     tgen_subs_set_fmt(&psubs, "dim.i",     NULL, "%d",  i);
     tgen_subs_set(&psubs, ",",  (i < p->ndims-1) ? ","  : "", NULL);
     tgen_subs_set(&psubs, ", ", (i < p->ndims-1) ? ", " : "", NULL);
@@ -226,7 +228,7 @@ static int list_properties_helper(TGenBuf *s, const char *template, int len,
     tgen_subs_set(&psubs, "prop.ref",      ref,      NULL);
     tgen_subs_set(&psubs, "prop.unit",     unit,     NULL);
     tgen_subs_set(&psubs, "prop.descr",    descr,    NULL);
-    tgen_subs_set(&psubs, "prop.dims",     NULL,     list_dims);
+    tgen_subs_set(&psubs, "prop.shape",     NULL,     list_dims);
     tgen_subs_set_fmt(&psubs, "prop.typeno",      NULL, "%d",  p->type);
     tgen_subs_set_fmt(&psubs, "prop.size",        NULL, "%u",(unsigned)p->size);
     tgen_subs_set_fmt(&psubs, "prop.ndims",       NULL, "%d",  p->ndims);
@@ -421,6 +423,7 @@ int dlite_instance_subs(TGenSubs *subs, const DLiteInstance *inst)
                       (unsigned long)meta->_headersize);
     tgen_subs_set_fmt(subs, "_init",        NULL, "NULL");
     tgen_subs_set_fmt(subs, "_deinit",      NULL, "NULL");
+    tgen_subs_set_fmt(subs, "_gethash",     NULL, "NULL");
     tgen_subs_set_fmt(subs, "_getdim",      NULL, "NULL");
     tgen_subs_set_fmt(subs, "_setdim",      NULL, "NULL");
     tgen_subs_set_fmt(subs, "_loadprop",    NULL, "NULL");
@@ -489,7 +492,7 @@ FUPaths *dlite_codegen_path_get(void)
     if (dlite_use_build_root())
       fu_paths_extend(&g->template_paths, dlite_TEMPLATES, NULL);
     else
-      fu_paths_extend_prefix(&g->template_paths, dlite_root_get(),
+      fu_paths_extend_prefix(&g->template_paths, dlite_pkg_root_get(),
                              DLITE_TEMPLATE_DIRS, NULL);
 
     g->template_paths_initialised = 1;
@@ -565,7 +568,7 @@ char *dlite_codegen_template_file(const char *template_name)
   if (!(paths = dlite_codegen_path_get())) return NULL;
 
   if (asprintf(&pattern, "%s.txt", template_name) < 0)
-    FAIL("allocation failure");
+    FAILCODE(dliteMemoryError, "allocation failure");
 
   if (!(iter = fu_pathsiter_init(paths, pattern)))
     FAIL("failure creating codegen template path iterator");

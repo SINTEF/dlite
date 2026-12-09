@@ -1,0 +1,17 @@
+{
+  "uri": "http://onto-ns.com/meta/0.1/SimplePerson",
+  "meta": "http://onto-ns.com/meta/0.3/EntitySchema",
+  "description": "A simple person representation.",
+  "dimensions": {},
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Full name."
+    },
+    "age": {
+      "type": "float",
+      "unit": "years",
+      "description": "Age of person."
+    }
+  }
+}

@@ -49,10 +49,10 @@
 
 
 /* Determine platform */
-#if defined __APPLE__ && defined __MARCH__
+#if defined __APPLE__ && defined __MACH__
 # define DSL_PLATFORM DSL_Posix
 # ifndef DSL_PREFIX
-#  define DSL_PREFIX ""
+#  define DSL_PREFIX "lib"
 # endif
 # ifndef DSL_EXT
 #  define DSL_EXT ".dylib"
@@ -92,6 +92,7 @@
 */
 # endif
 #else
+/* cppcheck-suppress preprocessorErrorDirective */
 # error "Unsupported platform"
 #endif
 
@@ -129,7 +130,10 @@ typedef void *dsl_handle;
 #include <windows.h>
 
 /* Get rid of warnings about strerror() being deprecated on VS */
+#ifndef _CRT_SECURE_NO_WARNINGS
 #define _CRT_SECURE_NO_WARNINGS
+#endif
+
 #ifndef CROSS_TARGET
 #pragma warning(disable: 4996)
 #endif

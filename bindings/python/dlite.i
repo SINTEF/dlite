@@ -27,6 +27,12 @@
 #endif
 %}
 
+%runtime %{
+/* With the Python limited API, Python.h does not include errno.h, which
+   is needed by the code SWIG generates */
+#include <errno.h>
+%}
+
 %{
 #include "dlite.h"
 %}
@@ -62,15 +68,31 @@
  **********************************************/
 %include <exception.i>
 %exception {
-  dlite_swig_errclr();
-  $action
-  if (dlite_errval()) {
+  /* Special handling of errval() and errmsg().  We don't want these
+     functions to raise an exception or clear the error indicator. */
+  if (strcmp("$name", "dlite_errval") == 0 ||
+      strcmp("$name", "dlite_errmsg") == 0) {
+    $action
+  } else {
+    /* Clear the error indicator (except for errcheck()). */
+    if (strcmp("$name", "errcheck") != 0) dlite_swig_errclr();
+    $action
 #ifdef SWIGPYTHON
-    PyErr_SetString(DLiteError, dlite_errmsg());
-    SWIG_fail;
+    int errval = dlite_errval();
+    if (dlite_swig_exception) {
+      PyErr_SetString(dlite_swig_exception, dlite_errmsg());
+      dlite_swig_exception = NULL;
+      SWIG_fail;
+    } else if (errval) {
+      PyObject *exc = dlite_python_module_error(errval);
+      PyErr_SetString(exc, dlite_errmsg());
+      SWIG_fail;
+    }
 #else
-    SWIG_exception_fail(SWIG_RuntimeError, dlite_errmsg());
+    if (errval)
+      SWIG_exception_fail(SWIG_RuntimeError, dlite_errmsg());
 #endif
+    dlite_swig_errclr();
   }
 }
 
@@ -96,3 +118,5 @@
 %include "dlite-collection.i"
 %include "dlite-path.i"
 %include "dlite-mapping.i"
+%include "dlite-behavior.i"
+%include "dlite-jstore.i"

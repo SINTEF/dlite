@@ -6,9 +6,20 @@ if(WITH_PYTHON)
 set(python_examples
   read-csv
   dehydrogenation
+  mappings
+  storage_plugin
+  entity_service
+  minio_storage
+  datamodel_as_rdf
+  TEM_data
+  dataset
   )
 endif()
 
+if(MINGW)
+  list(APPEND CMAKE_MODULE_PATH "${dlite_SOURCE_DIR}/cmake")
+  list(REMOVE_DUPLICATES CMAKE_MODULE_PATH)
+endif()
 
 # CMake toolchain option
 if(CMAKE_TOOLCHAIN_FILE)
@@ -44,6 +55,7 @@ macro(test_example example)
       -DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}
       -DCMAKE_C_FLAGS=${CMAKE_C_FLAGS}
       -DDLITE_ROOT=${CMAKE_INSTALL_PREFIX}
+      -DCMAKE_MODULE_PATH=${CMAKE_MODULE_PATH}
       ${toolchain_opt}
       ${CMAKE_CURRENT_SOURCE_DIR}/${example}
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/${example}
@@ -55,12 +67,15 @@ macro(test_example example)
     )
   add_test(
     NAME ${example}-test
-    COMMAND ${CMAKE_COMMAND} --build . --target test
+    COMMAND ${CMAKE_CTEST_COMMAND} --rerun-failed --output-on-failure
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/${example}
     )
   set_property(TEST ${example}-config  PROPERTY DEPENDS ${example}-mkdir)
   set_property(TEST ${example}-build   PROPERTY DEPENDS ${example}-config)
   set_property(TEST ${example}-test    PROPERTY DEPENDS ${example}-build)
+  set_property(TEST ${example}-test PROPERTY ENVIRONMENT
+    LD_LIBRARY_PATH="${dlite_LD_LIBRARY_PATH_NATIVE}:${Python3_LIBRARY_DIRS}"
+  )
 endmacro()
 
 
@@ -76,7 +91,9 @@ if(FORCE_EXAMPLES OR EXISTS ${CMAKE_INSTALL_PREFIX}/share/dlite/examples)
     test_example(ex1)
     test_example(ex2)
     test_example(ex3)
-    test_example(ex4)
+    if(WITH_FORTRAN)
+      test_example(ex4)
+    endif()
   endif()
   #test_example(ex5d)
 
@@ -88,20 +105,38 @@ if(FORCE_EXAMPLES OR EXISTS ${CMAKE_INSTALL_PREFIX}/share/dlite/examples)
           ${CMAKE_CURRENT_SOURCE_DIR}/${name}/main.py
       )
     set_property(TEST ${name} PROPERTY
-      ENVIRONMENT "PATH=${dlite_PATH_NATIVE}")
+      ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<JOIN:${dlite_PATH_NATIVE},\\\;>")
     set_property(TEST ${name} APPEND PROPERTY
       ENVIRONMENT "PYTHONPATH=${dlite_PYTHONPATH_NATIVE}")
+    set_property(TEST ${name} APPEND PROPERTY
+      ENVIRONMENT "USER=$ENV{USER}")
     if(NOT WIN32)
       set_property(TEST ${name} APPEND PROPERTY
       ENVIRONMENT "LD_LIBRARY_PATH=${dlite_LD_LIBRARY_PATH_NATIVE}")
     endif()
     set_property(TEST ${name} APPEND PROPERTY
       ENVIRONMENT "DLITE_USE_BUILD_ROOT=YES")
+    set_property(TEST ${name} APPEND PROPERTY
+      ENVIRONMENT "DLITE_IMPORTSKIP_EXITCODE=$ENV{DLITE_IMPORTSKIP_EXITCODE}")
+
     set_property(TEST ${name} PROPERTY
-      SKIP_RETURN_CODE 77)
+      SKIP_RETURN_CODE 44)
   endforeach()
 
+
+  # Special properties on minio_storage for not hanging when the MinIO
+  # playground is not responding or when the storage is full
+  set_property(TEST minio_storage APPEND PROPERTY
+    ENVIRONMENT "TIMEOUT=5"
+  )
+  set_property(TEST minio_storage PROPERTY
+    SKIP_REGULAR_EXPRESSION "(XMinioStorageFull)|(subprocess.TimeoutExpired)"
+  )
+
 endif()
+
+
+
 
 
 install(

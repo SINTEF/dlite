@@ -1,3 +1,7 @@
+/* Defines pg_location, pg_options and pgtestconf_init().  Must be
+   included first, since it includes Python.h. */
+#include "pgtestconf.h"
+
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -5,25 +9,33 @@
 
 #include "dlite.h"
 #include "dlite-macros.h"
+#include "pyembed/dlite-pyembed-utils.h"
 #include "dlite-storage-plugins.h"
-
-/* This header should define HOST, DATABASE, USER and PASSWORD */
-#include "pgconf.h"
+#include "config-paths.h"
 
 
-#ifdef PASSWORD
-char *options = "database=" DATABASE ";user=" USER ";password=" PASSWORD;
-#else
-char *options = "database=" DATABASE ";user=" USER;
-#endif
 
+
+// Not really a unit test, but check that the Python package "psycopg"
+// is available and that the PostgreSQL server is reachable.  If not,
+// exit with code 44, indicating that the test should be skipped
+MU_TEST(test_for_psycopg)
+{
+  if (!dlite_pyembed_has_module("psycopg")) exit(44);
+  if (!pgtestconf_server_available(2.0)) exit(44);
+  pgtestconf_init();
+}
 
 
 MU_TEST(test_load_meta)
 {
   DLiteInstance *meta;
-  char url[256], *id="http://onto-ns.com/meta/0.1/Person";
-  snprintf(url, sizeof(url), "postgresql://%s?%s#%s", HOST, options, id);
+  char url[1024], *id="http://onto-ns.com/meta/0.1/Person";
+  char *paths = STRINGIFY(dlite_SOURCE_DIR) "/storage/python/tests-c/*.json";
+
+  mu_check(dlite_storage_paths_append(paths) >= 0);
+
+  snprintf(url, sizeof(url), "postgresql://%s?%s#%s", pg_location, pg_options, id);
   mu_check((meta = dlite_instance_load_url(url)));
 
   mu_assert_int_eq(0, dlite_instance_save_url("json:Person2.json?mode=w",
@@ -33,8 +45,8 @@ MU_TEST(test_load_meta)
 MU_TEST(test_load_inst)
 {
   DLiteInstance *inst;
-  char url[256], *id="21495524-a02f-5695-82e2-b117addc0b1e";
-  snprintf(url, sizeof(url), "postgresql://%s?%s#%s", HOST, options, id);
+  char url[1024], *id="21495524-a02f-5695-82e2-b117addc0b1e";
+  snprintf(url, sizeof(url), "postgresql://%s?%s#%s", pg_location, pg_options, id);
   mu_check((inst = dlite_instance_load_url(url)));
 
   mu_assert_int_eq(0, dlite_instance_save_url("json:persons3.json?mode=w",
@@ -52,6 +64,7 @@ MU_TEST(test_unload_plugins)
 
 MU_TEST_SUITE(test_suite)
 {
+  MU_RUN_TEST(test_for_psycopg);
   MU_RUN_TEST(test_load_inst);
   MU_RUN_TEST(test_load_meta);
   MU_RUN_TEST(test_unload_plugins);

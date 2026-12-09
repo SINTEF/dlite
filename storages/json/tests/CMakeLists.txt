@@ -23,18 +23,8 @@ set(dlite_PATH
   $<TARGET_FILE_DIR:dlite-plugins-json>
   )
 if(WITH_PYTHON)
-  get_filename_component(Python3_LIBDIR ${Python3_LIBRARY_DIRS} DIRECTORY)
+  get_filename_component(Python3_LIBDIR "${Python3_LIBRARY_DIRS}" DIRECTORY)
   list(APPEND dlite_PATH ${Python3_LIBDIR})
-endif()
-
-set(dlite_PATH_NATIVE "")
-foreach(path ${dlite_PATH})
-  list(APPEND dlite_PATH_NATIVE1 $<SHELL_PATH:${path}>)
-endforeach()
-if(WIN32)
-  string(REPLACE ";" "\;" dlite_PATH_NATIVE "${dlite_PATH_NATIVE1}")
-else()
-  string(REPLACE ";" ":" dlite_PATH_NATIVE "${dlite_PATH_NATIVE1}")
 endif()
 
 foreach(test ${tests})
@@ -42,14 +32,26 @@ foreach(test ${tests})
   target_link_libraries(${test}
     dlite
     dlite-plugins-json
-    ${Python3_STATIC_LIBS}
-    )
+    ${extra_link_libraries}
+  )
 
   target_include_directories(${test} PRIVATE
     ${dlite_SOURCE_DIR}/storages/json
     ${dlite-src_SOURCE_DIR}/tests
     )
   add_dependencies(${test} copy-dlite-plugins-json)
+  
+# TEST RPATH/ RUNPATH
+# ===================
+# 
+# These tests will be run from the Build directory only.
+# Set absolute RPATHS to the other libraries.
+# TODO: Change all paths to generators e.g. for dlite, dlite-utils etc as easier to maintain
+
+  set_property(TARGET ${test} PROPERTY
+    BUILD_WITH_INSTALL_RPATH FALSE
+    BUILD_RPATH "${dlite_BINARY_DIR}/src;${dlite_BINARY_DIR}/src/utils;$<TARGET_FILE_DIR:dlite-plugins-json>"
+    )
 
   add_test(
     NAME ${test}
@@ -57,7 +59,7 @@ foreach(test ${tests})
     )
 
   set_property(TEST ${test} PROPERTY
-    ENVIRONMENT "PATH=${dlite_PATH_NATIVE}")
+    ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<JOIN:${dlite_PATH_NATIVE},\\\;>")
   if (WIN32 AND PYTHON_IS_ANACONDA)
     set_property(TEST ${test} APPEND PROPERTY
       ENVIRONMENT "PYTHONHOME=${Python3_RUNTIME_LIBRARY_DIRS}")
@@ -68,8 +70,8 @@ foreach(test ${tests})
   endif()
   set_property(TEST ${test} APPEND PROPERTY
     ENVIRONMENT "PYTHONPATH=${dlite_PYTHONPATH_NATIVE}")
-  if (NOT WIN32)
-  set_property(TEST ${test} APPEND PROPERTY
+  if (UNIX AND NOT APPLE)
+    set_property(TEST ${test} APPEND PROPERTY
     ENVIRONMENT "LD_LIBRARY_PATH=${dlite_LD_LIBRARY_PATH_NATIVE}")
   endif()
   set_property(TEST ${test} APPEND PROPERTY

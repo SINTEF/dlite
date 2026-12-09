@@ -102,8 +102,12 @@ int jstore_update(JStore *js, JStore *other);
     be an object. Return non-zero on error. */
 int jstore_update_from_jsmn(JStore *js, const char *src, jsmntok_t *tok);
 
+/** Update JSON store with values from string `buf`.
+    Return non-zero on error. */
+int jstore_update_from_string(JStore *js, const char *buf, int len);
+
 /** Update JSON store with values from file `filename`.
-   Return non-zero on error. */
+    Return non-zero on error. */
 int jstore_update_from_file(JStore *js, const char *filename);
 
 /** Update `filename` from JSON store.
@@ -118,6 +122,13 @@ char *jstore_to_string(JStore *js);
 /** Writes JSON store to file.  If `filename` exists, it is overwritten.
     Returns non-zero on error. */
 int jstore_to_file(JStore *js, const char *filename);
+
+/** Return number of elements in the store. */
+int jstore_count(JStore *js);
+
+/** If there is one item in the store, return a borrowed pointer to its key.
+   Otherwise return NULL. */
+const char *jstore_get_single_key(JStore *js);
 
 
 /** Initialise iterator.  Return non-zero on error. */

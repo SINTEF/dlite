@@ -1,0 +1,65 @@
+# Platforms and Python versions that DLite is built and tested for in CI
+# ======================================================================
+#
+# This table is the single source of truth for the CI workflows.  It is
+# read by .github/scripts/platforms.py, which generates the matrices for:
+#
+#   - docker-publish.yml:  Docker images to build (rows with a DIST)
+#   - reusable_build_wheels.yml (called by ci_build_wheels.yml and
+#     cd_release.yml):  wheels to build (rows with USE=wheel)
+#   - ci_tests.yml:  Python versions to run the CI tests with (USE=test)
+#   - ci_tests_native.yml:  native builds and tests with CMake on GitHub
+#     runners, without Docker (USE=native)
+#
+# Columns (use "-" for an empty value):
+#
+#   SYSTEM      System: manylinux, musllinux, win, macosx, ubuntu or mingw
+#               (MSYS2 UCRT64 on Windows)
+#   TYPE        Manylinux/musllinux policy, e.g. _2_28 for manylinux_2_28.
+#               Selects the base image in the Dockerfile template.
+#   ARCH        Architecture
+#   OS          GitHub runner to build wheels or run native tests on
+#   DIST        Dockerfile template .github/docker/Dockerfile-<DIST>.  The
+#               image is published as ghcr.io/sintef/dlite/<SYSTEM>_<ARCH>
+#   USE         wheel:  build and test wheels
+#               test:   run the CI tests in the Docker image
+#               native: build with CMake and run the tests on the runner
+#   PY_CI       Comma-separated minor Python 3 versions to test with in CI.
+#               For USE=test, the Docker image gets a virtual environment
+#               with all requirements for each of these versions.
+#               For USE=native, there is one job per version.  "-" means
+#               the Python provided by the system (used for mingw).
+#   PY_RELEASE  Comma-separated minor Python 3 versions to test the
+#               wheels with when making a release
+#   MACOS       macOS deployment target (MACOSX_DEPLOYMENT_TARGET)
+#
+# The wheels are compiled against the Python limited API, so only one
+# wheel is built per platform, using the first Python version.  The
+# remaining versions are only used for testing.
+#
+# Notes:
+#   - manylinux i686: manylinux2014 has GCC 10.2, but NumPy >= 2.5.2
+#     (needed for Python 3.15) requires GCC >= 10.3 and has no i686 wheels
+#   - Python versions added for USE=test require that the Docker image is
+#     rebuilt (which happens when this file is changed on master) before
+#     they are tested.  Until then they are skipped with a warning.
+#
+# Remember to update the table of wheels in
+# doc/getting_started/installation.md when changing this file.
+
+# SYSTEM   TYPE   ARCH    OS             DIST       USE    PY_CI  PY_RELEASE      MACOS
+manylinux  _2_28  x86_64  ubuntu-24.04   almalinux  wheel  11,15  11,12,13,14,15  -
+musllinux  _1_2   x86_64  ubuntu-24.04   alpine     wheel  11,15  11,15           -
+manylinux  _2_28  i686    ubuntu-24.04   almalinux  wheel  11,15  11,12,13,14,15  -
+musllinux  _1_2   i686    ubuntu-24.04   alpine     wheel  11     11              -
+win        -      amd64   windows-2022   -          wheel  11,15  11,12,13,14,15  -
+macosx     -      arm64   macos-14       -          wheel  11,15  11,12,13,14,15  11.0
+ubuntu     -      x86_64  ubuntu-latest  ubuntu     test   11,15  -               -
+# Native builds are tested with the oldest and a recent Python version
+ubuntu     -      x86_64  ubuntu-24.04   -          native 11     -               -
+ubuntu     -      x86_64  ubuntu-latest  -          native 15     -               -
+macosx     -      arm64   macos-latest   -          native 15     -               -
+# Pinned to windows-2022, since CMake is configured with the
+# "Visual Studio 17 2022" generator (same as the wheel builds)
+win        -      amd64   windows-2022   -          native 15     -               -
+mingw      -      x86_64  windows-2022   -          native -      -               -

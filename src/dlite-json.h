@@ -14,19 +14,23 @@
 
 /** Flags for controlling serialisation */
 typedef enum {
-  dliteJsonSingle=1,    /*!< single-entity format */
-  dliteJsonUriKey=2,    /*!< Use uri (if it exists) as json key in multi-
-                             entity format. */
-  dliteJsonWithUuid=4,  /*!< include uuid in output */
-  dliteJsonWithMeta=8,  /*!< always include "meta" (even for metadata) */
-  dliteJsonArrays=16,   /*!< write metadata dimension and properties as
-                             json arrays (old format) */
+  dliteJsonSingle=1,      /*!< Single-entity format */
+  dliteJsonUriKey=2,      /*!< Use uri (if it exists) as json key in multi-
+                               entity format. */
+  dliteJsonWithUuid=4,    /*!< Include uuid in output */
+  dliteJsonWithMeta=8,    /*!< Always include "meta" (even for metadata) */
+  dliteJsonListFormat=16, /*!< Write metadata dimensions and properties in
+                               list format (as json arrays) */
+  dliteJsonArrays=16,     /*!< Deprecated alias for dliteJsonListFormat */
+  dliteJsonNoParent=32,   /*!< Do not write transaction parent info */
+  dliteJsonCompactRel=64, /*!< Write relations with no newlines */
 } DLiteJsonFlag;
 
 /** Enum indicating whether a JSON string is formatted as data and metadata. */
 typedef enum {
-  dliteJsonDataFormat,    /*!< Data format */
-  dliteJsonMetaFormat     /*!< Metadata format */
+  dliteJsonUnknownFormat=-1,  /*!< Unknown format */
+  dliteJsonDataFormat=0,      /*!< Data format */
+  dliteJsonMetaFormat         /*!< Metadata format */
 } DLiteJsonFormat;
 
 
@@ -51,12 +55,19 @@ int dlite_json_sprint(char *dest, size_t size, const DLiteInstance *inst,
                       int indent, DLiteJsonFlag flags);
 
 /**
-  Like dlite_sprint(), but prints to allocated buffer.
+  Like dlite_json_sprint(), but prints to allocated buffer.
 
   Prints to position `pos` in `*dest`, which should point to a buffer
-  of size `*size`.  `*dest` is reallocated if needed.
+  of size `*size`. Bytes at position less than `pos` are not changed.
 
-  Returns number or bytes written or a negative number on error.
+  If `*dest` is NULL or `*size` is less than needed, `*dest` is
+  reallocated and `*size` updated to the new buffer size.
+
+  If `pos` is larger than `*size` the bytes at index `i` are
+  initialized to space (' '), where ``*size <= i < pos``.
+
+  Returns number or bytes written (not including terminating NUL) or a
+  negative number on error.
  */
 int dlite_json_asprint(char **dest, size_t *size, size_t pos,
                        const DLiteInstance *inst, int indent,
@@ -283,6 +294,11 @@ int dlite_jstore_add(JStore *js, const DLiteInstance *inst,
   Returns non-zero on error.
  */
 int dlite_jstore_remove(JStore *js, const char *id);
+
+/**
+  Returns instance with given id from json store `js` or NULL on error.
+*/
+DLiteInstance *dlite_jstore_get(JStore *js, const char *id);
 
 /**
   Initiate iterator `init` from json store `js`.

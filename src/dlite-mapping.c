@@ -100,23 +100,35 @@ DLiteMapping *mapping_create_rec(const char *output_uri, Instances *inputs,
     }
     if (ignore) continue;
 
+    /*
+      FIXME: avoid memory leak
+      Implement dlite_mapping_plugin_free() and call it here.
+
+      Even better, implement caching in dlite_mapping_plugin_next()
+      such that it returns borrowed references to the api. Add a function
+      to clear the cache.
+    */
     if (!cheapest || cost < lowest_cost) {
+      //dlite_mapping_plugin_free(cheapest);
       cheapest = api;
       lowest_cost = cost;
+    } else {
+      //dlite_mapping_plugin_free(api);
     }
   }
   if (!(api = cheapest)) goto fail;
 
   /* create mapping */
   assert(strcmp(output_uri, api->output_uri) == 0);
-  if (!(m = calloc(1, sizeof(DLiteMapping)))) FAIL("allocation failure");
+  if (!(m = calloc(1, sizeof(DLiteMapping))))
+   FAILCODE(dliteMemoryError, "allocation failure");
   m->name = api->name;
   m->output_uri = api->output_uri;
   m->ninput = api->ninput;
   if (!(m->input_maps = calloc(m->ninput, sizeof(DLiteMapping *))))
-    FAIL("allocation failure");
+    FAILCODE(dliteMemoryError, "allocation failure");
   if (!(m->input_uris = calloc(m->ninput, sizeof(char *))))
-    FAIL("allocation failure");
+    FAILCODE(dliteMemoryError, "allocation failure");
   for (i=0; i < api->ninput; i++) {
     if (!map_get(inputs, api->input_uris[i])) {
       DLiteMapping **p = map_get(created, api->input_uris[i]);
@@ -157,14 +169,14 @@ DLiteMapping *mapping_create_base(const char *output_uri, Instances *inputs)
   if ((map_get(inputs, output_uri))) {
     /* The trivial case - one of the input URIs equals output URI. */
     if (!(m = calloc(1, sizeof(DLiteMapping))))
-      FAIL("allocation failure");
+      FAILCODE(dliteMemoryError, "allocation failure");
     m->name = NULL;
     m->output_uri = output_uri;
     m->ninput = 1;
     if (!(m->input_maps = calloc(1, sizeof(DLiteMapping *))))
-      FAIL("allocation failure");
+      FAILCODE(dliteMemoryError, "allocation failure");
     if (!(m->input_uris = calloc(1, sizeof(char *))))
-      FAIL("allocation failure");
+      FAILCODE(dliteMemoryError, "allocation failure");
     m->input_uris[0] = output_uri;
     m->api = NULL;
     m->cost = 0;
@@ -263,7 +275,7 @@ DLiteInstance *mapping_map_rec(const DLiteMapping *m, Instances *instances)
 
   /* Create `insts` array */
   if (!(insts = calloc(m->ninput, sizeof(DLiteInstance))))
-    FAIL("allocation failure");
+    FAILCODE(dliteMemoryError, "allocation failure");
   for (i=0; i < m->ninput; i++) {
     if (m->input_maps[i]) {
       insts[i] = mapping_map_rec(m->input_maps[i], instances);
@@ -277,7 +289,7 @@ DLiteInstance *mapping_map_rec(const DLiteMapping *m, Instances *instances)
   /* Call the mapper function from plugin */
   if (!(inst = m->api->mapper(m->api, insts, m->ninput))) goto fail;
 
-  /* Add new instance to `instances` */
+  /* Add new instance to `instances`, which takes over the reference */
   assert(strcmp(inst->meta->uri, m->output_uri) == 0);
   map_set(instances, inst->meta->uri, inst);
 
@@ -335,8 +347,8 @@ int set_inputs(Instances *inputs, const DLiteInstance **instances, int n)
     const char *uri = instances[i]->meta->uri;
     if (map_get(inputs, uri)) {
       while (--i >= 0) {
-        dlite_instance_decref((DLiteInstance *)instances[i]);
         map_remove(inputs, instances[i]->meta->uri);
+        dlite_instance_decref((DLiteInstance *)instances[i]);
       }
       return err(1, "more than one instance of the same metadata: %s", uri);
     }
@@ -346,20 +358,19 @@ int set_inputs(Instances *inputs, const DLiteInstance **instances, int n)
   return 0;
 }
 
-/* Recursive help function that removes all references to input instances
-   found in `m`, from `inputs`. */
-void remove_inputs_rec(const DLiteMapping *m, Instances *inputs)
+/* Decrease the refcount on each instance in inputs. */
+int decref_inputs(Instances *inputs)
 {
-  int i;
-  for (i=0; i < m->ninput; i++) {
-    if (m->input_maps[i])
-      remove_inputs_rec(m->input_maps[i], inputs);
-    else {
-      map_remove(inputs, m->input_uris[i]);
-    }
+  const char *uri;
+  map_iter_t iter = map_iter(inputs);
+  while ((uri = map_next(inputs, &iter))) {
+    DLiteInstance **instp = map_get(inputs, uri);
+    if (instp) dlite_instance_decref(*instp);
   }
-  map_remove(inputs, m->output_uri);
+  return 0;
 }
+
+
 
 /*
   Applies the mapping `m` on `instances` (array of length `n` of
@@ -368,10 +379,7 @@ void remove_inputs_rec(const DLiteMapping *m, Instances *inputs)
 DLiteInstance *dlite_mapping_map(const DLiteMapping *m,
                                  const DLiteInstance **instances, int n)
 {
-  int i;
-  const char *key;
   Instances inputs;
-  map_iter_t iter;
   DLiteInstance *inst=NULL, **instp;
 
   map_init(&inputs);
@@ -387,24 +395,19 @@ DLiteInstance *dlite_mapping_map(const DLiteMapping *m,
     assert(!m->name);
     inst = *instp;
     assert(inst);
-    dlite_instance_incref(inst);
   } else {
     /* Apply mapping */
     assert(m->name);  /* trivial case is already handled */
     inst = mapping_map_rec(m, &inputs);
   }
 
-  /* Done - remove temporary created instances */
-  remove_inputs_rec(m, &inputs);
-  iter = map_iter(&inputs);
-  while ((key = map_next(&inputs, &iter))) {
-    DLiteInstance **ip = map_get(&inputs, key);
-    assert(ip && *ip);
-    dlite_instance_decref(*ip);
-  }
+  /* Return a new reference to the output instance */
+  if (inst) dlite_instance_incref(inst);
 
+  /* Done - release the references held by `inputs`.  This frees
+     intermediate instances created by the mapping. */
+  decref_inputs(&inputs);
   map_deinit(&inputs);
-  for (i=0; i<n; i++) dlite_instance_decref((DLiteInstance *)instances[i]);
   return inst;
 }
 
@@ -418,7 +421,6 @@ DLiteInstance *dlite_mapping_map(const DLiteMapping *m,
 DLiteInstance *dlite_mapping(const char *output_uri,
                              const DLiteInstance **instances, int n)
 {
-  int i;
   DLiteInstance *inst=NULL;
   DLiteMapping *m=NULL;
   Instances inputs;
@@ -431,9 +433,11 @@ DLiteInstance *dlite_mapping(const char *output_uri,
   inst = dlite_mapping_map(m, instances, n);
 
  fail:
-  map_deinit(&inputs);
   if (m) dlite_mapping_free(m);
+
   /* Decrease refcount */
-  for (i=0; i<n; i++) dlite_instance_decref((DLiteInstance *)instances[i]);
+  decref_inputs(&inputs);
+  map_deinit(&inputs);
+
   return inst;
 }

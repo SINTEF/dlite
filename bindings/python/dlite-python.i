@@ -20,9 +20,14 @@
 
 #define SWIG_FILE_WITH_INIT  /* tell numpy that we initialize it in %init */
 
-  /* forward declarations */
-  static PyObject *DLiteError = NULL;
-  char *strndup(const char *s, size_t n);
+
+/* Set this to an exception object (e.g. PyExc_StopIteration) to raise
+   another exceptions than DLiteError.  No need to increase the reference
+   count. */
+PyObject *dlite_swig_exception = NULL;
+
+/* forward declarations */
+char *strndup(const char *s, size_t n);
 %}
 
 /* Some cross-target language typedef's and definitions */
@@ -52,17 +57,25 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj);
  * https://github.com/numpy/numpy/blame/master/tools/swig/numpy.i
  */
 
-%include "numpy.i"  // slightly changed to fit out needs, search for "XXX"
+%include "numpy.i"
+
+%{
+/* Macros for compatibility with numpy<2.0.0 */
+#if NPY_ABI_VERSION < 0x02000000
+  typedef int elsize_t;
+# define PyDataType_ELSIZE(descr) ((descr)->elsize)
+# define PyDataType_SET_ELSIZE(descr, size) ((descr)->elsize = (elsize_t)size)
+
+#else
+  typedef npy_intp elsize_t;
+#endif
+%}
+
 
 %init %{
+  dlite_init();     /* make sure that dlite is initialised */
   Py_Initialize();  /* should already be called, but just in case... */
-  import_array();  /* Initialize numpy */
-  DLiteError = PyErr_NewExceptionWithDoc(
-    "dlite.DLiteError",                      // name
-    "Base exception for the dlite module.",  // doc
-    NULL,                                    // base
-    NULL                                     // dict
-  );
+  import_array();   /* Initialize numpy */
 %}
 
 %numpy_typemaps(unsigned char, NPY_UBYTE,  size_t)
@@ -78,8 +91,8 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj);
  **********************************************/
 %{
 
-PyObject *_get_DLiteError(void) {
-  return DLiteError;
+int _get_number_of_errors(void) {
+  return -dliteLastError;
 }
 
 /* Free's array of allocated strings. */
@@ -163,22 +176,22 @@ PyArray_Descr *npy_dtype(DLiteType type, size_t size)
   switch (type) {
   case dliteBlob:
   case dliteBool:
-    dtype->elsize = (int)size;
+    PyDataType_SET_ELSIZE(dtype, size);
     break;
   case dliteInt:
   case dliteUInt:
   case dliteFloat:
-    assert(dtype->elsize == (int)size);
+    assert(PyDataType_ELSIZE(dtype) == (elsize_t)size);
     break;
   case dliteFixString:
-    dtype->elsize = (int)size;
+    PyDataType_SET_ELSIZE(dtype, size);
     break;
   case dliteStringPtr:
   case dliteRef:
   case dliteDimension:
   case dliteProperty:
   case dliteRelation:
-    assert(dtype->elsize == 0 || sizeof(void *));
+    assert(PyDataType_ELSIZE(dtype) == 0 || sizeof(void *));
     break;
   }
   return dtype;
@@ -212,21 +225,17 @@ int dlite_swig_read_python_blob(PyObject *src, uint8_t *dest, size_t n)
 {
   int retval=-1;
   if (PyUnicode_Check(src)) {
-    long len;
-    if (PyUnicode_READY(src))
-      FAIL("failed preparing string");
-    len = (long)PyUnicode_GET_LENGTH(src);
-    if (len != (long)n*2)
-      FAIL3("cannot convert Python string of length %d (expected length %d) "
-            "to blob%d", (int)len, (int)n*2, (int)n);
-    if (strhex_decode(dest, n, (char *)PyUnicode_1BYTE_DATA(src), len) < 0)
+    Py_ssize_t len;
+    const char *s = PyUnicode_AsUTF8AndSize(src, &len);
+    if (!s) FAIL("failed representing string as UTF-8");
+    if (strhex_decode(dest, n, s, (int)len) < 0)
       FAIL("cannot convert Python string to blob");
-    retval = len/2;
+    retval = (int)len/2;
   } else if (PyObject_CheckBuffer(src)) {
     Py_buffer view;
     if (PyObject_GetBuffer(src, &view, PyBUF_SIMPLE)) goto fail;
     memcpy(dest, view.buf, n);
-    retval = view.len;
+    retval = (int)(view.len);
     PyBuffer_Release(&view);
   } else {
     FAIL("Only Python types supporting the buffer protocol "
@@ -235,6 +244,14 @@ int dlite_swig_read_python_blob(PyObject *src, uint8_t *dest, size_t n)
  fail:
   return retval;
 }
+
+
+/* Returns the length of sequence-like object.  On error, -1 is returned. */
+size_t dlite_swig_length(obj_t *obj)
+{
+  return (size_t)PyObject_Length(obj);
+}
+
 
 
 /**********************************************
@@ -254,12 +271,12 @@ void dlite_swig_errclr(void)
    `inst` : The DLite instance that own the data. If NULL, the returned
             array takes over the ownership.
    `ndims`: Number of dimensions.
-   `dims` : Length of each dimension.
+   `shape`: Length of each dimension.
    `type` : Type of the data.
    `size` : Size of each data element.
    `data` : Pointer to data, which should be C-ordered and continuous.
 */
-obj_t *dlite_swig_get_array(DLiteInstance *inst, int ndims, int *dims,
+obj_t *dlite_swig_get_array(DLiteInstance *inst, int ndims, int *shape,
                            DLiteType type, size_t size, void *data)
 {
   int i;
@@ -269,7 +286,7 @@ obj_t *dlite_swig_get_array(DLiteInstance *inst, int ndims, int *dims,
 
   if (typecode < 0) goto fail;
   if (!(d = malloc(ndims*sizeof(npy_intp)))) FAIL("allocation failure");
-  for (i=0; i<ndims; i++) d[i] = dims[i];
+  for (i=0; i<ndims; i++) d[i] = shape[i];
 
   switch (type) {
 
@@ -283,7 +300,7 @@ obj_t *dlite_swig_get_array(DLiteInstance *inst, int ndims, int *dims,
       npy_intp itemsize;
       char *itemptr;
       PyArrayObject *arr;
-      for (i=0; i<ndims; i++) n *= dims[i];
+      for (i=0; i<ndims; i++) n *= shape[i];
       if (!(obj = PyArray_EMPTY(ndims, d, typecode, 0)))
         FAIL("not able to create numpy array");
       arr = (PyArrayObject *)obj;
@@ -332,26 +349,27 @@ obj_t *dlite_swig_get_array(DLiteInstance *inst, int ndims, int *dims,
 /* Recursive help function for setting memory from nd-array of objects. Args:
      obj : source object (array)
      ndims : number of destination dimensions
-     dims : size of each destination dimension (length: ndims)
+     shape : size of each destination dimension (length: ndims)
      type : type of destination data
      size : size of destination data element
      d : current dimension
      ptr : pointer to pointer to current destination memory (NB: updated!)
 */
-static int dlite_swig_setitem(PyObject *obj, int ndims, int *dims,
+static int dlite_swig_setitem(PyObject *obj, int ndims, int *shape,
                               DLiteType type, size_t size, int d, void **ptr)
 {
   int i;
   if (d < ndims) {
     PyArrayObject *arr = (PyArrayObject *)obj;
-    assert(!PyArray_Check(obj) || PyArray_DIM(arr, d) == dims[d]);
-    for (i=0; i<dims[d]; i++) {
+    assert(!PyArray_Check(obj) || PyArray_DIM(arr, d) == shape[d]);
+    for (i=0; i<shape[d]; i++) {
       int stat;
       PyObject *key = PyLong_FromLong(i);
       PyObject *item = PyObject_GetItem(obj, key);
       Py_DECREF(key);
+
       if (!item) return dlite_err(1, "dimension %d had no index %d", d, i);
-      stat = dlite_swig_setitem(item, ndims, dims, type, size, d+1, ptr);
+      stat = dlite_swig_setitem(item, ndims, shape, type, size, d+1, ptr);
       Py_DECREF(item);
       if (stat) return stat;
     }
@@ -367,15 +385,15 @@ static int dlite_swig_setitem(PyObject *obj, int ndims, int *dims,
    target language.  Returns non-zero on error.
 
    `ptr`  : Pointer to memory that will be written to.  Must be at least
-            of size `N`, where `N` is the product of all elements in `dims`
+            of size `N`, where `N` is the product of all elements in `shape`
             times `size`.
    `ndims`: Number of dimensions.
-   `dims` : Length of each dimension.
+   `shape` : Length of each dimension.
    `type` : Type of the data.
    `size` : Size of each data element.
    `obj`  : Pointer to target language array object.
 */
-int dlite_swig_set_array(void *ptr, int ndims, int *dims,
+int dlite_swig_set_array(void *ptr, int ndims, int *shape,
                          DLiteType type, size_t size, obj_t *obj)
 {
   int i, n=1, retval=-1;
@@ -384,13 +402,13 @@ int dlite_swig_set_array(void *ptr, int ndims, int *dims,
   int ndim_max=ndims;
 
   if (typecode < 0) goto fail;
-  for (i=0; i<ndims; i++) n *= dims[i];
-  if (!(arr = (PyArrayObject *)PyArray_ContiguousFromAny(obj,typecode,0,0))) {
-
+  for (i=0; i<ndims; i++) n *= shape[i];
+  if (!(arr = (PyArrayObject *)PyArray_ContiguousFromAny(obj, typecode,
+                                                         ndims, ndims))) {
     /* Clear the error and try to convert object as-is */
     void *p = *(void **)ptr;
     PyErr_Clear();
-    return dlite_swig_setitem((PyObject *)obj, ndims, dims, type, size, 0, &p);
+    return dlite_swig_setitem((PyObject *)obj, ndims, shape, type, size, 0, &p);
   }
 
   /* Check dimensions */
@@ -400,9 +418,9 @@ int dlite_swig_set_array(void *ptr, int ndims, int *dims,
     FAIL2("expected array with %d dimensions, got %d",
           ndims, PyArray_NDIM(arr));
   for (i=0; i<ndims; i++)
-    if (PyArray_DIM(arr, i) != dims[i])
+    if (PyArray_DIM(arr, i) != shape[i])
       FAIL3("expected length of dimension %d to be %d, got %ld",
-            i, dims[i], (long)PyArray_DIM(arr, i));
+            i, shape[i], (long)PyArray_DIM(arr, i));
 
   /* Assign memory */
   switch(type) {
@@ -431,12 +449,11 @@ int dlite_swig_set_array(void *ptr, int ndims, int *dims,
           if (p[i]) free(p[i]);
         } else if (PyUnicode_Check(s)) {
           assert(s);
-          if (PyUnicode_READY(s))
-            FAIL("failed preparing string");
-          long len = (long)PyUnicode_GET_LENGTH(s);
+          Py_ssize_t len;
+          const char *str = PyUnicode_AsUTF8AndSize(s, &len);
+          if (!str) FAIL("failed representing string as UTF-8");
           p[i] = realloc(p[i], len+1);
-          memcpy(p[i], PyUnicode_1BYTE_DATA(s), len);
-          p[i][len] = '\0';
+          memcpy(p[i], str, len+1);
         } else {
           FAIL("expected None or unicode elements");
           Py_DECREF(s);
@@ -452,7 +469,7 @@ int dlite_swig_set_array(void *ptr, int ndims, int *dims,
   case dliteRelation:
     {
       void *p = *(void **)ptr;
-      if (dlite_swig_setitem((PyObject *)arr, ndims, dims,
+      if (dlite_swig_setitem((PyObject *)arr, ndims, shape,
                              type, size, 0, &p)) goto fail;
     }
     break;
@@ -472,13 +489,13 @@ int dlite_swig_set_array(void *ptr, int ndims, int *dims,
    Returns a pointer to the new allocated memory or NULL on error.
 
    `ndims` : Number of dimensions in `obj`.
-   `dims`  : Length of each dimension will be written to this array.
+   `shape`  : Length of each dimension will be written to this array.
              Must have at least length ndims.
    `type`  : The required type of the array.
    `size`  : The required element size for the array.
    `obj`   : Target language array object.
  */
-void *dlite_swig_copy_array(int ndims, int *dims, DLiteType type,
+void *dlite_swig_copy_array(int ndims, int *shape, DLiteType type,
                             size_t size, obj_t *obj)
 {
   int i;
@@ -507,7 +524,7 @@ void *dlite_swig_copy_array(int ndims, int *dims, DLiteType type,
   case dliteFixString:
     for (i=0; i<PyArray_SIZE(arr); i++)
       strncpy((char *)ptr + i*size,
-              (char *)(PyArray_DATA(arr)) + i*dtype->elsize,
+              (char *)(PyArray_DATA(arr)) + i*PyDataType_ELSIZE(dtype),
               size);
     break;
   case dliteStringPtr:
@@ -515,7 +532,7 @@ void *dlite_swig_copy_array(int ndims, int *dims, DLiteType type,
   case dliteDimension:
   case dliteProperty:
   case dliteRelation:
-    if (dlite_swig_set_array(&ptr, ndims, dims, type, size, (obj_t *)arr))
+    if (dlite_swig_set_array(&ptr, ndims, shape, type, size, (obj_t *)arr))
       goto fail;
     break;
   default:
@@ -524,7 +541,7 @@ void *dlite_swig_copy_array(int ndims, int *dims, DLiteType type,
   }
 
   for (i=0; i<ndims; i++)
-    dims[i] = (int)PyArray_DIM(arr, i);
+    shape[i] = (int)PyArray_DIM(arr, i);
 
   retptr = ptr; /* success! */
  fail:
@@ -590,6 +607,7 @@ obj_t *dlite_swig_get_scalar(DLiteType type, size_t size, void *data)
       case 4: value = *((float32_t *)data); break;
       case 8: value = *((float64_t *)data); break;
 #ifdef HAVE_FLOAT80_T
+      // TODO: check for overflow
       case 10: value = *((float80_t *)data); break;
 #endif
 #ifdef HAVE_FLOAT96_T
@@ -751,53 +769,61 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
 
   case dliteFixString:
     {
-      size_t n;
-      Py_UCS1 *s;
+      Py_ssize_t n;
       PyObject *str = PyObject_Str(obj);
-      if (!str) FAIL("cannot convert to string");
-      if (PyUnicode_READY(str)) {
+      const char *s = PyUnicode_AsUTF8AndSize(str, &n);
+      if (!s) {
         Py_DECREF(str);
-        FAIL("failed preparing string");
+        FAIL("cannot represent string as UTF-8");
       }
-      n = PyUnicode_GET_LENGTH(str);
-      if (n > size) {
+      if (n >= (Py_ssize_t)size) {
         Py_DECREF(str);
         FAIL2("Length of string is %lu. Exceeds available size: %lu",
               (unsigned long)n, (unsigned long)size);
       }
-      s = PyUnicode_1BYTE_DATA(str);
-      memset(ptr, 0, size);
-      memcpy(ptr, s, n);
+      memcpy(ptr, s, n+1);
       Py_DECREF(str);
     }
     break;
 
   case dliteStringPtr:
     {
-      size_t n;
-      unsigned char *s;
       char *p;
+      Py_ssize_t n;
       PyObject *str = PyObject_Str(obj);
-      if (!str) FAIL("cannot convert to string");
-      if (PyUnicode_READY(str)) {
+      const char *s = PyUnicode_AsUTF8AndSize(str, &n);
+      if (!s) {
         Py_DECREF(str);
-        FAIL("failed preparing string");
+        FAIL("cannot represent string as UTF-8");
       }
-      n = PyUnicode_GET_LENGTH(str);
-      s = PyUnicode_1BYTE_DATA(str);
-      *(void **)ptr = realloc(*(void **)ptr, n+1);
-      p = *((char **)ptr);
-      memcpy(p, s, n);
-      p[n] = '\0';
+      if (!(p = realloc(*(void **)ptr, n+1))) {
+        Py_DECREF(str);
+        FAIL("allocation failure");
+      }
+      *(char **)ptr = p;
+      if (p)
+        memcpy(p, s, n+1);
       Py_DECREF(str);
     }
     break;
 
   case dliteRef:
     {
-      DLiteInstance **q = ptr;
-      if (*q) dlite_instance_decref(*q);
-      *q = dlite_pyembed_get_instance(obj);
+      DLiteInstance *inst=NULL;
+      if (obj == Py_None) {
+        // do nothing here, handled below...
+      } else if (PyUnicode_Check(obj)) {
+        const char *s = PyUnicode_AsUTF8AndSize(obj, NULL);
+        if (!s) FAIL("cannot represent string as UTF-8");
+        inst = dlite_instance_get(s);
+      } else {
+        inst = dlite_pyembed_get_instance(obj);
+      }
+      if (inst || obj == Py_None) {
+        DLiteInstance **q = ptr;
+        if (*q) dlite_instance_decref(*q);
+        *q = inst;
+      }
     }
     break;
 
@@ -817,9 +843,9 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
         if (name && PyUnicode_Check(name)) {
           if (dest->name)        free(dest->name);
           if (dest->description) free(dest->description);
-          dest->name = strdup(PyUnicode_AsUTF8(name));
+          dest->name = strdup(PyUnicode_AsUTF8AndSize(name, NULL));
           dest->description = (descr && PyUnicode_Check(descr)) ?
-            strdup(PyUnicode_AsUTF8(descr)) : NULL;
+            strdup(PyUnicode_AsUTF8AndSize(descr, NULL)) : NULL;
         } else {
           dlite_err(1, "cannot convert Python sequence to dimension");
         }
@@ -838,67 +864,73 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
       if (SWIG_IsOK(SWIG_ConvertPtr(obj, &p, SWIGTYPE_p__DLiteProperty, 0))) {
         DLiteProperty *src = (DLiteProperty *)p;
         if (dest->name)        free(dest->name);
-        if (dest->dims)       free_str_array(dest->dims, dest->ndims);
+        if (dest->ref)         free(dest->ref);
+        if (dest->shape)       free_str_array(dest->shape, dest->ndims);
         if (dest->unit)        free(dest->unit);
         if (dest->description) free(dest->description);
         dest->name  = strdup(src->name);
         dest->type  = src->type;
         dest->size  = src->size;
+        if (src->ref) dest->ref = strdup(src->ref);
         dest->ndims = src->ndims;
         if (src->ndims > 0) {
           int j;
-          dest->dims = malloc(src->ndims*sizeof(char *));
+          dest->shape = malloc(src->ndims*sizeof(char *));
           for (j=0; j < src->ndims; j++)
-            dest->dims[j] = strdup(src->dims[j]);
+            dest->shape[j] = strdup(src->shape[j]);
         } else
-          dest->dims = NULL;
+          dest->shape = NULL;
         dest->unit        = (src->unit) ? strdup(src->unit) : NULL;
         dest->description = (src->description) ? strdup(src->description) :NULL;
 
       } else if (PySequence_Check(obj) && PySequence_Length(obj) == 6) {
+        /* We should deprecate this - either remove or change to dict... */
         PyObject *name  = PySequence_GetItem(obj, 0);
         PyObject *type  = PySequence_GetItem(obj, 1);
-        PyObject *dims  = PySequence_GetItem(obj, 2);
-        PyObject *unit  = PySequence_GetItem(obj, 3);
-        PyObject *descr = PySequence_GetItem(obj, 4);
+        PyObject *ref   = PySequence_GetItem(obj, 2);
+        PyObject *shape = PySequence_GetItem(obj, 3);
+        PyObject *unit  = PySequence_GetItem(obj, 4);
+        PyObject *descr = PySequence_GetItem(obj, 5);
         DLiteType t;
         size_t size;
         if (name && PyUnicode_Check(name) &&
             type && PyUnicode_Check(type) &&
-            dlite_type_set_dtype_and_size(PyUnicode_AsUTF8(type),
+            dlite_type_set_dtype_and_size(PyUnicode_AsUTF8AndSize(type, NULL),
                                           &t, &size) == 0) {
           if (dest->name)        free(dest->name);
-          if (dest->dims)        free_str_array(dest->dims, dest->ndims);
+          if (dest->ref)         free(dest->ref);
+          if (dest->shape)       free_str_array(dest->shape, dest->ndims);
           if (dest->unit)        free(dest->unit);
           if (dest->description) free(dest->description);
-          dest->name = strdup(PyUnicode_AsUTF8(name));
+          dest->name = strdup(PyUnicode_AsUTF8AndSize(name, NULL));
           dest->type = t;
           dest->size = size;
-          if (dims && PyUnicode_Check(dims)) {
-            const char *s = PyUnicode_AsUTF8(dims);
+          if (ref != Py_None) dest->ref = strdup(PyUnicode_AsUTF8AndSize(ref, NULL));
+          if (shape && PyUnicode_Check(shape)) {
+            const char *s = PyUnicode_AsUTF8AndSize(shape, NULL);
             int j=0, ndims=(s && *s) ? 1 : 0;
             while (s[j]) if (s[j++] == ',') ndims++;
             dest->ndims = ndims;
-            dest->dims = malloc(ndims*sizeof(char *));
+            dest->shape = malloc(ndims*sizeof(char *));
             s += strspn(s, " \t\n[");
             for (j=0; j<ndims; j++) {
               size_t len;
               s += strspn(s, " \t\n");
               len = strcspn(s, ",] \t\n");
-              dest->dims[j] = strndup(s, len);
+              dest->shape[j] = strndup(s, len);
               s += len + 1;
             }
           }
           dest->unit = (unit && PyUnicode_Check(unit)) ?
-            strdup(PyUnicode_AsUTF8(unit)) : NULL;
+            strdup(PyUnicode_AsUTF8AndSize(unit, NULL)) : NULL;
           dest->description = (descr && PyUnicode_Check(descr)) ?
-            strdup(PyUnicode_AsUTF8(descr)) : NULL;
+            strdup(PyUnicode_AsUTF8AndSize(descr, NULL)) : NULL;
         } else {
           dlite_err(1, "cannot convert Python sequence to property");
         }
         Py_XDECREF(name);
         Py_XDECREF(type);
-        Py_XDECREF(dims);
+        Py_XDECREF(shape);
         Py_XDECREF(unit);
         Py_XDECREF(descr);
 
@@ -913,68 +945,81 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
       void *p;
       if (SWIG_IsOK(SWIG_ConvertPtr(obj, &p, SWIGTYPE_p__Triple, 0))) {
         DLiteRelation *src = (DLiteRelation *)p;
-        triple_reset(ptr, src->s, src->p, src->o, src->id);
+        triple_reset(ptr, src->s, src->p, src->o, src->d, src->id);
 
       } else if (PySequence_Check(obj) || PyIter_Check(obj)) {
         int i;
         Py_ssize_t n;
         PyObject *lst;
-        char **s = ptr;  /* cast DLiteRelation to 4 string pointers */
-        assert(sizeof(DLiteRelation) == 4*sizeof(char *));
+        char **s = ptr;  /* cast DLiteRelation to 5 string pointers */
+        assert(sizeof(DLiteRelation) == 5*sizeof(char *));
 
-        /* Check that `obj` is a sequence of 3 or 4 strings */
-        if (!(lst = PySequence_Fast(obj, "not a sequence or iterable")))
+        /* Check that `obj` is a sequence of 3 to 5 strings */
+        if (!(lst = PySequence_List(obj)))
           FAIL("expected relation to be represented by a sequence or iterable");
 
-        if ((n = PySequence_Fast_GET_SIZE(lst)) < 3 || n > 4) {
+        if ((n = PyList_Size(lst)) < 3 || n > 5) {
           Py_DECREF(lst);
-          FAIL1("relations must be 3 or 4 strings, got %ld", (long)n);
+          FAIL1("relations must be 3 to 5 strings, got %ld", (long)n);
         }
         for (i=0; i<n; i++) {
-          PyObject *item = PySequence_Fast_GET_ITEM(lst, i);
+          PyObject *item = PyList_GetItem(lst, i);  /* borrowed */
           if (!PyUnicode_Check(item)) {
             Py_DECREF(lst);
-            FAIL("relation subject, predicate and object must be strings");
+            FAIL("all elements in a (subject(s), predicate(p), object(o)[, "
+                 "datatype(d)[, id]]) relation provided as a sequence must "
+                 "be strings");
           }
         }
 
         /* Free old values stored in the relation */
-        for (i=0; i<4; i++) if (s[i]) free(s[i]);
+        for (i=0; i<5; i++)
+          if (s[i]) {
+            free(s[i]);
+            s[i] = NULL;
+          }
 
         /* Assign new values */
         for (i=0; i<n; i++) {
-          PyObject *item = PySequence_Fast_GET_ITEM(lst, i);
+          PyObject *item = PyList_GetItem(lst, i);  /* borrowed */
           assert(PyUnicode_Check(item));
-          PyUnicode_READY(item);
-          s[i] = strdup(PyUnicode_DATA(item));
+          const char *q = PyUnicode_AsUTF8AndSize(item, NULL);
+          if (!q) FAIL("failed representing string as UTF-8");
+          s[i] = strdup(q);
         }
 
         /* Assign id if not already provided */
-        if (n < 4)
-          s[3] = triple_get_id(NULL, s[0], s[1], s[2]);
+        if (n < 5)
+          s[4] = triple_get_id(NULL, s[0], s[1], s[2], s[3]);
         Py_DECREF(lst);
 
       } else if (PyMapping_Check(obj)) {
         char *msg=NULL;
-        PyObject *s=NULL, *p=NULL, *o=NULL, *id=NULL;
+        PyObject *s=NULL, *p=NULL, *o=NULL, *d=NULL, *id=NULL;
+        const char *ss, *sp, *so, *sd, *sid;
         if (!(s = PyMapping_GetItemString(obj, "s")) ||
             !(p = PyMapping_GetItemString(obj, "p")) ||
             !(o = PyMapping_GetItemString(obj, "o")))
           msg = "Relations must have 's', 'p' and 'o' items";
-        if (!msg && !(PyUnicode_Check(s) && PyUnicode_READY(s) == 0 &&
-                      PyUnicode_Check(p) && PyUnicode_READY(p) == 0 &&
-                      PyUnicode_Check(o) && PyUnicode_READY(o) == 0))
+        if (!msg && !(PyUnicode_Check(s) && (ss = PyUnicode_AsUTF8AndSize(s, NULL)) &&
+                      PyUnicode_Check(p) && (sp = PyUnicode_AsUTF8AndSize(p, NULL)) &&
+                      PyUnicode_Check(o) && (so = PyUnicode_AsUTF8AndSize(o, NULL))))
           msg = "Relation 's', 'p', 'o' items must be strings";
+        if (!msg && PyMapping_HasKeyString(obj, "d") &&
+            (!(d = PyMapping_GetItemString(obj, "d")) ||
+             !PyUnicode_Check(d) || !(sd = PyUnicode_AsUTF8AndSize(d, NULL))))
+          msg = "If given, relation d (datatype) must be a string";
         if (!msg && PyMapping_HasKeyString(obj, "id") &&
             (!(id = PyMapping_GetItemString(obj, "id")) ||
-             !PyUnicode_Check(id) || PyUnicode_READY(id)))
+             !PyUnicode_Check(id) || !(sid = PyUnicode_AsUTF8AndSize(id, NULL))))
           msg = "If given, relation id must be a string";
         if (!msg)
-          triple_reset(ptr, PyUnicode_DATA(s), PyUnicode_DATA(p),
-                        PyUnicode_DATA(o), (id) ? PyUnicode_DATA(id) : NULL);
+          triple_reset(ptr, ss, sp, so,
+                       (d) ? sd : NULL, (id) ? sid : NULL);
         Py_XDECREF(s);
         Py_XDECREF(p);
         Py_XDECREF(o);
+        Py_XDECREF(d);
         Py_XDECREF(id);
         if (msg) FAIL1("%s", msg);
 
@@ -995,31 +1040,38 @@ int dlite_swig_set_scalar(void *ptr, DLiteType type, size_t size, obj_t *obj)
    NULL on error. */
 obj_t *dlite_swig_get_property_by_index(DLiteInstance *inst, int i)
 {
-  int j, n=i, *dims=NULL;
+  int j, n=i, *shape=NULL;
   void **ptr;
   DLiteProperty *p;
   obj_t *obj=NULL;
 
+  /* Properly raise StopIteration */
+  if (i == (int)inst->meta->_nproperties) {
+    dlite_swig_exception = PyExc_StopIteration;
+    return NULL;
+  }
+
   PyErr_Clear();
   if (n < 0) n += (int)inst->meta->_nproperties;
   if (n < 0 || n >= (int)inst->meta->_nproperties)
-    return dlite_err(-1, "Property index is out or range: %d", i), NULL;
+    return dlite_err(-1, "Property index %d is out or range: %s",
+                     i, inst->meta->uri), NULL;
   dlite_instance_sync_to_properties(inst);
   ptr = DLITE_PROP(inst, n);
   p = inst->meta->_properties + n;
   if (p->ndims == 0) {
     obj = dlite_swig_get_scalar(p->type, p->size, ptr);
   } else {
-    if (!(dims = malloc(p->ndims*sizeof(int)))) FAIL("allocation failure");
+    if (!(shape = malloc(p->ndims*sizeof(int)))) FAIL("allocation failure");
     for (j=0; j<p->ndims; j++) {
-      if (!p->dims[j])
+      if (!p->shape[j])
         FAIL2("missing dimension %d of property %d", j, i);
-      dims[j] = (int)DLITE_PROP_DIM(inst, i, j);
+      shape[j] = (int)DLITE_PROP_DIM(inst, i, j);
     }
-    obj = dlite_swig_get_array(inst, p->ndims, dims, p->type, p->size, *ptr);
+    obj = dlite_swig_get_array(inst, p->ndims, shape, p->type, p->size, *ptr);
   }
  fail:
-  if (dims) free(dims);
+  if (shape) free(shape);
   return obj;
 }
 
@@ -1029,35 +1081,51 @@ obj_t *dlite_swig_get_property_by_index(DLiteInstance *inst, int i)
    object `obj`.  Returns non-zero on error. */
 int dlite_swig_set_property_by_index(DLiteInstance *inst, int i, obj_t *obj)
 {
-  int j, *dims=NULL, status=-1, n=i;
+  int j, *shape=NULL, status=-1, n=i;
   void *ptr;
   DLiteProperty *p;
 
   PyErr_Clear();
   if (n < 0) n += (int)inst->meta->_nproperties;
   if (n < 0 || n >= (int)inst->meta->_nproperties)
-    FAIL1("Property index is out or range: %d", i);
+    FAIL2("Property index %d is out or range: %s", i, inst->meta->uri);
   ptr = DLITE_PROP(inst, n);
   p = inst->meta->_properties + n;
 
   if (p->ndims == 0) {
     if (dlite_swig_set_scalar(ptr, p->type, p->size, obj)) goto fail;
   } else {
-    if (!(dims = malloc(p->ndims*sizeof(int)))) FAIL("allocation failure");
+    if (!(shape = malloc(p->ndims*sizeof(int)))) FAIL("allocation failure");
     for (j=0; j<p->ndims; j++) {
-      if (!p->dims[j])
+      if (!p->shape[j])
         FAIL2("missing dimension %d of property %d", j, i);
-      dims[j] = (int)DLITE_PROP_DIM(inst, i, j);
+      shape[j] = (int)DLITE_PROP_DIM(inst, i, j);
     }
-    if (dlite_swig_set_array(ptr, p->ndims, dims, p->type, p->size, obj))
+    if (dlite_swig_set_array(ptr, p->ndims, shape, p->type, p->size, obj))
       goto fail;
   }
   if (dlite_instance_sync_from_properties(inst)) goto fail;
 
   status = 0;
  fail:
-  if (dims) free(dims);
+  if (shape) free(shape);
   return status;
+}
+
+
+/* Run Python file `path`, like PyRun_File(). Returns NULL on error. */
+PyObject *dlite_run_file(const char *path, PyObject *globals, PyObject *locals)
+{
+  char *basename=NULL;
+  PyObject *result=NULL;
+  if (!(basename = fu_basename(path)))
+    FAILCODE(dliteMemoryError, "cannot allocate path base name");
+  if (!(result = dlite_pyembed_run_file(path, basename, globals, locals)))
+    dlite_err(dlitePythonError, "cannot run python file: %s", path);
+
+ fail:
+  if (basename) free(basename);
+  return result;
 }
 
 %}
@@ -1070,17 +1138,29 @@ int dlite_swig_set_property_by_index(DLiteInstance *inst, int i, obj_t *obj)
 /*
  * Input typemaps
  * --------------
- * int, struct _DLiteDimension * -> numpy array
+ * const char *INPUT, size_t LEN             <- string
+ *     String (with possible NUL-bytes)
+ * int, struct _DLiteDimension *             <- numpy array
  *     Array of dimensions.
- * int, struct _DLiteProperty * -> numpy array
+ * int, struct _DLiteProperty *              <- numpy array
  *     Array of properties.
- * struct _DLiteInstance **, int -> numpy array
+ * struct _DLiteInstance **, int             <- numpy array
  *     Array of DLiteInstance's.
+ * unsigned char *INPUT_BYTES, size_t LEN    <- bytes
+ *     Bytes object (with explicit size)
+ * unsigned char *INPUT_BYTES                <- bytes
+ *     Bytes object (without explicit size)
  *
  * Argout typemaps
  * ---------------
- * unsigned char **ARGOUT_BYTES, size_t *LEN
- *     Bytes.
+ * char **ARGOUT, size_t *LENGTH              -> string
+ *     This assumes that the wrapped function assignes *ARGOUT to
+ *     an malloc'ed buffer.
+ * char **ARGOUT_STRING, size_t *LENGTH       -> string
+ *     Assumes that *ARGOUT_STRING is malloc()'ed by the wrapped function.
+ * unsigned char **ARGOUT_BYTES, size_t *LEN  -> bytes
+ *     This assumes that the wrapped function assignes *ARGOUT_BYTES to
+ *     an malloc'ed buffer.
  *
  * Out typemaps
  * ------------
@@ -1100,6 +1180,17 @@ int dlite_swig_set_property_by_index(DLiteInstance *inst, int i, obj_t *obj)
 /* --------------
  * Input typemaps
  * -------------- */
+
+/* String (with possible NUL-bytes) */
+%typemap("doc") (const char *INPUT, size_t LEN)
+  "string"
+%typemap(in, numinputs=1) (const char *INPUT, size_t LEN) (Py_ssize_t tmp) {
+  PyObject *str = PyObject_Str($input);
+  if (!str) SWIG_exception(SWIG_TypeError, "Cannot get string representation");
+  $1 = (char *)PyUnicode_AsUTF8AndSize(str, &tmp);
+  $2 = tmp;
+  Py_DECREF(str);
+}
 
 /* Array of input dimensions */
 %typemap("doc") (struct _DLiteDimension *dimensions, int ndimensions)
@@ -1157,7 +1248,7 @@ int dlite_swig_set_property_by_index(DLiteInstance *inst, int i, obj_t *obj)
     for (i=0; i<$2; i++) {
       DLiteProperty *p = $1 + i;
       free(p->name);
-      if (p->dims) free_str_array(p->dims, p->ndims);
+      if (p->shape) free_str_array(p->shape, p->ndims);
       if (p->unit) free(p->unit);
       if (p->description) free(p->description);
     }
@@ -1200,7 +1291,9 @@ int dlite_swig_set_property_by_index(DLiteInstance *inst, int i, obj_t *obj)
 %typemap(freearg) (struct _DLiteInstance **instances, int ninstances) {
   if ($1) {
     int i;
-    for (i=0; i<$2; i++) dlite_instance_decref($1[i]);
+    for (i=0; i<$2; i++)
+      if ($1[i]) dlite_instance_decref($1[i]);
+    free($1);
   }
 }
 %typemap(typecheck, precedence=SWIG_TYPECHECK_STRING_ARRAY)
@@ -1216,22 +1309,79 @@ int dlite_swig_set_property_by_index(DLiteInstance *inst, int i, obj_t *obj)
   Py_XDECREF(item);
 }
 
+/* Bytes object (with explicit length) */
+%typemap("doc") (unsigned char *INPUT_BYTES, size_t LEN) "bytes"
+%typemap(in) (unsigned char *INPUT_BYTES, size_t LEN) {
+  char *tmp=NULL;
+  Py_ssize_t n=0;
+  if (PyBytes_Check($input)) {
+    if (PyBytes_AsStringAndSize($input, &tmp, &n)) SWIG_fail;
+  } else if (PyByteArray_Check($input)) {
+    if ((n = PyByteArray_Size($input)) < 0) SWIG_fail;
+    if (!(tmp = PyByteArray_AsString($input))) SWIG_fail;
+  } else {
+    SWIG_Error(SWIG_TypeError, "argument must be bytes or bytearray");
+  }
+  $1 = (unsigned char *)tmp;
+  $2 = n;
+}
+
+/* Bytes object (without explicit length) */
+%typemap("doc") unsigned char *INPUT_BYTES "bytes"
+%typemap(in) unsigned char *INPUT_BYTES {
+  $1 = (unsigned char *)PyBytes_AsString($input);
+}
 
 /* ---------------
  * Argout typemaps
  * --------------- */
 
+/* Argout string */
+/* Assumes that *ARGOUT is const buffer owned by the wrapped function */
+%typemap("doc") (const char **ARGOUT) "string"
+%typemap(in,numinputs=0) (const char **ARGOUT) (char *tmp=NULL) {
+  $1 = &tmp;
+}
+%typemap(argout) (const char **ARGOUT) {
+  PyObject *argout;
+  if (tmp$argnum) {
+    argout = PyUnicode_FromString(tmp$argnum);
+  } else {
+    argout = Py_None;
+    Py_INCREF(argout);
+  }
+  $result = SWIG_AppendOutput($result, argout);
+}
+
+
+/* Argout string */
+/* Assumes that *ARGOUT_STRING is malloc()'ed by the wrapped function */
+%typemap("doc") (char **ARGOUT_STRING, size_t *LENGTH) "string"
+%typemap(in,numinputs=0) (char **ARGOUT_STRING, size_t *LENGTH)
+  (char *tmp=NULL, Py_ssize_t n) {
+  $1 = &tmp;
+  $2 = (size_t *)&n;
+}
+%typemap(argout) (char **ARGOUT_STRING, size_t *LENGTH) {
+  $result = PyUnicode_FromStringAndSize((char *)tmp$argnum, n$argnum);
+}
+%typemap(freearg) (char **ARGOUT_STRING, size_t *LENGTH) {
+  if ($1 && *$1) free(*$1);
+}
+
 /* Argout bytes */
-%typemap("doc") (unsigned char **ARGOUT_BYTES, size_t *LEN) "Bytes"
+/* Assumes that *ARGOUT_BYTES is malloc()'ed by the wrapped function */
+%typemap("doc") (unsigned char **ARGOUT_BYTES, size_t *LEN) "bytes"
 %typemap(in,numinputs=0) (unsigned char **ARGOUT_BYTES, size_t *LEN)
-  (unsigned char *tmp, size_t n)
-{
+  (unsigned char *tmp=NULL, size_t n) {
   $1 = &tmp;
   $2 = &n;
 }
-%typemap(argout) (unsigned char **ARGOUT_BYTES, size_t *LEN)
-{
+%typemap(argout) (unsigned char **ARGOUT_BYTES, size_t *LEN) {
   $result = PyByteArray_FromStringAndSize((char *)tmp$argnum, n$argnum);
+}
+%typemap(freearg) (unsigned char **ARGOUT_BYTES, size_t *LEN) {
+  if ($1 && *$1) free(*$1);
 }
 
 
@@ -1246,7 +1396,7 @@ int dlite_swig_set_property_by_index(DLiteInstance *inst, int i, obj_t *obj)
 }
 
 %{
-  typedef int status_t;     // error if non-zero, no output
+  typedef int status_t;     // error if non-zero, otherwise return None
   typedef int posstatus_t;  // error if negative
 %}
 
@@ -1275,7 +1425,7 @@ int dlite_swig_set_property_by_index(DLiteInstance *inst, int i, obj_t *obj)
   if ($1) {
     char **p;
     for (p=$1; *p; p++) {
-      PyList_Append($result, PyString_FromString(*p));
+      PyList_Append($result, PyUnicode_FromString(*p));
       free(*p);
     }
     free($1);
@@ -1292,7 +1442,7 @@ int dlite_swig_set_property_by_index(DLiteInstance *inst, int i, obj_t *obj)
   if ($1) {
     char **p;
     for (p=$1; *p; p++)
-      PyList_Append($result, PyString_FromString(*p));
+      PyList_Append($result, PyUnicode_FromString(*p));
   }
 }
 
@@ -1306,11 +1456,64 @@ PyObject *dlite_python_mapping_base(void);
 /* ------------------
  * Expose generic api
  * ------------------ */
-PyObject *_get_DLiteError(void);
+
+%rename(errgetexc) dlite_python_module_error;
+%feature("docstring", "Returns DLite exception corresponding to error code.") dlite_python_module_error;
+PyObject *dlite_python_module_error(int code);
+
+int _get_number_of_errors(void);
+
+%rename(run_file) dlite_run_file;
+%feature("docstring", "Run Python file `path` with the given globals and locals.") dlite_run_file;
+PyObject *dlite_run_file(const char *path, PyObject *globals=NULL, PyObject *locals=NULL);
 
 
 %pythoncode %{
-  DLiteError = _dlite._get_DLiteError()
-  DLiteStorageBase = _dlite._get_storage_base()
-  DLiteMappingBase = _dlite._get_mapping_base()
+for n in range(_dlite._get_number_of_errors()):
+    exc = errgetexc(-n)
+    setattr(_dlite, exc.__name__, exc)
+DLiteStorageBase = _dlite._get_storage_base()
+DLiteMappingBase = _dlite._get_mapping_base()
+del n, exc
+
+
+class DLiteProtocolBase:
+    """Base class for Python protocol plugins."""
+
+
+def instance_cast(inst, newtype=None):
+    """Return instance converted to a new instance subclass.
+
+    By default the convertion is done to the type of the underlying
+    instance object.
+
+    Any subclass of `dlite.Instance` can be provided as `newtype`.
+    Only downcasting to subclasses of `inst` are permitted.  For
+    casting to other types, `dlite.DLiteTypeError` is raised.
+    """
+    if newtype:
+        subclasses = getattr(newtype, "__subclasses__")
+        if type(inst) in subclasses():
+            inst.__class__ = newtype
+        else:
+            raise _dlite.DLiteTypeError(
+                f"cannot upcast {type(inst)} to {newtype}"
+            )
+    elif inst.meta.uri == COLLECTION_ENTITY:
+        inst.__class__ = Collection
+    elif inst.is_meta:
+        inst.__class__ = Metadata
+    return inst
+
+
+# Deprecated exceptions
+class DLiteSearchError(_dlite.DLiteLookupError):
+    """Deprecated.  Has been renamed to DLiteLookupError."""
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        deprecation_warning(
+            "0.7.0",
+            "DLiteSearchError has been renamed to DLiteLookupError."
+        )
+
 %}

@@ -8,11 +8,24 @@
 #endif
 //#include "config-paths.h"
 
+/* Macro magic that expands a defined but empty variable to 1.
+ * `VAL` must be empty or a non-negative integer. */
+#define DO_ISEMPTY(VAL)  1 ## VAL
+#define ISEMPTY(VAL)     DO_ISEMPTY(VAL)
+
+
 /* dlite version */
 #define dlite_VERSION "@dlite_VERSION@"
 #define dlite_VERSION_MAJOR @dlite_VERSION_MAJOR@
 #define dlite_VERSION_MINOR @dlite_VERSION_MINOR@
 #define dlite_VERSION_PATCH @dlite_VERSION_PATCH@
+
+/* Require all version components to be defined */
+#if !defined(dlite_VERSION_MAJOR) || ISEMPTY(dlite_VERSION_MAJOR) == 1 || \
+    !defined(dlite_VERSION_MINOR) || ISEMPTY(dlite_VERSION_MINOR) == 1 || \
+    !defined(dlite_VERSION_PATCH) || ISEMPTY(dlite_VERSION_PATCH) == 1
+# error "All version components must be defined in main CMakeLists.txt"
+#endif
 
 #define DLITE_CONFIG_VARS  "@DLITE_CONFIG_VARS@"
 
@@ -21,17 +34,24 @@
 #define DLITE_ROOT             "@DLITE_ROOT@"
 #endif
 
+#ifndef DLITE_PKG_ROOT
+#define DLITE_PKG_ROOT         "@DLITE_PKG_ROOT@"
+#endif
+
 /* Installation directories relative to DLITE_ROOT */
-#define DLITE_INCLUDE_DIRS               "@DLITE_INCLUDE_DIRS@"
-#define DLITE_LIBRARY_DIR                "@DLITE_LIBRARY_DIR@"
-#define DLITE_RUNTIME_DIR                "@DLITE_RUNTIME_DIR@"
-#define DLITE_PYTHONPATH                 "@DLITE_PYTHONPATH@"
-#define DLITE_STORAGE_PLUGIN_DIRS        "@DLITE_STORAGE_PLUGIN_DIRS@"
-#define DLITE_MAPPING_PLUGIN_DIRS        "@DLITE_MAPPING_PLUGIN_DIRS@"
-#define DLITE_PYTHON_STORAGE_PLUGIN_DIRS "@DLITE_PYTHON_STORAGE_PLUGIN_DIRS@"
-#define DLITE_PYTHON_MAPPING_PLUGIN_DIRS "@DLITE_PYTHON_MAPPING_PLUGIN_DIRS@"
-#define DLITE_TEMPLATE_DIRS              "@DLITE_TEMPLATE_DIRS@"
-#define DLITE_STORAGES                   "@DLITE_STORAGES@"
+#define DLITE_INCLUDE_DIRS                "@DLITE_INCLUDE_DIRS@"
+#define DLITE_LIBRARY_DIR                 "@DLITE_LIBRARY_DIR@"
+#define DLITE_RUNTIME_DIR                 "@DLITE_RUNTIME_DIR@"
+#define DLITE_PYTHONPATH                  "@DLITE_PYTHONPATH@"
+
+/* Installation directories relative to DLITE_PKG_ROOT */
+#define DLITE_STORAGE_PLUGIN_DIRS         "@DLITE_STORAGE_PLUGIN_DIRS@"
+#define DLITE_MAPPING_PLUGIN_DIRS         "@DLITE_MAPPING_PLUGIN_DIRS@"
+#define DLITE_PYTHON_STORAGE_PLUGIN_DIRS  "@DLITE_PYTHON_STORAGE_PLUGIN_DIRS@"
+#define DLITE_PYTHON_MAPPING_PLUGIN_DIRS  "@DLITE_PYTHON_MAPPING_PLUGIN_DIRS@"
+#define DLITE_PYTHON_PROTOCOL_PLUGIN_DIRS "@DLITE_PYTHON_PROTOCOL_PLUGIN_DIRS@"
+#define DLITE_TEMPLATE_DIRS               "@DLITE_TEMPLATE_DIRS@"
+#define DLITE_STORAGES                    "@DLITE_STORAGES@"
 
 
 /* built-in storage plugins */

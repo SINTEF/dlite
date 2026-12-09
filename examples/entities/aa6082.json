@@ -1,0 +1,24 @@
+{
+  "9f7f5c1c-d4b3-51a0-8da9-1a337b2ef6fc": {
+    "uri": "http://data.org/aa6082",
+    "meta": "http://onto-ns.com/meta/calm/0.1/Chemistry",
+    "dimensions": {
+      "nelements": 5,
+      "nphases": 3
+    },
+    "properties": {
+      "alloy": "Sample alloy...",
+      "elements": ["Al", "Mg", "Si", "Mn", "Fe"],
+      "phases": ["FCC_A1", "MG2SI", "ALFESI_ALPHA"],
+      "X0": [0.970, 0.010, 0.010, 0.0008, 0.0002],
+      "Xp": [
+        [0.60, 0.30, 0.20, 0.05, 0.05],
+        [0, 0.666667, 0.333333, 0, 0],
+        [0.7, 0, 0.1, 0.1, 0.1]
+      ],
+      "volfrac": [0.98, 0.01, 0.01],
+      "rpart": [0, 1e-06, 1e-05],
+      "atvol": [1.6e-29, 2.4e-29, 2e-29]
+    }
+  }
+}

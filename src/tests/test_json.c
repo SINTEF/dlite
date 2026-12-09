@@ -1,5 +1,7 @@
 #include "config.h"
 
+#include <assert.h>
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -12,20 +14,24 @@
 #define THISDIR STRINGIFY(dlite_SOURCE_DIR) "/src/tests/"
 #define PREFIX  "json://" THISDIR
 
-DLiteInstance *inst=NULL;
+DLiteInstance *inst=NULL, *coll=NULL;
 DLiteMeta *meta=NULL;
 
 
 MU_TEST(test_load)
 {
   char *url;
-  url = PREFIX "test-entity.json?mode=r";
+  url = PREFIX "test-entity.json?mode=r";  // cppcheck-suppress unknownMacro
   meta = dlite_meta_load_url(url);
   mu_check(meta);
 
-  url = PREFIX "test-data.json?mode=r#e076a856-e36e-5335-967e-2f2fd153c17d";
+  url = PREFIX "test-data.json?mode=r#117a8bb9-df2e-5c77-a84d-3ac45add03f0";
   inst = dlite_instance_load_url(url);
   mu_check(inst);
+
+  url = PREFIX "test-collection.json?mode=r#58432e52-ee57-43b0-9daf-ef37e696da25";
+  coll = dlite_instance_load_url(url);
+  mu_check(coll);
 }
 
 
@@ -34,42 +40,107 @@ MU_TEST(test_sprint)
   char buf[4096];
   int m;
 
-  /* soft7 format: dliteJsonArrays unset */
-  m = dlite_json_sprint(buf, sizeof(buf), (DLiteInstance *)meta, 0, 0);
+  /* dict format: dliteJsonListFormat unset */
+  m = dlite_json_sprint(buf, sizeof(buf), (DLiteInstance *)meta, 0,
+                        dliteJsonSingle);
   //printf("\n--------------------------------------------------------\n");
   //printf("%s\n", buf);
   mu_assert_int_eq(799, m);
 
   m = dlite_json_sprint(buf, sizeof(buf), (DLiteInstance *)meta, 2,
-                        dliteJsonWithUuid);
+                        dliteJsonWithUuid | dliteJsonSingle);
   //printf("\n--------------------------------------------------------\n");
   //printf("%s\n", buf);
   mu_assert_int_eq(923, m);
 
-  m = dlite_json_sprint(buf, sizeof(buf), inst, 4, 0);
+  m = dlite_json_sprint(buf, sizeof(buf), inst, 4, dliteJsonSingle);
   //printf("\n--------------------------------------------------------\n");
   //printf("%s\n", buf);
-  mu_assert_int_eq(404, m);
+  mu_assert_int_eq(420, m);
 
-  m = dlite_json_sprint(buf, 80, inst, 4, 0);
+  m = dlite_json_sprint(buf, 80, inst, 4, dliteJsonSingle);
   //printf("\n--------------------------------------------------------\n");
   //printf("%s\n", buf);
-  mu_assert_int_eq(404, m);
+  mu_assert_int_eq(420, m);
+
+  m = dlite_json_sprint(buf, sizeof(buf), inst, 0, 0);
+  //printf("\n--------------------------------------------------------\n");
+  //printf("<%.*s>\n", m, buf);
+  mu_assert_int_eq(431, m);
 
 
 
-  /* soft5 format: dliteJsonArrays set */
+  /* list format: dliteJsonListFormat set */
   m = dlite_json_sprint(buf, sizeof(buf), (DLiteInstance *)meta, 0,
-                        dliteJsonArrays);
+                        dliteJsonListFormat | dliteJsonSingle);
   //printf("\n--------------------------------------------------------\n");
   //printf("%s\n", buf);
-  mu_assert_int_eq(1011, m);
+  mu_assert_int_eq(1012, m);
 
   m = dlite_json_sprint(buf, sizeof(buf), (DLiteInstance *)meta, 2,
-                        dliteJsonWithUuid | dliteJsonArrays);
+                        dliteJsonWithUuid | dliteJsonListFormat | dliteJsonSingle);
   //printf("\n--------------------------------------------------------\n");
   //printf("%s\n", buf);
-  mu_assert_int_eq(1165, m);
+  mu_assert_int_eq(1166, m);
+
+  //printf("\n========================================================\n");
+
+
+  /* Tests for PR #541 */
+  m = dlite_json_sprint(buf, 0, inst, 4, dliteJsonSingle);
+  mu_assert_int_eq(420, m);
+
+  m = dlite_json_sprint(NULL, 0, inst, 4, dliteJsonSingle);
+  mu_assert_int_eq(420, m);
+
+
+  /* More tests for issue #543 */
+  m = dlite_json_sprint(NULL, 0, coll, 0, dliteJsonCompactRel);
+  mu_assert_int_eq(406, m);
+
+  m = dlite_json_sprint(buf, sizeof(buf), coll, 0, dliteJsonCompactRel);
+  mu_assert_int_eq(406, m);
+
+  m = dlite_json_sprint(buf, sizeof(buf), coll, 0, 0);
+  mu_assert_int_eq(446, m); //422
+
+
+  /* Tests for proper quoting */
+  DLiteCollection *coll = dlite_collection_create(NULL);
+  dlite_collection_add_relation(coll, "s", "p", "\"o\"", NULL);
+  m = dlite_json_sprint(buf, sizeof(buf), (DLiteInstance *)coll, 2, 0);
+  const DLiteRelation *rel = dlite_collection_find_first(coll, "s", "p", NULL,
+                                                         NULL);
+  mu_assert_string_eq("\"o\"", rel->o);
+  dlite_instance_decref((DLiteInstance *)coll);
+  //printf("\n--------------------------------------------------------\n");
+  //printf("%s\n", buf);
+
+
+  /* Test for issue #886: non-finite floats should be serialised as
+     \"NaN\", \"Infinity\" and \"-Infinity\" (and not as \"nan\" and
+     \"inf\"), such that the output can be parsed with e.g. Python's
+     json module. */
+  {
+    double v = NAN;
+    mu_assert_int_eq(0, dlite_instance_set_property(
+        inst, "mydouble", &v));
+    m = dlite_json_sprint(buf, sizeof(buf), inst, 0, dliteJsonSingle);
+    mu_check(strstr(buf, "\"mydouble\": NaN") != NULL);
+
+    v = INFINITY;
+    mu_assert_int_eq(0, dlite_instance_set_property(
+        inst, "mydouble", &v));
+    m = dlite_json_sprint(buf, sizeof(buf), inst, 0, dliteJsonSingle);
+    mu_check(strstr(buf, "\"mydouble\": Infinity") != NULL);
+
+    v = -INFINITY;
+    mu_assert_int_eq(0, dlite_instance_set_property(
+        inst, "mydouble", &v));
+    m = dlite_json_sprint(buf, sizeof(buf), inst, 0, dliteJsonSingle);
+    mu_check(strstr(buf, "\"mydouble\": -Infinity") != NULL);
+  }
+
 
   //printf("\n========================================================\n");
 }
@@ -78,6 +149,7 @@ MU_TEST(test_sprint)
 int append(const char *str)
 {
   char *s = strdup(str);
+  assert(s);
   size_t size = strlen(s) + 1;
   int m, retval=0;
   //printf("\n--- append: '%s' ---\n", str);
@@ -108,8 +180,11 @@ MU_TEST(test_append)
 
 MU_TEST(test_decref)
 {
-  dlite_instance_decref(inst);
-  dlite_meta_decref(meta);
+  int n;
+  for (n=coll->_refcount; n>0; n--) dlite_instance_decref(coll);
+  for (n=inst->_refcount; n>0; n--) dlite_instance_decref(inst);
+  for (n=meta->_refcount; n>1; n--) dlite_meta_decref(meta);  // metadata
+  coll = NULL;
   inst = NULL;
   meta = NULL;
 }
@@ -124,7 +199,7 @@ MU_TEST(test_scan)
   mu_check(fp);
   stat = dlite_storage_paths_append(path);
   mu_check(stat >= 0);
-  inst = dlite_json_fscan(fp, "dbd9d597-16b4-58f5-b10f-7e49cf85084b", NULL);
+  inst = dlite_json_fscan(fp, "a612d81f-40ef-598f-b2b6-8436e5633999", NULL);
   fclose(fp);
   mu_check(inst);
 
@@ -155,38 +230,38 @@ MU_TEST(test_check)
 
   fmt = dlite_json_checkfile(THISDIR "test-entity.json", NULL, &flags);
   mu_assert_int_eq(dliteJsonMetaFormat, fmt);
-  mu_assert_int_eq(dliteJsonSingle | dliteJsonWithMeta | dliteJsonArrays,
+  mu_assert_int_eq(dliteJsonSingle | dliteJsonWithMeta | dliteJsonListFormat,
                    flags);
 
   fmt = dlite_json_checkfile(THISDIR "test-read-data.json", NULL, &flags);
   mu_assert_int_eq(dliteJsonMetaFormat, fmt);
-  mu_assert_int_eq(dliteJsonWithMeta | dliteJsonArrays, flags);
+  mu_assert_int_eq(dliteJsonWithMeta | dliteJsonListFormat, flags);
 
   fmt = dlite_json_checkfile(THISDIR "test-read-data.json",
-                             "0a75c038-1ea1-5916-bbd4-6d0298894f4c", &flags);
+                             "84309df9-c9bc-5551-9712-8f2b7e5d3bc4", &flags);
   mu_assert_int_eq(dliteJsonMetaFormat, fmt);
-  mu_assert_int_eq(dliteJsonWithMeta | dliteJsonArrays, flags);
+  mu_assert_int_eq(dliteJsonWithMeta | dliteJsonListFormat, flags);
 
   fmt = dlite_json_checkfile(THISDIR "test-read-data.json",
-                             "dlite/1/test-c", &flags);
+                             "http://data.org/dlite/1/test-c", &flags);
   mu_assert_int_eq(dliteJsonMetaFormat, fmt);
-  mu_assert_int_eq(dliteJsonUriKey | dliteJsonWithMeta | dliteJsonArrays,
+  mu_assert_int_eq(dliteJsonUriKey | dliteJsonWithMeta | dliteJsonListFormat,
                    flags);
 
 
   fmt = dlite_json_checkfile(THISDIR "test-read-data.json",
-                             "dlite/1/empty", &flags);
+                             "http://data.org/dlite/1/empty", &flags);
   mu_assert_int_eq(dliteJsonMetaFormat, fmt);
-  mu_assert_int_eq(dliteJsonUriKey | dliteJsonWithMeta | dliteJsonArrays,
+  mu_assert_int_eq(dliteJsonUriKey | dliteJsonWithMeta | dliteJsonListFormat,
                    flags);
 
   fmt = dlite_json_checkfile(THISDIR "test-read-data.json",
-                             "dbd9d597-16b4-58f5-b10f-7e49cf85084b", &flags);
+                             "a612d81f-40ef-598f-b2b6-8436e5633999", &flags);
   mu_assert_int_eq(dliteJsonDataFormat, fmt);
   mu_assert_int_eq(dliteJsonWithMeta, flags);
 
   fmt = dlite_json_checkfile(THISDIR "test-read-data.json",
-                             "2f4ae7b7-247a-5cc2-b6c5-5ac0ccd8cc5c", &flags);
+                             "32df761f-6572-441f-94d0-fb01b78e949b", &flags);
   mu_assert_int_eq(dliteJsonDataFormat, fmt);
   mu_assert_int_eq(dliteJsonWithMeta, flags);
 

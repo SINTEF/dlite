@@ -1,22 +1,25 @@
 # -*- Mode: cmake -*-
 project(dlite-src-tests C)
 
-
 set(tests
   test_misc
+  test_errors
   test_type
   test_storage
   test_entity
   test_property
   test_json
+  test_dlitebson
   test_metamodel
   test_store
+  test_triple
   test_triplestore
   test_collection
   test_schemas
   test_arrays
   test_ref
-  )
+  test_multiple_storage
+)
 
 list(APPEND tests test_json_entity)
 list(APPEND tests test_storage_lookup)
@@ -44,11 +47,23 @@ foreach(test ${tests})
   target_link_libraries(${test}
     dlite
     dlite-utils
-    ${Python3_STATIC_LIBS}
-    )
+    ${extra_link_libraries}
+  )
   target_include_directories(${test} PRIVATE
     ${dlite_SOURCE_DIR}/src
     ${dlite_BINARY_DIR}/src
+    )
+
+  # TEST RPATH/ RUNPATH
+  # ===================
+  # 
+  # These tests will be run from the Build directory only.
+  # Set absolute RPATHS to the other libraries.
+  # TODO: Change all paths to generators e.g. for dlite, dlite-utils etc as easier to maintain
+
+  set_property(TARGET ${test} PROPERTY
+    BUILD_WITH_INSTALL_RPATH FALSE
+    BUILD_RPATH "${dlite_BINARY_DIR}/src;${dlite_BINARY_DIR}/src/utils"
     )
 
   add_test(
@@ -57,14 +72,14 @@ foreach(test ${tests})
     )
 
   set_property(TEST ${test} PROPERTY
-    ENVIRONMENT "PATH=${dlite_PATH_NATIVE}")
+    ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<JOIN:${dlite_PATH_NATIVE},\\\;>")
 
   if(MINGW)
     set_property(TEST ${test} APPEND PROPERTY
       ENVIRONMENT "WINEPATH=${dlite_WINEPATH_NATIVE}")
   endif()
 
-  if(NOT WIN32)
+  if(UNIX AND NOT APPLE)
     set_property(TEST ${test} APPEND PROPERTY
       ENVIRONMENT "LD_LIBRARY_PATH=${dlite_LD_LIBRARY_PATH_NATIVE}")
   endif()

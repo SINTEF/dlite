@@ -1,0 +1,37 @@
+# -*- Mode: Dockerfile -*-
+# Dockerfile for building musllinux wheels with cibuildwheel
+#
+# This is a template.  docker-publish.yml creates the Dockerfile by
+# replacing `{{ SYSTEM }}`, `{{ TYPE }}` and `{{ ARCH }}` with the values
+# in .github/platforms.txt.
+# See doc/contributors_guide/docker_images.md for how to build and run
+# the image locally.
+
+# Reference: https://github.com/pypa/manylinux
+FROM quay.io/pypa/{{ SYSTEM }}{{ TYPE }}_{{ ARCH }}:latest
+
+# Install the system libraries that DLite is built against, and the
+# tools needed for building NumPy from source on platforms without NumPy
+# wheels (i686).
+#
+# DLite is compiled against the Python limited API and the wheels do not
+# link against libpython (see doc/contributors_guide/python_limited_api.md).
+# Hence, the image doesn't need any Python packages or the static Python
+# libraries.  cibuildwheel installs the build requirements in an isolated
+# environment and tests the wheels in a fresh virtual environment, so
+# Python packages installed in the image would not be used anyway.
+RUN \
+  apk add -u \
+    redland-dev \
+    rasqal-dev \
+    hdf5-dev \
+    openssl-dev \
+    openblas-dev \
+    swig
+
+# Prebuild NumPy wheels for all Python versions in the image and let pip
+# find them.  This avoids compiling NumPy from source for every wheel
+# built and tested on platforms without NumPy wheels on PyPI (i686).
+COPY pyproject.toml .github/docker/build_wheelhouse.sh /tmp/
+RUN sh /tmp/build_wheelhouse.sh /tmp/pyproject.toml /wheelhouse
+ENV PIP_FIND_LINKS=/wheelhouse PIP_PREFER_BINARY=1

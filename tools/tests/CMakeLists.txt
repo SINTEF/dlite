@@ -58,8 +58,8 @@ if(WITH_JSON)
 
     target_link_libraries(${test}
       dlite
-      ${Python3_STATIC_LIBS}
-      )
+      ${extra_link_libraries}
+    )
     target_include_directories(${test} PRIVATE
       ${dlite_SOURCE_DIR}/src
       ${dlite_BINARY_DIR}/src
@@ -72,12 +72,12 @@ if(WITH_JSON)
       )
 
     set_property(TEST ${test} PROPERTY
-      ENVIRONMENT "PATH=${dlite_PATH_NATIVE}")
+      ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<JOIN:${dlite_PATH_NATIVE},\\\;>")
     if(MINGW)
       set_property(TEST ${test} APPEND PROPERTY
         ENVIRONMENT "WINEPATH=${dlite_WINEPATH_NATIVE}")
     endif()
-    if (NOT WIN32)
+    if (UNIX AND NOT APPLE)
     set_property(TEST ${test} APPEND PROPERTY
       ENVIRONMENT "LD_LIBRARY_PATH=${dlite_LD_LIBRARY_PATH_NATIVE}")
     endif()

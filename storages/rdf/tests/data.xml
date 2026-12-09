@@ -79,7 +79,7 @@
     <ns0:hasNextElement xmlns:ns0="dm:" rdf:resource="dm:8adc5d91-1a29-5114-b289-2453f3b671a4#_propval5"/>
   </rdf:Description>
   <rdf:Description rdf:about="dm:8adc5d91-1a29-5114-b289-2453f3b671a4#_propval5">
-    <ns0:hasValue xmlns:ns0="dm:" rdf:datatype="rdf:PlainLiteral">[{"name": "myblob", "type": "blob3", "ndims": 0}, {"name": "mydouble", "type": "float64", "ndims": 0, "unit": "m", "description": "A double following a single character..."}, {"name": "myfixstring", "type": "string3", "ndims": 0, "description": "A fix string."}, {"name": "mystring", "type": "string", "ndims": 0, "description": "A string pointer."}, {"name": "myshort", "type": "uint16", "ndims": 0, "description": "An unsigned short integer."}, {"name": "myarray", "type": "int32", "ndims": 3, "dims": ["L", "M", "N"], "description": "An array string pointer."}]</ns0:hasValue>
+    <ns0:hasValue xmlns:ns0="dm:" rdf:datatype="rdf:PlainLiteral">[{"name": "myblob", "type": "blob3", "ndims": 0}, {"name": "mydouble", "type": "float64", "ndims": 0, "unit": "m", "description": "A double following a single character..."}, {"name": "myfixstring", "type": "string3", "ndims": 0, "description": "A fix string."}, {"name": "mystring", "type": "string", "ndims": 0, "description": "A string pointer."}, {"name": "myshort", "type": "uint16", "ndims": 0, "description": "An unsigned short integer."}, {"name": "myarray", "type": "int32", "ndims": 3, "shape": ["L", "M", "N"], "description": "An array string pointer."}]</ns0:hasValue>
   </rdf:Description>
   <rdf:Description rdf:about="dm:e076a856-e36e-5335-967e-2f2fd153c17d">
     <ns0:type xmlns:ns0="rdf:" rdf:resource="dm:Object"/>

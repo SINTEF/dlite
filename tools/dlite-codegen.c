@@ -8,11 +8,12 @@
 #include "config.h"
 
 #include "utils/compat.h"
-#include "utils/compat/getopt.h"
+#include "utils/compat-src/getopt.h"
 #include "utils/err.h"
 #include "utils/fileutils.h"
 #include "utils/tgen.h"
 #include "dlite.h"
+#include "dlite-storage-plugins.h"
 #include "dlite-macros.h"
 #include "dlite-codegen.h"
 

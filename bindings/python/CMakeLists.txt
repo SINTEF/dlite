@@ -6,14 +6,20 @@ set(py_sources
   options.py
   utils.py
   mappings.py
+  protocol.py
   datamodel.py
   rdf.py
-  )
+  dataset.py
+  quantity.py
+  testutils.py
+  table.py
+  _tools.py
+)
 
 # Python sub-packages
 set(py_packages
-  triplestore
-  )
+  #triplestore
+)
 
 configure_file(paths.py.in paths.py)
 if(dlite_PYTHON_BUILD_REDISTRIBUTABLE_PACKAGE)
@@ -39,6 +45,10 @@ endif()
 # ---------------------
 find_package(SWIG)
 include(UseSWIG)
+set(swig_flags "-Wall;-keyword;-DNPY_SIZE_T=${NPY_SIZE_T}")
+if(${SWIG_VERSION} VERSION_LESS 4.1)
+  list(APPEND swig_flags "-py3")
+endif()
 
 set(CMAKE_SWIG_OUTDIR ${CMAKE_CURRENT_BINARY_DIR})
 
@@ -51,13 +61,19 @@ include_directories(
   ${dlite-src-utils_BINARY_DIR}
   )
 
+# Oldest NumPy version that the Python extension supports at runtime.
+# Extensions built against newer NumPy headers (including NumPy 2) then
+# also work with this version.  Keep it in sync with the lower bound on
+# numpy in the `dependencies` of pyproject.toml.  Older NumPy headers
+# ignore this macro.
+add_compile_definitions(NPY_TARGET_VERSION=NPY_1_23_API_VERSION)
+
 set_source_files_properties(dlite.i
   PROPERTIES
-    SWIG_FLAGS "-py3;-Wall;-keyword;-DNPY_SIZE_T=${NPY_SIZE_T}"
+    SWIG_FLAGS "${swig_flags}"
     SWIG_MODULE_NAME "dlite"
     )
 
-#SET(CMAKE_SKIP_BUILD_RPATH TRUE)
 swig_add_library(dlitepy
   TYPE SHARED
   LANGUAGE python
@@ -67,17 +83,47 @@ swig_add_library(dlitepy
   )
 
 
-# Convince _dlite.so that it may search for whatever libraries it depends on in its own directory
-set_target_properties(dlitepy PROPERTIES
-  BUILD_RPATH "$ORIGIN/"
-  INSTALL_RPATH "$ORIGIN/"
-  OUTPUT_NAME "dlite"
-  )
+# LIBRARY RPATH/ RUNPATH: dlitepy
+# ===============================
+#
+# At build, this and the other libraries will be copied to the same directory.
+#
+# This library will be loaded by Python as an extension module from the directory:
+#
+#   ${CMAKE_INSTALL_PREFIX}/lib/python${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}/site-packages/dlite
+#   - OR - using CMake dlite directory variables:
+#   ${DLITE_PYTHONPATH}/dlite
+#
+# The two linked libraries will be copied into the above noted folder at install.
 
-swig_link_libraries(dlitepy
+if(APPLE)
+  set_target_properties(dlitepy PROPERTIES
+    BUILD_WITH_INSTALL_RPATH FALSE
+    BUILD_RPATH "${dlite_BINARY_DIR}/src;${dlite_BINARY_DIR}/src/utils"
+    INSTALL_RPATH "@loader_path"
+    OUTPUT_NAME "dlite"
+    )
+else()
+  set_target_properties(dlitepy PROPERTIES
+    BUILD_WITH_INSTALL_RPATH FALSE
+    BUILD_RPATH "${dlite_BINARY_DIR}/src;${dlite_BINARY_DIR}/src/utils"
+    INSTALL_RPATH "$ORIGIN"
+    OUTPUT_NAME "dlite"
+    )
+endif()
+
+
+# Python only looks for .so for compiled extension modules on all Unix platforms including MacOS
+# which would usually use .dylib thus change for just the extension module.
+if(APPLE)
+  set_target_properties(dlitepy PROPERTIES
+    SUFFIX ".so"
+  )
+endif()
+
+target_link_libraries(dlitepy
   dlite
   dlite-utils
-  #${Python3_LIBRARIES}
   )
 
 
@@ -112,6 +158,13 @@ if(WINDOWS OR MINGW)
   endforeach()
 endif()
 
+# Don't complain about unused parameters in SWIG-generated source
+include(CheckCCompilerFlag)
+check_c_compiler_flag("-Wno-unused-parameter" have_flag)
+if(have_flag)
+  set_property(TARGET dlitepy PROPERTY COMPILE_OPTIONS "-Wno-unused-parameter")
+endif()
+
 add_custom_command(
   TARGET dlitepy
   POST_BUILD
@@ -122,18 +175,18 @@ add_custom_command(
     ${pkgdir}
   BYPRODUCTS
     ${pkgdir}
-    ${pkgdir}/dlite.py
+    #${pkgdir}/dlite.py
   )
 
 add_custom_target(python_package ALL DEPENDS ${abs_targets} ${package_targets})
 add_custom_command(
   OUTPUT
     ${abs_targets}
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
     ${abs_sources}
     ${pkgdir}
   DEPENDS
-    ${pkgdir}
     ${abs_sources}
     dlite-plugins-json
   )
@@ -162,7 +215,8 @@ endforeach()
 #
 # Add the extension-libraries (*.dll, *.so) to the package directory
 # effectively producing a binary distribution ready to be run.
-# This can be picked up by a setup.py script with ""python setup.py install"" (or bdist_wheel)
+# This can be picked up by a setup.py script with ``python setup.py install``
+# (or bdist_wheel)
 #
 add_custom_command(
   TARGET dlitepy
@@ -171,7 +225,10 @@ add_custom_command(
   COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}/share/dlite/mapping-plugins
   COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}/share/dlite/python-storage-plugins
   COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}/share/dlite/python-mapping-plugins
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}/share/dlite/python-protocol-plugins
   COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}/share/dlite/storages
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}/share/dlite/bin
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${pkgdir}/share/dlite/templates
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
     "$<TARGET_FILE:dlite>"
     ${pkgdir}
@@ -184,51 +241,108 @@ add_custom_command(
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
     "$<TARGET_FILE:dlite-plugins-json>"
     ${pkgdir}/share/dlite/storage-plugins
-  COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${dlite_SOURCE_DIR}/storages/python/python-storage-plugins
-    ${pkgdir}/share/dlite/python-storage-plugins
-  COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${dlite_SOURCE_DIR}/bindings/python/python-mapping-plugins
-    ${pkgdir}/share/dlite/python-mapping-plugins
-  COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${dlite_SOURCE_DIR}/examples/storages
-    ${pkgdir}/share/dlite/storages
-  COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${dlite_SOURCE_DIR}/examples/mappings
-    ${pkgdir}/share/dlite/mapping-plugins
-  DEPENDS
-    python_package
-  )
+  COMMAND ${CMAKE_COMMAND}
+    -DSOURCE_DIR=${dlite_SOURCE_DIR}/storages/python/python-storage-plugins
+    -DDEST_DIR=${pkgdir}/share/dlite/python-storage-plugins
+    -DPATTERN="*.py"
+    -P ${dlite_SOURCE_DIR}/cmake/CopyDirectory.cmake
+  COMMAND ${CMAKE_COMMAND}
+    -DSOURCE_DIR=${dlite_SOURCE_DIR}/bindings/python/python-mapping-plugins
+    -DDEST_DIR=${pkgdir}/share/dlite/python-mapping-plugins
+    -DPATTERN="*.py"
+    -P ${dlite_SOURCE_DIR}/cmake/CopyDirectory.cmake
+  COMMAND ${CMAKE_COMMAND}
+    -DSOURCE_DIR=${dlite_SOURCE_DIR}/bindings/python/python-protocol-plugins
+    -DDEST_DIR=${pkgdir}/share/dlite/python-protocol-plugins
+    -DPATTERN="*.py"
+    -P ${dlite_SOURCE_DIR}/cmake/CopyDirectory.cmake
+  COMMAND ${CMAKE_COMMAND}
+    -DSOURCE_DIR=${dlite_SOURCE_DIR}/storages/python/python-storage-plugins
+    -DDEST_DIR=${pkgdir}/share/dlite/storages
+    -DPATTERN="*.json"
+    -P ${dlite_SOURCE_DIR}/cmake/CopyDirectory.cmake
+  COMMAND ${CMAKE_COMMAND}
+    -DSOURCE_DIR=${dlite_SOURCE_DIR}/tools/templates
+    -DDEST_DIR=${pkgdir}/share/dlite/templates
+    -DPATTERN="*.txt"
+    -P ${dlite_SOURCE_DIR}/cmake/CopyDirectory.cmake
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    ${dlite_SOURCE_DIR}/README.md ${dlite_SOURCE_DIR}/LICENSE
+    ${pkgdir}/share/dlite
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "$<TARGET_FILE:dlite-codegen>"
+    "$<TARGET_FILE:dlite-env>"
+    "$<TARGET_FILE:dlite-getuuid>"
+    ${pkgdir}/share/dlite/bin
+)
+add_dependencies(
+  dlitepy
+  python_package
+  dlite-plugins-python
+  dlite-codegen
+  dlite-env
+  dlite-getuuid
+)
+
 
 #
 # Install
 # -------
 # Based on: http://developer.intra2net.com/git/?p=libftdi;a=blob;f=python/CMakeLists.txt;h=93410544fac2a45eec51cb8dd344708b3bbdfe67;hb=HEAD
-if(UNIX)
-  set(pyext_ext ".so")
-else()
-  set(pyext_ext ".pyd")
-endif()
-
-execute_process(COMMAND
-  ${RUNNER} ${Python3_EXECUTABLE} -c "import site, pathlib; print(pathlib.Path(site.getusersitepackages()).relative_to(site.getuserbase()).as_posix())"
-  OUTPUT_VARIABLE Python3_MODULE_PATH
-  OUTPUT_STRIP_TRAILING_WHITESPACE
-  )
-
 install(
   DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/dlite
-  DESTINATION ${Python3_MODULE_PATH}
+  DESTINATION "${Python3_SITEARCH}"
+  USE_SOURCE_PERMISSIONS
   PATTERN ".gitignore" EXCLUDE
   PATTERN "*~" EXCLUDE
-  )
-
+)
 install(
   DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/python-mapping-plugins
-  DESTINATION share/dlite
+  DESTINATION ${DLITE_PKG_ROOT}/share/dlite
+  USE_SOURCE_PERMISSIONS
   PATTERN ".gitignore" EXCLUDE
   PATTERN "*~" EXCLUDE
+)
+install(
+  DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/python-protocol-plugins
+  DESTINATION ${DLITE_PKG_ROOT}/share/dlite
+  USE_SOURCE_PERMISSIONS
+  PATTERN ".gitignore" EXCLUDE
+  PATTERN "*~" EXCLUDE
+)
+install(
+  DIRECTORY ${dlite_SOURCE_DIR}/storages/python/python-storage-plugins
+  DESTINATION ${DLITE_PKG_ROOT}/share/dlite
+  USE_SOURCE_PERMISSIONS
+  PATTERN ".gitignore" EXCLUDE
+  PATTERN "*.json" EXCLUDE
+  PATTERN "*~" EXCLUDE
+)
+
+# Install rules for building a Python wheel with scikit-build-core
+# (see pyproject.toml).  The self-contained Python package assembled in
+# the build directory is installed together with the scripts.  Only the
+# "python-wheel" component is installed into the wheel.
+if(SKBUILD)
+  install(
+    DIRECTORY ${pkgdir}
+    DESTINATION ${SKBUILD_PLATLIB_DIR}
+    COMPONENT python-wheel
+    USE_SOURCE_PERMISSIONS
+    PATTERN ".gitignore" EXCLUDE
+    PATTERN "*~" EXCLUDE
+    PATTERN "__pycache__" EXCLUDE
   )
+  install(
+    PROGRAMS
+      ${CMAKE_CURRENT_SOURCE_DIR}/scripts/dlite-validate
+      ${dlite_SOURCE_DIR}/cmake/patch-activate.sh
+    DESTINATION ${SKBUILD_SCRIPTS_DIR}
+    COMPONENT python-wheel
+  )
+endif()
+
+add_subdirectory(scripts)
 
 
 #

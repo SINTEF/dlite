@@ -226,26 +226,34 @@ int jstore_update_from_jsmn(JStore *js, const char *src, jsmntok_t *tok)
   return 0;
 }
 
-/* Update JSON store with values from file `filename`.
+/* Update JSON store with values from string `buf`.
    Return non-zero on error. */
-int jstore_update_from_file(JStore *js, const char *filename)
+int jstore_update_from_string(JStore *js, const char *buf, int len)
 {
   jsmn_parser parser;
   jsmntok_t *tokens=NULL;
   unsigned int ntokens=0;
   int r, stat;
-  char *buf;
-  if (!(buf = jstore_readfile(filename)))
-    return err(1, "error reading JSON file \"%s\"", filename);
   jsmn_init(&parser);
-  r = jsmn_parse_alloc(&parser, buf, strlen(buf), &tokens, &ntokens);
+  r = jsmn_parse_alloc(&parser, buf, len, &tokens, &ntokens);
   if (r < 0) {
-    free(buf);
-    return err(1, "error parsing JSON file \"%s\": %s",
-               filename, jsmn_strerror(r));
+    return err(1, "error parsing JSON buffer \"%.70s\": %s",
+               buf, jsmn_strerror(r));
   }
   stat = jstore_update_from_jsmn(js, buf, tokens);
   free(tokens);
+  return stat;
+}
+
+/* Update JSON store with values from file `filename`.
+   Return non-zero on error. */
+int jstore_update_from_file(JStore *js, const char *filename)
+{
+  int stat;
+  char *buf;
+  if (!(buf = jstore_readfile(filename)))
+    return err(1, "error reading JSON file \"%s\"", filename);
+  stat = jstore_update_from_string(js, buf, strlen(buf));
   free(buf);
   return stat;
 }
@@ -308,6 +316,24 @@ int jstore_to_file(JStore *js, const char *filename)
   fclose(fp);
   free(buf);
   return (n == 1) ? 0 : 1;
+}
+
+/* Return number of elements in the store. */
+int jstore_count(JStore *js)
+{
+  int n=0;
+  map_iter_t iter = map_iter(&js->store);
+  while (map_next(&js->store, &iter)) n++;
+  return n;
+}
+
+/* If there is one item in the store, return its key.  Otherwise return NULL. */
+const char *jstore_get_single_key(JStore *js)
+{
+  map_iter_t iter = map_iter(&js->store);
+  const char *key = map_next(&js->store, &iter);
+  if (key && !map_next(&js->store, &iter)) return key;
+  return NULL;
 }
 
 /* Initialise iterator.  Return non-zero on error. */

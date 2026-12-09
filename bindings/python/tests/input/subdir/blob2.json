@@ -1,0 +1,12 @@
+{
+  "f8e043ac-3d79-54b8-ac6d-4c4eb44e65e4":  {
+    "uri": "http://onto-ns.com/data/blob2",
+    "meta": "http://onto-ns.com/meta/0.1/Blob",
+    "dimensions": {
+      "n": 3
+    },
+    "properties": {
+      "content": [97, 98, 99]
+    }
+  }
+}
