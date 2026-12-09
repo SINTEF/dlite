@@ -8,7 +8,6 @@
 #include "utils/boolean.h"
 #include "dlite.h"
 #include "dlite-macros.h"
-#include "dlite-datamodel.h"
 
 #include "config.h"
 

@@ -19,7 +19,7 @@
 #include "triplestore.h"
 #include "dlite.h"
 #include "dlite-macros.h"
-#include "dlite-datamodel.h"
+#include "dlite-storage-plugins.h"
 
 
 /** Prefix and corrosponding IRI value for predicates */

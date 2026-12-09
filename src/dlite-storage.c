@@ -11,7 +11,6 @@
 
 #include "dlite.h"
 #include "dlite-macros.h"
-#include "dlite-datamodel.h"
 #include "dlite-storage-plugins.h"
 
 #define GLOBALS_ID "dlite-storage-id"
