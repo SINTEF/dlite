@@ -81,6 +81,12 @@ foreach(test ${tests})
     ENVIRONMENT "DLITE_USE_BUILD_ROOT=YES")
 endforeach()
 
+# Make the Person data model available from the storage search path, so
+# that test_entity covers both ways the generated modules obtain their
+# metadata: from DLite (Person) and from the embedded JSON (the others)
+set_property(TEST test_entity-f90 APPEND PROPERTY
+  ENVIRONMENT "DLITE_STORAGES=${CMAKE_CURRENT_SOURCE_DIR}/entities/Person.json")
+
 # The program should stop with an error message, since `stat` is not given
 set_property(TEST test_error_stop-f90 PROPERTY
   PASS_REGULAR_EXPRESSION

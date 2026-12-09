@@ -71,8 +71,27 @@ endif()
 # Fortran bindings
 #   DLITE_FORTRAN_MODULE_DIR - directory with the Fortran module files
 #   DLITE_FORTRAN_LIBRARIES  - libraries to link a Fortran program with
+#
+# The module files are compiler-specific and installed in a subdirectory
+# named after the compiler, like include/dlite/fortran/GNU-14.  They are
+# only provided if the project uses the same Fortran compiler.
+set(DLITE_FORTRAN_MODULE_SUBDIR "@DLITE_FORTRAN_MODULE_SUBDIR@")
+if(WITH_FORTRAN AND CMAKE_Fortran_COMPILER_ID)
+  string(REGEX MATCH "^[0-9]+" _dlite_fortran_major
+    "${CMAKE_Fortran_COMPILER_VERSION}")
+  if(NOT "${CMAKE_Fortran_COMPILER_ID}-${_dlite_fortran_major}" STREQUAL
+      DLITE_FORTRAN_MODULE_SUBDIR)
+    message(WARNING
+      "DLite Fortran modules are built with ${DLITE_FORTRAN_MODULE_SUBDIR}, "
+      "but this project uses ${CMAKE_Fortran_COMPILER_ID} "
+      "${_dlite_fortran_major}.  Fortran module files can only be used "
+      "with the compiler they were built with.")
+  else()
+    set_and_check(DLITE_FORTRAN_MODULE_DIR
+      "@DLITE_ROOT@/include/dlite/fortran/${DLITE_FORTRAN_MODULE_SUBDIR}")
+  endif()
+endif()
 if(WITH_FORTRAN)
-  set_and_check(DLITE_FORTRAN_MODULE_DIR "@DLITE_ROOT@/include/dlite/fortran")
   if(NOT DLITE_FORTRAN_LIBRARIES)
     find_library(dlite_FORTRAN_LIBRARY
       NAMES dlite-fortran

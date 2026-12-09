@@ -10,6 +10,7 @@ program test_entity
   implicit none
 
   call init_tests()
+  call test_meta_lookup()
   call test_load()
   call test_storage()
   call test_errors()
@@ -19,6 +20,26 @@ program test_entity
   call finish_tests()
 
 contains
+
+  ! The test sets DLITE_STORAGES to Person.json (see CMakeLists.txt), so
+  ! the Person data model is obtained from DLite, while AllTypes is
+  ! created from the JSON embedded in the generated module.
+  subroutine test_meta_lookup()
+    type(TPerson) :: p
+    type(TAllTypes) :: t
+    call check(.not. dlite_has(PERSON_URI), 'Person not in memory')
+    call check(dlite_has(PERSON_URI, check_storages=.true.), &
+         'Person in storage search path')
+    call check(.not. dlite_has(ALL_TYPES_URI, check_storages=.true.), &
+         'AllTypes not in storage search path')
+    p = TPerson(1, 1)
+    call p%to_instance()
+    call check(p%instance%meta_uri() == PERSON_URI, 'Person metadata')
+    t = TAllTypes(1, 1, 1)
+    call t%to_instance()
+    call check(t%instance%meta_uri() == ALL_TYPES_URI, &
+         'AllTypes metadata from embedded JSON')
+  end subroutine test_meta_lookup
 
   subroutine test_load()
     type(TPerson) :: p

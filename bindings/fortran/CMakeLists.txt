@@ -27,6 +27,15 @@ else()
     "${CMAKE_Fortran_COMPILER_VERSION}")
 endif()
 
+# Fortran module files are compiler-specific, so they are installed into
+# a subdirectory named after the compiler and its major version, like
+# include/dlite/fortran/GNU-14.  Finddlite.cmake and dliteConfig.cmake
+# pick the subdirectory matching the compiler of the project using DLite.
+string(REGEX MATCH "^[0-9]+" _fortran_major "${CMAKE_Fortran_COMPILER_VERSION}")
+set(DLITE_FORTRAN_MODULE_SUBDIR
+  "${CMAKE_Fortran_COMPILER_ID}-${_fortran_major}"
+  CACHE INTERNAL "Subdirectory of include/dlite/fortran with module files")
+
 # Maximum rank of Fortran arrays supported by get(), set(), get_string()
 # and get_pointer()
 set(DLITE_FORTRAN_MAXRANK 4 CACHE STRING
@@ -61,7 +70,7 @@ target_include_directories(dlite-fortran
     ${dlite_BINARY_DIR}/src/utils
   PUBLIC
     $<BUILD_INTERFACE:${module_dir}>
-    $<INSTALL_INTERFACE:include/dlite/fortran>
+    $<INSTALL_INTERFACE:include/dlite/fortran/${DLITE_FORTRAN_MODULE_SUBDIR}>
 )
 
 target_link_libraries(dlite-fortran
@@ -97,7 +106,7 @@ install(
     ${module_dir}/dlite.mod
     ${module_dir}/dlite_capi.mod
     ${module_dir}/dlite_strings.mod
-  DESTINATION include/dlite/fortran
+  DESTINATION include/dlite/fortran/${DLITE_FORTRAN_MODULE_SUBDIR}
 )
 
 add_subdirectory(tests)

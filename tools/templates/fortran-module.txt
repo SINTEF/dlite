@@ -102,19 +102,19 @@ contains
   end function meta_json
 
   ! Makes sure that the {name} data model is available.  It is looked up
-  ! in DLite first, and created from its JSON representation if it is
-  ! not found.
+  ! in DLite first (in memory and in the storage search path,
+  ! DLITE_STORAGES), and created from its embedded JSON representation
+  ! if it is not found.
   function ensure_meta(stat, errmsg) result(success)
     integer, intent(out), optional :: stat
     character(len=:), allocatable, intent(out), optional :: errmsg
     logical :: success
+    integer :: lookup_stat
     if (present(stat)) stat = 0
     if (.not. meta%is_associated()) then
-       if (dlite_has({name%U}_URI)) then
-          meta = dlite_get({name%U}_URI, stat, errmsg)
-       else
-          meta = dlite_from_json(meta_json(), stat=stat, errmsg=errmsg)
-       end if
+       meta = dlite_get({name%U}_URI, stat=lookup_stat)
+       if (lookup_stat /= 0) &
+            meta = dlite_from_json(meta_json(), stat=stat, errmsg=errmsg)
     end if
     success = ok(stat)
   end function ensure_meta

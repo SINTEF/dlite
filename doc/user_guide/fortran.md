@@ -46,11 +46,12 @@ This installs:
 
 - the library `libdlite-fortran` next to the DLite libraries;
 - the module files `dlite.mod`, `dlite_capi.mod` and `dlite_strings.mod`
-  in `<prefix>/include/dlite/fortran`.
+  in `<prefix>/include/dlite/fortran/<compiler>-<major version>`, for
+  example `<prefix>/include/dlite/fortran/GNU-14`.
 
 Module files are compiler-specific.
 Programs that use the bindings must be compiled with the same compiler
-(and version) as DLite.
+(and major version) as DLite.
 
 The Fortran bindings are not supported on Windows.
 
@@ -77,7 +78,12 @@ target_include_directories(myprog PRIVATE ${DLITE_FORTRAN_MODULE_DIR})
 target_link_libraries(myprog ${DLITE_FORTRAN_LIBRARIES})
 ```
 
-Without CMake, add `-I<prefix>/include/dlite/fortran` to the compile
+`DLITE_FORTRAN_MODULE_DIR` is only set if the project uses the same
+Fortran compiler and major version as DLite was built with.
+Otherwise CMake prints a warning.
+
+Without CMake, add `-I<prefix>/include/dlite/fortran/GNU-14` (or the
+directory for your compiler) to the compile
 flags and `-L<prefix>/lib -ldlite-fortran -ldlite -ldlite-utils` to the
 link flags.
 
@@ -372,8 +378,11 @@ containing:
 | `to_instance([inst])`             | Copy the components to `self%instance` (created if needed) and optionally return it. |
 
 The data model is embedded in the generated module.
-It is registered with DLite the first time it is needed, so the data
-model file is not needed at runtime.
+The first time it is needed, it is looked up in DLite: in memory and in
+the storage search path (`DLITE_STORAGES`).
+Only if it is not found, it is created from the embedded copy.
+Hence, the data model file is not needed at runtime, but a data model
+available from DLite takes precedence.
 
 For example, for a data model `Person` with the dimension `N` and the
 properties `name` (string), `age` (float) and `skills` (string array of

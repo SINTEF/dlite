@@ -23,8 +23,9 @@ find_package(dlite REQUIRED)
 
 if(NOT DLITE_FORTRAN_MODULE_DIR)
   message(FATAL_ERROR
-    "Cannot find the DLite Fortran bindings in ${DLITE_ROOT}.  "
-    "Build DLite with WITH_FORTRAN=YES and install it.")
+    "Cannot find the DLite Fortran bindings for this compiler in "
+    "${DLITE_ROOT}.  Build DLite with WITH_FORTRAN=YES and install it, "
+    "using the same Fortran compiler as for this example.")
 endif()
 
 include(dliteCodeGen)
