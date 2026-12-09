@@ -13,7 +13,6 @@ from psycopg import sql
 
 import dlite
 from dlite.options import Options
-from dlite.utils import instance_from_dict
 
 
 # Translation table from dlite types to postgresql types
@@ -124,15 +123,13 @@ class postgresql(dlite.DLiteStorageBase):
         except RuntimeError:
             meta = self.load(metaid)
 
-        inst = dlite.Instance.from_metaid(metaid, dims, uri)
+        # Instances without an uri get their uuid from the stored uuid
+        inst = dlite.Instance.from_metaid(metaid, dims, uri if uri else uuid)
+        assert inst.uuid == uuid
 
         for i, p in enumerate(inst.meta["properties"]):
             inst.set_property(p.name, values[i])
 
-        # The uuid will be wrong for data instances, so override it
-        if not inst.is_metameta:
-            d = inst.asdict(single=True, uuid=True)
-            inst = instance_from_dict(d)
         return inst
 
     def save(self, inst):

@@ -26,14 +26,22 @@ options = (
 dlite.storage_path.append(f"{entitydir}/Person.json")
 dlite.storage_path.append(f"{entitydir}/SimplePerson.json")
 
-# Load dataset
+# Load instances.  Test both an instance without dimensions
+# (SimplePerson) and an instance with a dimension and an array of
+# strings (Person)
 inst = dlite.Instance.from_location(
     "json",
     f"{indir}/persons.json",
     id="Cleopatra",
+)
+person = dlite.Instance.from_location(
+    "json",
+    f"{indir}/persons.json",
+    id="a1d8d35f-723c-5ea1-abaf-8fc8f1d0982f",  # Jack Daniel
 )
 
 
 # Save to postgresql DB
 with skip_on_service_mismatch("postgresql"):
     inst.save(f"postgresql://{location}?{options}")
+    person.save(f"postgresql://{location}?{options}")
