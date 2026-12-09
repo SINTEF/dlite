@@ -19,6 +19,7 @@ The table below shows the most common variables for building DLite (see [CMake v
 | `DLITE_LINK_PYTHON`   |        auto | Whether to link against the Python library.  Defaults to OFF when building Python wheels on Linux and macOS, otherwise ON.  See [Python limited API] |
 | `WITH_STATIC_PYTHON`  |         OFF | Whether to compile with static python libraries |
 | `BUILD_TESTING`       |          ON | Whether to build with test support |
+| `TEST_PYTHON_BINDINGS_SUITE` | OFF | Whether ctest should also run `test_python_bindings.py`, which runs all Python tests in one process |
 
 
 
