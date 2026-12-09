@@ -125,7 +125,13 @@ class postgresql(dlite.DLiteStorageBase):
 
         # Instances without an uri get their uuid from the stored uuid
         inst = dlite.Instance.from_metaid(metaid, dims, uri if uri else uuid)
-        assert inst.uuid == uuid
+        if inst.uuid != uuid:
+            # E.g. if the instance was saved with another setting of the
+            # `namespacedID` behavior
+            raise dlite.DLiteInconsistentDataError(
+                f"inconsistent URI and UUID in database: uri={uri}, "
+                f"uuid={uuid}"
+            )
 
         for i, p in enumerate(inst.meta["properties"]):
             inst.set_property(p.name, values[i])
