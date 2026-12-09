@@ -23,7 +23,8 @@ find_package(dlite REQUIRED)
 
 if(NOT DLITE_FORTRAN_MODULE_DIR)
   message(FATAL_ERROR
-    "DLite is not installed with Fortran bindings (WITH_FORTRAN=YES)")
+    "Cannot find the DLite Fortran bindings in ${DLITE_ROOT}.  "
+    "Build DLite with WITH_FORTRAN=YES and install it.")
 endif()
 
 include(dliteCodeGen)
@@ -44,6 +45,7 @@ set_target_properties(dlite-example-4 PROPERTIES
   Fortran_MODULE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/modules
   )
 
+enable_testing()
 add_test(
   NAME dlite-example-4
   COMMAND dlite-example-4

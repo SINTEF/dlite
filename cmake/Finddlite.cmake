@@ -99,14 +99,14 @@ else()
     ${DLITE_UTILS_LIBRARY}
     )
 
-  # Find HDF5
-  find_package(HDF5 COMPONENTS C)
+  # Find HDF5.  Only add its libraries if found, since a "-NOTFOUND"
+  # item would make DLITE_LIBRARIES evaluate to false.
+  find_package(HDF5 QUIET COMPONENTS C)
+  if(HDF5_FOUND)
+    list(APPEND DLITE_LIBRARIES ${HDF5_LIBRARIES})
+  endif()
 
   # FIXME - should we also find redland?
-
-  list(APPEND DLITE_LIBRARIES
-    ${HDF5_LIBRARIES}
-    )
 
   # Fortran bindings (only if DLite was built with them)
   find_library(DLITE_FORTRAN_LIBRARY
