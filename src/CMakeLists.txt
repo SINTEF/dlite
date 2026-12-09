@@ -35,7 +35,6 @@ set(sources
   dlite-type.c
   dlite-type-cast.c
   dlite-arrays.c
-  dlite-datamodel.c
   dlite-schemas.c
   dlite-entity.c
   dlite-collection.c

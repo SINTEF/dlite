@@ -19,7 +19,7 @@
 #include "triplestore.h"
 #include "dlite.h"
 #include "dlite-macros.h"
-#include "dlite-datamodel.h"
+#include "dlite-storage-plugins.h"
 
 
 /** Prefix and corrosponding IRI value for predicates */
@@ -56,11 +56,6 @@ typedef struct {
   char *type_uri;     /*!< Type uri of optional input/output file. */
   FmtFlags fmtflags;  /*!< Formatting flags. */
 } RdfStorage;
-
-/** Data model for librdf backend. */
-typedef struct {
-  DLiteDataModel_HEAD
-} RdfDataModel;
 
 /** Internal state when iterating over a triplestore */
 typedef struct {
@@ -754,26 +749,6 @@ static DLiteStoragePlugin rdf_plugin = {
 
   /* === API to deprecate === */
   NULL,                                 /* getUUIDs */
-
-  /* datamodel api */
-  NULL,                                 /* dataModel */
-  NULL,                                 /* dataModelFree */
-
-  NULL,                                 /* getMetaURI */
-  NULL,                                 /* resolveDimensions */
-  NULL,                                 /* getDimensionSize */
-  NULL,                                 /* getProperty */
-
-  /* -- datamodel api (optional) */
-  NULL,                                 /* setMetaURI */
-  NULL,                                 /* setDimensionSize */
-  NULL,                                 /* setProperty */
-
-  NULL,                                 /* hasDimension */
-  NULL,                                 /* hasProperty */
-
-  NULL,                                 /* getDataName */
-  NULL,                                 /* setDataName */
 
   /* internal data */
   NULL                                  /* data */

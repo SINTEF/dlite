@@ -1,0 +1,24 @@
+{
+  "uri": "http://onto-ns.com/meta/0.1/HDF5Types",
+  "description": "Entity with all property types supported by the HDF5 storage plugin.",
+  "dimensions": {
+    "K": "Length of first dimension of `myuint64`.",
+    "M": "Number of columns.",
+    "N": "Number of rows."
+  },
+  "properties": {
+    "myblob": {"type": "blob17", "description": "A blob."},
+    "mybool": {"type": "bool", "shape": ["N"], "description": "Bool vector."},
+    "myint": {"type": "int", "shape": ["N", "M"], "description": "Int array."},
+    "myint8": {"type": "int8", "description": "8-bit int."},
+    "myuint16": {"type": "uint16", "description": "16-bit unsigned int."},
+    "myfloat": {"type": "float32", "description": "32-bit float."},
+    "mydouble": {"type": "float64", "description": "64-bit float."},
+    "mystring": {"type": "string14", "description": "Fixed-length string."},
+    "mystringptr": {"type": "string", "description": "String pointer."},
+    "mynullstring": {"type": "string", "description": "Unset string pointer."},
+    "mystringptr_vec": {"type": "string", "shape": ["N"], "description": "String pointer vector."},
+    "mystring_arr": {"type": "string6", "shape": ["N", "N"], "description": "Fixed-length string array."},
+    "myuint64": {"type": "uint64", "shape": ["K", "N", "M"], "description": "3D uint64 array."}
+  }
+}

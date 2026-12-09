@@ -12,7 +12,7 @@ DLite avoids this by describing types and dimensionality of properties with 4 pa
   - `ndims`: number of dimensions.  Scalars has ``ndims=0``.
   - `dims`: array of length `ndims` with the length of each dimension.
 
-By taking these parameters as arguments, the functions `dlite_datamodel_get_property()` and `dlite_datamodel_set_property()` can handle all supported property types.
+By taking these parameters as arguments, functions like `dlite_type_copy()` and `dlite_type_ndcast()` can handle all supported property types.
 No storage strategy is needed.
 
 The table below summarises the different data types defined in DLite.

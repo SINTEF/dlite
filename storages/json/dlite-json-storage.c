@@ -459,26 +459,6 @@ static DLiteStoragePlugin dlite_json_plugin = {
   /* === API to deprecate === */
   NULL,                     /* getUUIDs */
 
-  /* datamodel api */
-  NULL,                     /* dataModel */
-  NULL,                     /* dataModelFree */
-
-  NULL,                     /* getMetaURI */
-  NULL,                     /* resolveDimensions */
-  NULL,                     /* getDimensionSize */
-  NULL,                     /* getProperty */
-
-  /* -- datamodel api (optional) */
-  NULL,                     /* setMetaURI */
-  NULL,                     /* setDimensionSize */
-  NULL,                     /* setProperty */
-
-  NULL,                     /* hasDimension */
-  NULL,                     /* hasProperty */
-
-  NULL,                     /* getDataName, obsolute */
-  NULL,                     /* setDataName, obsolute */
-
   /* internal data */
   NULL                      /* data */
 };

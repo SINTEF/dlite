@@ -1984,8 +1984,7 @@ PREDEFINED             = __declspec(x)= \
                          DLiteInstance_HEAD= \
                          DLiteMeta_HEAD= \
                          PluginAPI_HEAD= \
-                         DLiteStorage_HEAD= \
-                         DLiteDataModel_HEAD=
+                         DLiteStorage_HEAD=
 
 # If the MACRO_EXPANSION and EXPAND_ONLY_PREDEF tags are set to YES then this
 # tag can be used to specify a list of macro names that should be expanded. The
@@ -2001,8 +2000,7 @@ EXPAND_AS_DEFINED      = map_t
 #                         DLiteInstance_HEAD \
 #                         DLiteMeta_HEAD \
 #                         PluginAPI_HEAD \
-#                         DLiteStorage_HEAD \
-#                         DLiteDataModel_HEAD
+#                         DLiteStorage_HEAD
 
 # If the SKIP_FUNCTION_MACROS tag is set to YES then doxygen's preprocessor will
 # remove all references to function-like macros that are alone on a line, have

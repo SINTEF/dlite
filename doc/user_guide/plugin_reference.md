@@ -68,9 +68,17 @@ Example — storing multiple instances in one file:
 Serialises instances to/from HDF5 files.  Only available in DLite
 installations built from source with HDF5 enabled.
 
+Each instance is stored in a group named after its UUID, with the
+subgroups `meta`, `dimensions` and `properties`.  Saving an instance
+replaces any existing instance with the same UUID.
+Supported property types are blob, bool, int, uint, float and string
+(fixed-length and pointer), with any number of dimensions.
+Instances with other property types, like ref, dimension, property and
+relation, cannot be stored.  Hence, metadata cannot be stored in HDF5.
+
 | Option | Description |
 |--------|-------------|
-| `mode` | `rw` (default), `r`, `w` or `a`. |
+| `mode` | `append` (default, open or create), `r` (read-only), `rw` (read and write an existing file) or `w` (truncate or create). |
 
 ### rdf
 
