@@ -57,11 +57,6 @@ typedef struct {
   FmtFlags fmtflags;  /*!< Formatting flags. */
 } RdfStorage;
 
-/** Data model for librdf backend. */
-typedef struct {
-  DLiteDataModel_HEAD
-} RdfDataModel;
-
 /** Internal state when iterating over a triplestore */
 typedef struct {
   TripleState state;
@@ -754,26 +749,6 @@ static DLiteStoragePlugin rdf_plugin = {
 
   /* === API to deprecate === */
   NULL,                                 /* getUUIDs */
-
-  /* datamodel api */
-  NULL,                                 /* dataModel */
-  NULL,                                 /* dataModelFree */
-
-  NULL,                                 /* getMetaURI */
-  NULL,                                 /* resolveDimensions */
-  NULL,                                 /* getDimensionSize */
-  NULL,                                 /* getProperty */
-
-  /* -- datamodel api (optional) */
-  NULL,                                 /* setMetaURI */
-  NULL,                                 /* setDimensionSize */
-  NULL,                                 /* setProperty */
-
-  NULL,                                 /* hasDimension */
-  NULL,                                 /* hasProperty */
-
-  NULL,                                 /* getDataName */
-  NULL,                                 /* setDataName */
 
   /* internal data */
   NULL                                  /* data */

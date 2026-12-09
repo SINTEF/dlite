@@ -28,12 +28,27 @@ typedef struct {
 } DH5Storage;
 
 
-/* Context used in error messages.  The field names match what the
-   DFAIL macros in dlite-macros.h expect. */
+/* Context used in error messages by the DFAIL macros. */
 typedef struct {
   const DLiteStorage *s;  /* storage */
   const char *uuid;       /* uuid of the instance being loaded or saved */
 } DH5Context;
+
+
+/* Error macros for when a DH5Context `d` is available */
+#define DFAIL0(code, d, msg) do { \
+  err(code, "%s/%s: " msg, d->s->location, d->uuid); goto fail;} while (0)
+#define DFAIL1(code, d, msg, a1) do { \
+  err(code, "%s/%s: " msg, d->s->location, d->uuid, a1); goto fail;} while (0)
+#define DFAIL2(code, d, msg, a1, a2) do { \
+  err(code, "%s/%s: " msg, d->s->location, d->uuid, a1, a2); \
+    goto fail;} while (0)
+#define DFAIL3(code, d, msg, a1, a2, a3) do { \
+  err(code, "%s/%s: " msg, d->s->location, d->uuid, a1, a2, a3); \
+    goto fail;} while (0)
+#define DFAIL4(code, d, msg, a1, a2, a3, a4) do { \
+  err(code, "%s/%s: " msg, d->s->location, d->uuid, a1, a2, a3, a4); \
+    goto fail;} while (0)
 
 
 /* HDF5 groups for an instance.
@@ -876,26 +891,6 @@ static DLiteStoragePlugin h5_plugin = {
 
   /* === API to deprecate === */
   dh5_get_uuids,
-
-  /* datamodel api */
-  NULL,                                // dataModel
-  NULL,                                // dataModelFree
-
-  NULL,                                // getMetaURI
-  NULL,                                // resolveDimensions
-  NULL,                                // getDimensionSize
-  NULL,                                // getProperty
-
-  /* -- datamodel api (optional) */
-  NULL,                                // setMetaURI
-  NULL,                                // setDimensionSize
-  NULL,                                // setProperty
-
-  NULL,                                // hasDimension
-  NULL,                                // hasProperty
-
-  NULL,                                // getDataName
-  NULL,                                // setDataName
 
   /* internal data */
   NULL
