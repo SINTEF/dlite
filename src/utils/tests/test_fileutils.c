@@ -275,6 +275,7 @@ MU_TEST(test_fu_exists)
   char *testfile = fu_join(STRINGIFY(TESTDIR), "test_fileutils.c", NULL);
   mu_assert_int_eq(0, fu_exists(testfile));
   mu_check(fu_exists("_non_existing_file_.abc"));
+  free(testfile);
 }
 
 MU_TEST(test_fu_realpath)

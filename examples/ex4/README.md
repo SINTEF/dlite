@@ -1,21 +1,35 @@
-dlite -- example 1
-=============================================================
+DLite example 4: Fortran
+========================
 
-Build an example to use dlite with C language.
+This example shows how to use DLite from Fortran.
 
-## Build and run on Microsoft Windows
+The Fortran module `Chemistry` is generated from the data model in
+[Chemistry-0.1.json](Chemistry-0.1.json) with `dlite-codegen` and the
+`fortran-module` template.
+The program in [main.f90](main.f90) uses it to:
 
-1. Install dlite
-2. Open a git-bash window:
-	1. Change the directory to the `ex1` folder
-	2. Set environment variable LIB_PATH to the installation directory of hdf5, jansson and dlite.
-	3. Run the commands below
+- create an alloy with four elements and three phases;
+- store it to a json file;
+- load it back;
+- access the underlying DLite instance with the generic `dlite_instance`
+  type.
+
+
+## Requirements
+
+- DLite installed with the Fortran bindings (configured with
+  `-DWITH_FORTRAN=YES`).
+- A Fortran 2018 compiler: gfortran 13 or newer, or Intel ifx 2023 or
+  newer.
+  The example must be compiled with the same compiler as DLite, since
+  Fortran module files are compiler-specific.
+
+
+## Build and run
 
 ```sh
-LIB_PATH=/C/Users/tco/Documents/Programs/philib/local
-PATH=$PATH:$LIB_PATH/bin
 mkdir build && cd build
-cmake -G "Visual Studio 14 2015 Win64" -DHDF5_DIR=$LIB_PATH/cmake/hdf5 -DJANSSON_ROOT=$LIB_PATH -DDLITE_ROOT=$LIB_PATH ..
-cmake --build . --config Debug
-./Debug/dlite-example-1.exe
+cmake -DDLITE_ROOT=<dlite install prefix> ..
+cmake --build .
+ctest --output-on-failure
 ```
