@@ -27,10 +27,15 @@ On macOS, use a Python from e.g. [python.org](https://www.python.org/downloads/m
 
 Fortran bindings (optional)
 ---------------------------
-For Fortran bindings, you need Fortran development libraries.
-On Ubuntu, they can be installed with
+For Fortran bindings, you need a Fortran 2018 compiler: gfortran 13 or
+newer, or Intel ifx 2023 or newer.
+On Ubuntu 24.04 and newer, gfortran can be installed with
 
     sudo apt install gfortran
+
+On older Ubuntu versions, install a newer version explicitly, for example
+`sudo apt install gfortran-13`, and select it with
+`-DCMAKE_Fortran_COMPILER=gfortran-13`.
 
 On macOS, gfortran is included in the `gcc` formula
 

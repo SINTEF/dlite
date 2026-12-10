@@ -1,0 +1,1231 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Fortran bindings &#8212; DLite  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/version-switcher.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=5029451f"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/fortran';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/version-switcher.js"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Configure behavior changes" href="configure_behavior_changes.html" />
+    <link rel="prev" title="Code generation" href="code_generation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.52" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This documentation is under development!</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="DLite  documentation - Home"/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite  documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/index.html">Getting started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/about.html">About DLite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">Installing DLite</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../getting_started/build/index.html">Build from source</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/build.html">Build from source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/build_dependencies.html">Installing build dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/runtime_dependencies.html">Installing runtime dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/build_against_python_env.html">Build against Python environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/build_with_vs.html">Build with Visual Studio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/patch_activate.html">Patch activate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build/cmake_variables.html">CMake variables</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/tutorial.html">Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/more_advanced_example.html">More advanced example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/features.html">Full feature list</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">User Guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="concepts.html">DLite Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datamodels.html">Representing a datamodel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="type-system.html">Type system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html">Errors and exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collections.html">Collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugin_system.html">The DLite plugin system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage_plugins.html">Storage plugins / Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage_plugins_mongodb.html">MongoDB storage plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocol_plugins.html">Protocol plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugin_reference.html">Plugin reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="search_paths.html">Search paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mappings.html">Mappings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transactions.html">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools.html">Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code_generation.html">Code generation</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Fortran bindings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configure_behavior_changes.html">Configure behavior changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment_variables.html">Environment variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vocabulary.html">Short vocabulary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="history.html">Background and motivation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../contributors_guide/index.html">Contributor’s Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../contributors_guide/coding_guideline.html">Coding guideline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributors_guide/documentation_contributors.html">Guideline for contributing documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributors_guide/documentation_testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributors_guide/release_instructions.html">Creating a new release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributors_guide/code_changes.html">Code changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributors_guide/python_limited_api.html">Python limited API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributors_guide/docker_images.html">Docker images used in CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributors_guide/tips_and_tricks.html">Tips and Tricks</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../autoapi/dlite/index.html">Python API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/datamodel/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.datamodel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/dataset/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.dataset</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/dlite/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.dlite</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/factory/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.factory</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/mappings/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.mappings</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/options/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.options</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/paths/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.paths</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/protocol/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.protocol</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/quantity/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.quantity</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/rdf/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.rdf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/table/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.table</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/testutils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.testutils</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autoapi/dlite/utils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dlite.utils</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c-api/src.html">C-API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-arrays.html">dlite-arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-behavior.html">dlite-behavior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-bson.html">dlite-bson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-codegen.html">dlite-codegen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-collection.html">dlite-collection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-datamodel.html">dlite-datamodel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-entity.html">dlite-entity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-errors.html">dlite-errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-getlicense.html">dlite-getlicense</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-json.html">dlite-json</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-macros.html">dlite-macros</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-mapping-plugins.html">dlite-mapping-plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-mapping.html">dlite-mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-misc.html">dlite-misc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-schemas.html">dlite-schemas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-storage-plugins.html">dlite-storage-plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-storage.html">dlite-storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-store.html">dlite-store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-type-cast.html">dlite-type-cast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-type.html">dlite-type</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite.html">dlite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/pathshash.html">pathshash</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/triple.html">triple</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/src/triplestore.html">triplestore</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../c-api/src/pyembed.html">pyembed</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-pyembed-utils.html">dlite-pyembed-utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-pyembed.html">dlite-pyembed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-python-mapping.html">dlite-python-mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-python-path.html">dlite-python-path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-python-protocol.html">dlite-python-protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-python-singletons.html">dlite-python-singletons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/pyembed/dlite-python-storage.html">dlite-python-storage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../c-api/src/utils.html">utils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/bson.html">bson</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/clp2.html">clp2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/compat.html">compat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/dsl.html">dsl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/err.html">err</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/execprocess.html">execprocess</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/fileinfo.html">fileinfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/fileutils.html">fileutils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/globmatch.html">globmatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/infixcalc.html">infixcalc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/jsmnx.html">jsmnx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/jstore.html">jstore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/map.html">map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/md5.html">md5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/plugin.html">plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/rng.html">rng</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/session.html">session</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/sha1.html">sha1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/sha3.html">sha3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/strtob.html">strtob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/strutils.html">strutils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/tgen.html">tgen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/tmpfileplus.html">tmpfileplus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/unicode.html">unicode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/uri_encode.html">uri_encode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/urlsplit.html">urlsplit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/uuid.html">uuid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c-api/src/utils/uuid4.html">uuid4</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../c-api/src/utils/compat-src.html">compat-src</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../c-api/src/utils/compat-src/dirent.html">dirent</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../c-api/src/utils/compat-src/getopt.html">getopt</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/SINTEF/dlite" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/SINTEF/dlite/issues/new?title=Issue%20on%20page%20%2Fuser_guide/fortran.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/user_guide/fortran.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Fortran bindings</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#content">Content</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements-and-installation">Requirements and installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-bindings-in-your-project">Using the bindings in your project</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#life-time-of-dlite-objects">Life time of DLite objects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-handling">Error handling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-instances">Working with instances</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-and-dimensions">Metadata and dimensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#property-values">Property values</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-copy-access">Zero-copy access</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#storages">Storages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generated-modules">Generated modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interoperability-with-c">Interoperability with C</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-compiler-issues">Known compiler issues</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="fortran-bindings">
+<h1>Fortran bindings<a class="headerlink" href="#fortran-bindings" title="Link to this heading">#</a></h1>
+<p>DLite provides Fortran bindings in the form of the Fortran module <code class="docutils literal notranslate"><span class="pre">dlite</span></code>.
+In addition, <code class="docutils literal notranslate"><span class="pre">dlite-codegen</span></code> can generate a Fortran module with a derived
+type for a given data model.</p>
+<section id="content">
+<h2>Content<a class="headerlink" href="#content" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="#requirements-and-installation">Requirements and installation</a></p></li>
+<li><p><a class="reference internal" href="#using-the-bindings-in-your-project">Using the bindings in your project</a></p></li>
+<li><p><a class="reference internal" href="#overview">Overview</a></p></li>
+<li><p><a class="reference internal" href="#life-time-of-dlite-objects">Life time of DLite objects</a></p></li>
+<li><p><a class="reference internal" href="#error-handling">Error handling</a></p></li>
+<li><p><a class="reference internal" href="#working-with-instances">Working with instances</a></p></li>
+<li><p><a class="reference internal" href="#storages">Storages</a></p></li>
+<li><p><a class="reference internal" href="#generated-modules">Generated modules</a></p></li>
+<li><p><a class="reference internal" href="#interoperability-with-c">Interoperability with C</a></p></li>
+<li><p><a class="reference internal" href="#known-compiler-issues">Known compiler issues</a></p></li>
+</ol>
+</section>
+<section id="requirements-and-installation">
+<h2>Requirements and installation<a class="headerlink" href="#requirements-and-installation" title="Link to this heading">#</a></h2>
+<p>The bindings use features from Fortran 2018, most importantly
+finalisation of derived types, which handles the reference counting.
+The following compilers are supported:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Compiler</p></th>
+<th class="head text-left"><p>Minimum version</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>GNU gfortran</p></td>
+<td class="text-left"><p>13</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Intel ifx</p></td>
+<td class="text-left"><p>2023</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Other compilers that fully support Fortran 2018 finalisation may work,
+but are not tested.
+CMake issues a warning for other compilers or older versions.</p>
+<p>Build DLite with the <code class="docutils literal notranslate"><span class="pre">WITH_FORTRAN</span></code> CMake option:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cmake -B build -DWITH_FORTRAN=YES .</span>
+<span class="go">cmake --build build</span>
+<span class="go">cmake --install build</span>
+</pre></div>
+</div>
+<p>This installs:</p>
+<ul class="simple">
+<li><p>the library <code class="docutils literal notranslate"><span class="pre">libdlite-fortran</span></code> next to the DLite libraries;</p></li>
+<li><p>the module files <code class="docutils literal notranslate"><span class="pre">dlite.mod</span></code>, <code class="docutils literal notranslate"><span class="pre">dlite_capi.mod</span></code> and <code class="docutils literal notranslate"><span class="pre">dlite_strings.mod</span></code>
+in <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;/include/dlite/fortran/&lt;compiler&gt;-&lt;major</span> <span class="pre">version&gt;</span></code>, for
+example <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;/include/dlite/fortran/GNU-14</span></code>.</p></li>
+</ul>
+<p>Module files are compiler-specific.
+Programs that use the bindings must be compiled with the same compiler
+(and major version) as DLite.</p>
+<p>The Fortran bindings are not supported on Windows.</p>
+</section>
+<section id="using-the-bindings-in-your-project">
+<h2>Using the bindings in your project<a class="headerlink" href="#using-the-bindings-in-your-project" title="Link to this heading">#</a></h2>
+<p>With CMake, <code class="docutils literal notranslate"><span class="pre">find_package(dlite)</span></code> defines the variables
+<code class="docutils literal notranslate"><span class="pre">DLITE_FORTRAN_MODULE_DIR</span></code> and <code class="docutils literal notranslate"><span class="pre">DLITE_FORTRAN_LIBRARIES</span></code> when DLite is
+installed with Fortran bindings:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">find_package</span><span class="p">(</span><span class="s">dlite</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">include</span><span class="p">(</span><span class="s">dliteCodeGen</span><span class="p">)</span>
+
+<span class="c"># Optional: generate a Fortran module from a data model</span>
+<span class="nb">dlite_codegen</span><span class="p">(</span>
+<span class="w">  </span><span class="s">Person.f90</span>
+<span class="w">  </span><span class="s">fortran-module</span>
+<span class="w">  </span><span class="s">json://</span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/Person.json?mode=r</span>
+<span class="p">)</span>
+
+<span class="nb">add_executable</span><span class="p">(</span><span class="s">myprog</span><span class="w"> </span><span class="s">main.f90</span><span class="w"> </span><span class="s">Person.f90</span><span class="p">)</span>
+<span class="nb">target_include_directories</span><span class="p">(</span><span class="s">myprog</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="o">${</span><span class="nv">DLITE_FORTRAN_MODULE_DIR</span><span class="o">}</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">myprog</span><span class="w"> </span><span class="o">${</span><span class="nv">DLITE_FORTRAN_LIBRARIES</span><span class="o">}</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">DLITE_FORTRAN_MODULE_DIR</span></code> is only set if the project uses the same
+Fortran compiler and major version as DLite was built with.
+Otherwise CMake prints a warning.</p>
+<p>Without CMake, add <code class="docutils literal notranslate"><span class="pre">-I&lt;prefix&gt;/include/dlite/fortran/GNU-14</span></code> (or the
+directory for your compiler) to the compile
+flags and <code class="docutils literal notranslate"><span class="pre">-L&lt;prefix&gt;/lib</span> <span class="pre">-ldlite-fortran</span> <span class="pre">-ldlite</span> <span class="pre">-ldlite-utils</span></code> to the
+link flags.</p>
+<p>See <a class="reference external" href="https://github.com/SINTEF/dlite/tree/master/examples/ex4">ex4</a> for a complete example.</p>
+</section>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">dlite</span></code> module provides three derived types:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite_instance</span></code>: a reference to a DLite instance (a data instance or
+metadata).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite_storage</span></code>: a reference to an open storage.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite_relation</span></code>: a subject-predicate-object relation, with the
+allocatable character components <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">o</span></code>, <code class="docutils literal notranslate"><span class="pre">d</span></code> (datatype) and
+<code class="docutils literal notranslate"><span class="pre">id</span></code>.</p></li>
+</ul>
+<p>and the following procedures:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Procedure</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dlite_load(url)</span></code></p></td>
+<td class="text-left"><p>Load an instance from <code class="docutils literal notranslate"><span class="pre">driver://location?options#id</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dlite_load(storage[,</span> <span class="pre">id])</span></code></p></td>
+<td class="text-left"><p>Load an instance from an open storage.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dlite_create(metaid,</span> <span class="pre">dims[,</span> <span class="pre">id])</span></code></p></td>
+<td class="text-left"><p>Create a new instance of metadata <code class="docutils literal notranslate"><span class="pre">metaid</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dlite_get(id)</span></code></p></td>
+<td class="text-left"><p>Return an instance from the in-memory store or the search paths.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dlite_has(id[,</span> <span class="pre">check_storages])</span></code></p></td>
+<td class="text-left"><p>Whether an instance with the given id exists.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dlite_from_json(json[,</span> <span class="pre">id])</span></code></p></td>
+<td class="text-left"><p>Create an instance from a JSON string.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dlite_open(driver,</span> <span class="pre">location[,</span> <span class="pre">options])</span></code></p></td>
+<td class="text-left"><p>Open a storage.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dlite_from_cptr(ptr[,</span> <span class="pre">steal])</span></code></p></td>
+<td class="text-left"><p>Wrap a C <code class="docutils literal notranslate"><span class="pre">DLiteInstance</span></code> pointer.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dlite_version()</span></code></p></td>
+<td class="text-left"><p>Return the DLite version.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dlite_error(code,</span> <span class="pre">msg,</span> <span class="pre">stat,</span> <span class="pre">errmsg)</span></code></p></td>
+<td class="text-left"><p>Report an error, following the conventions of the module.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A minimal example:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="k">program </span><span class="n">example</span>
+<span class="w">  </span><span class="k">use </span><span class="n">dlite</span>
+<span class="w">  </span><span class="k">implicit none</span>
+<span class="k">  type</span><span class="p">(</span><span class="n">dlite_instance</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">inst</span>
+<span class="w">  </span><span class="kt">real</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">values</span><span class="p">(:,:)</span>
+
+<span class="w">  </span><span class="n">inst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dlite_load</span><span class="p">(</span><span class="s1">'json://data.json?mode=r#my-instance'</span><span class="p">)</span>
+<span class="w">  </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'Loaded '</span><span class="p">,</span><span class="w"> </span><span class="n">inst</span><span class="p">%</span><span class="n">uri</span><span class="p">(),</span><span class="w"> </span><span class="s1">' of type '</span><span class="p">,</span><span class="w"> </span><span class="n">inst</span><span class="p">%</span><span class="n">meta_uri</span><span class="p">()</span>
+<span class="w">  </span><span class="k">call </span><span class="n">inst</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">'values'</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">)</span>
+<span class="k">end program </span><span class="n">example</span>
+</pre></div>
+</div>
+</section>
+<section id="life-time-of-dlite-objects">
+<h2>Life time of DLite objects<a class="headerlink" href="#life-time-of-dlite-objects" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">dlite_instance</span></code> and <code class="docutils literal notranslate"><span class="pre">dlite_storage</span></code> are references to reference-counted
+C objects.
+They are managed automatically:</p>
+<ul class="simple">
+<li><p><strong>Assignment</strong> (<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">b</span></code>) makes <code class="docutils literal notranslate"><span class="pre">a</span></code> a new reference to the same
+instance as <code class="docutils literal notranslate"><span class="pre">b</span></code>.
+It does not copy the instance.
+The object that <code class="docutils literal notranslate"><span class="pre">a</span></code> referred to before is released.</p></li>
+<li><p><strong>Going out of scope</strong> releases the reference.
+This happens when a procedure returns, when a <code class="docutils literal notranslate"><span class="pre">block</span></code> ends and when an
+allocatable is deallocated.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">release()</span></code></strong> releases the reference explicitly.
+Afterwards <code class="docutils literal notranslate"><span class="pre">is_associated()</span></code> returns <code class="docutils literal notranslate"><span class="pre">.false.</span></code>.
+For storages, <code class="docutils literal notranslate"><span class="pre">close()</span></code> is an alias for <code class="docutils literal notranslate"><span class="pre">release()</span></code>.</p></li>
+</ul>
+<p>A storage is closed and an instance is freed when the last reference
+is released.</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="k">subroutine </span><span class="n">process</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="w">  </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">url</span>
+<span class="w">  </span><span class="k">type</span><span class="p">(</span><span class="n">dlite_instance</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span>
+<span class="w">  </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dlite_load</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="w">   </span><span class="c">! refcount 1</span>
+<span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w">                 </span><span class="c">! refcount 2: a and b refer to the same instance</span>
+<span class="w">  </span><span class="k">call </span><span class="n">a</span><span class="p">%</span><span class="n">release</span><span class="p">()</span><span class="w">      </span><span class="c">! refcount 1</span>
+<span class="k">end subroutine </span><span class="n">process</span><span class="w">  </span><span class="c">! b is released here and the instance is freed</span>
+</pre></div>
+</div>
+<p>Note that the Fortran standard does not finalise variables declared in
+the main program.
+Instances held by main-program variables are therefore not released at
+program end, unless you release them explicitly.
+Wrap the code in a procedure or a <code class="docutils literal notranslate"><span class="pre">block</span></code> construct if you need them to
+be released.</p>
+</section>
+<section id="error-handling">
+<h2>Error handling<a class="headerlink" href="#error-handling" title="Link to this heading">#</a></h2>
+<p>All procedures that can fail take two optional arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">integer,</span> <span class="pre">intent(out),</span> <span class="pre">optional</span> <span class="pre">::</span> <span class="pre">stat</span></code>: set to <code class="docutils literal notranslate"><span class="pre">DLITE_SUCCESS</span></code> (0) on
+success and to a negative DLite error code on failure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">character(len=:),</span> <span class="pre">allocatable,</span> <span class="pre">intent(out),</span> <span class="pre">optional</span> <span class="pre">::</span> <span class="pre">errmsg</span></code>: set
+to the error message on failure.</p></li>
+</ul>
+<p>If <code class="docutils literal notranslate"><span class="pre">stat</span></code> is not given and an error occurs, the error message is
+written to standard error and the program stops with <code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">stop</span></code>.
+This follows the convention of the Fortran intrinsics:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">stat</span>
+<span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">errmsg</span>
+
+<span class="n">inst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dlite_load</span><span class="p">(</span><span class="s1">'json://missing.json?mode=r'</span><span class="p">,</span><span class="w"> </span><span class="nb">stat</span><span class="o">=</span><span class="nb">stat</span><span class="p">,</span><span class="w"> </span><span class="n">errmsg</span><span class="o">=</span><span class="n">errmsg</span><span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">stat</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">DLITE_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">  print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'Cannot load: '</span><span class="p">,</span><span class="w"> </span><span class="n">errmsg</span>
+<span class="k">end if</span>
+</pre></div>
+</div>
+<p>The error codes are available as named constants, for example
+<code class="docutils literal notranslate"><span class="pre">DLITE_KEY_ERROR</span></code> and <code class="docutils literal notranslate"><span class="pre">DLITE_STORAGE_OPEN_ERROR</span></code>.
+They correspond to the error codes in <code class="docutils literal notranslate"><span class="pre">dlite-errors.h</span></code> and to the
+exceptions in Python (see <a class="reference external" href="https://sintef.github.io/dlite/user_guide/exceptions.html">Exceptions</a>).
+The messages start with the name of the error, like
+<code class="docutils literal notranslate"><span class="pre">DLiteNameError:</span> <span class="pre">...</span></code>.</p>
+<p>DLite does not print errors that are returned through <code class="docutils literal notranslate"><span class="pre">stat</span></code>.</p>
+<p>When writing libraries on top of the bindings, <code class="docutils literal notranslate"><span class="pre">dlite_error()</span></code> reports
+an error following the same convention.</p>
+</section>
+<section id="working-with-instances">
+<h2>Working with instances<a class="headerlink" href="#working-with-instances" title="Link to this heading">#</a></h2>
+<section id="metadata-and-dimensions">
+<h3>Metadata and dimensions<a class="headerlink" href="#metadata-and-dimensions" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Method</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">uuid()</span></code>, <code class="docutils literal notranslate"><span class="pre">uri()</span></code></p></td>
+<td class="text-left"><p>UUID and URI of the instance. <code class="docutils literal notranslate"><span class="pre">uri()</span></code> is empty if the instance has no URI.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">meta_uri()</span></code>, <code class="docutils literal notranslate"><span class="pre">meta()</span></code></p></td>
+<td class="text-left"><p>URI and instance of the metadata.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">is_meta()</span></code></p></td>
+<td class="text-left"><p>Whether the instance is metadata.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ndimensions()</span></code>, <code class="docutils literal notranslate"><span class="pre">nproperties()</span></code></p></td>
+<td class="text-left"><p>Number of dimensions and properties.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dimension_name(i)</span></code>, <code class="docutils literal notranslate"><span class="pre">property_name(i)</span></code></p></td>
+<td class="text-left"><p>Name of dimension or property <code class="docutils literal notranslate"><span class="pre">i</span></code> (1-based).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">has_dimension(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">has_property(name)</span></code></p></td>
+<td class="text-left"><p>Whether a dimension or property exists.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dimension_size(name)</span></code></p></td>
+<td class="text-left"><p>Size of a dimension, as <code class="docutils literal notranslate"><span class="pre">integer(int64)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">set_dimension_size(name,</span> <span class="pre">n)</span></code></p></td>
+<td class="text-left"><p>Resize a dimension. Affected properties are reallocated and new elements are zeroed. Values of multi-dimensional properties where any but the first dimension changes should be considered invalid.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">property_shape(name)</span></code></p></td>
+<td class="text-left"><p>Shape of a property, as an <code class="docutils literal notranslate"><span class="pre">integer(int64)</span></code> array.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">property_type(name)</span></code></p></td>
+<td class="text-left"><p>Type name of a property, like <code class="docutils literal notranslate"><span class="pre">&quot;float64&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;string10&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">to_json([indent])</span></code></p></td>
+<td class="text-left"><p>JSON representation of the instance.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">save(url)</span></code>, <code class="docutils literal notranslate"><span class="pre">save(storage)</span></code></p></td>
+<td class="text-left"><p>Save the instance.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">refcount()</span></code>, <code class="docutils literal notranslate"><span class="pre">cptr()</span></code></p></td>
+<td class="text-left"><p>Reference count and the underlying C pointer.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>New instances are created with <code class="docutils literal notranslate"><span class="pre">dlite_create()</span></code>.
+The dimensions are given in the same order as in the data model:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="n">inst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dlite_create</span><span class="p">(</span><span class="s1">'http://onto-ns.com/meta/0.1/Person'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="property-values">
+<h3>Property values<a class="headerlink" href="#property-values" title="Link to this heading">#</a></h3>
+<p>Property values are copied in and out of the instance with the generic
+type-bound procedures <code class="docutils literal notranslate"><span class="pre">get()</span></code> and <code class="docutils literal notranslate"><span class="pre">set()</span></code>:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="kt">real</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">age</span>
+<span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span>
+<span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">skills_level</span><span class="p">(:)</span>
+
+<span class="k">call </span><span class="n">inst</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'age'</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="mf">2.0d0</span><span class="p">)</span>
+<span class="k">call </span><span class="n">inst</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">'age'</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">)</span>
+<span class="k">call </span><span class="n">inst</span><span class="p">%</span><span class="n">get_string</span><span class="p">(</span><span class="s1">'name'</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+<span class="k">call </span><span class="n">inst</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">'skills_level'</span><span class="p">,</span><span class="w"> </span><span class="n">skills_level</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The following Fortran types are supported, as scalars and as arrays up
+to rank 4:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Fortran type</p></th>
+<th class="head text-left"><p>DLite types</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">logical</span></code>, <code class="docutils literal notranslate"><span class="pre">logical(c_bool)</span></code></p></td>
+<td class="text-left"><p>bool</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">integer(int8)</span></code> … <code class="docutils literal notranslate"><span class="pre">integer(int64)</span></code></p></td>
+<td class="text-left"><p>int, uint, float (set only), blob (see below)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">real(real32)</span></code>, <code class="docutils literal notranslate"><span class="pre">real(real64)</span></code></p></td>
+<td class="text-left"><p>float, int and uint (get only)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">character(len=*)</span></code></p></td>
+<td class="text-left"><p>string, fixstring</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">type(dlite_instance)</span></code></p></td>
+<td class="text-left"><p>ref</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">type(dlite_relation)</span></code> (scalar and rank 1)</p></td>
+<td class="text-left"><p>relation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Values are converted between integer and floating point kinds.
+A conversion that does not fit in the target type fails with
+<code class="docutils literal notranslate"><span class="pre">DLITE_OVERFLOW_ERROR</span></code>.
+There is no implicit conversion from floating point to integer: getting
+a float property into an integer variable, or setting a real value to
+an int property, fails with <code class="docutils literal notranslate"><span class="pre">DLITE_TYPE_ERROR</span></code>.
+Booleans are only converted to and from booleans.
+Unsigned DLite integers are read into signed Fortran integers, so use a
+kind that is large enough (for example <code class="docutils literal notranslate"><span class="pre">integer(int16)</span></code> for <code class="docutils literal notranslate"><span class="pre">uint8</span></code>).</p>
+<p>Arrays:</p>
+<ul class="simple">
+<li><p>Allocatable arrays passed to <code class="docutils literal notranslate"><span class="pre">get()</span></code> are (re)allocated to the shape of
+the property.</p></li>
+<li><p>Arrays passed to <code class="docutils literal notranslate"><span class="pre">set()</span></code> must have the shape of the property.
+A mismatch fails with <code class="docutils literal notranslate"><span class="pre">DLITE_INDEX_ERROR</span></code>.</p></li>
+<li><p>Arrays use the <strong>same index order</strong> as the data model.
+A property with shape <code class="docutils literal notranslate"><span class="pre">[&quot;N&quot;,</span> <span class="pre">&quot;M&quot;]</span></code> is accessed as an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">M)</span></code> array in
+Fortran, and <code class="docutils literal notranslate"><span class="pre">a(i,</span> <span class="pre">j)</span></code> in Fortran is <code class="docutils literal notranslate"><span class="pre">a[i-1][j-1]</span></code> in C and Python.
+The bindings convert between the row-major memory layout of DLite and
+the column-major layout of Fortran.</p></li>
+</ul>
+<p>Strings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">get()</span></code> into a <code class="docutils literal notranslate"><span class="pre">character(len=n)</span></code> variable pads the value with blanks.
+It fails with <code class="docutils literal notranslate"><span class="pre">DLITE_INDEX_ERROR</span></code> if the value is longer than <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_string()</span></code> into a <code class="docutils literal notranslate"><span class="pre">character(len=:),</span> <span class="pre">allocatable</span></code> variable
+allocates it to the length of the value (for arrays, to the length of
+the longest element).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">set()</span></code> strips trailing blanks, since they are padding in Fortran.
+Setting a value that is too long for a fixed-length string property
+fails with <code class="docutils literal notranslate"><span class="pre">DLITE_INDEX_ERROR</span></code>.</p></li>
+</ul>
+<p>Blobs are accessed as <code class="docutils literal notranslate"><span class="pre">integer(int8)</span></code> arrays with an extra leading
+dimension for the bytes.
+For example, a scalar <code class="docutils literal notranslate"><span class="pre">blob16</span></code> property is an <code class="docutils literal notranslate"><span class="pre">integer(int8)</span></code> array of
+shape <code class="docutils literal notranslate"><span class="pre">(16)</span></code>, and a <code class="docutils literal notranslate"><span class="pre">blob16</span></code> property with shape <code class="docutils literal notranslate"><span class="pre">[&quot;N&quot;]</span></code> is an array of
+shape <code class="docutils literal notranslate"><span class="pre">(16,</span> <span class="pre">N)</span></code>.</p>
+<p>References (<code class="docutils literal notranslate"><span class="pre">ref</span></code> properties) are <code class="docutils literal notranslate"><span class="pre">type(dlite_instance)</span></code> values.
+Getting a reference creates a new Fortran reference to the referred
+instance.</p>
+</section>
+<section id="zero-copy-access">
+<h3>Zero-copy access<a class="headerlink" href="#zero-copy-access" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">get_pointer()</span></code> returns a Fortran pointer to the property data inside
+the instance, without copying.
+It requires the exact type of the property (for example
+<code class="docutils literal notranslate"><span class="pre">real(real64)</span></code> for <code class="docutils literal notranslate"><span class="pre">float64</span></code>) and is only available for numeric and
+bool properties.
+Since the data is stored in row-major order, the pointer has the
+<strong>reversed</strong> shape: a property with shape <code class="docutils literal notranslate"><span class="pre">[&quot;N&quot;,</span> <span class="pre">&quot;M&quot;]</span></code> gives an
+<code class="docutils literal notranslate"><span class="pre">(M,</span> <span class="pre">N)</span></code> pointer.</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="kt">real</span><span class="p">(</span><span class="n">real64</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">(:,:)</span>
+<span class="k">call </span><span class="n">inst</span><span class="p">%</span><span class="n">get_pointer</span><span class="p">(</span><span class="s1">'matrix'</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span>
+<span class="n">p</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0d0</span><span class="w">   </span><span class="c">! sets matrix[i-1][j-1]</span>
+</pre></div>
+</div>
+<p>The pointer is valid until the instance is freed or the dimensions of
+the instance are changed.</p>
+</section>
+</section>
+<section id="storages">
+<h2>Storages<a class="headerlink" href="#storages" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">dlite_open()</span></code> opens a storage and returns a <code class="docutils literal notranslate"><span class="pre">dlite_storage</span></code>:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="k">type</span><span class="p">(</span><span class="n">dlite_storage</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">storage</span>
+<span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">36</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">uuids</span><span class="p">(:)</span>
+
+<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dlite_open</span><span class="p">(</span><span class="s1">'json'</span><span class="p">,</span><span class="w"> </span><span class="s1">'data.json'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mode=r'</span><span class="p">)</span>
+<span class="n">uuids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">storage</span><span class="p">%</span><span class="n">uuids</span><span class="p">()</span><span class="w">                  </span><span class="c">! UUIDs of all instances</span>
+<span class="n">uuids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">storage</span><span class="p">%</span><span class="n">uuids</span><span class="p">(</span><span class="s1">'http://onto-ns.com/meta/0.1/*'</span><span class="p">)</span><span class="w">  </span><span class="c">! glob pattern</span>
+<span class="n">inst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">storage</span><span class="p">%</span><span class="n">load</span><span class="p">(</span><span class="n">uuids</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="k">call </span><span class="n">storage</span><span class="p">%</span><span class="k">close</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Method</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">is_writable()</span></code></p></td>
+<td class="text-left"><p>Whether the storage is opened for writing.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">uuids([pattern])</span></code></p></td>
+<td class="text-left"><p>UUIDs of the instances whose metadata URI matches the glob pattern.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">load([id])</span></code></p></td>
+<td class="text-left"><p>Load an instance. Without <code class="docutils literal notranslate"><span class="pre">id</span></code>, the storage must contain exactly one instance.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">close()</span></code>, <code class="docutils literal notranslate"><span class="pre">release()</span></code></p></td>
+<td class="text-left"><p>Release the reference. The storage is closed when the last reference is released.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Instances are saved with <code class="docutils literal notranslate"><span class="pre">inst%save(storage)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">inst%save('driver://location?options')</span></code>.</p>
+</section>
+<section id="generated-modules">
+<h2>Generated modules<a class="headerlink" href="#generated-modules" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">fortran-module</span></code> template of <code class="docutils literal notranslate"><span class="pre">dlite-codegen</span></code> generates a Fortran
+module for a data model.
+For a data model named <code class="docutils literal notranslate"><span class="pre">Person</span></code>, it generates the module <code class="docutils literal notranslate"><span class="pre">Person</span></code>
+containing:</p>
+<ul class="simple">
+<li><p>the constant <code class="docutils literal notranslate"><span class="pre">PERSON_URI</span></code> with the URI of the data model;</p></li>
+<li><p>the derived type <code class="docutils literal notranslate"><span class="pre">TPerson</span></code>, with:</p>
+<ul>
+<li><p>a component <code class="docutils literal notranslate"><span class="pre">instance</span></code> of type <code class="docutils literal notranslate"><span class="pre">dlite_instance</span></code>;</p></li>
+<li><p>one <code class="docutils literal notranslate"><span class="pre">integer(int64)</span></code> component per dimension;</p></li>
+<li><p>one component per property, with array properties as allocatable
+arrays;</p></li>
+</ul>
+</li>
+<li><p>the constructor <code class="docutils literal notranslate"><span class="pre">TPerson(dim1,</span> <span class="pre">dim2,</span> <span class="pre">...)</span></code>, which sets the dimensions
+and allocates the arrays.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">TPerson</span></code> has the following type-bound procedures:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Procedure</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">load(url)</span></code>, <code class="docutils literal notranslate"><span class="pre">load(storage[,</span> <span class="pre">id])</span></code></p></td>
+<td class="text-left"><p>Load from a storage into the components.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">save(url)</span></code>, <code class="docutils literal notranslate"><span class="pre">save(storage)</span></code></p></td>
+<td class="text-left"><p>Copy the components to the instance and save it.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">from_instance(inst)</span></code></p></td>
+<td class="text-left"><p>Copy the properties of <code class="docutils literal notranslate"><span class="pre">inst</span></code> to the components.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">to_instance([inst])</span></code></p></td>
+<td class="text-left"><p>Copy the components to <code class="docutils literal notranslate"><span class="pre">self%instance</span></code> (created if needed) and optionally return it.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The data model is embedded in the generated module.
+The first time it is needed, it is looked up in DLite: in memory and in
+the storage search path (<code class="docutils literal notranslate"><span class="pre">DLITE_STORAGES</span></code>).
+Only if it is not found, it is created from the embedded copy.
+Hence, the data model file is not needed at runtime, but a data model
+available from DLite takes precedence.</p>
+<p>For example, for a data model <code class="docutils literal notranslate"><span class="pre">Person</span></code> with the dimension <code class="docutils literal notranslate"><span class="pre">N</span></code> and the
+properties <code class="docutils literal notranslate"><span class="pre">name</span></code> (string), <code class="docutils literal notranslate"><span class="pre">age</span></code> (float) and <code class="docutils literal notranslate"><span class="pre">skills</span></code> (string array of
+shape <code class="docutils literal notranslate"><span class="pre">[&quot;N&quot;]</span></code>):</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="k">use </span><span class="n">Person</span>
+<span class="k">type</span><span class="p">(</span><span class="n">TPerson</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span>
+
+<span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TPerson</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w">             </span><span class="c">! the dimension N = 2</span>
+<span class="n">p</span><span class="p">%</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Ada'</span>
+<span class="n">p</span><span class="p">%</span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="mf">6.0</span>
+<span class="n">p</span><span class="p">%</span><span class="n">skills</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'math   '</span><span class="p">,</span><span class="w"> </span><span class="s1">'coding '</span><span class="p">]</span>
+<span class="k">call </span><span class="n">p</span><span class="p">%</span><span class="k">save</span><span class="p">(</span><span class="s1">'json://person.json?mode=w'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The dimension components are updated from the shapes of the allocated
+arrays when saving, so you can also allocate the arrays yourself.</p>
+<p>Because the derived type uses the property names as component names,
+data models with properties named <code class="docutils literal notranslate"><span class="pre">instance</span></code>, <code class="docutils literal notranslate"><span class="pre">load</span></code>, <code class="docutils literal notranslate"><span class="pre">save</span></code>,
+<code class="docutils literal notranslate"><span class="pre">from_instance</span></code> or <code class="docutils literal notranslate"><span class="pre">to_instance</span></code> (in any letter case) cannot be used
+with the template.
+The same applies to properties whose names are not valid Fortran
+names.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">ref</span></code> array component must be allocated before elements are assigned
+to it (as for all allocatable arrays).</p>
+</section>
+<section id="interoperability-with-c">
+<h2>Interoperability with C<a class="headerlink" href="#interoperability-with-c" title="Link to this heading">#</a></h2>
+<p>The module <code class="docutils literal notranslate"><span class="pre">dlite_capi</span></code> contains <code class="docutils literal notranslate"><span class="pre">bind(C)</span></code> interfaces to the parts of
+the C API used by the bindings, and <code class="docutils literal notranslate"><span class="pre">dlite_strings</span></code> contains helpers for
+converting between Fortran and C strings.
+They can be used to call other C functions of DLite.</p>
+<p><code class="docutils literal notranslate"><span class="pre">inst%cptr()</span></code> returns the <code class="docutils literal notranslate"><span class="pre">DLiteInstance</span></code> pointer of an instance,
+without changing the reference count.
+<code class="docutils literal notranslate"><span class="pre">dlite_from_cptr(ptr)</span></code> wraps a C pointer and creates a new reference.
+With <code class="docutils literal notranslate"><span class="pre">steal=.true.</span></code>, it takes over the reference owned by the caller.</p>
+</section>
+<section id="known-compiler-issues">
+<h2>Known compiler issues<a class="headerlink" href="#known-compiler-issues" title="Link to this heading">#</a></h2>
+<p>gfortran (at least up to version 14) does not free the allocatable
+components of function results inside array constructors.
+For example,</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="k">call </span><span class="n">inst</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'rels'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">dlite_relation</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'c'</span><span class="p">),</span><span class="w"> </span><span class="n">dlite_relation</span><span class="p">(</span><span class="s1">'d'</span><span class="p">,</span><span class="w"> </span><span class="s1">'e'</span><span class="p">,</span><span class="w"> </span><span class="s1">'f'</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>leaks the strings of the relations.
+Assign the elements one by one to avoid this:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="k">type</span><span class="p">(</span><span class="n">dlite_relation</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rels</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">rels</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dlite_relation</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'c'</span><span class="p">)</span>
+<span class="n">rels</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dlite_relation</span><span class="p">(</span><span class="s1">'d'</span><span class="p">,</span><span class="w"> </span><span class="s1">'e'</span><span class="p">,</span><span class="w"> </span><span class="s1">'f'</span><span class="p">)</span>
+<span class="k">call </span><span class="n">inst</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'rels'</span><span class="p">,</span><span class="w"> </span><span class="n">rels</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="code_generation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Code generation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="configure_behavior_changes.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Configure behavior changes</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#content">Content</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements-and-installation">Requirements and installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-bindings-in-your-project">Using the bindings in your project</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#life-time-of-dlite-objects">Life time of DLite objects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-handling">Error handling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-instances">Working with instances</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-and-dimensions">Metadata and dimensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#property-values">Property values</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-copy-access">Zero-copy access</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#storages">Storages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generated-modules">Generated modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interoperability-with-c">Interoperability with C</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-compiler-issues">Known compiler issues</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By SINTEF
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright © SINTEF 2024.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

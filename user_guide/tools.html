@@ -244,6 +244,7 @@
 <li class="toctree-l2"><a class="reference internal" href="transactions.html">Transactions</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Tools</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code_generation.html">Code generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fortran.html">Fortran bindings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configure_behavior_changes.html">Configure behavior changes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="environment_variables.html">Environment variables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="features.html">Features</a></li>
@@ -617,7 +618,8 @@ The generated file declares the struct for an instance of the entity it was gene
 It can be included and used in your project without any dependencies (except for the header files <code class="docutils literal notranslate"><span class="pre">boolean.h</span></code>, <code class="docutils literal notranslate"><span class="pre">integers.h</span></code> and <code class="docutils literal notranslate"><span class="pre">floats.h</span></code> that are provided with dlite).</p></li>
 <li><p><strong>c-source</strong>: Generates a C source file for a hard-coded instance of an entity.</p></li>
 <li><p><strong>c-meta-header</strong>: Generates a C header file for an entity schema.</p></li>
-<li><p><strong>fortran-module</strong>: Generates a hard-coded instance of an entity.</p></li>
+<li><p><strong>fortran-module</strong>: Generates a Fortran module with a derived type for the entity, with procedures for loading and saving it.
+See <a class="reference internal" href="fortran.html#generated-modules"><span class="std std-ref">Fortran bindings</span></a>.</p></li>
 </ul>
 <p>For example, the following command will generate a C header for the <code class="docutils literal notranslate"><span class="pre">Person.json</span></code> entity, run</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">dlite-codegen -f c-header -o person.h Person.json</span>

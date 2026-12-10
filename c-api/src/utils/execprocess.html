@@ -244,6 +244,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/transactions.html">Transactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/tools.html">Tools</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/code_generation.html">Code generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../user_guide/fortran.html">Fortran bindings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/configure_behavior_changes.html">Configure behavior changes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/environment_variables.html">Environment variables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../user_guide/features.html">Features</a></li>
@@ -588,9 +589,10 @@
 <p>Arguments:<ul class="simple">
 <li><p>pathname: path to executable.</p></li>
 <li><p>argv: arguments passed to the process. It is a NULL-terminated array of pointers to NUL-terminated strings. The first argument should point to <code class="docutils literal notranslate"><span class="pre">pathname</span></code>.</p></li>
-<li><p>env: environment variables passed to the process. It is a NULL-terminated array of pointers to NUL-terminated strings. </p></li>
+<li><p>env: environment variables passed to the process. It is a NULL-terminated array of pointers to NUL-terminated strings.</p></li>
 </ul>
 </p>
+<p>Returns the exit code of the process. If the process could not be started or did not exit normally, a non-zero value is returned. </p>
 </dd></dl>
 
 <dl class="cpp function">

@@ -8,7 +8,8 @@ The table below shows the most common variables for building DLite (see [CMake v
 | `CMAKE_BUILD_TYPE`    |       Debug | Build type: Debug, Release, MinSizeRel or RelWithDebInfo |
 | `WITH_Python`         |          ON | Whether to build Python 3 bindings |
 | `PYTHON_VERSION`      |             | Python version to compile against.  Example: `3.11` |
-| `WITH_FORTRAN`        |         OFF | Whether to build Fortran bindings  |
+| `WITH_FORTRAN`        |         OFF | Whether to build Fortran bindings.  Requires gfortran 13+ or Intel ifx 2023+ |
+| `FORTRAN_WERROR`      |         OFF | Whether to treat Fortran compiler warnings as errors |
 | `WITH_HDF5`           |          ON | Whether to build with support for HDF5 v1.10+ |
 | `WITH_REDLAND`        |          ON | Whether to build with RDF support (using librdf)|
 | `WITH_DOC`            |         OFF | Whether to build documentation |

@@ -240,6 +240,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/transactions.html">Transactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/tools.html">Tools</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/code_generation.html">Code generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/fortran.html">Fortran bindings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/configure_behavior_changes.html">Configure behavior changes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/environment_variables.html">Environment variables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/features.html">Features</a></li>
@@ -584,45 +585,49 @@
 </tr>
 <tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_FORTRAN</span></code></p></td>
 <td class="text-right"><p>OFF</p></td>
-<td class="text-left"><p>Whether to build Fortran bindings</p></td>
+<td class="text-left"><p>Whether to build Fortran bindings.  Requires gfortran 13+ or Intel ifx 2023+</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_HDF5</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FORTRAN_WERROR</span></code></p></td>
+<td class="text-right"><p>OFF</p></td>
+<td class="text-left"><p>Whether to treat Fortran compiler warnings as errors</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_HDF5</span></code></p></td>
 <td class="text-right"><p>ON</p></td>
 <td class="text-left"><p>Whether to build with support for HDF5 v1.10+</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_REDLAND</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_REDLAND</span></code></p></td>
 <td class="text-right"><p>ON</p></td>
 <td class="text-left"><p>Whether to build with RDF support (using librdf)</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_DOC</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_DOC</span></code></p></td>
 <td class="text-right"><p>OFF</p></td>
 <td class="text-left"><p>Whether to build documentation</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_EXAMPLES</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_EXAMPLES</span></code></p></td>
 <td class="text-right"><p>ON</p></td>
 <td class="text-left"><p>Whether to build/run examples during testing</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FORCE_EXAMPLES</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FORCE_EXAMPLES</span></code></p></td>
 <td class="text-right"><p>OFF</p></td>
 <td class="text-left"><p>Whether to force building/running examples</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ALLOW_WARNINGS</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ALLOW_WARNINGS</span></code></p></td>
 <td class="text-right"><p>ON</p></td>
 <td class="text-left"><p>Whether to not fail on compilation warnings</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_THREADS</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_THREADS</span></code></p></td>
 <td class="text-right"><p>OFF</p></td>
 <td class="text-left"><p>Whether to build with threading support</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">DLITE_LINK_PYTHON</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">DLITE_LINK_PYTHON</span></code></p></td>
 <td class="text-right"><p>auto</p></td>
 <td class="text-left"><p>Whether to link against the Python library.  Defaults to OFF when building Python wheels on Linux and macOS, otherwise ON.  See <a class="reference internal" href="../../contributors_guide/python_limited_api.html"><span class="std std-doc">Python limited API</span></a></p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_STATIC_PYTHON</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WITH_STATIC_PYTHON</span></code></p></td>
 <td class="text-right"><p>OFF</p></td>
 <td class="text-left"><p>Whether to compile with static python libraries</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BUILD_TESTING</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BUILD_TESTING</span></code></p></td>
 <td class="text-right"><p>ON</p></td>
 <td class="text-left"><p>Whether to build with test support</p></td>
 </tr>

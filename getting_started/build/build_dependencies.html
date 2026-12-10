@@ -244,6 +244,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/transactions.html">Transactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/tools.html">Tools</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/code_generation.html">Code generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/fortran.html">Fortran bindings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/configure_behavior_changes.html">Configure behavior changes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/environment_variables.html">Environment variables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/features.html">Features</a></li>
@@ -602,11 +603,15 @@ pip install numpy  # you might want to do this from a virtual environemnt
 </section>
 <section id="fortran-bindings-optional">
 <h2>Fortran bindings (optional)<a class="headerlink" href="#fortran-bindings-optional" title="Link to this heading">#</a></h2>
-<p>For Fortran bindings, you need Fortran development libraries.
-On Ubuntu, they can be installed with</p>
+<p>For Fortran bindings, you need a Fortran 2018 compiler: gfortran 13 or
+newer, or Intel ifx 2023 or newer.
+On Ubuntu 24.04 and newer, gfortran can be installed with</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt install gfortran
 </pre></div>
 </div>
+<p>On older Ubuntu versions, install a newer version explicitly, for example
+<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">gfortran-13</span></code>, and select it with
+<code class="docutils literal notranslate"><span class="pre">-DCMAKE_Fortran_COMPILER=gfortran-13</span></code>.</p>
 <p>On macOS, gfortran is included in the <code class="docutils literal notranslate"><span class="pre">gcc</span></code> formula</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>brew install gcc
 </pre></div>
