@@ -45,7 +45,9 @@ MU_TEST(test_load_meta)
 MU_TEST(test_load_inst)
 {
   DLiteInstance *inst;
-  char url[1024], *id="21495524-a02f-5695-82e2-b117addc0b1e";
+  /* Load by id, since the uuid of "ada" depends on the namespacedID
+     behavior */
+  char url[1024], *id="ada";
   snprintf(url, sizeof(url), "postgresql://%s?%s#%s", pg_location, pg_options, id);
   mu_check((inst = dlite_instance_load_url(url)));
 
