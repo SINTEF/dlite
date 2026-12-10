@@ -567,6 +567,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#csv">csv</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bson">bson</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyrdf">pyrdf</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#oold">oold</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#postgresql">postgresql</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mongodb">mongodb</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#redis">redis</a></li>
@@ -670,49 +671,55 @@ plugins.</p>
 <td><p>rdflib</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#postgresql">postgresql</a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#oold">oold</a></p></td>
+<td><p>Python</p></td>
+<td><p>generic</p></td>
+<td><p>PyYAML (only for YAML)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">format</span></code>, <code class="docutils literal notranslate"><span class="pre">inline-context</span></code>, <code class="docutils literal notranslate"><span class="pre">base-iri</span></code>, <code class="docutils literal notranslate"><span class="pre">indent</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#postgresql">postgresql</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>psycopg</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">user</span></code>, <code class="docutils literal notranslate"><span class="pre">password</span></code>, <code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#mongodb">mongodb</a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#mongodb">mongodb</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>pymongo</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">collection</span></code>, + <code class="docutils literal notranslate"><span class="pre">pymongo.MongoClient</span></code> options</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#redis">redis</a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#redis">redis</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>redis</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">port</span></code>, <code class="docutils literal notranslate"><span class="pre">username</span></code>, <code class="docutils literal notranslate"><span class="pre">password</span></code>, <code class="docutils literal notranslate"><span class="pre">ssl</span></code>, <code class="docutils literal notranslate"><span class="pre">db</span></code>, <code class="docutils literal notranslate"><span class="pre">expire</span></code>, …</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#minio">minio</a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#minio">minio</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>minio</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bucket_name</span></code>, <code class="docutils literal notranslate"><span class="pre">access_key</span></code>, <code class="docutils literal notranslate"><span class="pre">secret_key</span></code>, <code class="docutils literal notranslate"><span class="pre">secure</span></code>, <code class="docutils literal notranslate"><span class="pre">region</span></code>, …</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#http">http</a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#http">http</a></p></td>
 <td><p>Python</p></td>
 <td><p>generic</p></td>
 <td><p>requests</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">single</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#image">image</a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#image">image</a></p></td>
 <td><p>Python</p></td>
 <td><p>specific (<code class="docutils literal notranslate"><span class="pre">Image</span></code> entity)</p></td>
 <td><p>scikit-image</p></td>
 <td><p>—</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#blob">blob</a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#blob">blob</a></p></td>
 <td><p>Python</p></td>
 <td><p>specific (<code class="docutils literal notranslate"><span class="pre">Blob</span></code> entity)</p></td>
 <td><p>—</p></td>
 <td><p>—</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#template">template</a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#template">template</a></p></td>
 <td><p>Python</p></td>
 <td><p>specific (template files)</p></td>
 <td><p>jinja2 (optional)</p></td>
@@ -999,6 +1006,135 @@ library.</p>
 </tbody>
 </table>
 </div>
+</section>
+<section id="oold">
+<h3>oold<a class="headerlink" href="#oold" title="Link to this heading">#</a></h3>
+<p>Serialises data models and instances to/from <a class="reference external" href="https://github.com/OO-LD">OO-LD</a> (Object-Oriented
+Linked Data).  OO-LD combines <a class="reference external" href="https://json-schema.org/">JSON Schema</a> and [JSON-LD]: an OO-LD
+schema is a JSON Schema document with a JSON-LD <code class="docutils literal notranslate"><span class="pre">&#64;context</span></code> that maps its
+properties to IRIs, and an OO-LD instance is a JSON-LD document that
+refers to its schema.  The plugin maps:</p>
+<ul class="simple">
+<li><p>DLite data models (metadata) to/from OO-LD schemas;</p></li>
+<li><p>DLite data instances to/from OO-LD instances.</p></li>
+</ul>
+<p>A file may contain a single OO-LD document, a list of documents or a
+JSON-LD <code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code>.  Data models and their instances can be stored in the
+same file.  When an instance is loaded, its data model is loaded from
+the same file if it is not already known to DLite.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a</span></code>/<code class="docutils literal notranslate"><span class="pre">r</span></code>/<code class="docutils literal notranslate"><span class="pre">w</span></code> (see above).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">json</span></code> or <code class="docutils literal notranslate"><span class="pre">yaml</span></code>.  The default is inferred from the file extension (<code class="docutils literal notranslate"><span class="pre">json</span></code> if unknown).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inline-context</span></code></p></td>
+<td><p>Whether to embed the JSON-LD context in instances instead of referring to the schema IRI (default: false).  Use it if the instances are to be read by a JSON-LD processor that cannot fetch the schema.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base-iri</span></code></p></td>
+<td><p>Base IRI used to resolve relative schema IRIs, like <code class="docutils literal notranslate"><span class="pre">&quot;$id&quot;:</span> <span class="pre">&quot;Person.schema.json&quot;</span></code>.  The default is the directory of the file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">indent</span></code></p></td>
+<td><p>Indentation of JSON output (default: 2).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">from_bytes()</span></code>/<code class="docutils literal notranslate"><span class="pre">to_bytes()</span></code> methods accept the <code class="docutils literal notranslate"><span class="pre">format</span></code>, <code class="docutils literal notranslate"><span class="pre">base-iri</span></code>,
+<code class="docutils literal notranslate"><span class="pre">inline-context</span></code> and <code class="docutils literal notranslate"><span class="pre">indent</span></code> options.</p>
+<p>Example — export a data model and an instance as OO-LD:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Person</span> <span class="o">=</span> <span class="n">dlite</span><span class="o">.</span><span class="n">get_instance</span><span class="p">(</span><span class="s2">"http://onto-ns.com/meta/ex/0.1/Person"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Person</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(</span><span class="s2">"oold"</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+<span class="go">{</span>
+<span class="go">  "$schema": "https://oo-ld.org/latest/meta/oold-meta-schema.json",</span>
+<span class="go">  "$id": "http://onto-ns.com/meta/ex/0.1/Person",</span>
+<span class="go">  "x-oold-uuid": "90b9e51b-94cc-5584-acf5-75a60f253972",</span>
+<span class="go">  "x-oold-instance-rdf-type": ["http://onto-ns.com/meta/ex/0.1/Person"],</span>
+<span class="go">  "@context": {</span>
+<span class="go">    "@version": 1.1,</span>
+<span class="go">    "id": "@id",</span>
+<span class="go">    "type": "@type",</span>
+<span class="go">    "name": "http://onto-ns.com/meta/ex/0.1/Person#name",</span>
+<span class="go">    "age": "http://onto-ns.com/meta/ex/0.1/Person#age"</span>
+<span class="go">  },</span>
+<span class="go">  "title": "Person",</span>
+<span class="go">  "description": "A person.",</span>
+<span class="go">  "type": "object",</span>
+<span class="go">  "properties": {</span>
+<span class="go">    "id": {"type": "string", "format": "iri", "description": "IRI of the instance."},</span>
+<span class="go">    "name": {"type": "string", "x-dlite-type": "string"},</span>
+<span class="go">    "age": {"type": "number", "x-dlite-type": "float64", "x-dlite-unit": "year"}</span>
+<span class="go">  },</span>
+<span class="go">  "x-dlite-dimensions": {}</span>
+<span class="go">}</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Storage</span><span class="p">(</span><span class="s2">"oold"</span><span class="p">,</span> <span class="s2">"people.json"</span><span class="p">,</span> <span class="s2">"mode=w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">s</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">s</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">Person</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">s</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">alice</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The schema is valid against the OO-LD meta-schema and the instances
+validate against the schema.  The DLite mapping is:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>DLite</p></th>
+<th class="head"><p>OO-LD schema</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>data model URI</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">$id</span></code>, <code class="docutils literal notranslate"><span class="pre">x-oold-instance-rdf-type</span></code> and the base of the property IRIs (<code class="docutils literal notranslate"><span class="pre">&lt;uri&gt;#&lt;name&gt;</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>data model UUID</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x-oold-uuid</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>version</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x-oold-version</span></code> (only if it is a SemVer version, like <code class="docutils literal notranslate"><span class="pre">1.2.0</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code>, <code class="docutils literal notranslate"><span class="pre">intN</span></code>/<code class="docutils literal notranslate"><span class="pre">uintN</span></code>, <code class="docutils literal notranslate"><span class="pre">floatN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code>, <code class="docutils literal notranslate"><span class="pre">integer</span></code> (with <code class="docutils literal notranslate"><span class="pre">minimum</span></code>/<code class="docutils literal notranslate"><span class="pre">maximum</span></code>), <code class="docutils literal notranslate"><span class="pre">number</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">string</span></code>, <code class="docutils literal notranslate"><span class="pre">stringN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code> (with <code class="docutils literal notranslate"><span class="pre">maxLength</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">blobN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code> with <code class="docutils literal notranslate"><span class="pre">contentEncoding:</span> <span class="pre">base16</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ref</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code> with <code class="docutils literal notranslate"><span class="pre">format:</span> <span class="pre">iri-reference</span></code>, <code class="docutils literal notranslate"><span class="pre">x-oold-range</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;&#64;type&quot;:</span> <span class="pre">&quot;&#64;id&quot;</span></code> in the context</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">relation</span></code></p></td>
+<td><p>array of 3 or 4 strings</p></td>
+</tr>
+<tr class="row-even"><td><p>shape</p></td>
+<td><p>nested <code class="docutils literal notranslate"><span class="pre">array</span></code>; the context term has <code class="docutils literal notranslate"><span class="pre">&quot;&#64;container&quot;:</span> <span class="pre">&quot;&#64;list&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An instance’s <code class="docutils literal notranslate"><span class="pre">id</span></code> is its URI, or <code class="docutils literal notranslate"><span class="pre">urn:uuid:&lt;uuid&gt;</span></code> if it has no URI,
+and its <code class="docutils literal notranslate"><span class="pre">type</span></code> is the data model URI.</p>
+<p>OO-LD has no notion of dimensions, units or fixed-size types.  They are
+stored with the extension keywords <code class="docutils literal notranslate"><span class="pre">x-dlite-dimensions</span></code>, <code class="docutils literal notranslate"><span class="pre">x-dlite-shape</span></code>,
+<code class="docutils literal notranslate"><span class="pre">x-dlite-unit</span></code> and <code class="docutils literal notranslate"><span class="pre">x-dlite-type</span></code>, so that data models survive a round
+trip.  OO-LD schemas without these keywords can also be loaded.  DLite
+types are then inferred from the JSON Schema (<code class="docutils literal notranslate"><span class="pre">integer</span></code> → <code class="docutils literal notranslate"><span class="pre">int64</span></code>,
+<code class="docutils literal notranslate"><span class="pre">number</span></code> → <code class="docutils literal notranslate"><span class="pre">float64</span></code>, <code class="docutils literal notranslate"><span class="pre">boolean</span></code> → <code class="docutils literal notranslate"><span class="pre">bool</span></code>, <code class="docutils literal notranslate"><span class="pre">string</span></code> → <code class="docutils literal notranslate"><span class="pre">string</span></code>), and each
+array property gets its own dimension(s) named <code class="docutils literal notranslate"><span class="pre">n_&lt;name&gt;</span></code>.</p>
+<p>Limitations:</p>
+<ul class="simple">
+<li><p>Schemas that use inheritance (<code class="docutils literal notranslate"><span class="pre">allOf</span></code>/<code class="docutils literal notranslate"><span class="pre">$ref</span></code>) or nested objects
+cannot be loaded as DLite data models.</p></li>
+<li><p>References to other schemas (<code class="docutils literal notranslate"><span class="pre">x-oold-range</span></code>) in foreign schemas are
+loaded as strings.</p></li>
+</ul>
 </section>
 <section id="postgresql">
 <h3>postgresql<a class="headerlink" href="#postgresql" title="Link to this heading">#</a></h3>
@@ -1388,6 +1524,7 @@ docstring, which is the authoritative documentation:</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#csv">csv</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bson">bson</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyrdf">pyrdf</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#oold">oold</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#postgresql">postgresql</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mongodb">mongodb</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#redis">redis</a></li>
