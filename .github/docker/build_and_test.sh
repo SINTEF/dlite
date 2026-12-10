@@ -73,12 +73,12 @@ for minor in $PY_MINORS; do
     echo
     echo "=== Python 3.$minor: Test with all behavior changes disabled ==="
     export DLITE_BEHAVIOR=OFF
-    run_ctest -E 'static-code-analysis|test_python_bindings-py'
+    run_ctest -E 'static-code-analysis'
 
     echo
     echo "=== Python 3.$minor: Test with all behavior changes enabled ==="
     export DLITE_BEHAVIOR=ON
-    run_ctest -E 'static-code-analysis|test_python_bindings-py|test_dataset2_load-py'
+    run_ctest -E 'static-code-analysis|test_dataset2_load-py'
     unset DLITE_BEHAVIOR
 
     echo
