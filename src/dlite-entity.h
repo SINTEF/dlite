@@ -642,8 +642,29 @@ int dlite_instance_memsave(const char *driver, unsigned char *buf, size_t size,
                            const DLiteInstance *inst, const char *options);
 
 /**
+  Saves instance `inst` to a newly allocated memory buffer using the
+  storage plugin `driver`.  `options` are passed to the plugin.
+
+  If `len` is not NULL, the number of bytes written is stored in `*len`.
+  The returned buffer is always NUL-terminated (the terminating NUL is
+  not included in `*len`), which makes it convenient for text formats.
+
+  The plugin is normally only called once.  A second call is only needed
+  if the output is larger than the initial buffer size.
+
+  Returns the new buffer or NULL on error.  The caller is responsible to
+  free it.
+ */
+unsigned char *dlite_instance_to_bytes(const char *driver,
+                                       const DLiteInstance *inst,
+                                       const char *options, size_t *len);
+
+/**
   Saves instance to a newly allocated memory buffer.
   Returns NULL on error.
+
+  Deprecated: use dlite_instance_to_bytes() instead, which also returns
+  the length of the buffer.
  */
 unsigned char *dlite_instance_to_memory(const char *driver,
                                         const DLiteInstance *inst,

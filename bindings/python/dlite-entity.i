@@ -450,22 +450,7 @@ Call signatures:
   %newobject _to_bytes;
   void _to_bytes(const char *driver, unsigned char **ARGOUT_BYTES, size_t *LEN,
                 const char *options=NULL) {
-    unsigned char *buf=NULL;
-    int m, n = dlite_instance_memsave(driver, buf, 0, $self, options);
-    if (n < 0) {
-      *ARGOUT_BYTES = NULL;
-      *LEN = 0;
-      return;
-    }
-    if (!(buf = malloc(n+1))) {
-      dlite_err(dliteMemoryError, "allocation failure");
-      return;
-    }
-    if ((m = dlite_instance_memsave(driver, buf, n+1, $self, options)) < 0)
-      return;
-    assert (m == n);
-    *ARGOUT_BYTES = buf;
-    *LEN = n;
+    *ARGOUT_BYTES = dlite_instance_to_bytes(driver, $self, options, LEN);
   }
 
   %feature("docstring", "Returns a hash of the instance.") get_hash;
