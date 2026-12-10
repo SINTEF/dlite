@@ -75,7 +75,7 @@ class yaml(dlite.DLiteStorageBase):
                 - `r`: Open existing `location` for reading.
                 - `w`: Open for writing. If `location` exists, it is truncated.
             - `listformat`: Whether to save metadata in list format
-                instead of dict format (default).
+                instead of dict format (default: false).
             - `single`: Whether to save in single-instance form.
             - `with-uuid`: Whether to include UUID when saving.
             - `with-meta`: Whether to always include "meta" (even for
@@ -86,8 +86,9 @@ class yaml(dlite.DLiteStorageBase):
 
             The option names `with_uuid`, `with_meta` and `urikey` are
             deprecated aliases for `with-uuid`, `with-meta` and `uri-key`,
-            respectively.  The option `soft7` is a deprecated alias for
-            `listformat` (negated).
+            respectively.  The option `soft7` is a deprecated (negated) alias
+            for `listformat`.
+
         """
         df = "mode=a;listformat=false;with-meta=false;with_parent=true;uri-key=false"
         self.options = _get_options(options, df)
@@ -207,12 +208,12 @@ class yaml(dlite.DLiteStorageBase):
             inst: Instance to save.
             options: Supported options:
             - `listformat`: Whether to represent metadata in list format
-                instead of dict format (default).
+              instead of dict format (default: false).
             - `with-uuid`: Whether to include UUID in the output.
             - `single`: Whether to write in single-entity form.
 
         The option `with_uuid` is a deprecated alias for `with-uuid` and
-        `soft7` a deprecated alias for `listformat` (negated).
+        `soft7` a deprecated (negated) alias for `listformat`.
 
         Returns:
             The bytes (or bytearray) object that the instance is saved to.
