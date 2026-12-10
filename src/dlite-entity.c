@@ -1177,31 +1177,86 @@ int dlite_instance_memsave(const char *driver, unsigned char *buf, size_t size,
   return api->memSaveInstance(api, buf, size, inst, options);
 }
 
+/* Initial buffer size used by dlite_instance_to_bytes(). */
+#define TO_BYTES_INITIAL_SIZE 65536
+
 /*
-  Saves instance to a newly allocated memory buffer.
-  Returns NULL on error.
+  Saves instance `inst` to a newly allocated memory buffer using the
+  storage plugin `driver`.  `options` are passed to the plugin.
+
+  If `len` is not NULL, the number of bytes written is stored in `*len`.
+  The returned buffer is always NUL-terminated (the terminating NUL is
+  not included in `*len`), which makes it convenient for text formats.
+
+  The plugin is normally only called once.  A second call is only needed
+  if the output is larger than the initial buffer size.
+
+  Returns the new buffer or NULL on error.  The caller is responsible to
+  free it.
  */
-unsigned char *dlite_instance_to_memory(const char *driver,
-                                        const DLiteInstance *inst,
-                                        const char *options)
+unsigned char *dlite_instance_to_bytes(const char *driver,
+                                       const DLiteInstance *inst,
+                                       const char *options, size_t *len)
 {
   const DLiteStoragePlugin *api;
-  int n=0, m;
-  unsigned char *buf=NULL;
+  size_t size = TO_BYTES_INITIAL_SIZE;
+  unsigned char *buf=NULL, *p;
+  int n, m;
+
+  if (len) *len = 0;
   if (!(api = dlite_storage_plugin_get(driver))) return NULL;
   if (!api->memSaveInstance)
     return err(dliteUnsupportedError, "driver does not support memsave: %s",
                api->name), NULL;
 
-  if ((n = api->memSaveInstance(api, buf, n, inst, options)) < 0) return NULL;
-  if (!(buf = malloc(n)))
+  if (!(buf = malloc(size)))
     return err(dliteMemoryError, "allocation failure"), NULL;
-  if ((m = api->memSaveInstance(api, buf, n, inst, options)) != n) {
-    assert(m < 0);  // On success, should `m` always be equal to `n`!
-    free(buf);
-    return NULL;
+  if ((n = api->memSaveInstance(api, buf, size, inst, options)) < 0)
+    goto fail;
+
+  if ((size_t)n < size) {
+    /* The output fitted into the buffer.  Shrink it to the actual size. */
+    if ((p = realloc(buf, n+1))) buf = p;
+  } else {
+    /* The buffer was too small.  Call the plugin again with a buffer that
+       is large enough (including space for a terminating NUL). */
+    size = (size_t)n + 1;
+    if (!(p = realloc(buf, size))) {
+      err(dliteMemoryError, "allocation failure");
+      goto fail;
+    }
+    buf = p;
+    if ((m = api->memSaveInstance(api, buf, size, inst, options)) < 0)
+      goto fail;
+    if (m != n) {
+      err(dliteStorageSaveError, "storage plugin '%s' returned inconsistent "
+          "sizes when saving to memory: %d and %d", api->name, n, m);
+      goto fail;
+    }
   }
+  buf[n] = '\0';
+  if (len) *len = n;
   return buf;
+ fail:
+  free(buf);
+  return NULL;
+}
+
+/*
+  Saves instance to a newly allocated memory buffer.
+  Returns NULL on error.
+
+  Deprecated: use dlite_instance_to_bytes() instead, which also returns
+  the length of the buffer.
+ */
+unsigned char *dlite_instance_to_memory(const char *driver,
+                                        const DLiteInstance *inst,
+                                        const char *options)
+{
+  dlite_deprecation_warning("0.7.0", "dlite_instance_to_memory() is "
+                            "deprecated, use dlite_instance_to_bytes() "
+                            "instead.");
+  return dlite_instance_to_bytes(driver, inst, options, NULL);
 }
 
 

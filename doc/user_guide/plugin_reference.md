@@ -26,6 +26,7 @@ Storage plugins (drivers)
 | [csv](#csv) (deprecated) | Python | generic | pandas | `mode`, `meta`, `infer`, `format`, `pandas_opts`, `path`, `id` |
 | [bson](#bson)       | Python | generic | pymongo | `mode`, `listformat` |
 | [pyrdf](#pyrdf)     | Python | generic | rdflib | `mode`, `format` |
+| [oold](#oold)       | Python | generic | PyYAML (only for YAML) | `mode`, `format`, `inline-context`, `base-iri`, `indent` |
 | [postgresql](#postgresql) | Python | generic | psycopg | `database`, `user`, `password`, `mode` |
 | [mongodb](#mongodb) | Python | generic | pymongo | `mode`, `database`, `collection`, + `pymongo.MongoClient` options |
 | [redis](#redis)     | Python | generic | redis | `port`, `username`, `password`, `ssl`, `db`, `expire`, … |
@@ -204,6 +205,99 @@ library.
 |--------|-------------|
 | `mode` | `a`/`r`/`w` (see above). |
 | `format` | File format, e.g. `turtle`, `xml`, `n3`, `nt`, `json-ld`, `nquads`.  See the [rdflib documentation] for the complete list. |
+
+### oold
+
+Serialises data models and instances to/from [OO-LD] (Object-Oriented
+Linked Data).  OO-LD combines [JSON Schema] and [JSON-LD]: an OO-LD
+schema is a JSON Schema document with a JSON-LD `@context` that maps its
+properties to IRIs, and an OO-LD instance is a JSON-LD document that
+refers to its schema.  The plugin maps:
+
+- DLite data models (metadata) to/from OO-LD schemas;
+- DLite data instances to/from OO-LD instances.
+
+A file may contain a single OO-LD document, a list of documents or a
+JSON-LD `@graph`.  Data models and their instances can be stored in the
+same file.  When an instance is loaded, its data model is loaded from
+the same file if it is not already known to DLite.
+
+| Option | Description |
+|--------|-------------|
+| `mode` | `a`/`r`/`w` (see above). |
+| `format` | `json` or `yaml`.  The default is inferred from the file extension (`json` if unknown). |
+| `inline-context` | Whether to embed the JSON-LD context in instances instead of referring to the schema IRI (default: false).  Use it if the instances are to be read by a JSON-LD processor that cannot fetch the schema. |
+| `base-iri` | Base IRI used to resolve relative schema IRIs, like `"$id": "Person.schema.json"`.  The default is the directory of the file. |
+| `indent` | Indentation of JSON output (default: 2). |
+
+The `from_bytes()`/`to_bytes()` methods accept the `format`, `base-iri`,
+`inline-context` and `indent` options.
+
+Example — export a data model and an instance as OO-LD:
+
+```python
+>>> Person = dlite.get_instance("http://onto-ns.com/meta/ex/0.1/Person")
+>>> print(Person.to_bytes("oold").decode())  # doctest: +SKIP
+{
+  "$schema": "https://oo-ld.org/latest/meta/oold-meta-schema.json",
+  "$id": "http://onto-ns.com/meta/ex/0.1/Person",
+  "x-oold-uuid": "90b9e51b-94cc-5584-acf5-75a60f253972",
+  "x-oold-instance-rdf-type": ["http://onto-ns.com/meta/ex/0.1/Person"],
+  "@context": {
+    "@version": 1.1,
+    "id": "@id",
+    "type": "@type",
+    "name": "http://onto-ns.com/meta/ex/0.1/Person#name",
+    "age": "http://onto-ns.com/meta/ex/0.1/Person#age"
+  },
+  "title": "Person",
+  "description": "A person.",
+  "type": "object",
+  "properties": {
+    "id": {"type": "string", "format": "iri", "description": "IRI of the instance."},
+    "name": {"type": "string", "x-dlite-type": "string"},
+    "age": {"type": "number", "x-dlite-type": "float64", "x-dlite-unit": "year"}
+  },
+  "x-dlite-dimensions": {}
+}
+
+>>> with dlite.Storage("oold", "people.json", "mode=w") as s:
+...     s.save(Person)
+...     s.save(alice)
+```
+
+The schema is valid against the OO-LD meta-schema and the instances
+validate against the schema.  The DLite mapping is:
+
+| DLite | OO-LD schema |
+|-------|--------------|
+| data model URI | `$id`, `x-oold-instance-rdf-type` and the base of the property IRIs (`<uri>#<name>`) |
+| data model UUID | `x-oold-uuid` |
+| version | `x-oold-version` (only if it is a SemVer version, like `1.2.0`) |
+| `bool`, `intN`/`uintN`, `floatN` | `boolean`, `integer` (with `minimum`/`maximum`), `number` |
+| `string`, `stringN` | `string` (with `maxLength`) |
+| `blobN` | `string` with `contentEncoding: base16` |
+| `ref` | `string` with `format: iri-reference`, `x-oold-range` and `"@type": "@id"` in the context |
+| `relation` | array of 3 or 4 strings |
+| shape | nested `array`; the context term has `"@container": "@list"` |
+
+An instance's `id` is its URI, or `urn:uuid:<uuid>` if it has no URI,
+and its `type` is the data model URI.
+
+OO-LD has no notion of dimensions, units or fixed-size types.  They are
+stored with the extension keywords `x-dlite-dimensions`, `x-dlite-shape`,
+`x-dlite-unit` and `x-dlite-type`, so that data models survive a round
+trip.  OO-LD schemas without these keywords can also be loaded.  DLite
+types are then inferred from the JSON Schema (`integer` → `int64`,
+`number` → `float64`, `boolean` → `bool`, `string` → `string`), and each
+array property gets its own dimension(s) named `n_<name>`.
+
+Limitations:
+
+- Schemas that use inheritance (`allOf`/`$ref`) or nested objects
+  cannot be loaded as DLite data models.
+- References to other schemas (`x-oold-range`) in foreign schemas are
+  loaded as strings.
 
 ### postgresql
 
@@ -385,3 +479,5 @@ docstring, which is the authoritative documentation:
 [scikit-image]: https://scikit-image.org/
 [jinja2]: https://jinja.palletsprojects.com/
 [#886]: https://github.com/SINTEF/dlite/issues/886
+[OO-LD]: https://github.com/OO-LD
+[JSON Schema]: https://json-schema.org/
