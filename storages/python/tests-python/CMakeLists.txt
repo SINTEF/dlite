@@ -13,6 +13,7 @@ set(python-tests
   test_http
   test_image
   test_table_storage
+  test_oold
   )
 
 # Paths
