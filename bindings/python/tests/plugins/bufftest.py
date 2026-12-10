@@ -9,6 +9,11 @@ class bufftest(dlite.DLiteStorageBase):
     @classmethod
     def to_bytes(cls, inst, options=None):
         """Returns instance as bytes."""
+        # Count the number of calls, such that the test can check that
+        # Instance.to_bytes() only calls this method once.
+        dlite._bufftest_to_bytes_calls = (
+            getattr(dlite, "_bufftest_to_bytes_calls", 0) + 1
+        )
         return str(inst).encode()
 
     @classmethod

@@ -1,0 +1,58 @@
+name: Memory check (weekly)
+
+# Runs the C and Fortran tests under valgrind.  Valgrind is slow, so this
+# is not part of the standard CI, but runs weekly and can be triggered
+# manually.
+#
+# DLite is built without Python, since the Python tests are slow under
+# valgrind and need Python-specific suppressions.
+#
+# Excluded tests:
+#   - test_json: test_sprint() checks the formatting of infinite long
+#     doubles, which valgrind does not emulate correctly.
+on:
+  schedule:
+    - cron: '17 3 * * 0'  # Sunday night
+  workflow_dispatch:  # Allow to trigger the workflow manually
+
+jobs:
+  memcheck:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y valgrind gfortran
+          gfortran --version
+
+      - name: Configure
+        run: |
+          cmake -B build . \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DWITH_PYTHON=NO \
+            -DWITH_HDF5=NO \
+            -DWITH_REDLAND=NO \
+            -DWITH_FORTRAN=YES \
+            -DFORTRAN_WERROR=YES
+
+      - name: Build
+        run: cmake --build build -j4
+
+      - name: Run tests under valgrind
+        working-directory: build
+        run: |
+          # --error-exitcode makes a test fail if valgrind finds memory
+          # errors or definite/indirect leaks
+          ctest -T memcheck -j4 --output-on-failure \
+            -E '^(test_json|static-code-analysis)$' \
+            --overwrite "MemoryCheckCommandOptions=-q --tool=memcheck --leak-check=yes --show-leak-kinds=definite,indirect --errors-for-leak-kinds=definite,indirect --num-callers=50 --error-exitcode=1 --suppressions=${{ github.workspace }}/cmake/valgrind-dlite.supp"
+
+      - name: Upload valgrind logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: memcheck-logs
+          path: build/Testing/Temporary/MemoryChecker.*.log
