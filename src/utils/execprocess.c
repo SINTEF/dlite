@@ -96,9 +96,13 @@ int exec_process(const char *pathname, char *const argv[], char *const env[])
                     &pi))     // Pointer to PROCESS_INFORMATION structure
     return err(1, "error executing pathname %s", pathname);
   WaitForSingleObject(pi.hProcess, INFINITE);
-  CloseHandle(pi.hThread);
-  CloseHandle(pi.hProcess);
-  return 0;
+  {
+    DWORD exitcode = 1;
+    if (!GetExitCodeProcess(pi.hProcess, &exitcode)) exitcode = 1;
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    return (int)exitcode;
+  }
 #else
   int status=1;
   pid_t pid = fork();
@@ -113,7 +117,10 @@ int exec_process(const char *pathname, char *const argv[], char *const env[])
     if (execve(pathname, (argv) ? argv : a, env) < 0)
       fatal(1, "cannot execute pathname %s", pathname);
   }
-  return status;
+  /* Return the exit code of the child, not the raw wait status, which
+     would be truncated to zero when returned from main() */
+  if (WIFEXITED(status)) return WEXITSTATUS(status);
+  return 1;
 #endif
 }
 

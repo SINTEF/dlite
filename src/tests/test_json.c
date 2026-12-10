@@ -178,6 +178,52 @@ MU_TEST(test_append)
 }
 
 
+/* Check that `buf` of length `len` is the same as what
+   dlite_instance_memsave() writes for `instance`. */
+static void check_to_bytes(DLiteInstance *instance)
+{
+  size_t len=0;
+  int n;
+  char *expected;
+  unsigned char *buf = dlite_instance_to_bytes("json", instance, NULL, &len);
+  mu_check(buf);
+  n = dlite_instance_memsave("json", NULL, 0, instance, NULL);
+  mu_assert_int_eq(n, (int)len);
+  mu_assert_int_eq(len, strlen((char *)buf));  // NUL-terminated
+  expected = malloc(n + 1);
+  mu_assert_int_eq(n, dlite_instance_memsave("json", (unsigned char *)expected,
+                                             n+1, instance, NULL));
+  mu_assert_string_eq(expected, (char *)buf);  // no truncation
+  free(expected);
+  free(buf);
+}
+
+MU_TEST(test_to_bytes)
+{
+  unsigned char *buf;
+  size_t len=0;
+  size_t dims[] = {10, 10, 1000};
+  DLiteInstance *big;
+
+  /* Output that fits in the initial buffer */
+  check_to_bytes(inst);
+  check_to_bytes((DLiteInstance *)meta);
+
+  /* Output that is larger than the initial buffer */
+  big = dlite_instance_create(meta, dims, NULL);
+  mu_check(big);
+  check_to_bytes(big);
+  dlite_instance_decref(big);
+
+  /* Error: unknown driver */
+  dlite_errclr();
+  buf = dlite_instance_to_bytes("non-existing-driver", inst, NULL, &len);
+  mu_check(!buf);
+  mu_assert_int_eq(0, len);
+  dlite_errclr();
+}
+
+
 MU_TEST(test_decref)
 {
   int n;
@@ -278,6 +324,7 @@ MU_TEST_SUITE(test_suite)
   MU_RUN_TEST(test_load);
   MU_RUN_TEST(test_sprint);
   MU_RUN_TEST(test_append);
+  MU_RUN_TEST(test_to_bytes);
   MU_RUN_TEST(test_decref);
   MU_RUN_TEST(test_scan);
   MU_RUN_TEST(test_check);

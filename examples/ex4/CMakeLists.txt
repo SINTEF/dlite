@@ -1,5 +1,10 @@
 # -*- Mode: cmake -*-
 #
+# Example showing how to use DLite from Fortran.
+#
+# Requires DLite to be installed with the Fortran bindings
+# (-DWITH_FORTRAN=YES) and a Fortran 2018 compiler (gfortran >= 13 or
+# Intel ifx >= 2023).
 cmake_minimum_required(VERSION 3.14)
 if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.27")
   cmake_policy(SET CMP0144 OLD)
@@ -16,55 +21,45 @@ set(CMAKE_MODULE_PATH
   )
 find_package(dlite REQUIRED)
 
+if(NOT DLITE_FORTRAN_MODULE_DIR)
+  message(FATAL_ERROR
+    "Cannot find the DLite Fortran bindings for this compiler in "
+    "${DLITE_ROOT}.  Build DLite with WITH_FORTRAN=YES and install it, "
+    "using the same Fortran compiler as for this example.")
+endif()
+
 include(dliteCodeGen)
 
+# Generate the Fortran module `Chemistry` from the data model
 dlite_codegen(
-  chemistry.f90
+  Chemistry.f90
   fortran-module
   json://${CMAKE_CURRENT_SOURCE_DIR}/Chemistry-0.1.json?mode=r
-  ENV_OPTIONS --build
-  --build-root
   )
 
-  
-add_compile_options("-DDLITE_ROOT=${DLITE_ROOT}")
-
-link_directories(${DLITE_LIBRARY_DIR})
-
-if(CMAKE_Fortran_COMPILER_ID STREQUAL "GNU")
-    set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -ffree-line-length-none")
-endif()
-
-if(WIN32)
-  set(CMAKE_Fortran_STANDARD_LIBRARIES "user32.lib advapi32.lib crypt32.lib")
-endif()
-
-add_executable(dlite-example-4 chemistry.f90 main.f90)
-target_link_libraries(dlite-example-4 ${DLITE_LIBRARIES} dlite-fortran)
-target_include_directories(dlite-example-4 PUBLIC
-  ${DLITE_INCLUDE_DIRS}
-  ${CMAKE_CURRENT_BINARY_DIR}
+add_executable(dlite-example-4 Chemistry.f90 main.f90)
+target_link_libraries(dlite-example-4 ${DLITE_FORTRAN_LIBRARIES})
+target_include_directories(dlite-example-4 PRIVATE
+  ${DLITE_FORTRAN_MODULE_DIR}
+  )
+set_target_properties(dlite-example-4 PROPERTIES
+  Fortran_MODULE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/modules
   )
 
-
+enable_testing()
 add_test(
   NAME dlite-example-4
-  COMMAND ${CMAKE_CURRENT_BINARY_DIR}/dlite-example-4
-  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+  COMMAND dlite-example-4
+  WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
   )
-
-if(WIN32)
-  list(APPEND dlite_PATH ${CMAKE_CURRENT_BINARY_DIR})
-else()
-  list(APPEND dlite_LD_LIBRARY_PATH ${CMAKE_CURRENT_BINARY_DIR})
-endif()
 
 set_property(TEST dlite-example-4 PROPERTY
   ENVIRONMENT "DLITE_ROOT=${DLITE_ROOT}")
 if(UNIX)
-set_property(TEST dlite-example-4 APPEND PROPERTY
-  ENVIRONMENT "LD_LIBRARY_PATH=${DLITE_ROOT}/lib")
+  set_property(TEST dlite-example-4 APPEND PROPERTY
+    ENVIRONMENT "LD_LIBRARY_PATH=${DLITE_LIBRARY_DIR}")
 elseif(WIN32)
-set_property(TEST dlite-example-4 APPEND PROPERTY
-  ENVIRONMENT_MODIFICATION "path_list_prepend:$<JOIN:${DLITE_ROOT}/lib,\\\;>")
+  set_property(TEST dlite-example-4 APPEND PROPERTY
+    ENVIRONMENT_MODIFICATION
+      "PATH=path_list_prepend:$<JOIN:${DLITE_RUNTIME_DIR},\\\;>")
 endif()

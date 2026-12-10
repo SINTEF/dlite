@@ -26,7 +26,10 @@ inst = dlite.Instance.from_metaid(
     "http://onto-ns.com/meta/0.1/Blob", dimensions=[3]
 )
 inst.content = b"abc"
+dlite._bufftest_to_bytes_calls = 0
 buf = inst.to_bytes("bufftest")
+assert dlite._bufftest_to_bytes_calls == 1  # plugin is only called once
+assert bytes(buf) == str(inst).encode()
 
 # Change ID in binary representation before creating a new instance
 buf2 = bytearray(buf)

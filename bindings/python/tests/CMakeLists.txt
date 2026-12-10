@@ -1,8 +1,16 @@
 # -*- Mode: cmake -*-
 #
 
+# test_python_bindings.py runs all the other tests in this directory in a
+# single process.  It is used to test installed wheels (see
+# pyproject.toml and .github/docker/build_and_test.sh), but duplicates
+# the tests below, so it is not run by ctest by default.
+option(TEST_PYTHON_BINDINGS_SUITE
+  "Whether ctest should also run all Python tests in one process (test_python_bindings-py)"
+  NO)
+mark_as_advanced(TEST_PYTHON_BINDINGS_SUITE)
+
 set(tests
-  test_python_bindings
   test_collection
   test_collection_load
   test_collection_refcount
@@ -36,6 +44,9 @@ set(tests
   test_jstore
   test_table
 )
+if(TEST_PYTHON_BINDINGS_SUITE)
+  list(APPEND tests test_python_bindings)
+endif()
 
 foreach(test ${tests})
   set(name ${test}-py)

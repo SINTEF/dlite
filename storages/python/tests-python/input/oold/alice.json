@@ -1,0 +1,9 @@
+{
+  "@context": "Person.schema.json",
+  "$schema": "Person.schema.json",
+  "id": "https://example.com/people/alice",
+  "name": "Alice",
+  "age": 42,
+  "skills": ["chemistry", "violin"],
+  "works_for": "https://example.com/companies/acme"
+}
