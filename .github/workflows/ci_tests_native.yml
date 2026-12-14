@@ -298,6 +298,17 @@ jobs:
           cmake --install . --config Release
 
 
+      # Run the tests in parallel with one job per CPU core.  ctest reads
+      # CTEST_PARALLEL_LEVEL from the environment.  The three test steps
+      # below are kept sequential, since they share the build tree and
+      # tests running concurrently in the same tree overwrite each
+      # other's output files.  Reruns of failed tests are serial to get
+      # readable output.
+      - name: Set number of parallel test jobs
+        run: |
+          echo "CTEST_PARALLEL_LEVEL=$(python3 -c 'import os; print(os.cpu_count() or 2)')" >> $GITHUB_ENV
+
+
       - name: Test
         env:
           DLITE_PYDEBUG: ""
@@ -307,7 +318,7 @@ jobs:
           then
             source ../venv/bin/activate
           fi
-          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V $CTEST_ARGS
+          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V --parallel 1 $CTEST_ARGS
 
 
       - name: Test with all behavior changes disabled
@@ -319,7 +330,7 @@ jobs:
           then
             source ../venv/bin/activate
           fi
-          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V $CTEST_ARGS
+          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V --parallel 1 $CTEST_ARGS
 
 
       - name: Test with all behavior changes enabled
@@ -331,7 +342,7 @@ jobs:
           then
             source ../venv/bin/activate
           fi
-          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V $CTEST_ARGS
+          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V --parallel 1 $CTEST_ARGS
 
 
       - name: Build ${{ matrix.os }} wheel
