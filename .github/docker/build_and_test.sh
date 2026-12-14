@@ -28,6 +28,13 @@ run_ctest() {
 }
 
 
+# Oldest Python version with a virtual environment in the image.  The
+# wheel is compiled against the Python limited API (abi3), so it is only
+# built and tested with this version (see below).
+oldest_minor=$(ls -d /tmp/cp3*-venv 2>/dev/null \
+                   | sed -nE 's|^/tmp/cp3([0-9]+)-venv$|\1|p' | sort -n | head -1)
+
+
 ntested=0
 for minor in $PY_MINORS; do
     echo "======================================================="
@@ -81,6 +88,18 @@ for minor in $PY_MINORS; do
     run_ctest -E 'static-code-analysis|test_dataset2_load-py'
     unset DLITE_BEHAVIOR
 
+    # The abi3 wheel built with the oldest Python version is the one that
+    # is distributed, and it is tested with all other Python versions in
+    # the image below.  Building the wheel with newer Python versions adds
+    # little, so skip it for them.
+    if [ "$minor" != "$oldest_minor" ]; then
+        echo
+        echo "=== Python 3.$minor: Skip building the wheel" \
+             "(only built with Python 3.$oldest_minor) ==="
+        deactivate
+        continue
+    fi
+
     echo
     echo "=== Python 3.$minor: Build, install and test Python wheel ==="
     # Build the wheel with the scikit-build-core backend (pyproject.toml)
@@ -96,8 +115,8 @@ for minor in $PY_MINORS; do
     deactivate
 
     # DLite is compiled against the Python limited API, so the wheel
-    # (tagged cp311-abi3) should also work with all other Python
-    # versions in the image, in particular the oldest one.
+    # (tagged cp311-abi3) should also work with all newer Python
+    # versions in the image.
     # Note that /tmp/cp3*-venv also matches the wheel venvs created here.
     for other in $(ls -d /tmp/cp3*-venv | sed -nE 's|^/tmp/cp3([0-9]+)-venv$|\1|p'); do
         [ "$other" = "$minor" ] && continue

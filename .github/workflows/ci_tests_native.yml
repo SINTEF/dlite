@@ -103,6 +103,15 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      # uv installs the Python requirements much faster than pip.  It is
+      # not used with MinGW, since uv does not support the MSYS2 Python.
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+        if: ${{ matrix.subsystem != 'mingw' }}
+        with:
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+
 
         # We do not install rdflib0-dev here, since we want to
         # DLite both with and without rdflib (Redland) support and the
@@ -183,9 +192,7 @@ jobs:
           then
             which python3
             python3 --version
-            python3 -m pip --version
-            bash .github/scripts/retry.sh python3 -m pip install --upgrade pip
-            bash .github/scripts/retry.sh python3 -m pip install -r requirements.txt -r requirements_full.txt -r requirements_dev.txt
+            bash .github/scripts/retry.sh uv pip install --system --python python3 -r requirements.txt -r requirements_full.txt -r requirements_dev.txt
 
           # Windows
           elif [[ ${{ matrix.os }} == windows* ]] ;
@@ -201,10 +208,7 @@ jobs:
             # than PyO3's maximum supported version (3.13)
             echo "PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1" >> $GITHUB_ENV
 
-            bash .github/scripts/retry.sh python3 -m pip install --upgrade pip
-            python3 -m pip --version
-
-            bash .github/scripts/retry.sh python3 -m pip install -r requirements.txt -r requirements_full.txt -r requirements_dev.txt
+            bash .github/scripts/retry.sh uv pip install --system --python python3 -r requirements.txt -r requirements_full.txt -r requirements_dev.txt
 
             # Download cppcheck std.cfg
             #curl -L -o std.cfg https://raw.githubusercontent.com/danmar/cppcheck/master/cfg/std.cfg

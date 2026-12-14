@@ -124,6 +124,12 @@ if(FORCE_EXAMPLES OR EXISTS ${CMAKE_INSTALL_PREFIX}/share/dlite/examples)
   endforeach()
 
 
+  # The entity_service example uses the MongoDB test service.  Don't run
+  # it concurrently with other tests using MongoDB.
+  if(TEST entity_service)
+    set_property(TEST entity_service APPEND PROPERTY RESOURCE_LOCK mongodb)
+  endif()
+
   # Special properties on minio_storage for not hanging when the MinIO
   # playground is not responding or when the storage is full
   if(WITH_PYTHON)
