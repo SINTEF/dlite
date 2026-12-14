@@ -289,7 +289,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-bson.html">dlite-bson</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-codegen.html">dlite-codegen</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-collection.html">dlite-collection</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-datamodel.html">dlite-datamodel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-entity.html">dlite-entity</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-errors.html">dlite-errors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-getlicense.html">dlite-getlicense</a></li>
@@ -583,7 +582,7 @@ The table below summarises the implemented data types.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ndims</span></code>: number of dimensions.  Scalars has <code class="docutils literal notranslate"><span class="pre">ndims=0</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">dims</span></code>: array of length <code class="docutils literal notranslate"><span class="pre">ndims</span></code> with the length of each dimension.</p></li>
 </ul>
-<p>By taking these parameters as arguments, the functions <code class="docutils literal notranslate"><span class="pre">dlite_datamodel_get_property()</span></code> and <code class="docutils literal notranslate"><span class="pre">dlite_datamodel_set_property()</span></code> can handle all supported property types.
+<p>By taking these parameters as arguments, functions like <code class="docutils literal notranslate"><span class="pre">dlite_type_copy()</span></code> and <code class="docutils literal notranslate"><span class="pre">dlite_type_ndcast()</span></code> can handle all supported property types.
 No storage strategy is needed.</p>
 <p>The table below summarises the different data types defined in DLite.
 More details, can be found in <code class="docutils literal notranslate"><span class="pre">src/dlite-type.h</span></code>.

@@ -43,7 +43,6 @@ DLite is licensed under the MIT license.
    src/dlite-bson
    src/dlite-codegen
    src/dlite-collection
-   src/dlite-datamodel
    src/dlite-entity
    src/dlite-errors
    src/dlite-getlicense

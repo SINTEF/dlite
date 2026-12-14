@@ -289,7 +289,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-bson.html">dlite-bson</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-codegen.html">dlite-codegen</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-collection.html">dlite-collection</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-datamodel.html">dlite-datamodel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-entity.html">dlite-entity</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-errors.html">dlite-errors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c-api/src/dlite-getlicense.html">dlite-getlicense</a></li>
@@ -779,6 +778,13 @@ convenience methods (<code class="docutils literal notranslate"><span class="pre
 <h3>hdf5<a class="headerlink" href="#hdf5" title="Link to this heading">#</a></h3>
 <p>Serialises instances to/from HDF5 files.  Only available in DLite
 installations built from source with HDF5 enabled.</p>
+<p>Each instance is stored in a group named after its UUID, with the
+subgroups <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">dimensions</span></code> and <code class="docutils literal notranslate"><span class="pre">properties</span></code>.  Saving an instance
+replaces any existing instance with the same UUID.
+Supported property types are blob, bool, int, uint, float and string
+(fixed-length and pointer), with any number of dimensions.
+Instances with other property types, like ref, dimension, property and
+relation, cannot be stored.  Hence, metadata cannot be stored in HDF5.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Option</p></th>
@@ -787,7 +793,7 @@ installations built from source with HDF5 enabled.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rw</span></code> (default), <code class="docutils literal notranslate"><span class="pre">r</span></code>, <code class="docutils literal notranslate"><span class="pre">w</span></code> or <code class="docutils literal notranslate"><span class="pre">a</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">append</span></code> (default, open or create), <code class="docutils literal notranslate"><span class="pre">r</span></code> (read-only), <code class="docutils literal notranslate"><span class="pre">rw</span></code> (read and write an existing file) or <code class="docutils literal notranslate"><span class="pre">w</span></code> (truncate or create).</p></td>
 </tr>
 </tbody>
 </table>
