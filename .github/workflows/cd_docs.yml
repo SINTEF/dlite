@@ -40,8 +40,8 @@ jobs:
 
       - name: Install system dependencies
         run: |
-          sudo apt-get update --fix-missing
-          sudo apt-get install \
+          bash .github/scripts/retry.sh sudo apt-get update --fix-missing
+          bash .github/scripts/retry.sh sudo apt-get install \
             libxml2-dev \
             libxslt-dev \
             libhdf5-dev \
@@ -56,8 +56,8 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          pip install --upgrade pip
-          pip install --group dev --group doc
+          bash .github/scripts/retry.sh pip install --upgrade pip
+          bash .github/scripts/retry.sh pip install --group dev --group doc
 
       - name: Available version of installed programs
         run: |

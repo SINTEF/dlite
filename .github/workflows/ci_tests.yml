@@ -57,12 +57,7 @@ jobs:
       run: |
         images=$(docker compose -f test-services/compose.yaml config --images)
         for image in $images; do
-          for attempt in 1 2 3 4 5; do
-            docker pull "$image" && break
-            if [ "$attempt" -eq 5 ]; then exit 1; fi
-            echo "Pull of $image failed, retrying in $((attempt * 30)) s"
-            sleep $((attempt * 30))
-          done
+          bash .github/scripts/retry.sh docker pull "$image"
         done
         docker save -o ~/docker-images.tar $images
 

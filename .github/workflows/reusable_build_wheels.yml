@@ -107,9 +107,10 @@ jobs:
         password: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Install cibuildwheel
+      shell: bash
       run: |
-        python -m pip install --upgrade pip
-        python -m pip install --group wheels
+        bash .github/scripts/retry.sh python -m pip install --upgrade pip
+        bash .github/scripts/retry.sh python -m pip install --group wheels
 
     # See pyproject.toml for cibuildwheel configuration.  cibuildwheel
     # checks abi3 wheels with `abi3audit --strict` (see audit-command in
