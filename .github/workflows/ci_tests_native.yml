@@ -115,15 +115,15 @@ jobs:
             APT_INSTALL=(
               libhdf5-dev
             )
-            sudo apt-get update --fix-missing
-            sudo apt-get install ${APT_INSTALL[@]}
+            bash .github/scripts/retry.sh sudo apt-get update --fix-missing
+            bash .github/scripts/retry.sh sudo apt-get install ${APT_INSTALL[@]}
 
           elif [[ ${{ matrix.os }} == macos* ]] ;
           then
             BREW_INSTALL=(
               hdf5
             )
-            brew install --formula ${BREW_INSTALL[@]}
+            bash .github/scripts/retry.sh brew install --formula ${BREW_INSTALL[@]}
 
           fi
 
@@ -164,7 +164,7 @@ jobs:
             # than PyO3's maximum supported version (3.13)
             echo "PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1" >> $GITHUB_ENV
 
-            python3 -m pip install --upgrade pip
+            bash .github/scripts/retry.sh python3 -m pip install --upgrade pip
             python3 -m pip --version
 
 
@@ -173,7 +173,7 @@ jobs:
 
             # Remove packages installed with pacman from requirements_full.txt
             sed -i -e '/PyYAML/d' -e '/pandas/d' -e '/pyarrow/d' -e '/paramiko/d' requirements_full.txt
-            python3 -m pip install -r requirements_full.txt
+            bash .github/scripts/retry.sh python3 -m pip install -r requirements_full.txt
 
             # Note: Uses MinGW versions of dev tools cmake and swig are used
             # for building instead. Thus requirements_dev.txt is not used.
@@ -184,8 +184,8 @@ jobs:
             which python3
             python3 --version
             python3 -m pip --version
-            python3 -m pip install --upgrade pip
-            python3 -m pip install -r requirements.txt -r requirements_full.txt -r requirements_dev.txt
+            bash .github/scripts/retry.sh python3 -m pip install --upgrade pip
+            bash .github/scripts/retry.sh python3 -m pip install -r requirements.txt -r requirements_full.txt -r requirements_dev.txt
 
           # Windows
           elif [[ ${{ matrix.os }} == windows* ]] ;
@@ -201,10 +201,10 @@ jobs:
             # than PyO3's maximum supported version (3.13)
             echo "PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1" >> $GITHUB_ENV
 
-            python3 -m pip install --upgrade pip
+            bash .github/scripts/retry.sh python3 -m pip install --upgrade pip
             python3 -m pip --version
 
-            python3 -m pip install -r requirements.txt -r requirements_full.txt -r requirements_dev.txt
+            bash .github/scripts/retry.sh python3 -m pip install -r requirements.txt -r requirements_full.txt -r requirements_dev.txt
 
             # Download cppcheck std.cfg
             #curl -L -o std.cfg https://raw.githubusercontent.com/danmar/cppcheck/master/cfg/std.cfg
