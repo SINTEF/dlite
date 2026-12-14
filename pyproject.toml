@@ -147,7 +147,7 @@ doc = [
   # Sphinx 9.0 requires docutils<0.23.  Sphinx>=9.2, which allows
   # docutils 0.23, requires Python>=3.13, but the Dockerfile installs
   # these requirements on Ubuntu 24.04 with Python 3.12.
-  "docutils==0.22.4",
+  "docutils==0.23.1",
   "lxml==6.2.1",
   "myst-nb==1.4.0",
   "nbclient==0.11.0",
@@ -168,7 +168,7 @@ doc = [
 ]
 # Wheel building with cibuildwheel
 wheels = [
-  "cibuildwheel==4.3.5",
+  "cibuildwheel==4.4.0",
   {include-group = "dev"},
 ]
 
