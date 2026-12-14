@@ -13,7 +13,6 @@
 #include "utils/fileutils.h"
 #include "utils/plugin.h"
 
-#include "dlite-datamodel.h"
 #include "dlite-mapping-plugins.h"
 #include "dlite-macros.h"
 #ifdef WITH_PYTHON

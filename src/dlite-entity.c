@@ -19,7 +19,7 @@
 #include "dlite-store.h"
 #include "dlite-mapping.h"
 #include "dlite-entity.h"
-#include "dlite-datamodel.h"
+#include "dlite-storage-plugins.h"
 #include "dlite-schemas.h"
 
 #ifdef min
@@ -907,11 +907,7 @@ DLiteInstance *dlite_instance_load_url(const char *url)
 DLiteInstance *_instance_load_casted(const DLiteStorage *s, const char *id,
                                      const char *metaid, int lookup)
 {
-  DLiteMeta *meta;
   DLiteInstance *inst=NULL, *instance=NULL;
-  DLiteDataModel *d=NULL;
-  size_t i, *dims=NULL;
-  const char *uri=NULL;
 
   if (!s) FAILCODE(dliteStorageLoadError,
                    "invalid storage, see previous errors");
@@ -924,115 +920,27 @@ DLiteInstance *_instance_load_casted(const DLiteStorage *s, const char *id,
     return inst;
   }
 
-  /* check if storage implements the instance api */
-  if (s->api->loadInstance) {
-    if (!(inst = dlite_storage_load(s, id))) goto fail;
-    if (metaid) {
-      instance = dlite_mapping(metaid, (const DLiteInstance **)&inst, 1);
-      dlite_instance_decref(inst);
-      return instance;
-    }
-    return inst;
-  }
+  if (!s->api->loadInstance)
+    FAILCODE1(dliteUnsupportedError,
+              "storage plugin '%s' does not support loading instances",
+              s->api->name);
 
-  /* create datamodel and get metadata uri */
-  if (!(d = dlite_datamodel(s, id))) goto fail;
-  if (!id || !*id) id = d->uuid;
-
-  if (!(uri = dlite_datamodel_get_meta_uri(d))) goto fail;
-
-  /* If metadata is not given, try to load it from cache... */
-  meta = (DLiteMeta *)dlite_instance_get(uri);
-
-  /* ...otherwise try to load it from storage */
-  if (!meta) {
-    char uuid[DLITE_UUID_LENGTH];
-    dlite_get_uuid(uuid, uri);
-    meta = (DLiteMeta *)dlite_instance_load(s, uuid);
-  }
-
-  /* ...otherwise give up */
-  if (!meta) FAILCODE1(dliteMissingMetadataError,
-                       "cannot load metadata: %s", uri);
-
-  /* Make sure that metadata is initialised */
-  if (dlite_meta_init(meta)) goto fail;
-
-  /* check metadata uri */
-  if (strcmp(uri, meta->uri) != 0)
-    FAILCODE3(dliteMissingMetadataError,
-              "metadata uri (%s) does not correspond to that in storage "
-              "(%s): %s",
-              meta->uri, uri, s->location);
-
-  /* read dimensions */
-  dlite_datamodel_resolve_dimensions(d, meta);
-  if (!(dims = calloc(meta->_ndimensions, sizeof(size_t))))
-    FAILCODE(dliteMemoryError, "allocation failure");
-  for (i=0; i<meta->_ndimensions; i++)
-    if ((int)(dims[i] =
-         dlite_datamodel_get_dimension_size(d, meta->_dimensions[i].name)) < 0)
-      goto fail;
-
-  /* Create instance
-     This increases the refcount of meta, but we already own a reference
-     to meta that we want to hand over to `inst`.  Therefore, decrease
-     the additional refcount after calling dlite_instance_create()...
-   */
-  if (!(inst = _instance_create(meta, dims, id, lookup))) goto fail;
-  dlite_meta_decref(meta);
-
-  /* assign properties */
-  for (i=0; i<meta->_nproperties; i++) {
-    DLiteProperty *p = (DLiteProperty *)meta->_properties + i;
-    void *ptr = (void *)dlite_instance_get_property_by_index(inst, i);
-    size_t *pdims = DLITE_PROP_DIMS(inst, i);
-    if (dlite_datamodel_get_property(d, p->name, ptr, p->type, p->size,
-				     p->ndims, pdims)) {
-      dlite_type_clear(ptr, p->type, p->size);
-      goto fail;
-    }
-  }
-
-  /* initiates metadata of the new instance is metadata */
-  if (dlite_meta_is_metameta(inst->meta) && dlite_meta_init((DLiteMeta *)inst))
-    goto fail;
-
-  if (!inst->uri) {
-    if (dlite_meta_is_metameta(inst->meta)) {
-      char **name = dlite_instance_get_property(inst, "name");
-      char **version = dlite_instance_get_property(inst, "version");
-      char **namespace = dlite_instance_get_property(inst, "namespace");
-      if (name && version && namespace) {
-        inst->uri = dlite_join_meta_uri(*name, *version, *namespace);
-        dlite_get_uuid(inst->uuid, inst->uri);
-      } else {
-        FAILCODE2(dliteMissingMetadataError, "metadata %s loaded from %s has no name, version and namespace",
-             id, s->location);
-      }
-    } else {
-      inst->uri = dlite_instance_default_uri(inst);
-    }
-  }
+  if (!(inst = dlite_storage_load(s, id))) goto fail;
 
   /* cast if `metaid` is not NULL */
-  if (inst && metaid) {
+  if (metaid) {
     instance = dlite_mapping(metaid, (const DLiteInstance **)&inst, 1);
     dlite_instance_decref(inst);
-    inst = NULL;
-  } else {
-    instance = inst;
+    return instance;
   }
+  return inst;
 
  fail:
-  if (!instance && !err_geteval())
-    err(dliteIOError, "cannot load id '%s' from storage '%s'", id, s->location);
-  if (!instance && inst) dlite_instance_decref(inst);
-  if (d) dlite_datamodel_free(d);
-  if (uri) free((char *)uri);
-  if (dims) free(dims);
+  if (!err_geteval())
+    err(dliteIOError, "cannot load id '%s' from storage '%s'",
+        (id) ? id : "(null)", (s) ? s->location : "(null)");
   err_update_eval(dliteStorageLoadError);
-  return instance;
+  return NULL;
 }
 
 /*
@@ -1057,39 +965,16 @@ DLiteInstance *dlite_instance_load_casted(const DLiteStorage *s,
  */
 int dlite_instance_save(DLiteStorage *s, const DLiteInstance *inst)
 {
-  int retval=1;
-  DLiteDataModel *d=NULL;
-  const DLiteMeta *meta;
-  size_t i, *dims;
-
-  if (!(meta = inst->meta)) return errx(dliteMissingMetadataError, "no metadata available");
-  if (dlite_instance_sync_to_properties((DLiteInstance *)inst)) goto fail;
-
-  /* check if storage implements the instance api */
-  if (s->api->saveInstance)
-    return s->api->saveInstance(s, inst);
-
-  /* proceede with the datamodel api... */
-  if (!(d = dlite_datamodel(s, inst->uuid))) goto fail;
-  if (dlite_datamodel_set_meta_uri(d, meta->uri)) goto fail;
-
-  dims = DLITE_DIMS(inst);
-  for (i=0; i<meta->_ndimensions; i++) {
-    char *dimname = inst->meta->_dimensions[i].name;
-    if (dlite_datamodel_set_dimension_size(d, dimname, dims[i])) goto fail;
-  }
-
-  for (i=0; i<meta->_nproperties; i++) {
-    DLiteProperty *p = (DLiteProperty *)inst->meta->_properties + i;
-    const void *ptr = dlite_instance_get_property_by_index(inst, i);
-    size_t *pdims = DLITE_PROP_DIMS(inst, i);
-    if (dlite_datamodel_set_property(d, p->name, ptr, p->type, p->size,
-				     p->ndims, pdims)) goto fail;
-  }
-  retval = 0;
- fail:
-  if (d) dlite_datamodel_free(d);
-  return retval;
+  if (!s) return errx(dliteStorageSaveError,
+                      "invalid storage, see previous errors");
+  if (!inst->meta)
+    return errx(dliteMissingMetadataError, "no metadata available");
+  if (!s->api->saveInstance)
+    return errx(dliteUnsupportedError,
+                "storage plugin '%s' does not support saving instances",
+                s->api->name);
+  if (dlite_instance_sync_to_properties((DLiteInstance *)inst)) return 1;
+  return s->api->saveInstance(s, inst);
 }
 
 /*
