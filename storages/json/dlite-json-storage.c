@@ -94,11 +94,21 @@ DLiteStorage *json_loader(const DLiteStoragePlugin *api, const char *uri,
   int listformat = atob(opts[5].value);
 
   /* deprecated options */
-  if (atob(opts[6].value) > 0) single = (warn("`asdata` is deprecated"), 0);
-  if (atob(opts[7].value) > 0) single = (warn("`compact` is deprecated"), 1);
-  if (atob(opts[8].value) > 0) warn("`useid` is deprecated");
+  if (atob(opts[6].value) > 0) {
+    dlite_deprecation_warning("0.7.0", "json option `as-data` is deprecated, "
+                              "use `single=false` instead.");
+    single = 0;
+  }
+  if (atob(opts[7].value) > 0) {
+    dlite_deprecation_warning("0.7.0", "json option `compact` is deprecated, "
+                              "use `single=true` instead.");
+    single = 1;
+  }
+  if (atob(opts[8].value) > 0)
+    dlite_deprecation_warning("0.7.0", "json option `useid` is deprecated.");
   if (*opts[9].value) {
-    warn("json option `arrays` is deprecated, use `listformat` instead");
+    dlite_deprecation_warning("0.7.0", "json option `arrays` is deprecated, "
+                              "use `listformat` instead.");
     listformat = atob(opts[9].value);
   }
 
@@ -369,14 +379,16 @@ int json_memsave(const DLiteStoragePlugin *api,
   if (atob(opts[3].value)) flags |= dliteJsonWithUuid;
   if (atob(opts[4].value)) flags |= dliteJsonWithMeta;
   if (*opts[9].value) {
-    warn("json option `arrays` is deprecated, use `listformat` instead");
+    dlite_deprecation_warning("0.7.0", "json option `arrays` is deprecated, "
+                              "use `listformat` instead.");
     if (atob(opts[9].value)) flags |= dliteJsonListFormat;
   } else if (atob(opts[5].value)) {
     flags |= dliteJsonListFormat;
   }
   if (atob(opts[6].value)) flags |= dliteJsonNoParent;
   if (atob(opts[8].value)) {
-    warn("json option `compact` is deprecated, use `compact-rel` instead");
+    dlite_deprecation_warning("0.7.0", "json option `compact` is deprecated, "
+                              "use `compact-rel` instead.");
     flags |= dliteJsonCompactRel;
   }
   if (atob(opts[7].value)) flags |= dliteJsonCompactRel;

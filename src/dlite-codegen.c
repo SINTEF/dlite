@@ -96,8 +96,11 @@ static int list_dimensions_helper(TGenBuf *s, const char *template, int len,
     DLiteDimension *d = m->_dimensions + i;
     tgen_subs_set(&dsubs, "dim.name", d->name, NULL);
     tgen_subs_set(&dsubs, "dim.descr", d->description, NULL);
-    tgen_subs_set_fmt(&dsubs, "dim.value", NULL, "%lu", (unsigned long)
-                      dlite_instance_get_dimension_size_by_index(inst, i));
+    /* The dimension value is only defined when listing the dimensions
+       of the metadata of `inst` */
+    if (metameta)
+      tgen_subs_set_fmt(&dsubs, "dim.value", NULL, "%lu", (unsigned long)
+                        dlite_instance_get_dimension_size_by_index(inst, i));
     tgen_subs_set_fmt(&dsubs, "dim.i",     NULL, "%lu", (unsigned long)i);
     tgen_subs_set(&dsubs, ",",  (i < m->_ndimensions-1) ? ","  : "", NULL);
     tgen_subs_set(&dsubs, ", ", (i < m->_ndimensions-1) ? ", " : "", NULL);
@@ -209,7 +212,7 @@ static int list_properties_helper(TGenBuf *s, const char *template, int len,
     char *descr = (p->description) ? p->description : "";
     size_t nref = (p->ndims > 0) ? 1 : 0;
     int isallocated = dlite_type_is_allocated(p->type);
-    char typename[32], pcdecl[64], ftype[25], isoctype[64];
+    char typename[32], pcdecl[64], ftype[32], isoctype[64];
     dlite_type_set_typename(p->type, p->size, typename, sizeof(typename));
     dlite_type_set_cdecl(p->type, p->size, p->name, nref, pcdecl,
 			 sizeof(pcdecl), g->use_native_typenames);
@@ -336,6 +339,71 @@ static int list_meta_relations(TGenBuf *s, const char *template, int len,
 
 
 
+/* Generator function that splits the JSON representation of the
+   instance into chunks of at most 64 bytes (newlines are removed).  The
+   template is expanded for each chunk with the following substitutions:
+
+     - json.chunk: the chunk
+     - json.fchunk: the chunk with single quotes doubled, for use in
+       single-quoted Fortran string literals
+     - json.i: index of the chunk, starting from zero
+
+   Backslashes are escaped, since tgen converts escape sequences.
+
+   This makes it possible to embed the instance in generated source code,
+   without exceeding line length limits.
+*/
+static int list_json_chunks(TGenBuf *s, const char *template, int len,
+                            TGenSubs *subs, void *context)
+{
+  int retval = 1;
+  const DLiteInstance *inst = ((Context *)context)->inst;
+  char *json=NULL, raw[80], chunk[160], fchunk[320];
+  size_t i=0, k=0, n, j, m, l;
+  TGenSubs csubs;
+
+  if (!(json = dlite_json_aprint(inst, 0, dliteJsonSingle))) return 1;
+  if (tgen_subs_copy(&csubs, subs)) {
+    free(json);
+    return 1;
+  }
+  csubs.parent = subs;
+
+  n = strlen(json);
+  while (i < n) {
+    /* Collect up to 64 bytes, skipping newlines.  Do not split
+       multi-byte UTF-8 sequences. */
+    j = 0;
+    while (i < n && (j < 64 || (json[i] & 0xc0) == 0x80)) {
+      if (json[i] != '\n' && json[i] != '\r') raw[j++] = json[i];
+      i++;
+    }
+    raw[j] = '\0';
+    if (j == 0) continue;
+    for (j=0, m=0, l=0; raw[j]; j++) {
+      if (raw[j] == '\\') {
+        chunk[m++] = '\\';
+        fchunk[l++] = '\\';
+      }
+      if (raw[j] == '\'') fchunk[l++] = '\'';
+      chunk[m++] = raw[j];
+      fchunk[l++] = raw[j];
+    }
+    chunk[m] = '\0';
+    fchunk[l] = '\0';
+    tgen_subs_set(&csubs, "json.chunk", chunk, NULL);
+    tgen_subs_set(&csubs, "json.fchunk", fchunk, NULL);
+    tgen_subs_set_fmt(&csubs, "json.i", NULL, "%lu", (unsigned long)k++);
+    if (tgen_append(s, template, len, &csubs, context)) goto fail;
+  }
+  retval = 0;
+ fail:
+  tgen_subs_deinit(&csubs);
+  free(json);
+  return retval;
+}
+
+
 /*
   Assign/update substitutions based on the instance `inst`.
 
@@ -451,6 +519,7 @@ int dlite_instance_subs(TGenSubs *subs, const DLiteInstance *inst)
   tgen_subs_set(subs, "list_meta_relations",  NULL, list_meta_relations);
   tgen_subs_set(subs, "list_propdims",        NULL, list_propdims);
   tgen_subs_set(subs, ".copy",                NULL, copy);
+  tgen_subs_set(subs, "list_json_chunks",     NULL, list_json_chunks);
 
   return 0;
 }

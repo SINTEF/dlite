@@ -137,6 +137,8 @@ macro(dlite_codegen output template url)
       find_program(DLITE_CODEGEN
         NAMES dlite-codegen dlite-codegen.exe
         PATHS
+          ${DLITE_RUNTIME_DIR}
+          ${DLITE_ROOT}/bin
           ${DLITE_ROOT}/${DLITE_RUNTIME_DIR}
           ${dlite-tools_BINARY_DIR}
           ${dlite_PATH}
@@ -151,6 +153,8 @@ macro(dlite_codegen output template url)
       find_program(DLITE_ENV
         NAMES dlite-env
         PATHS
+          ${DLITE_RUNTIME_DIR}
+          ${DLITE_ROOT}/bin
           ${DLITE_ROOT}/${DLITE_RUNTIME_DIR}
           ${dlite-tools_BINARY_DIR}
           ${dlite_PATH}

@@ -13,6 +13,10 @@
 #   DLITE_PYTHON_STORAGE_PLUGINS - Directory path for Python storage plugins
 #   DLITE_PYTHON_MAPPING_PLUGINS - Directory path for Python mapping plugins
 #   DLITE_ROOT - Root of install directory
+#   DLITE_FORTRAN_MODULE_DIR - Directory with the Fortran module files
+#                              (only if DLite is built with Fortran and
+#                              the project uses the same Fortran compiler)
+#   DLITE_FORTRAN_LIBRARIES - Link these to use the DLite Fortran bindings
 #
 # Additionally the following variables will be defined, used for setting
 # up the environment for DLite
@@ -96,14 +100,43 @@ else()
     ${DLITE_UTILS_LIBRARY}
     )
 
-  # Find HDF5
-  find_package(HDF5 COMPONENTS C)
+  # Find HDF5.  Only add its libraries if found, since a "-NOTFOUND"
+  # item would make DLITE_LIBRARIES evaluate to false.
+  find_package(HDF5 QUIET COMPONENTS C)
+  if(HDF5_FOUND)
+    list(APPEND DLITE_LIBRARIES ${HDF5_LIBRARIES})
+  endif()
 
   # FIXME - should we also find redland?
 
-  list(APPEND DLITE_LIBRARIES
-    ${HDF5_LIBRARIES}
+  # Fortran bindings (only if DLite was built with them)
+  find_library(DLITE_FORTRAN_LIBRARY
+    NAMES dlite-fortran
+    PATHS ${DLITE_LIBRARY_DIR}
+    NO_DEFAULT_PATH
     )
+  # The module files are installed in a subdirectory named after the
+  # compiler and its major version, e.g. include/dlite/fortran/GNU-14.
+  # They can only be used with the same compiler.
+  if(DLITE_FORTRAN_LIBRARY AND CMAKE_Fortran_COMPILER_ID)
+    string(REGEX MATCH "^[0-9]+" _dlite_fortran_major
+      "${CMAKE_Fortran_COMPILER_VERSION}")
+    set(_dlite_fortran_moddir
+      ${DLITE_ROOT}/include/dlite/fortran/${CMAKE_Fortran_COMPILER_ID}-${_dlite_fortran_major})
+    if(EXISTS ${_dlite_fortran_moddir}/dlite.mod)
+      set(DLITE_FORTRAN_MODULE_DIR ${_dlite_fortran_moddir})
+      set(DLITE_FORTRAN_LIBRARIES ${DLITE_FORTRAN_LIBRARY} ${DLITE_LIBRARIES})
+    else()
+      file(GLOB _dlite_fortran_available
+        RELATIVE ${DLITE_ROOT}/include/dlite/fortran
+        ${DLITE_ROOT}/include/dlite/fortran/*)
+      message(WARNING
+        "No DLite Fortran modules for ${CMAKE_Fortran_COMPILER_ID} "
+        "${_dlite_fortran_major}.  DLite is installed with Fortran modules "
+        "for: ${_dlite_fortran_available}.  Fortran module files can only "
+        "be used with the compiler they were built with.")
+    endif()
+  endif()
 
   # Append to CMAKE_MODULE_PATH
   list(APPEND CMAKE_MODULE_PATH ${DLITE_ROOT}/share/dlite/cmake)

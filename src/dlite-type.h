@@ -155,8 +155,15 @@ int dlite_type_set_typename(DLiteType dtype, size_t size,
                             char *typename, size_t n);
 
 /**
-  Writes the fortran type name corresponding to `dtype` and `size` to
-  `typename`, which must be of size `n`.  Returns non-zero on error.
+  Writes the Fortran type declaration corresponding to `dtype` and `size`
+  to `ftype`, which must be of size `n`.  Returns non-zero on error.
+
+  The kinds refer to the named constants in the intrinsic module
+  `iso_fortran_env`.  Unsigned integers are mapped to the next larger
+  signed integer kind (uint64 is mapped to int64).  References and
+  relations are mapped to `type(dlite_instance)` and `type(dlite_relation)`
+  from the `dlite` module.  A blob is mapped to `integer(int8)`, with an
+  extra dimension of length equal to the blob size.
 */
 int dlite_type_set_ftype(DLiteType dtype, size_t size,
                          char *ftype, size_t n);

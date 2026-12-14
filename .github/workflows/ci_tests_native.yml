@@ -260,6 +260,7 @@ jobs:
               -DCMAKE_CONFIGURATION_TYPES:STRING=Release \
               -DFORCE_EXAMPLES=ON \
               -DWITH_FORTRAN=YES \
+              -DFORTRAN_WERROR=YES \
               -DPython3_FIND_STRATEGY=LOCATION \
               -DPython3_ROOT_DIR=$(python3 -c 'import sys; print(sys.exec_prefix)')
 
