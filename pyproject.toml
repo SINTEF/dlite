@@ -130,11 +130,13 @@ Issues = "https://github.com/SINTEF/dlite/issues"
 # Dependency groups (PEP 735) for development.  Install with
 # `pip install --group dev` (pip>=25.1) or `uv pip install --group dev`.
 [dependency-groups]
-# Requirements for building DLite with CMake from source
+# Requirements for building DLite with CMake from source.  CMake itself
+# (>=3.18) is not included, since the CMake package on PyPI installs Python
+# wrapper scripts that shadow the system CMake in virtual environments.
+# Install CMake with the system package manager instead.
 build = [
   "numpy>=2.0,<3",
   "swig==4.5.1",
-  "cmake==4.5.1",
 ]
 dev = [
   {include-group = "build"},

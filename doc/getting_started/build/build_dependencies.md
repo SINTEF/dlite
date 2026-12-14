@@ -5,10 +5,20 @@ For Windows, see [build with Visual Studio].
 
 For a basic build, at least the following is required:
 - C compiler and standard C development libraries (Ubuntu: `sudo apt install build-essential`, macOS: `xcode-select --install`)
-- [CMake] (Ubuntu: `sudo apt install cmake`, macOS: `brew install cmake`)
+- [CMake] 3.18 or newer (Ubuntu: `sudo apt install cmake`, macOS: `brew install cmake`, Windows: included in Visual Studio or MSYS2 `pacboy -S cmake:p`)
 - [git] (Ubuntu: `sudo apt install git`, macOS: included in the Xcode Command Line Tools)
 
 For configuring [CMake], the `ccmake` tool is handy.  Install it with `sudo apt install cmake-curses-gui` on Ubuntu (on macOS it is included in the `cmake` formula).  Run it as `ccmake .` from the build directory.
+
+```{note}
+Install CMake with the system package manager and not with pip.
+The `cmake` package on PyPI installs Python wrapper scripts (`cmake`, `ctest`, `ccmake`, ...) into the virtual environment.
+These shadow the system CMake when the environment is active and may stop working, e.g. after the Python of the environment has been upgraded.
+If you have installed it, remove it with `pip uninstall cmake`.
+
+This does not apply when building the Python package with pip (see [build from source]).
+If no suitable CMake is found, [scikit-build-core] temporarily installs CMake from PyPI in the isolated build environment.
+```
 
 
 Python bindings (optional)
@@ -100,6 +110,8 @@ On macOS, use `brew install doxygen` instead of `apt`.
 
 [git]: https://git-scm.com/
 [CMake]: https://cmake.org/
+[scikit-build-core]: https://scikit-build-core.readthedocs.io/
+[build from source]: https://sintef.github.io/dlite/getting_started/build/build.html
 [NumPy]: https://pypi.org/project/numpy/
 [SWIG]: https://www.swig.org/
 [HDF5]: https://support.hdfgroup.org/HDF5/
