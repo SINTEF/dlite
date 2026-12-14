@@ -16,7 +16,7 @@ jobs:
 
     - name: Install dependencies
       run: |
-        sudo apt-get install cppcheck
+        bash .github/scripts/retry.sh sudo apt-get install cppcheck
 
     - name: Show cppcheck version
       run: |
