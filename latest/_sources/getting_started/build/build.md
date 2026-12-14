@@ -68,7 +68,9 @@ Building the Python package
 The Python package (DLite-Python) is configured in `pyproject.toml` in the
 root of the source directory and built with [scikit-build-core], which runs
 CMake behind the scenes.
-Hence, you don't need to configure CMake yourself.  Any standards-compliant
+Hence, you don't need to configure CMake yourself.  If no CMake 3.18 or newer
+is found, scikit-build-core installs CMake from PyPI in the isolated build
+environment.  Any standards-compliant
 Python build frontend can be used.  From the root of the source directory:
 
     pip install .                # build and install into the current environment
@@ -105,6 +107,8 @@ All Python requirements are defined in `pyproject.toml`:
 
 Install the development requirements with `pip install --group dev`
 (pip>=25.1) or `uv pip install --group dev`.
+CMake is not included in the dependency groups.  Install it with the
+system package manager, as described in [build dependencies].
 If you need plain pip requirements files, e.g. for installing the optional
 dependencies of a DLite built with CMake, generate them with
 

@@ -682,7 +682,9 @@ cmake --install .
 <p>The Python package (DLite-Python) is configured in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> in the
 root of the source directory and built with <a class="reference external" href="https://scikit-build-core.readthedocs.io/">scikit-build-core</a>, which runs
 CMake behind the scenes.
-Hence, you don’t need to configure CMake yourself.  Any standards-compliant
+Hence, you don’t need to configure CMake yourself.  If no CMake 3.18 or newer
+is found, scikit-build-core installs CMake from PyPI in the isolated build
+environment.  Any standards-compliant
 Python build frontend can be used.  From the root of the source directory:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install .                # build and install into the current environment
 pip wheel --no-deps -w dist .  # build a wheel
@@ -717,6 +719,8 @@ running <code class="docutils literal notranslate"><span class="pre">ctest</span
 </ul>
 <p>Install the development requirements with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--group</span> <span class="pre">dev</span></code>
 (pip&gt;=25.1) or <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--group</span> <span class="pre">dev</span></code>.
+CMake is not included in the dependency groups.  Install it with the
+system package manager, as described in <a class="reference external" href="https://sintef.github.io/dlite/getting_started/build/build_dependencies.html">build dependencies</a>.
 If you need plain pip requirements files, e.g. for installing the optional
 dependencies of a DLite built with CMake, generate them with</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>python tools/generate_requirements.py
