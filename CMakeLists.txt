@@ -70,6 +70,8 @@ DLite is released under the MIT license.
 # Options
 option(WITH_PYTHON      "Whether to build Python 3 bindings"               YES)
 option(WITH_FORTRAN     "Whether to build Fortran bindings"                 NO)
+option(FORTRAN_WERROR   "Whether to treat Fortran compiler warnings as errors" NO)
+mark_as_advanced(FORTRAN_WERROR)
 option(WITH_HDF5        "Whether to build with HDF5 support"               YES)
 option(WITH_REDLAND     "Whether to build with RDF support (using librdf)" YES)
 option(WITH_THREADS     "Whether to build with threading support"          YES)
@@ -491,12 +493,16 @@ endif()
 if(WITH_FORTRAN)
   enable_language(Fortran)
 
-  enable_fortran_compiler_flag_if_supported("-std=f2008")
+  # Fortran 2018 is needed for the finalization rules that the automatic
+  # lifetime management in the Fortran bindings relies on.
+  enable_fortran_compiler_flag_if_supported("-std=f2018")
 
   enable_fortran_compiler_flag_if_supported("-Wall")
   enable_fortran_compiler_flag_if_supported("-Wextra")
   enable_fortran_compiler_flag_if_supported("-Wpedantic")
-  enable_fortran_compiler_flag_if_supported("-Werror")
+  if(FORTRAN_WERROR)
+    enable_fortran_compiler_flag_if_supported("-Werror")
+  endif()
 endif()
 
 

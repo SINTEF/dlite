@@ -605,6 +605,7 @@ static DLiteInstance *parse_instance(const char *src, jsmntok_t *obj,
                  "inconsistent with the instance UUID (%s). "
                  "This may be due to the namespacedID behavior change. "
                  "Ignoring the URI.", id, uri, uuid, uuid2);
+      free(uri);
       uri = NULL;
     }
   }

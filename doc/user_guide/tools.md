@@ -52,7 +52,8 @@ It comes with four pre-defined templates:
   It can be included and used in your project without any dependencies (except for the header files `boolean.h`, `integers.h` and `floats.h` that are provided with dlite).
 - **c-source**: Generates a C source file for a hard-coded instance of an entity.
 - **c-meta-header**: Generates a C header file for an entity schema.
-- **fortran-module**: Generates a hard-coded instance of an entity.
+- **fortran-module**: Generates a Fortran module with a derived type for the entity, with procedures for loading and saving it.
+  See [Fortran bindings](fortran.md#generated-modules).
 
 For example, the following command will generate a C header for the `Person.json` entity, run
 

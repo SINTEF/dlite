@@ -18,27 +18,16 @@
   The storage plugin search path is initialised from the environment
   variable `DLITE_STORAGE_PLUGIN_DIRS`.
 
-  Two APIs
-  --------
-  Storage plugins may choose to implement either the datamodel API
-  or the instance API.
-
-  The datamodel API is the original storage plugin API. It provides a
-  generic abstract layer between the data representation in the storage
-  and the DLite instances.
-
-  Since DLite now offers an abstract datamodel-like API for all
-  instances, the need for the datamodel layer seems to be gone.  DLite
-  therefore offers an alternative and simpler API for storage plugins
-  that works directly on DLite instances and only contains two
-  functions; LoadInstance() and SaveInstance().
+  Storage plugins load and save instances via the instance API, i.e.
+  the LoadInstance() and SaveInstance() functions.  A plugin that
+  implements neither, can only be used for the in-memory API.
 */
 #include "utils/dsl.h"
 #include "utils/fileutils.h"
 #include "utils/plugin.h"
 #include "utils/map.h"
 
-#include "dlite-datamodel.h"
+#include "dlite-type.h"
 #include "dlite-storage.h"
 #include "dlite-entity.h"
 
@@ -51,13 +40,6 @@
   DLiteStorageFlags flags;  /*!< Storage flags */                          \
   DLiteIDFlag idflag;       /*!< How to handle instance id's */            \
   int refcount;             /*!< Number of references to this storage */
-
-
-/** Initial segment of all DLiteDataModel plugin data structures. */
-#define DLiteDataModel_HEAD                                        \
-  const DLiteStoragePlugin *api;  /*!< Pointer to plugin api */    \
-  DLiteStorage *s;             /*!< Pointer to storage */          \
-  char uuid[37];               /*!< UUID for the stored data */
 
 
 /** Map to instance pointer */
@@ -79,12 +61,6 @@ typedef enum _DLiteStorageFlags {
     objects can be cast to.  Is never actually instansiated. */
 struct _DLiteStorage {
   DLiteStorage_HEAD
-};
-
-/** Base definition of a DLite data model, that all plugin data model
-    objects can be cast to.  Is never actually instansiated. */
-struct _DLiteDataModel {
-  DLiteDataModel_HEAD
 };
 
 
@@ -324,9 +300,9 @@ typedef char **(*GetUUIDs)(const DLiteStorage *s);
  * New API for loading, saving and deleting instances that works direct on
  * instances themselves.
  *
- * These are all optional for the plugin to implement.  If
- * LoadInstance() or SaveInstance() are not implemented, the old
- * datamodel API will be attempted.
+ * These are all optional for the plugin to implement.  A storage
+ * without LoadInstance() is not readable and a storage without
+ * SaveInstance() is not writable.
  *
  * @{
  */
@@ -387,138 +363,6 @@ typedef int (*MemSaveInstance)(const DLiteStoragePlugin *api,
 
 
 /**
- * @name Datamodel API
-
- * Old datamodel-based API for loading instances from and saving them
- * to a storage.
- *
- * The functions in the datamodel API may be omitted if the corresponding
- * functions in the instance API are implemented.
- *
- * @deprecated Will most likely be deprecated in favour for the new
- * and simpler Instance API.
- * @{
- */
-
-/**
-  Creates a new datamodel for storage `s`.
-
-  If `uuid` exists in the root of `s`, the datamodel should describe the
-  corresponding instance.
-
-  Otherwise (if `s` is writable), a new instance described by the
-  datamodel should be created in `s`.
-
-  Returns the new datamodel or NULL on error.
- */
-typedef DLiteDataModel *(*DataModel)(const DLiteStorage *s, const char *uuid);
-
-
-/**
-  Frees all memory associated with datamodel `d`.
- */
-typedef int (*DataModelFree)(DLiteDataModel *d);
-
-
-/**
-  Returns a pointer to newly malloc'ed metadata uri for datamodel `d`
-  or NULL on error.
- */
-typedef char *(*GetMetaURI)(const DLiteDataModel *d);
-
-/**
- * Resolve the dimensions from the properties (JSON or YAML storage)
- */
-typedef void (*ResolveDimensions)(DLiteDataModel *d, const DLiteMeta *meta);
-
-/**
-  Returns the size of dimension `name` or -1 on error.
- */
-typedef int (*GetDimensionSize)(const DLiteDataModel *d, const char *name);
-
-
-/**
-  Copies property `name` to memory pointed to by `ptr`.
-
-  The expected type, size, number of dimensions and size of each
-  dimension of the memory is described by `type`, `size`, `ndims` and
-  `shape`, respectively.
-
-  Returns non-zero on error.
- */
-typedef int (*GetProperty)(const DLiteDataModel *d, const char *name,
-                           void *ptr, DLiteType type, size_t size,
-                           size_t ndims, const size_t *shape);
-
-
-/** @} */
-
-/**
- * @name Optional part of the DataModel API
- * Signatures of function that are optional for the plugins to define.
- * @{
- */
-
-
-/**
-  Sets the metadata uri in datamodel `d` to `uri`.  Returns non-zero on error.
- */
-typedef int (*SetMetaURI)(DLiteDataModel *d, const char *uri);
-
-
-/**
-  Sets the size of dimension `name`.  Returns non-zero on error.
- */
-typedef int (*SetDimensionSize)(DLiteDataModel *d, const char *name,
-                                size_t size);
-
-
-/**
-  Sets property `name` to the memory pointed to by `ptr`.
-
-  The expected type, size, number of dimensions and size of each
-  dimension of the memory is described by `type`, `size`, `ndims` and
-  `shape`, respectively.
-
-  Returns non-zero on error.
- */
-typedef int (*SetProperty)(DLiteDataModel *d, const char *name,
-                           const void *ptr, DLiteType type, size_t size,
-                           size_t ndims, const size_t *shape);
-
-
-/**
-  Returns a positive value if dimension `name` is defined, zero if it
-  isn't and a negative value on error.
- */
-typedef int (*HasDimension)(const DLiteDataModel *d, const char *name);
-
-
-/**
-  Returns a positive value if property `name` is defined, zero if it
-  isn't and a negative value on error.
- */
-typedef int (*HasProperty)(const DLiteDataModel *d, const char *name);
-
-
-/**
-  If the uuid was generated from a unique name, return a pointer to a
-  newly malloc'ed string with this name.  Otherwise NULL is returned.
-*/
-typedef char *(*GetDataName)(const DLiteDataModel *d);
-
-
-/**
-  Gives the instance a name.  This function should only be called
-  if the uuid was generated from `name`.
-  Returns non-zero on error.
-*/
-typedef int (*SetDataName)(DLiteDataModel *d, const char *name);
-
-/** @} */
-
-
-/**
  * @name Internal data
  * Internal data used by the driver.  Optional.
  * @{
@@ -564,26 +408,6 @@ struct _DLiteStoragePlugin {
   /* ======================== API to deprecate ========================== */
   GetUUIDs           getUUIDs;         /*!< Returns all UUIDs in storage */
 
-
-  /* DataModel API */
-  DataModel          dataModel;        /*!< Creates new data model */
-  DataModelFree      dataModelFree;    /*!< Frees a data model */
-
-  GetMetaURI         getMetaURI;       /*!< Returns uri to metadata */
-  ResolveDimensions  resolveDimensions;/*!< Resolves dimensions from properties */
-  GetDimensionSize   getDimensionSize; /*!< Returns size of dimension */
-  GetProperty        getProperty;      /*!< Gets value of property */
-
-  /* ... (optional) */
-  SetMetaURI         setMetaURI;       /*!< Sets metadata uri */
-  SetDimensionSize   setDimensionSize; /*!< Sets size of dimension */
-  SetProperty        setProperty;      /*!< Sets value of property */
-
-  HasDimension       hasDimension;     /*!< Checks for dimension name */
-  HasProperty        hasProperty;      /*!< Checks for property name */
-
-  GetDataName        getDataName;      /*!< Returns name of instance */
-  SetDataName        setDataName;      /*!< Assigns name to instance */
 
   /* Driver data */
   void *             data;             /*!< Internal data used by the driver */

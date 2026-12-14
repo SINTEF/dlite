@@ -212,7 +212,7 @@ Arguments:
         - `r`: Open existing `location` for reading.
         - `w`: Open for writing. If `location` exists, it is truncated.
     - `listformat`: Whether to save metadata in list format
-        instead of dict format (default).
+        instead of dict format (default: false).
     - `single`: Whether to save in single-instance form.
     - `with-uuid`: Whether to include UUID when saving.
     - `with-meta`: Whether to always include "meta" (even for
@@ -223,8 +223,8 @@ Arguments:
 
     The option names `with_uuid`, `with_meta` and `urikey` are
     deprecated aliases for `with-uuid`, `with-meta` and `uri-key`,
-    respectively.  The option `soft7` is a deprecated alias for
-    `listformat` (negated).
+    respectively.  The option `soft7` is a deprecated (negated) alias
+    for `listformat`.
 """
     s = dlite.Storage(
         "yaml", outdir / "test_storage_inst.yaml", options="mode=a"
