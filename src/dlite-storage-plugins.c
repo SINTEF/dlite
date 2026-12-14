@@ -13,7 +13,6 @@
 
 #include "pathshash.h"
 #include "dlite-misc.h"
-#include "dlite-datamodel.h"
 #include "dlite-storage-plugins.h"
 
 #ifdef WITH_PYTHON
