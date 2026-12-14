@@ -278,7 +278,7 @@ The C API for storages is documented in the [C reference manual].
 Conceptually it is similar to the Python interface, except that everything is implemented as functions.
 For an example, see [ex1].
 
-The Fortran interface relies heavily on code generation.
+The Fortran interface is described in [Fortran bindings].
 An example is available in [ex4].
 
 
@@ -292,4 +292,5 @@ An example is available in [ex4].
 [Python storage plugin example]: https://github.com/SINTEF/dlite/tree/master/examples/storage_plugin
 [ex1]: https://github.com/SINTEF/dlite/tree/master/examples/ex1
 [ex4]: https://github.com/SINTEF/dlite/tree/master/examples/ex4
+[Fortran bindings]: https://sintef.github.io/dlite/user_guide/fortran.html
 [Search paths]: https://sintef.github.io/dlite/user_guide/search_paths.html

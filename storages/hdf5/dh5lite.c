@@ -13,7 +13,7 @@
 #include "utils/err.h"
 
 #include "dlite.h"
-#include "dlite-datamodel.h"
+#include "dlite-storage-plugins.h"
 #include "dlite-macros.h"
 
 
@@ -28,14 +28,44 @@ typedef struct {
 } DH5Storage;
 
 
-/* Data model for hdf5 backend. */
+/* Context used in error messages by the DFAIL macros. */
 typedef struct {
-  DLiteDataModel_HEAD
+  const DLiteStorage *s;  /* storage */
+  const char *uuid;       /* uuid of the instance being loaded or saved */
+} DH5Context;
+
+
+/* Error macros for when a DH5Context `d` is available */
+#define DFAIL0(code, d, msg) do { \
+  err(code, "%s/%s: " msg, d->s->location, d->uuid); goto fail;} while (0)
+#define DFAIL1(code, d, msg, a1) do { \
+  err(code, "%s/%s: " msg, d->s->location, d->uuid, a1); goto fail;} while (0)
+#define DFAIL2(code, d, msg, a1, a2) do { \
+  err(code, "%s/%s: " msg, d->s->location, d->uuid, a1, a2); \
+    goto fail;} while (0)
+#define DFAIL3(code, d, msg, a1, a2, a3) do { \
+  err(code, "%s/%s: " msg, d->s->location, d->uuid, a1, a2, a3); \
+    goto fail;} while (0)
+#define DFAIL4(code, d, msg, a1, a2, a3, a4) do { \
+  err(code, "%s/%s: " msg, d->s->location, d->uuid, a1, a2, a3, a4); \
+    goto fail;} while (0)
+
+
+/* HDF5 groups for an instance.
+
+   An instance is stored in the following layout:
+
+       /<uuid>/meta/{name,version,namespace}  -- metadata uri
+       /<uuid>/dimensions/<dimname>           -- dimension sizes (int64)
+       /<uuid>/properties/<propname>          -- property values
+       /<uuid>/dataname                       -- instance uri (optional)
+*/
+typedef struct {
   hid_t instance;     /* h5 group identifier to instance */
   hid_t meta;         /* h5 group identifier to metadata */
   hid_t dimensions;   /* h5 group identifier to dimensions */
   hid_t properties;   /* h5 group identifier to properties */
-} DH5DataModel;
+} DH5Groups;
 
 
 
@@ -165,7 +195,7 @@ static DLiteType get_type(hid_t dtype)
 
    Returns non-zero on error.
  */
-static int get_data(const DLiteDataModel *d, hid_t group,
+static int get_data(const DH5Context *d, hid_t group,
                     const char *name, void *ptr,
                     DLiteType type, size_t size,
                     size_t ndims, const size_t *shape)
@@ -200,11 +230,14 @@ static int get_data(const DLiteDataModel *d, hid_t group,
     DFAIL1(dliteStorageLoadError, d, "cannot get shape of '%s'", name);
 
   /* Check that dimensions matches */
-  if (dndims == 0 && ndims == 1)
-    dndims++;
-  else if (dndims != (int)ndims) {
+  if (dndims == 0 && ndims == 1) {
+    if (shape && shape[0] != 1)
+      DFAIL2(dliteIndexError, d, "'%s' is a scalar, expected length %d",
+             name, (int)shape[0]);
+  } else if (dndims != (int)ndims) {
     DFAIL3(dliteIndexError, d, "trying to read '%s' with ndims=%d, but ndims=%d",
            name, (int)ndims, dndims);
+  } else {
     for (i=0; i<ndims; i++)
       if (ddims[i] != (hsize_t)((shape) ? shape[i] : 1))
         DFAIL4(dliteIndexError, d, "dimension %d of '%s': expected %d, got %d",
@@ -287,7 +320,7 @@ static int get_data(const DLiteDataModel *d, hid_t group,
   if (dspace > 0) H5Sclose(dspace);
   if (memtype > 0) H5Tclose(memtype);
   if (buff != ptr) free(buff);
-  if (ddims != ptr) free(ddims);
+  if (ddims) free(ddims);
   return retval;
 }
 
@@ -300,7 +333,7 @@ static int get_data(const DLiteDataModel *d, hid_t group,
 
    Returns non-zero on error.
  */
-static int set_data(DLiteDataModel *d, hid_t group,
+static int set_data(const DH5Context *d, hid_t group,
                     const char *name, const void *ptr,
                     DLiteType type, size_t size,
                     size_t ndims, const size_t *shape)
@@ -335,18 +368,6 @@ static int set_data(DLiteDataModel *d, hid_t group,
   if (memtype > 0) H5Tclose(memtype);
   return retval;
 }
-
-
-#if 0
-/* Deletes dataset `name` from group `group`. Returns -1 on error. */
-static int delete_data(DLiteDataModel *d, hid_t group, const char *name)
-{
-  UNUSED(d);
-  if (H5Ldelete(group, name, H5P_DEFAULT) < 0)
-    return errx(dliteIOError, "cannot delete dataset '%s'", name);
-  return 0;
-}
-#endif
 
 
 /* Entry in the linked list of entries created by find_entries() */
@@ -404,19 +425,12 @@ static void entrylist_free(EntryList *e)
 
   Valid \a options are:
 
-  - mode : append | r | w
+  - mode : append | r | rw | w
       Valid values are:
       - append   Append to existing file or create new file (default)
       - r        Open existing file for read-only
       - rw       Open existing file for read and write
       - w        Truncate existing file or create new file
-
-
-
-    rw   Read and write: open existing file or create new file (default)
-    r    Read-only: open existing file for read-only
-    a    Append: open existing file for read and write
-    w    Write: truncate existing file or create new file
 
  */
 DLiteStorage *
@@ -427,6 +441,7 @@ dh5_open(const DLiteStoragePlugin *api, const char *uri, const char *options)
   char *mode_descr = "How to open storage.  Valid values are: "
     "\"append\" (appends to existing storage or creates a new one); "
     "\"r\" (read-only); "
+    "\"rw\" (read and write existing storage); "
     "\"w\" (truncate existing storage or create a new one)";
   DLiteOpt opts[] = {
     {'m', "mode",    "append", mode_descr},
@@ -455,14 +470,15 @@ dh5_open(const DLiteStoragePlugin *api, const char *uri, const char *options)
   } else if (strcmp(*mode, "rw") == 0) {
     s->root = H5Fopen(uri, H5F_ACC_RDWR, H5P_DEFAULT);
     s->flags |= dliteReadable;
-    s->flags &= ~dliteWritable;
+    s->flags |= dliteWritable;
   } else if (strcmp(*mode, "w") == 0) {
     s->root = H5Fcreate(uri, H5F_ACC_TRUNC, H5P_DEFAULT, H5P_DEFAULT);
     s->flags &= ~dliteReadable;
     s->flags |= dliteWritable;
   } else {
-    FAILCODE1(dliteValueError, "invalid \"mode\" value: '%s'. Must be \"append\", \"r\" "
-          "(read-only) or \"w\" (write)", *mode);
+    FAILCODE1(dliteValueError, "invalid \"mode\" value: '%s'. Must be "
+              "\"append\", \"r\" (read-only), \"rw\" (read and write) or "
+              "\"w\" (write)", *mode);
   }
 
   if (s->root < 0)
@@ -488,195 +504,6 @@ int dh5_close(DLiteStorage *s)
   if (H5Fclose(sh5->root) < 0)
     nerr += err(dliteIOError, "cannot close %s", s->location);
   return nerr;
-}
-
-
-DLiteDataModel *dh5_datamodel(const DLiteStorage *s, const char *uuid)
-{
-  DH5DataModel *d;
-  DLiteDataModel *retval=NULL;
-  DH5Storage *sh5 = (DH5Storage *)s;
-  htri_t exists;
-
-  if (!(d = calloc(1, sizeof(DH5DataModel))))
-   FAILCODE(dliteMemoryError, "allocation failure");
-
-  if ((exists = H5Lexists(sh5->root, uuid, H5P_DEFAULT)) < 0)
-    FAILCODE2(dliteIOError, "cannot determine if '%s' exists in %s", uuid, sh5->location);
-
-  if (exists) {
-    /* Instance `uuid` already exists: assign groups */
-    if ((d->instance = H5Gopen(sh5->root, uuid, H5P_DEFAULT)) < 0)
-      FAILCODE2(dliteIOError, "cannot open instance '/%s' in '%s'", uuid, sh5->location);
-
-    if ((d->meta = H5Gopen(d->instance, "meta", H5P_DEFAULT)) < 0)
-      FAILCODE2(dliteIOError, "cannot open '/%s/meta' in '%s'", uuid, sh5->location);
-
-    if ((d->dimensions = H5Gopen(d->instance, "dimensions", H5P_DEFAULT)) < 0)
-      FAILCODE2(dliteIOError, "cannot open '/%s/dimensions' in '%s'", uuid, sh5->location);
-
-    if ((d->properties = H5Gopen(d->instance, "properties", H5P_DEFAULT)) < 0)
-      FAILCODE2(dliteIOError, "cannot open '/%s/properties' in '%s'", uuid, sh5->location);
-
-  } else {
-    /* Instance `uuid` does not exists: create new group structure */
-    if (!(s->flags & dliteWritable))
-      FAILCODE2(dliteIOError, "cannot create new instance '%s' in read-only storage %s",
-            uuid, sh5->location);
-    if ((d->instance = H5Gcreate(sh5->root, uuid, H5P_DEFAULT, H5P_DEFAULT,
-                                 H5P_DEFAULT)) < 0)
-      FAILCODE2(dliteIOError, "cannot open/create group '/%s' in '%s'", uuid, sh5->location);
-
-    if ((d->meta = H5Gcreate(d->instance, "meta", H5P_DEFAULT, H5P_DEFAULT,
-                             H5P_DEFAULT)) < 0)
-      FAILCODE2(dliteIOError, "cannot create group '/%s/meta' in '%s'", uuid, sh5->location);
-
-    if ((d->dimensions = H5Gcreate(d->instance, "dimensions", H5P_DEFAULT,
-                                   H5P_DEFAULT, H5P_DEFAULT)) < 0)
-      FAILCODE2(dliteIOError, "cannot create group '/%s/dimensions' in '%s'",
-            uuid, sh5->location);
-
-    if ((d->properties = H5Gcreate(d->instance, "properties", H5P_DEFAULT,
-                                   H5P_DEFAULT, H5P_DEFAULT)) < 0)
-      FAILCODE2(dliteIOError, "cannot create group '/%s/properties' in '%s'",
-            uuid, sh5->location);
-  }
-
-  retval = (DLiteDataModel *)d;
- fail:
-  if (!retval && d) free(d);
-  return retval;
-}
-
-
-/**
-  Closes data handle dh5. Returns non-zero on error.
- */
-int dh5_datamodel_free(DLiteDataModel *d)
-{
-  DH5DataModel *dh5=(DH5DataModel *)d;
-  int nerr=0;
-  if (H5Gclose(dh5->properties) < 0)
-    nerr += err(dliteIOError, "cannot close /%s/properties in %s",
-                d->uuid, d->s->location);
-  if (H5Gclose(dh5->dimensions) < 0)
-    nerr += err(dliteIOError, "cannot close /%s/dimensions in %s",
-                d->uuid, d->s->location);
-  if (H5Gclose(dh5->meta) < 0)
-    nerr += err(dliteIOError, "cannot close /%s/meta in %s", d->uuid, d->s->location);
-  if (H5Gclose(dh5->instance) < 0)
-    nerr += err(dliteIOError, "cannot close /%s in %s", d->uuid, d->s->location);
-  return nerr;
-}
-
-
-/**
-  Returns pointer to (malloc'ed) metadata uri or NULL on error.
- */
-char *dh5_get_meta_uri(const DLiteDataModel *d)
-{
-  const DH5DataModel *dh5 = (DH5DataModel *)d;
-  char *name=NULL, *version=NULL, *namespace=NULL, *uri=NULL;
-
-  if (get_data(d, dh5->meta, "name", &name, dliteStringPtr,
-               sizeof(char *), 1, NULL) < 0) goto fail;
-  if (get_data(d, dh5->meta, "version", &version, dliteStringPtr,
-               sizeof(char *), 1, NULL) < 0) goto fail;
-  if (get_data(d, dh5->meta, "namespace", &namespace, dliteStringPtr,
-               sizeof(char *), 1,NULL) < 0) goto fail;
-
-  /* combine to name, version and namespace to an uri */
-  uri = dlite_join_meta_uri(name, version, namespace);
-
- fail:
-  if (name) free(name);
-  if (version) free(version);
-  if (namespace) free(namespace);
-  return uri;
-}
-
-
-/**
-  Returns the size of dimension `name` or -1 on error.
- */
-int dh5_get_dimension_size(const DLiteDataModel *d, const char *name)
-{
-  DH5DataModel *dh5 = (DH5DataModel *)d;
-  int dimsize;
-  if (get_data(d, dh5->dimensions, name, (void *)&dimsize, dliteInt,
-               sizeof(dimsize), 1, NULL) < 0)
-    return err(dliteIOError, "cannot get size of dimension '%s'", name);
-  return dimsize;
-}
-
-
-/**
-  Copies property `name` to memory pointed to by `ptr`.
-  Returns non-zero on error.
- */
-int dh5_get_property(const DLiteDataModel *d, const char *name, void *ptr,
-                     DLiteType type, size_t size,
-                     size_t ndims, const size_t *shape)
-{
-  DH5DataModel *dh5 = (DH5DataModel *)d;
-  return get_data(d, dh5->properties, name, ptr, type, size, ndims, shape);
-}
-
-
-/********************************************************************
- * Optional api
- ********************************************************************/
-
-/**
-  Sets metadata uri.  Returns non-zero on error.
-*/
-int dh5_set_meta_uri(DLiteDataModel *d, const char *uri)
-{
-  DH5DataModel *dh5 = (DH5DataModel *)d;
-  size_t shape[1]={1};
-  char *name, *version, *namespace;
-
-  if (dlite_split_meta_uri(uri, &name, &version, &namespace))
-    return 1;
-
-  set_data(d, dh5->meta, "name", name, dliteFixString,
-           strlen(name), 1, shape);
-  set_data(d, dh5->meta, "version", version, dliteFixString,
-           strlen(version), 1, shape);
-  set_data(d, dh5->meta, "namespace", namespace, dliteFixString,
-           strlen(namespace), 1, shape);
-
-  free(name);
-  free(version);
-  free(namespace);
-  return 0;
-}
-
-
-/**
-  Sets size of dimension `name`.  Returns non-zero on error.
-*/
-int dh5_set_dimension_size(DLiteDataModel *d, const char *name, size_t size)
-{
-  DH5DataModel *dh5 = (DH5DataModel *)d;
-  size_t shape[1]={1};
-  int64_t dsize=size;
-
-  return set_data(d, dh5->dimensions, name, &dsize, dliteInt,
-                  sizeof(int64_t), 1, shape);
-}
-
-
-/**
-  Sets property `name` to the memory (of `size` bytes) pointed to by `ptr`.
-  Returns non-zero on error.
-*/
-int dh5_set_property(DLiteDataModel *d, const char *name, const void *ptr,
-                     DLiteType type, size_t size,
-                     size_t ndims, const size_t *shape)
-{
-  DH5DataModel *dh5 = (DH5DataModel *)d;
-  return set_data(d, dh5->properties, name, ptr, type, size, ndims, shape);
 }
 
 
@@ -714,58 +541,326 @@ char **dh5_get_uuids(const DLiteStorage *s)
 }
 
 
-/**
-  Returns a positive value if dimension `name` is defined, zero if it
-  isn't and a negative value on error.
- */
-int dh5_has_dimension(const DLiteDataModel *d, const char *name)
+
+/* Returns non-zero if properties of type `type` can be stored in HDF5. */
+static int supported_type(DLiteType type)
 {
-  DH5DataModel *dh5 = (DH5DataModel *)d;
+  switch (type) {
+  case dliteBlob:
+  case dliteBool:
+  case dliteInt:
+  case dliteUInt:
+  case dliteFloat:
+  case dliteFixString:
+  case dliteStringPtr:
+    return 1;
+  default:
+    return 0;
+  }
+}
+
+/* Returns non-zero if all properties of `meta` can be stored in HDF5.
+   Otherwise an error is reported. */
+static int check_types(const DH5Context *d, const DLiteMeta *meta)
+{
+  size_t i;
+  for (i=0; i<meta->_nproperties; i++) {
+    const DLiteProperty *p = meta->_properties + i;
+    if (!supported_type(p->type)) {
+      errx(dliteUnsupportedError,
+           "%s/%s: HDF5 storage does not support property '%s' of type %s",
+           d->s->location, d->uuid, p->name,
+           dlite_type_get_dtypename(p->type));
+      return 0;
+    }
+  }
+  return 1;
+}
+
+/* Closes all open groups in `g`.  Returns non-zero on error. */
+static int close_groups(const DH5Context *d, DH5Groups *g)
+{
+  int nerr=0;
+  if (g->properties >= 0 && H5Gclose(g->properties) < 0)
+    nerr += err(dliteIOError, "cannot close /%s/properties in %s",
+                d->uuid, d->s->location);
+  if (g->dimensions >= 0 && H5Gclose(g->dimensions) < 0)
+    nerr += err(dliteIOError, "cannot close /%s/dimensions in %s",
+                d->uuid, d->s->location);
+  if (g->meta >= 0 && H5Gclose(g->meta) < 0)
+    nerr += err(dliteIOError, "cannot close /%s/meta in %s",
+                d->uuid, d->s->location);
+  if (g->instance >= 0 && H5Gclose(g->instance) < 0)
+    nerr += err(dliteIOError, "cannot close /%s in %s",
+                d->uuid, d->s->location);
+  g->instance = g->meta = g->dimensions = g->properties = -1;
+  return nerr;
+}
+
+/* Opens the groups of instance `d->uuid` and assigns them to `g`.  If
+   `create` is non-zero, the groups are created (replacing an existing
+   instance with the same uuid).  Returns non-zero on error. */
+static int open_groups(const DH5Context *d, DH5Groups *g, int create)
+{
+  DH5Storage *sh5 = (DH5Storage *)d->s;
+  const char *uuid = d->uuid, *loc = d->s->location;
   htri_t exists;
-  if ((exists = H5Lexists(dh5->dimensions, name, H5P_DEFAULT)) < 0)
-    return err(dliteIndexError, "cannot determine if '%s' has dimension '%s' in %s",
-               d->uuid, name, d->s->location);
-  return exists;
+
+  g->instance = g->meta = g->dimensions = g->properties = -1;
+
+  if ((exists = H5Lexists(sh5->root, uuid, H5P_DEFAULT)) < 0)
+    FAILCODE2(dliteIOError, "cannot determine if '%s' exists in %s",
+              uuid, loc);
+
+  if (!create) {
+    if (!exists)
+      FAILCODE2(dliteMissingInstanceError, "no instance with id '%s' in %s",
+                uuid, loc);
+    if ((g->instance = H5Gopen(sh5->root, uuid, H5P_DEFAULT)) < 0)
+      FAILCODE2(dliteIOError, "cannot open '/%s' in %s", uuid, loc);
+    if ((g->meta = H5Gopen(g->instance, "meta", H5P_DEFAULT)) < 0)
+      FAILCODE2(dliteIOError, "cannot open '/%s/meta' in %s", uuid, loc);
+    if ((g->dimensions = H5Gopen(g->instance, "dimensions", H5P_DEFAULT)) < 0)
+      FAILCODE2(dliteIOError, "cannot open '/%s/dimensions' in %s",
+                uuid, loc);
+    if ((g->properties = H5Gopen(g->instance, "properties", H5P_DEFAULT)) < 0)
+      FAILCODE2(dliteIOError, "cannot open '/%s/properties' in %s",
+                uuid, loc);
+  } else {
+    /* Replace existing instance, such that no stale datasets are left */
+    if (exists && H5Ldelete(sh5->root, uuid, H5P_DEFAULT) < 0)
+      FAILCODE2(dliteIOError, "cannot delete '/%s' in %s for overwrite",
+                uuid, loc);
+    if ((g->instance = H5Gcreate(sh5->root, uuid, H5P_DEFAULT, H5P_DEFAULT,
+                                 H5P_DEFAULT)) < 0)
+      FAILCODE2(dliteIOError, "cannot create group '/%s' in %s", uuid, loc);
+    if ((g->meta = H5Gcreate(g->instance, "meta", H5P_DEFAULT, H5P_DEFAULT,
+                             H5P_DEFAULT)) < 0)
+      FAILCODE2(dliteIOError, "cannot create group '/%s/meta' in %s",
+                uuid, loc);
+    if ((g->dimensions = H5Gcreate(g->instance, "dimensions", H5P_DEFAULT,
+                                   H5P_DEFAULT, H5P_DEFAULT)) < 0)
+      FAILCODE2(dliteIOError, "cannot create group '/%s/dimensions' in %s",
+                uuid, loc);
+    if ((g->properties = H5Gcreate(g->instance, "properties", H5P_DEFAULT,
+                                   H5P_DEFAULT, H5P_DEFAULT)) < 0)
+      FAILCODE2(dliteIOError, "cannot create group '/%s/properties' in %s",
+                uuid, loc);
+  }
+  return 0;
+ fail:
+  close_groups(d, g);
+  return 1;
 }
 
+/* Writes string `value` to dataset `name` in `group`.  Returns non-zero
+   on error. */
+static int set_string(const DH5Context *d, hid_t group, const char *name,
+                      const char *value, size_t ndims)
+{
+  size_t shape[1]={1};
+  /* HDF5 does not support fixed-length strings of size zero */
+  if (!*value)
+    return set_data(d, group, name, &value, dliteStringPtr, sizeof(char *),
+                    ndims, shape);
+  return set_data(d, group, name, value, dliteFixString, strlen(value),
+                  ndims, shape);
+}
+
+
+/********************************************************************
+ * Instance api
+ ********************************************************************/
+
 /**
-  Returns a positive value if property `name` is defined, zero if it
-  isn't and a negative value on error.
+  Loads instance `id` from storage `s`.  If `id` is NULL, the storage
+  must contain exactly one instance, which is loaded.
+
+  Returns a new instance or NULL on error.
  */
-int dh5_has_property(const DLiteDataModel *d, const char *name)
+DLiteInstance *dh5_load_instance(const DLiteStorage *s, const char *id)
 {
-  DH5DataModel *dh5 = (DH5DataModel *)d;
+  DH5Groups g = {-1, -1, -1, -1};
+  DH5Context ctx = {s, NULL};
+  DH5Context *d = &ctx;
+  DLiteMeta *meta=NULL;
+  DLiteInstance *inst=NULL, *retval=NULL;
+  char uuid[DLITE_UUID_LENGTH+1], tmp[DLITE_UUID_LENGTH+1];
+  char **uuids=NULL, *uri=NULL, *dataname=NULL;
+  char *name=NULL, *version=NULL, *namespace=NULL;
+  const char *instid;
+  size_t i, *dims=NULL;
   htri_t exists;
-  if ((exists = H5Lexists(dh5->properties, name, H5P_DEFAULT)) < 0)
-    return err(dliteAttributeError, "cannot determine if '%s' has property '%s' in %s",
-               d->uuid, name, d->s->location);
-  return exists;
+
+  /* Allow `id` to be NULL if the storage only contains one instance */
+  if (!id || !*id) {
+    int n=0;
+    if (!(uuids = dh5_get_uuids(s))) goto fail;
+    while (uuids[n]) n++;
+    if (n != 1)
+      FAILCODE2(dliteLookupError,
+                "`id` required to load from storage \"%s\" with %d instances",
+                s->location, n);
+    id = uuids[0];
+  }
+  if (dlite_get_uuid(uuid, id) < 0) goto fail;
+  ctx.uuid = uuid;
+
+  if (open_groups(d, &g, 0)) goto fail;
+
+  /* Get metadata */
+  if (get_data(d, g.meta, "name", &name, dliteStringPtr,
+               sizeof(char *), 1, NULL)) goto fail;
+  if (get_data(d, g.meta, "version", &version, dliteStringPtr,
+               sizeof(char *), 1, NULL)) goto fail;
+  if (get_data(d, g.meta, "namespace", &namespace, dliteStringPtr,
+               sizeof(char *), 1, NULL)) goto fail;
+  if (!(uri = dlite_join_meta_uri(name, version, namespace))) goto fail;
+  if (!(meta = dlite_meta_get(uri))) {
+    char muuid[DLITE_UUID_LENGTH+1];
+    if (dlite_get_uuid(muuid, uri) < 0) goto fail;
+    if (!(meta = dlite_meta_load(s, muuid)))
+      DFAIL1(dliteMissingMetadataError, d, "cannot find metadata: %s", uri);
+  }
+  if (strcmp(uri, meta->uri) != 0)
+    DFAIL2(dliteMissingMetadataError, d,
+           "metadata uri (%s) does not correspond to that in storage (%s)",
+           meta->uri, uri);
+  if (!check_types(d, meta)) goto fail;
+
+  /* Get dimensions */
+  if (!(dims = calloc(meta->_ndimensions + 1, sizeof(size_t))))
+    FAILCODE(dliteMemoryError, "allocation failure");
+  for (i=0; i<meta->_ndimensions; i++) {
+    int64_t dimsize;
+    const char *dimname = meta->_dimensions[i].name;
+    if (get_data(d, g.dimensions, dimname, &dimsize, dliteInt,
+                 sizeof(dimsize), 1, NULL)) goto fail;
+    if (dimsize < 0)
+      DFAIL2(dliteIndexError, d, "negative size of dimension '%s': %d",
+             dimname, (int)dimsize);
+    dims[i] = dimsize;
+  }
+
+  /* Use the stored dataname as id if it corresponds to the uuid, such
+     that the instance gets back its uri */
+  instid = id;
+  if ((exists = H5Lexists(g.instance, "dataname", H5P_DEFAULT)) < 0)
+    DFAIL0(dliteIOError, d, "cannot determine if 'dataname' exists");
+  if (exists) {
+    if (get_data(d, g.instance, "dataname", &dataname, dliteStringPtr,
+                 sizeof(char *), 1, NULL)) goto fail;
+    if (dlite_get_uuid(tmp, dataname) >= 0 && strcmp(tmp, uuid) == 0)
+      instid = dataname;
+  }
+
+  /* Create instance and read properties */
+  if (!(inst = dlite_instance_create(meta, dims, instid))) goto fail;
+  for (i=0; i<meta->_nproperties; i++) {
+    DLiteProperty *p = meta->_properties + i;
+    void *ptr = dlite_instance_get_property_by_index(inst, i);
+    size_t *pdims = DLITE_PROP_DIMS(inst, i);
+    if (get_data(d, g.properties, p->name, ptr, p->type, p->size,
+                 p->ndims, pdims)) goto fail;
+  }
+
+  retval = inst;
+ fail:
+  close_groups(d, &g);
+  if (!retval && inst) dlite_instance_decref(inst);
+  if (meta) dlite_meta_decref(meta);
+  if (uuids) dlite_storage_uuids_free(uuids);
+  if (dims) free(dims);
+  if (dataname) free(dataname);
+  if (uri) free(uri);
+  if (name) free(name);
+  if (version) free(version);
+  if (namespace) free(namespace);
+  return retval;
 }
 
 
 /**
-   If the uuid was generated from a unique name, return a pointer to a
-   newly malloc'ed string with this name.  Otherwise NULL is returned.
-*/
-char *dh5_get_dataname(const DLiteDataModel *d)
-{
-  DH5DataModel *dh5 = (DH5DataModel *)d;
-  char *s=NULL;
-  if (get_data(d, dh5->instance, "dataname", &s,
-               dliteStringPtr, sizeof(char *), 1, NULL)) return NULL;
-  return s;
-}
+  Saves instance `inst` to storage `s`.  An existing instance with the
+  same uuid is replaced.
 
-/**
-  Gives the instance a name.  This function should only be called
-  if the uuid was generated from `name`.
   Returns non-zero on error.
-*/
-int dh5_set_dataname(DLiteDataModel *d, const char *name)
+ */
+int dh5_save_instance(DLiteStorage *s, const DLiteInstance *inst)
 {
-  DH5DataModel *dh5 = (DH5DataModel *)d;
-  return set_data(d, dh5->instance, "dataname", name,
-                  dliteFixString, strlen(name), 1, NULL);
+  DH5Groups g = {-1, -1, -1, -1};
+  DH5Context ctx = {s, inst->uuid};
+  DH5Context *d = &ctx;
+  const DLiteMeta *meta = inst->meta;
+  char *name=NULL, *version=NULL, *namespace=NULL;
+  size_t i, *dims = DLITE_DIMS(inst);
+  int retval=1;
+
+  if (!(s->flags & dliteWritable))
+    FAILCODE1(dliteStorageSaveError, "storage is not writable: %s",
+              s->location);
+  if (!check_types(d, meta)) goto fail;
+  if (open_groups(d, &g, 1)) goto fail;
+
+  /* Metadata */
+  if (dlite_split_meta_uri(meta->uri, &name, &version, &namespace))
+    goto fail;
+  if (set_string(d, g.meta, "name", name, 1) ||
+      set_string(d, g.meta, "version", version, 1) ||
+      set_string(d, g.meta, "namespace", namespace, 1)) goto fail;
+
+  /* Dimensions */
+  for (i=0; i<meta->_ndimensions; i++) {
+    size_t shape[1]={1};
+    int64_t dimsize = dims[i];
+    if (set_data(d, g.dimensions, meta->_dimensions[i].name, &dimsize,
+                 dliteInt, sizeof(dimsize), 1, shape)) goto fail;
+  }
+
+  /* Properties */
+  for (i=0; i<meta->_nproperties; i++) {
+    const DLiteProperty *p = meta->_properties + i;
+    const void *ptr = dlite_instance_get_property_by_index(inst, i);
+    size_t *pdims = DLITE_PROP_DIMS(inst, i);
+    if (set_data(d, g.properties, p->name, ptr, p->type, p->size,
+                 p->ndims, pdims)) goto fail;
+  }
+
+  /* Instance uri */
+  if (inst->uri && set_string(d, g.instance, "dataname", inst->uri, 1))
+    goto fail;
+
+  retval = 0;
+ fail:
+  if (close_groups(d, &g)) retval = 1;
+  if (name) free(name);
+  if (version) free(version);
+  if (namespace) free(namespace);
+  return retval;
+}
+
+
+/**
+  Deletes instance `id` from storage `s`.  Returns non-zero on error.
+ */
+int dh5_delete_instance(DLiteStorage *s, const char *id)
+{
+  DH5Storage *sh5 = (DH5Storage *)s;
+  char uuid[DLITE_UUID_LENGTH+1];
+  htri_t exists;
+  if (!(s->flags & dliteWritable))
+    return errx(dliteStorageSaveError, "storage is not writable: %s",
+                s->location);
+  if (dlite_get_uuid(uuid, id) < 0) return 1;
+  if ((exists = H5Lexists(sh5->root, uuid, H5P_DEFAULT)) < 0)
+    return errx(dliteIOError, "cannot determine if '%s' exists in %s",
+                uuid, s->location);
+  if (!exists)
+    return errx(dliteMissingInstanceError, "no instance with id '%s' in %s",
+                id, s->location);
+  if (H5Ldelete(sh5->root, uuid, H5P_DEFAULT) < 0)
+    return errx(dliteIOError, "cannot delete '%s' from %s", id, s->location);
+  return 0;
 }
 
 
@@ -786,9 +881,9 @@ static DLiteStoragePlugin h5_plugin = {
   NULL,                                // iterFree
 
   /* direct api */
-  NULL,                                // loadInstance
-  NULL,                                // saveInstance
-  NULL,                                // deleteInstance
+  dh5_load_instance,                   // loadInstance
+  dh5_save_instance,                   // saveInstance
+  dh5_delete_instance,                 // deleteInstance
 
   /* In-memory api */
   NULL,                                // memLoadInstance
@@ -796,26 +891,6 @@ static DLiteStoragePlugin h5_plugin = {
 
   /* === API to deprecate === */
   dh5_get_uuids,
-
-  /* datamodel api */
-  dh5_datamodel,
-  dh5_datamodel_free,
-
-  dh5_get_meta_uri,
-  NULL, // resolve dimensions
-  dh5_get_dimension_size,
-  dh5_get_property,
-
-  /* -- datamodel api (optional) */
-  dh5_set_meta_uri,
-  dh5_set_dimension_size,
-  dh5_set_property,
-
-  dh5_has_dimension,
-  dh5_has_property,
-
-  dh5_get_dataname,
-  dh5_set_dataname,
 
   /* internal data */
   NULL

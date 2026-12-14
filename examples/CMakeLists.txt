@@ -91,9 +91,9 @@ if(FORCE_EXAMPLES OR EXISTS ${CMAKE_INSTALL_PREFIX}/share/dlite/examples)
     test_example(ex1)
     test_example(ex2)
     test_example(ex3)
-    if(WITH_FORTRAN)
-      test_example(ex4)
-    endif()
+  endif()
+  if(WITH_FORTRAN)
+    test_example(ex4)
   endif()
   #test_example(ex5d)
 
@@ -126,12 +126,14 @@ if(FORCE_EXAMPLES OR EXISTS ${CMAKE_INSTALL_PREFIX}/share/dlite/examples)
 
   # Special properties on minio_storage for not hanging when the MinIO
   # playground is not responding or when the storage is full
-  set_property(TEST minio_storage APPEND PROPERTY
-    ENVIRONMENT "TIMEOUT=5"
-  )
-  set_property(TEST minio_storage PROPERTY
-    SKIP_REGULAR_EXPRESSION "(XMinioStorageFull)|(subprocess.TimeoutExpired)"
-  )
+  if(WITH_PYTHON)
+    set_property(TEST minio_storage APPEND PROPERTY
+      ENVIRONMENT "TIMEOUT=5"
+    )
+    set_property(TEST minio_storage PROPERTY
+      SKIP_REGULAR_EXPRESSION "(XMinioStorageFull)|(subprocess.TimeoutExpired)"
+    )
+  endif()
 
 endif()
 

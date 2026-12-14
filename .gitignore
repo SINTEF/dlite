@@ -24,9 +24,6 @@ dlite.egg-info
 /.vscode
 *.code-workspace
 
-# For CTest
-/Testing/*
-
 # For qtcreator
 /CMakeLists.txt.user
 

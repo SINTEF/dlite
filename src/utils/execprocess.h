@@ -19,6 +19,9 @@
     - env: environment variables passed to the process.  It is a
           NULL-terminated array of pointers to NUL-terminated
           strings.
+
+  Returns the exit code of the process.  If the process could not be
+  started or did not exit normally, a non-zero value is returned.
 */
 int exec_process(const char *pathname, char *const argv[], char *const env[]);
 

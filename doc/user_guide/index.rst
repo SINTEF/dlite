@@ -20,6 +20,7 @@ User Guide
    transactions
    tools
    code_generation
+   fortran
    configure_behavior_changes
    environment_variables
    features
