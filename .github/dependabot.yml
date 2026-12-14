@@ -25,6 +25,11 @@ updates:
     day: monday
     time: "05:30"
   versioning-strategy: increase-if-necessary
+  ignore:
+    # Sphinx 9.0 requires docutils<0.23.  Remove when Sphinx can be
+    # upgraded to >=9.2 (requires Python>=3.13 in the docs Dockerfile).
+    - dependency-name: docutils
+      versions: [">=0.23"]
   groups:
     python-dependencies:
       patterns: ["*"]
