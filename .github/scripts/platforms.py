@@ -6,6 +6,7 @@ Usage:
     platforms.py docker              # matrix for docker-publish.yml
     platforms.py wheels [--release]  # matrix for reusable_build_wheels.yml
     platforms.py py-minors           # Python versions for ci_tests.yml
+    platforms.py test                # matrix for ci_tests.yml
     platforms.py native              # matrix for ci_tests_native.yml
 
 The matrices are written as compact JSON, suitable for
@@ -128,6 +129,11 @@ def py_minors(rows):
     return " ".join(minors)
 
 
+def test_matrix(rows):
+    """Matrix for ci_tests.yml with one job per minor Python version."""
+    return [{"py-minor": minor} for minor in py_minors(rows).split()]
+
+
 def native_matrix(rows):
     """Matrix for ci_tests_native.yml: one entry per runner and Python
     version.
@@ -163,7 +169,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument(
         "what",
-        choices=["docker", "wheels", "py-minors", "native"],
+        choices=["docker", "wheels", "py-minors", "test", "native"],
         help="What to generate.",
     )
     parser.add_argument(
@@ -185,6 +191,8 @@ def main(argv=None):
         result = json.dumps(
             wheels_matrix(rows, release=args.release), separators=(",", ":")
         )
+    elif args.what == "test":
+        result = json.dumps(test_matrix(rows), separators=(",", ":"))
     elif args.what == "native":
         result = json.dumps(native_matrix(rows), separators=(",", ":"))
     else:
