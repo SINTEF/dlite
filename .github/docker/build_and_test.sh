@@ -18,13 +18,31 @@ if [ -z "${PY_MINORS:-}" ]; then
 fi
 
 
-# Run ctest in parallel.  Failed tests are rerun serially and verbosely,
-# since some tests may fail when the machine is busy.
-# Arguments are passed to both ctest invocations, so that the tests are
-# numbered the same way in the rerun.  Note that ctest only uses the last
-# -E option, so combine several exclude patterns with "|".
+# Directory to write JUnit XML test reports to (one per test run), e.g.
+# for summarising them with .github/scripts/junit_summary.py.  No reports
+# are written if JUNIT_DIR is empty.
+JUNIT_DIR=${JUNIT_DIR:-}
+if [ -n "$JUNIT_DIR" ]; then
+    mkdir -p "$JUNIT_DIR"
+fi
+
+# Set to 1 if any test run fails.  All test runs are done before
+# exiting, such that all failures are reported.
+failed=0
+
+# Usage: run_ctest NAME [CTEST_ARGS...]
+#
+# Run ctest in parallel and print the output of failed tests.  NAME
+# identifies the test run in the JUnit report.  Note that ctest only
+# uses the last -E option, so combine several exclude patterns with "|".
 run_ctest() {
-    ctest -j "$@" || ctest "$@" --rerun-failed --output-on-failure -V
+    local name=$1
+    shift
+    local junit=()
+    if [ -n "$JUNIT_DIR" ]; then
+        junit=(--output-junit "$JUNIT_DIR/$name.xml")
+    fi
+    ctest -j --output-on-failure "${junit[@]}" "$@" || failed=1
 }
 
 
@@ -75,17 +93,17 @@ for minor in $PY_MINORS; do
 
     echo
     echo "=== Python 3.$minor: Run all tests ==="
-    run_ctest
+    run_ctest py3$minor-default
 
     echo
     echo "=== Python 3.$minor: Test with all behavior changes disabled ==="
     export DLITE_BEHAVIOR=OFF
-    run_ctest -E 'static-code-analysis'
+    run_ctest py3$minor-behavior-off -E 'static-code-analysis'
 
     echo
     echo "=== Python 3.$minor: Test with all behavior changes enabled ==="
     export DLITE_BEHAVIOR=ON
-    run_ctest -E 'static-code-analysis|test_dataset2_load-py'
+    run_ctest py3$minor-behavior-on -E 'static-code-analysis|test_dataset2_load-py'
     unset DLITE_BEHAVIOR
 
     # The abi3 wheel built with the oldest Python version is the one that
@@ -135,5 +153,10 @@ done
 
 if [ $ntested -eq 0 ]; then
     echo "No virtual environment found for any of PY_MINORS=\"$PY_MINORS\"" >&2
+    exit 1
+fi
+
+if [ $failed -ne 0 ]; then
+    echo "Some tests failed.  See the test output above." >&2
     exit 1
 fi

@@ -18,6 +18,12 @@ and stop them again with
     docker compose -f test-services/compose.yaml down
 
 Tests that need a service which is not running are skipped.
+Set the environment variable `DLITE_REQUIRE_SERVICES=1` to make them fail
+instead.
+This is done by the CI tests (`ci_tests.yml`), which start all services,
+such that a broken service setup is not hidden by skipped tests.
+Since some of the skips are configured by CMake, the variable must also
+be set when configuring the build directory.
 
 The fuseki and graphdb services are configured as expected by the
 tripper tests, so when developing DLite and tripper together, the same
