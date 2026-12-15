@@ -73,22 +73,29 @@ jobs:
           update: true
           release: false
           path-type: inherit
+          # Install Python packages that are not available as MinGW
+          # wheels on PyPI with pacman, since pip would build them from
+          # source, which is slow.  pyarrow is not installed, since DLite
+          # doesn't use it and it pulls in a large dependency tree.
           pacboy: >-
             python:p
             python-pip:p
             python-argon2_cffi:p
             python-cffi:p
+            python-markupsafe:p
             python-numpy:p
+            python-pycryptodome:p
             python-rdflib:p
             python-yaml:p
             python-pandas:p
-            python-pyarrow:p
             python-paramiko:p
             python-pydantic-core:p
+            python-scikit-build-core:p
             python-scikit-image:p
             cmake:p
             gcc:p
             hdf5:p
+            ninja:p
             swig:p
             libxml2:p
             libxslt:p
@@ -245,6 +252,20 @@ jobs:
           compiler: gcc
 
 
+      # Build and run the tests in parallel with one job per CPU core.
+      # `cmake --build` (also when called by scikit-build-core) reads
+      # CMAKE_BUILD_PARALLEL_LEVEL and ctest reads CTEST_PARALLEL_LEVEL
+      # from the environment.  The three test steps below are kept
+      # sequential, since they share the build tree and tests running
+      # concurrently in the same tree overwrite each other's output files.
+      # Reruns of failed tests are serial to get readable output.
+      - name: Set number of parallel jobs
+        run: |
+          ncpu=$(python3 -c 'import os; print(os.cpu_count() or 2)')
+          echo "CMAKE_BUILD_PARALLEL_LEVEL=$ncpu" >> $GITHUB_ENV
+          echo "CTEST_PARALLEL_LEVEL=$ncpu" >> $GITHUB_ENV
+
+
       - name: Configure CMake
         run: |
           if [[ "${{ matrix.subsystem }}" != none ]] ;
@@ -303,17 +324,6 @@ jobs:
           cmake --install . --config Release
 
 
-      # Run the tests in parallel with one job per CPU core.  ctest reads
-      # CTEST_PARALLEL_LEVEL from the environment.  The three test steps
-      # below are kept sequential, since they share the build tree and
-      # tests running concurrently in the same tree overwrite each
-      # other's output files.  Reruns of failed tests are serial to get
-      # readable output.
-      - name: Set number of parallel test jobs
-        run: |
-          echo "CTEST_PARALLEL_LEVEL=$(python3 -c 'import os; print(os.cpu_count() or 2)')" >> $GITHUB_ENV
-
-
       - name: Test
         env:
           DLITE_PYDEBUG: ""
@@ -350,13 +360,18 @@ jobs:
           ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V --parallel 1 $CTEST_ARGS
 
 
+      # With MinGW, the build requirements are installed with pacman,
+      # since there are no MinGW wheels for numpy and swig on PyPI and
+      # building them from source in an isolated build environment is slow.
       - name: Build ${{ matrix.os }} wheel
         run: |
           if [[ "${{ matrix.subsystem }}" != none ]] ;
           then
             source venv/bin/activate
+            python3 -m pip wheel --no-deps --no-build-isolation -w dist .
+          else
+            python3 -m pip wheel --no-deps -w dist .
           fi
-          python3 -m pip wheel --no-deps -w dist .
 
 
       - name: Install Python package and test the installation
