@@ -22,7 +22,8 @@
 MU_TEST(test_for_psycopg)
 {
   if (!dlite_pyembed_has_module("psycopg")) exit(44);
-  if (!pgtestconf_server_available(2.0)) exit(44);
+  if (!pgtestconf_server_available(2.0))
+    exit(pgtestconf_unavailable_exitcode());
   pgtestconf_init();
 }
 

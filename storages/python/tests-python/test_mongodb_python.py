@@ -5,7 +5,13 @@ from pathlib import Path
 
 import dlite
 from dlite.options import Options
-from dlite.testutils import importskip, service_available, service_config
+from dlite.testutils import (
+    ServiceUnavailableError,
+    importskip,
+    service_available,
+    service_config,
+    services_required,
+)
 
 importskip("pymongo", env_exitcode=None)
 
@@ -15,8 +21,13 @@ def create_storage():
 
     Uses the MongoDB server configured in test-services/compose.yaml
     (see dlite.testutils.service_config()) if it is running.  Otherwise
-    the server is mocked with mongomock.
+    the server is mocked with mongomock, unless the services are required
+    (see dlite.testutils.services_required()).
     """
+    if services_required() and not service_available("mongodb"):
+        raise ServiceUnavailableError(
+            "Required test service mongodb is not available"
+        )
     if service_available("mongodb"):
         print("Test with MongoDB server")
         config = service_config("mongodb")
@@ -33,7 +44,7 @@ def create_storage():
             for uuid in storage.get_uuids():
                 storage.delete(uuid)
         except dlite.DLiteError as exc:
-            if "Authentication failed" not in str(exc):
+            if "Authentication failed" not in str(exc) or services_required():
                 raise
             print(f"MongoDB server doesn't accept test credentials: {exc}")
         else:

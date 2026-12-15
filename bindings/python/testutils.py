@@ -114,6 +114,24 @@ def importskip(module_name, package=None, exitcode=44,
         sys.exit(exitcode)
 
 
+def services_required():
+    """Return true if the test services are required.
+
+    This is the case if the environment variable DLITE_REQUIRE_SERVICES
+    is set to a true value ("1", "yes", "true" or "on").  It is set by
+    the CI, which starts all services in test-services/compose.yaml.
+    Tests that need a service should then fail instead of being skipped
+    when the service is not available, since that indicates that the
+    CI setup is broken.
+    """
+    value = os.environ.get("DLITE_REQUIRE_SERVICES", "")
+    return value.strip().lower() in ("1", "yes", "true", "on")
+
+
+class ServiceUnavailableError(Exception):
+    """A required test service is not available."""
+
+
 def serverskip(server, port, timeout=2, exitcode=44):
     """Ping a remote server and calls `sys.exit()` with given exitcode if it
     doesn't respond within the timeout."""
@@ -215,8 +233,19 @@ def service_available(service, timeout=2):
 def serviceskip(service, timeout=2, exitcode=44):
     """Call `sys.exit()` with the given exit code if the given test
     service cannot be contacted.  Otherwise return its configuration
-    (see `service_config()`)."""
+    (see `service_config()`).
+
+    If the services are required (see `services_required()`),
+    `ServiceUnavailableError` is raised instead of skipping the test.
+    """
     config = service_config(service)
+    if services_required():
+        if not service_available(service, timeout=timeout):
+            raise ServiceUnavailableError(
+                f"Required test service {service} is not available at "
+                f"{config['host']}:{config['port']}"
+            )
+        return config
     serverskip(
         config["host"], config["port"], timeout=timeout, exitcode=exitcode
     )
@@ -240,6 +269,9 @@ class skip_on_service_mismatch:
     if the code block raises an exception indicating that the server is
     not configured as expected (e.g. wrong credentials).
 
+    If the services are required (see `services_required()`), the
+    exception is not suppressed, such that the test fails.
+
     Example:
 
         with skip_on_service_mismatch("postgresql"):
@@ -255,8 +287,11 @@ class skip_on_service_mismatch:
 
     def __exit__(self, exc_type, exc_value, tb):
         pattern = SERVICE_MISMATCH_PATTERNS.get(self.service)
-        if exc_value is not None and pattern and re.search(
-            pattern, str(exc_value)
+        if (
+            exc_value is not None
+            and pattern
+            and re.search(pattern, str(exc_value))
+            and not services_required()
         ):
             prefix = f"DLITE_TEST_{self.service.upper()}_"
             print(

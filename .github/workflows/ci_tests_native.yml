@@ -258,7 +258,6 @@ jobs:
       # from the environment.  The three test steps below are kept
       # sequential, since they share the build tree and tests running
       # concurrently in the same tree overwrite each other's output files.
-      # Reruns of failed tests are serial to get readable output.
       - name: Set number of parallel jobs
         run: |
           ncpu=$(python3 -c 'import os; print(os.cpu_count() or 2)')
@@ -315,6 +314,7 @@ jobs:
 
 
       - name: Install
+        id: install
         working-directory: build
         run: |
           if [[ "${{ matrix.subsystem }}" != none ]] ;
@@ -324,6 +324,10 @@ jobs:
           cmake --install . --config Release
 
 
+      # The output of failed tests is printed and JUnit test reports are
+      # written to test-results/ (summarised below).  The test runs with
+      # behavior changes disabled/enabled are also run if a previous test
+      # run failed, such that all failures are reported.
       - name: Test
         env:
           DLITE_PYDEBUG: ""
@@ -333,10 +337,11 @@ jobs:
           then
             source ../venv/bin/activate
           fi
-          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V --parallel 1 $CTEST_ARGS
+          ctest --build-config Release --output-on-failure --output-junit ../test-results/default.xml $CTEST_ARGS
 
 
       - name: Test with all behavior changes disabled
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         env:
           DLITE_BEHAVIOR: OFF
         working-directory: build
@@ -345,10 +350,11 @@ jobs:
           then
             source ../venv/bin/activate
           fi
-          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V --parallel 1 $CTEST_ARGS
+          ctest --build-config Release --output-on-failure --output-junit ../test-results/behavior-off.xml $CTEST_ARGS
 
 
       - name: Test with all behavior changes enabled
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         env:
           DLITE_BEHAVIOR: ON
         working-directory: build
@@ -357,7 +363,15 @@ jobs:
           then
             source ../venv/bin/activate
           fi
-          ctest --build-config Release $CTEST_ARGS || ctest --build-config Release --rerun-failed --output-on-failure -V --parallel 1 $CTEST_ARGS
+          ctest --build-config Release --output-on-failure --output-junit ../test-results/behavior-on.xml $CTEST_ARGS
+
+
+      - name: Summarise test results
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: >-
+          python3 .github/scripts/junit_summary.py
+          --title "Test results (${{ matrix.name }})"
+          test-results
 
 
       # With MinGW, the build requirements are installed with pacman,

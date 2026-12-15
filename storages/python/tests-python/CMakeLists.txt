@@ -105,7 +105,11 @@ set_property(TEST test_mongodb_python test_mongodb-atlas_python
 set_property(TEST test_minio APPEND PROPERTY RESOURCE_LOCK minio)
 
 
-# Skip minio test if the minio server storage is full or not responding
-set_property(TEST test_minio PROPERTY
-  SKIP_REGULAR_EXPRESSION "(XMinioStorageFull)|(ConnectTimeoutError)"
-)
+# Skip minio test if the minio server storage is full or not responding.
+# Not done if the environment variable DLITE_REQUIRE_SERVICES is true when
+# configuring (as in CI), since the test then should fail.
+if(NOT "$ENV{DLITE_REQUIRE_SERVICES}")
+  set_property(TEST test_minio PROPERTY
+    SKIP_REGULAR_EXPRESSION "(XMinioStorageFull)|(ConnectTimeoutError)"
+  )
+endif()
