@@ -37,6 +37,15 @@ foreach(tool ${tools})
       dlite
       dlite-utils
     )
+    # Without a system getopt() (MSVC), dlite-utils provides it from
+    # compat-src/getopt.c.  Its global variables (optarg, optind, ...)
+    # cannot be used from another DLL, since they are not declared with
+    # __declspec(dllimport).  Compile getopt() into the tool instead.
+    if(NOT HAVE_GETOPT)
+      target_sources(${tool} PRIVATE
+        ${dlite_SOURCE_DIR}/src/utils/compat-src/getopt.c
+      )
+    endif()
   else()
     # TODO - It would be preferable to link with the shared libraries.
     # How to do that without breaking the docker build?

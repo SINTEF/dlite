@@ -502,6 +502,14 @@ if(WITH_FORTRAN)
   enable_fortran_compiler_flag_if_supported("-Wpedantic")
   if(FORTRAN_WERROR)
     enable_fortran_compiler_flag_if_supported("-Werror")
+    # gfortran 13 incorrectly warns that the hidden length of an
+    # unallocated deferred-length character array (e.g.
+    # `character(len=:), allocatable :: strs(:)`) is used uninitialized
+    # when it is passed as an actual argument.  Fixed in gfortran 14.
+    if(CMAKE_Fortran_COMPILER_ID STREQUAL "GNU" AND
+        CMAKE_Fortran_COMPILER_VERSION VERSION_LESS 14)
+      enable_fortran_compiler_flag_if_supported("-Wno-error=uninitialized")
+    endif()
   endif()
 endif()
 

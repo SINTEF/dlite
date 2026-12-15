@@ -56,8 +56,11 @@ add_test(
 set_property(TEST dlite-example-4 PROPERTY
   ENVIRONMENT "DLITE_ROOT=${DLITE_ROOT}")
 if(UNIX)
+  # Prepend to LD_LIBRARY_PATH instead of replacing it, since it may also
+  # be needed to find other libraries, like the Python library that
+  # DLite links to.
   set_property(TEST dlite-example-4 APPEND PROPERTY
-    ENVIRONMENT "LD_LIBRARY_PATH=${DLITE_LIBRARY_DIR}")
+    ENVIRONMENT_MODIFICATION "LD_LIBRARY_PATH=path_list_prepend:${DLITE_LIBRARY_DIR}")
 elseif(WIN32)
   set_property(TEST dlite-example-4 APPEND PROPERTY
     ENVIRONMENT_MODIFICATION
