@@ -297,13 +297,21 @@ if(WITH_PYTHON)
     endif()
 
     if(NOT PYTHON_VERSION)
-      find_program(
-        python_exe
-        NAMES python python3
-        PATHS $ENV{VIRTUAL_ENV}/bin
-        REQUIRED
-        NO_DEFAULT_PATH
-      )
+      # Use the given interpreter, if any (scikit-build-core sets it to
+      # the Python building the wheel, which may not be the one in the
+      # virtual environment).  Otherwise look in the virtual environment,
+      # which has the interpreter in bin/ on Unix and in Scripts/ on Windows.
+      if(Python3_EXECUTABLE)
+        set(python_exe ${Python3_EXECUTABLE})
+      else()
+        find_program(
+          python_exe
+          NAMES python python3
+          PATHS $ENV{VIRTUAL_ENV}/bin $ENV{VIRTUAL_ENV}/Scripts
+          REQUIRED
+          NO_DEFAULT_PATH
+        )
+      endif()
       execute_process(
         COMMAND ${python_exe} -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}', end='')"
         OUTPUT_VARIABLE pyversion
