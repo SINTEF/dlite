@@ -29,6 +29,7 @@ Functions
 
    dlite.testutils.importcheck
    dlite.testutils.importskip
+   dlite.testutils.services_required
    dlite.testutils.serverskip
    dlite.testutils.service_config
    dlite.testutils.service_available
@@ -117,6 +118,25 @@ Attributes
       regardless of whether `DLITE_IMPORTSKIP_EXITCODE` is set or not.
 
 
+.. py:function:: services_required()
+
+   Return true if the test services are required.
+
+   This is the case if the environment variable DLITE_REQUIRE_SERVICES
+   is set to a true value ("1", "yes", "true" or "on").  It is set by
+   the CI, which starts all services in test-services/compose.yaml.
+   Tests that need a service should then fail instead of being skipped
+   when the service is not available, since that indicates that the
+   CI setup is broken.
+
+
+.. py:exception:: ServiceUnavailableError
+
+   Bases: :py:obj:`Exception`
+
+   A required test service is not available.
+
+
 .. py:function:: serverskip(server, port, timeout=2, exitcode=44)
 
    Ping a remote server and calls `sys.exit()` with given exitcode if it
@@ -151,6 +171,9 @@ Attributes
    service cannot be contacted.  Otherwise return its configuration
    (see `service_config()`).
 
+   If the services are required (see `services_required()`),
+   `ServiceUnavailableError` is raised instead of skipping the test.
+
 
 .. py:data:: SERVICE_MISMATCH_PATTERNS
    
@@ -162,6 +185,9 @@ Attributes
    Context manager that calls `sys.exit()` with the given exit code
    if the code block raises an exception indicating that the server is
    not configured as expected (e.g. wrong credentials).
+
+   If the services are required (see `services_required()`), the
+   exception is not suppressed, such that the test fails.
 
    .. admonition:: Example
 

@@ -688,22 +688,32 @@ the <code class="docutils literal notranslate"><span class="pre">USE=test</span>
 creates a virtual environment <code class="docutils literal notranslate"><span class="pre">/tmp/cp3&lt;minor&gt;-venv</span></code> with all
 requirements installed (generated from <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> by
 <code class="docutils literal notranslate"><span class="pre">tools/generate_requirements.py</span></code>).</p>
-<p><code class="docutils literal notranslate"><span class="pre">ci_tests.yml</span></code> starts the test services (see <code class="docutils literal notranslate"><span class="pre">test-services/compose.yaml</span></code>)
-and runs <code class="docutils literal notranslate"><span class="pre">.github/docker/build_and_test.sh</span></code> in the image.  The script is
-taken from the checked-out repository, not from the image, so changes to
-it are tested directly in the pull request.  For each Python version in
-the <code class="docutils literal notranslate"><span class="pre">PY_MINORS</span></code> environment variable (set by <code class="docutils literal notranslate"><span class="pre">ci_tests.yml</span></code> from the
-platforms table), the script:</p>
+<p><code class="docutils literal notranslate"><span class="pre">ci_tests.yml</span></code> runs one job for each Python version in <code class="docutils literal notranslate"><span class="pre">PY_CI</span></code> for the
+<code class="docutils literal notranslate"><span class="pre">USE=test</span></code> row in the platforms table.  Each job starts the test
+services (see <code class="docutils literal notranslate"><span class="pre">test-services/compose.yaml</span></code>) and runs
+<code class="docutils literal notranslate"><span class="pre">.github/docker/build_and_test.sh</span></code> in the image, with the environment
+variable <code class="docutils literal notranslate"><span class="pre">PY_MINORS</span></code> set to the minor Python version of the job.  The
+script is taken from the checked-out repository, not from the image, so
+changes to it are tested directly in the pull request.  For each Python
+version in <code class="docutils literal notranslate"><span class="pre">PY_MINORS</span></code>, the script:</p>
 <ol class="arabic simple">
 <li><p>activates the virtual environment <code class="docutils literal notranslate"><span class="pre">/tmp/cp3&lt;minor&gt;-venv</span></code>,</p></li>
 <li><p>builds and installs DLite with CMake and runs the tests with
 <code class="docutils literal notranslate"><span class="pre">ctest</span></code>, also with all behaviour changes disabled and enabled,</p></li>
-<li><p>builds a wheel, installs it in a fresh virtual environment and tests
-it,</p></li>
+<li><p>if it is the oldest Python version in the image, builds a wheel,
+installs it in a fresh virtual environment and tests it,</p></li>
 <li><p>tests the same wheel with the other Python versions in the image.
 Since DLite is compiled against the <a class="reference internal" href="python_limited_api.html"><span class="std std-doc">Python limited API</span></a>, the wheel
 should work with all of them.</p></li>
 </ol>
+<p>All three test runs are done even if one of them fails.  The output of
+failed tests is printed in the log.  If the environment variable
+<code class="docutils literal notranslate"><span class="pre">JUNIT_DIR</span></code> is set, a JUnit XML report is written to that directory for
+each test run.  <code class="docutils literal notranslate"><span class="pre">ci_tests.yml</span></code> summarises them with
+<code class="docutils literal notranslate"><span class="pre">.github/scripts/junit_summary.py</span></code> on the summary page of the workflow
+run, with error annotations for the failed tests.  It also sets
+<code class="docutils literal notranslate"><span class="pre">DLITE_REQUIRE_SERVICES=1</span></code>, such that tests using the test services fail
+instead of being skipped if a service is not available.</p>
 <p>If a Python version in <code class="docutils literal notranslate"><span class="pre">PY_MINORS</span></code> has no virtual environment in the
 image, it is skipped with a warning.  The script fails if all versions
 are skipped.</p>

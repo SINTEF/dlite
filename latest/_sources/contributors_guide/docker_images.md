@@ -83,21 +83,32 @@ creates a virtual environment `/tmp/cp3<minor>-venv` with all
 requirements installed (generated from `pyproject.toml` by
 `tools/generate_requirements.py`).
 
-`ci_tests.yml` starts the test services (see `test-services/compose.yaml`)
-and runs `.github/docker/build_and_test.sh` in the image.  The script is
-taken from the checked-out repository, not from the image, so changes to
-it are tested directly in the pull request.  For each Python version in
-the `PY_MINORS` environment variable (set by `ci_tests.yml` from the
-platforms table), the script:
+`ci_tests.yml` runs one job for each Python version in `PY_CI` for the
+`USE=test` row in the platforms table.  Each job starts the test
+services (see `test-services/compose.yaml`) and runs
+`.github/docker/build_and_test.sh` in the image, with the environment
+variable `PY_MINORS` set to the minor Python version of the job.  The
+script is taken from the checked-out repository, not from the image, so
+changes to it are tested directly in the pull request.  For each Python
+version in `PY_MINORS`, the script:
 
 1. activates the virtual environment `/tmp/cp3<minor>-venv`,
 2. builds and installs DLite with CMake and runs the tests with
    `ctest`, also with all behaviour changes disabled and enabled,
-3. builds a wheel, installs it in a fresh virtual environment and tests
-   it,
+3. if it is the oldest Python version in the image, builds a wheel,
+   installs it in a fresh virtual environment and tests it,
 4. tests the same wheel with the other Python versions in the image.
    Since DLite is compiled against the [Python limited API], the wheel
    should work with all of them.
+
+All three test runs are done even if one of them fails.  The output of
+failed tests is printed in the log.  If the environment variable
+`JUNIT_DIR` is set, a JUnit XML report is written to that directory for
+each test run.  `ci_tests.yml` summarises them with
+`.github/scripts/junit_summary.py` on the summary page of the workflow
+run, with error annotations for the failed tests.  It also sets
+`DLITE_REQUIRE_SERVICES=1`, such that tests using the test services fail
+instead of being skipped if a service is not available.
 
 If a Python version in `PY_MINORS` has no virtual environment in the
 image, it is skipped with a warning.  The script fails if all versions

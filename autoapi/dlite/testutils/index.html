@@ -572,6 +572,8 @@
 </li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.importcheck"><code class="docutils literal notranslate"><span class="pre">importcheck()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.importskip"><code class="docutils literal notranslate"><span class="pre">importskip()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.services_required"><code class="docutils literal notranslate"><span class="pre">services_required()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.ServiceUnavailableError"><code class="docutils literal notranslate"><span class="pre">ServiceUnavailableError</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.serverskip"><code class="docutils literal notranslate"><span class="pre">serverskip()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.TEST_SERVICES"><code class="docutils literal notranslate"><span class="pre">TEST_SERVICES</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.service_config"><code class="docutils literal notranslate"><span class="pre">service_config()</span></code></a></li>
@@ -629,16 +631,19 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#dlite.testutils.importskip" title="dlite.testutils.importskip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">importskip</span></code></a>(module_name[, package, exitcode, env_exitcode])</p></td>
 <td><p>Import and return the requested module.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dlite.testutils.serverskip" title="dlite.testutils.serverskip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">serverskip</span></code></a>(server, port[, timeout, exitcode])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#dlite.testutils.services_required" title="dlite.testutils.services_required"><code class="xref py py-obj docutils literal notranslate"><span class="pre">services_required</span></code></a>()</p></td>
+<td><p>Return true if the test services are required.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#dlite.testutils.serverskip" title="dlite.testutils.serverskip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">serverskip</span></code></a>(server, port[, timeout, exitcode])</p></td>
 <td><p>Ping a remote server and calls <cite>sys.exit()</cite> with given exitcode if it</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dlite.testutils.service_config" title="dlite.testutils.service_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">service_config</span></code></a>(service)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#dlite.testutils.service_config" title="dlite.testutils.service_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">service_config</span></code></a>(service)</p></td>
 <td><p>Return a dict with the configuration of the given test service.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dlite.testutils.service_available" title="dlite.testutils.service_available"><code class="xref py py-obj docutils literal notranslate"><span class="pre">service_available</span></code></a>(service[, timeout])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#dlite.testutils.service_available" title="dlite.testutils.service_available"><code class="xref py py-obj docutils literal notranslate"><span class="pre">service_available</span></code></a>(service[, timeout])</p></td>
 <td><p>Return true if the given test service can be contacted, otherwise</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dlite.testutils.serviceskip" title="dlite.testutils.serviceskip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">serviceskip</span></code></a>(service[, timeout, exitcode])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#dlite.testutils.serviceskip" title="dlite.testutils.serviceskip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">serviceskip</span></code></a>(service[, timeout, exitcode])</p></td>
 <td><p>Call <cite>sys.exit()</cite> with the given exit code if the given test</p></td>
 </tr>
 </tbody>
@@ -746,6 +751,25 @@ regardless of whether <cite>DLITE_IMPORTSKIP_EXITCODE</cite> is set or not.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="dlite.testutils.services_required">
+<span class="sig-prename descclassname"><span class="pre">dlite.testutils.</span></span><span class="sig-name descname"><span class="pre">services_required</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dlite.testutils.services_required" title="Link to this definition">#</a></dt>
+<dd><p>Return true if the test services are required.</p>
+<p>This is the case if the environment variable DLITE_REQUIRE_SERVICES
+is set to a true value (“1”, “yes”, “true” or “on”).  It is set by
+the CI, which starts all services in test-services/compose.yaml.
+Tests that need a service should then fail instead of being skipped
+when the service is not available, since that indicates that the
+CI setup is broken.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="dlite.testutils.ServiceUnavailableError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">dlite.testutils.</span></span><span class="sig-name descname"><span class="pre">ServiceUnavailableError</span></span><a class="headerlink" href="#dlite.testutils.ServiceUnavailableError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#Exception" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Exception</span></code></a></p>
+<p>A required test service is not available.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="dlite.testutils.serverskip">
 <span class="sig-prename descclassname"><span class="pre">dlite.testutils.</span></span><span class="sig-name descname"><span class="pre">serverskip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">server</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exitcode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">44</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dlite.testutils.serverskip" title="Link to this definition">#</a></dt>
 <dd><p>Ping a remote server and calls <cite>sys.exit()</cite> with given exitcode if it
@@ -786,6 +810,8 @@ false.</p>
 <dd><p>Call <cite>sys.exit()</cite> with the given exit code if the given test
 service cannot be contacted.  Otherwise return its configuration
 (see <cite>service_config()</cite>).</p>
+<p>If the services are required (see <cite>services_required()</cite>),
+<cite>ServiceUnavailableError</cite> is raised instead of skipping the test.</p>
 </dd></dl>
 
 <dl class="py data">
@@ -799,6 +825,8 @@ service cannot be contacted.  Otherwise return its configuration
 <dd><p>Context manager that calls <cite>sys.exit()</cite> with the given exit code
 if the code block raises an exception indicating that the server is
 not configured as expected (e.g. wrong credentials).</p>
+<p>If the services are required (see <cite>services_required()</cite>), the
+exception is not suppressed, such that the test fails.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <dl class="simple">
@@ -894,6 +922,8 @@ not configured as expected (e.g. wrong credentials).</p>
 </li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.importcheck"><code class="docutils literal notranslate"><span class="pre">importcheck()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.importskip"><code class="docutils literal notranslate"><span class="pre">importskip()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.services_required"><code class="docutils literal notranslate"><span class="pre">services_required()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.ServiceUnavailableError"><code class="docutils literal notranslate"><span class="pre">ServiceUnavailableError</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.serverskip"><code class="docutils literal notranslate"><span class="pre">serverskip()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.TEST_SERVICES"><code class="docutils literal notranslate"><span class="pre">TEST_SERVICES</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dlite.testutils.service_config"><code class="docutils literal notranslate"><span class="pre">service_config()</span></code></a></li>
