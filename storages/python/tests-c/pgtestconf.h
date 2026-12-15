@@ -26,6 +26,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 /* Location ("host:port") and options of the PostgreSQL test server.
    Initialised by pgtestconf_init(). */
@@ -52,6 +53,29 @@ static void pgtestconf_init(void)
            pgtestconf_getenv("DLITE_TEST_POSTGRESQL_DATABASE", "dlite"),
            pgtestconf_getenv("DLITE_TEST_POSTGRESQL_USER", "dlite"),
            pgtestconf_getenv("DLITE_TEST_POSTGRESQL_PASSWORD", "dlite-test"));
+}
+
+/* Returns non-zero if the test services are required, i.e. if the
+   environment variable DLITE_REQUIRE_SERVICES is set to a true value
+   ("1", "yes", "true" or "on").  See services_required() in
+   bindings/python/testutils.py. */
+static int pgtestconf_services_required(void)
+{
+  const char *v = pgtestconf_getenv("DLITE_REQUIRE_SERVICES", "");
+  const char *true_values[] = {"1", "yes", "YES", "Yes", "true", "TRUE",
+                               "True", "on", "ON", "On", NULL};
+  int i;
+  for (i=0; true_values[i]; i++)
+    if (strcmp(v, true_values[i]) == 0) return 1;
+  return 0;
+}
+
+/* Exit code for a test that cannot run because the PostgreSQL server
+   is not available: 44 (skip) normally, but 1 (fail) if the test
+   services are required. */
+static int pgtestconf_unavailable_exitcode(void)
+{
+  return (pgtestconf_services_required()) ? 1 : 44;
 }
 
 /* Returns non-zero if a TCP connection can be made to the PostgreSQL
@@ -87,8 +111,9 @@ static int pgtestconf_server_available(double timeout)
   Py_XDECREF(socket);
 
   if (!available)
-    fprintf(stderr, "PostgreSQL server %s:%d is not reachable: "
-            "skipping test\n", host, port);
+    fprintf(stderr, "PostgreSQL server %s:%d is not reachable: %s\n",
+            host, port, (pgtestconf_services_required()) ?
+            "failing, since DLITE_REQUIRE_SERVICES is set" : "skipping test");
   return available;
 }
 

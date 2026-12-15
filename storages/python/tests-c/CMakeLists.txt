@@ -132,14 +132,19 @@ endforeach()
 # Skip the postgresql tests if the server is not running or doesn't
 # accept the test configuration (should agree with
 # SERVICE_MISMATCH_PATTERNS in bindings/python/testutils.py)
+#
+# Not done if the environment variable DLITE_REQUIRE_SERVICES is true when
+# configuring (as in CI), since the tests then should fail.
 foreach(test test_postgresql_storage test_postgresql_storage2)
   if(TEST ${test})
-    set_property(TEST ${test} PROPERTY SKIP_REGULAR_EXPRESSION
-      "Connection refused"
-      "password authentication failed"
-      "role \".*\" does not exist"
-      "database \".*\" does not exist"
-    )
+    if(NOT "$ENV{DLITE_REQUIRE_SERVICES}")
+      set_property(TEST ${test} PROPERTY SKIP_REGULAR_EXPRESSION
+        "Connection refused"
+        "password authentication failed"
+        "role \".*\" does not exist"
+        "database \".*\" does not exist"
+      )
+    endif()
     # Don't run tests using the same PostgreSQL database concurrently
     set_property(TEST ${test} APPEND PROPERTY RESOURCE_LOCK postgresql)
   endif()

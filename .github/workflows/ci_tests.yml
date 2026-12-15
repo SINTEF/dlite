@@ -118,14 +118,27 @@ jobs:
       #
       # The virtual environments for the Python versions are created in
       # .github/docker/Dockerfile-ubuntu.
+      #
+      # DLITE_REQUIRE_SERVICES makes the tests using the services above
+      # fail instead of being skipped if a service is not available.
+      # JUnit test reports are written to test-results/.
       - name: Run tests inside the container
         run: |
           docker run --rm \
             --volume $PWD:/io \
             --network=host \
             --env PY_MINORS="${{ matrix.py-minor }}" \
+            --env DLITE_REQUIRE_SERVICES=1 \
+            --env JUNIT_DIR=/io/test-results \
             ghcr.io/sintef/dlite/ubuntu_x86_64:latest \
             bash /io/.github/docker/build_and_test.sh
+
+      - name: Summarise test results
+        if: always()
+        run: >-
+          python3 .github/scripts/junit_summary.py
+          --title "Test results (Python 3.${{ matrix.py-minor }})"
+          test-results
 
       - name: Show service logs
         if: failure()
