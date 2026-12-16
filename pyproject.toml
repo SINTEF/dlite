@@ -144,30 +144,22 @@ dev = [
   "virtualenvwrapper==6.1.1",
 ]
 doc = [
-  "beautifulsoup4==4.15.0",
-  "breathe==5.1.0",
   # Sphinx 9.0 requires docutils<0.23.  Sphinx>=9.2, which allows
   # docutils 0.23, requires Python>=3.13, but the Dockerfile installs
   # these requirements on Ubuntu 24.04 with Python 3.12.  Dependabot is
   # configured to ignore docutils>=0.23 (see .github/dependabot.yml).
   "docutils==0.22.4",
-  "lxml==6.2.1",
+  "hawkmoth==0.22.0",
+  "libclang==18.1.1",
   "myst-nb==1.4.0",
   "nbclient==0.11.0",
+  "pydata-sphinx-theme==0.25.0",
   "Sphinx==9.0.4",
-  "sphinx-autoapi==3.9.0",
   "sphinx-autobuild==2025.8.25",
-  "sphinx-book-theme==1.4.0",
   "sphinx-copybutton==0.5.2",
-  "sphinx-toggleprompt==0.6.0",
+  "sphinx-reredirects==1.1.0",
   "sphinx_design==0.8.0",
-  "sphinxcontrib-applehelp==2.0.0",
-  "sphinxcontrib-devhelp==2.0.0",
-  "sphinxcontrib-htmlhelp==2.1.0",
-  "sphinxcontrib-jsmath==2.0.0",
-  "sphinxcontrib-plantuml==0.31",
-  "sphinxcontrib-qthelp==2.0.0",
-  "sphinxcontrib-serializinghtml==2.0.0",
+  "sphinxcontrib-mermaid==2.1.1",
 ]
 # Wheel building with cibuildwheel
 wheels = [
@@ -194,7 +186,7 @@ wheel.packages = []
 wheel.py-api = "cp311"
 sdist.exclude = [
   "/examples/",
-  "/doc/",
+  "/docs/",
   "/build*/",
   "/install*/",
   "/dist/",

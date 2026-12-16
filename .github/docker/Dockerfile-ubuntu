@@ -4,7 +4,7 @@
 # This is a template.  docker-publish.yml creates the Dockerfile by
 # replacing `{{ PY_MINORS }}` (space-separated minor Python
 # versions, e.g. "11 15") with the values in .github/platforms.txt.
-# See doc/contributors_guide/docker_images.md for how to build and run
+# See docs/development/docker-images.md for how to build and run
 # the image locally.
 
 FROM ubuntu:latest

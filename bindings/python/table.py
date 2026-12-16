@@ -43,7 +43,7 @@ class DMTable():
     header labels. For details, see the [online documentation].
 
     References:
-    [online documentation]: https://sintef.github.io/dlite/user_guide/datamodels.html#defining-multiple-datamodels-in-a-table
+    [online documentation]: https://sintef.github.io/dlite/how-to/define-a-datamodel.html#defining-multiple-datamodels-in-a-table
     """
 
     def __init__(

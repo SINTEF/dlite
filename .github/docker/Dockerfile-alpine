@@ -4,7 +4,7 @@
 # This is a template.  docker-publish.yml creates the Dockerfile by
 # replacing `{{ SYSTEM }}`, `{{ TYPE }}` and `{{ ARCH }}` with the values
 # in .github/platforms.txt.
-# See doc/contributors_guide/docker_images.md for how to build and run
+# See docs/development/docker-images.md for how to build and run
 # the image locally.
 
 # Reference: https://github.com/pypa/manylinux
@@ -15,7 +15,7 @@ FROM quay.io/pypa/{{ SYSTEM }}{{ TYPE }}_{{ ARCH }}:latest
 # wheels (i686).
 #
 # DLite is compiled against the Python limited API and the wheels do not
-# link against libpython (see doc/contributors_guide/python_limited_api.md).
+# link against libpython (see docs/development/python-limited-api.md).
 # Hence, the image doesn't need any Python packages or the static Python
 # libraries.  cibuildwheel installs the build requirements in an isolated
 # environment and tests the wheels in a fresh virtual environment, so

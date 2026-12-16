@@ -80,7 +80,7 @@ FROM dependencies AS build
 RUN mkdir -p /home/user/sw/dlite
 COPY bindings /home/user/sw/dlite/bindings
 COPY  cmake /home/user/sw/dlite/cmake
-COPY  doc /home/user/sw/dlite/doc
+COPY  docs /home/user/sw/dlite/docs
 COPY  examples /home/user/sw/dlite/examples
 COPY  src /home/user/sw/dlite/src
 COPY  storages /home/user/sw/dlite/storages
