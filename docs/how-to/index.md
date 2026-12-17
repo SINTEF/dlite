@@ -10,9 +10,17 @@ Practical guides for common tasks.  They assume that you know the basic
 define-a-datamodel
 use-storages
 use-protocols
-use-mongodb
 search-paths
 examples
+```
+
+```{toctree}
+:maxdepth: 1
+:caption: Programming languages
+
+use-python
+use-fortran
+generate-code
 ```
 
 ```{toctree}
@@ -20,13 +28,11 @@ examples
 :caption: Extending DLite
 
 write-storage-plugin
-generate-code
-use-fortran
 ```
 
 ```{toctree}
 :maxdepth: 1
-:caption: Configuration and troubleshooting
+:caption: Errors and behavior changes
 
 handle-errors
 configure-behavior

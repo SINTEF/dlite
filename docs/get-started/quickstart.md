@@ -123,6 +123,7 @@ the other formats and databases that DLite supports.
 - [](../concepts/instances-and-metadata.md): Understand how DLite
   represents data.
 - [](../how-to/use-storages.md): Learn more about storages.
+- [](../how-to/use-python.md): More about using DLite from Python.
 - [Python API](../reference/python-api/index.md): The full Python API.
 
 

@@ -1,5 +1,5 @@
-Use storages
-============
+Storages
+========
 
 Content
 -------
@@ -9,6 +9,7 @@ Content
   4. [Working with storages in Python](#working-with-storages-in-python)
   5. [Writing storage plugins](#writing-storage-plugins)
   6. [Working with storages from C and Fortran](#working-with-storages-from-c-and-fortran)
+  7. [Guides for specific storage plugins](#guides-for-specific-storage-plugins)
 
 
 Introduction
@@ -237,6 +238,19 @@ For an example, see [ex1].
 
 The Fortran interface is described in [Fortran bindings].
 An example is available in [ex4].
+
+
+Guides for specific storage plugins
+-----------------------------------
+Some storage plugins have their own guide:
+
+```{toctree}
+:maxdepth: 1
+
+use-mongodb
+```
+
+See the [plugin reference] for the options of all storage plugins.
 
 
 
