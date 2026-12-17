@@ -22,7 +22,7 @@ A DLite datamodel is represented as a subclass of `emmo:Dataset`, and each
 of its properties as a subclass of `emmo:Datum`, as illustrated in the
 figure below for the [`FluidData`] datamodel used in this example.
 
-![EMMO-based representation of a datamodel.](https://raw.githubusercontent.com/SINTEF/dlite/master/doc/_static/dataset-v2.svg)
+![EMMO-based representation of a datamodel.](https://raw.githubusercontent.com/SINTEF/dlite/master/docs/_static/dataset-v2.svg)
 
 ```yaml
 uri: http://onto-ns.org/meta/dlite/0.1/FluidData

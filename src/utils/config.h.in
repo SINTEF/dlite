@@ -96,7 +96,7 @@
 #cmakedefine HAVE__VASPRINTF
 #cmakedefine HAVE_ASPRINTF
 #cmakedefine HAVE__ASPRINTF
-#cmakedefine HAVE_LOCALECONV
+#cmakedefine HAVE_LOCALECONV 1
 #cmakedefine HAVE_VA_COPY
 #cmakedefine HAVE___VA_COPY
 
@@ -110,19 +110,19 @@
 /* Whether types exists */
 #cmakedefine HAVE_CLOCK_T
 
-#cmakedefine HAVE_LONG_DOUBLE
-#cmakedefine HAVE_LONG_LONG_INT
-#cmakedefine HAVE_UNSIGNED_LONG_LONG_INT
-#cmakedefine HAVE_INTMAX_T
-#cmakedefine HAVE_UINTMAX_T
-#cmakedefine HAVE_UINTPTR_T
-#cmakedefine HAVE_PTRDIFF_T
+#cmakedefine HAVE_LONG_DOUBLE 1
+#cmakedefine HAVE_LONG_LONG_INT 1
+#cmakedefine HAVE_UNSIGNED_LONG_LONG_INT 1
+#cmakedefine HAVE_INTMAX_T 1
+#cmakedefine HAVE_UINTMAX_T 1
+#cmakedefine HAVE_UINTPTR_T 1
+#cmakedefine HAVE_PTRDIFF_T 1
 #cmakedefine HAVE_SIZE_T
 
 
 /* Whether structure members exists */
-#cmakedefine HAVE_LCONV_DECIMAL_POINT
-#cmakedefine HAVE_LCONV_THOUSANDS_SEP
+#cmakedefine HAVE_LCONV_DECIMAL_POINT 1
+#cmakedefine HAVE_LCONV_THOUSANDS_SEP 1
 
 /* Size of (void *) */
 #define SIZEOF_VOID_P @CMAKE_SIZEOF_VOID_P@

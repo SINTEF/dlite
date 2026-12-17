@@ -5,7 +5,7 @@
   @file
   @brief Handling of behavior changes in the code
 
-  See https://sintef.github.io/dlite/contributors_guide/code_changes.html
+  See https://sintef.github.io/dlite/development/code-changes.html
 */
 
 

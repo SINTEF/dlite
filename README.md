@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/SINTEF/dlite/master/doc/_static/logo.svg" align="right" />
+<img src="https://raw.githubusercontent.com/SINTEF/dlite/master/docs/_static/logo.svg" align="right" />
 
 [![PyPi](https://img.shields.io/pypi/v/dlite-python.svg)](https://pypi.org/project/dlite-python/)
 [![CI tests](https://github.com/sintef/dlite/workflows/CI%20tests/badge.svg)](https://github.com/SINTEF/dlite/actions)
@@ -19,7 +19,7 @@ engineering data with simple, self-describing data models, and for moving
 that data between files, databases, programming languages and ontologies
 without losing its meaning.
 
-![DLite overview](https://raw.githubusercontent.com/SINTEF/dlite/master/doc/_static/overview.svg)
+![DLite overview](https://raw.githubusercontent.com/SINTEF/dlite/master/docs/_static/overview.svg)
 
 Main features:
 
@@ -36,6 +36,7 @@ Main features:
   BSON, CSV, HDF5, RDF, PostgreSQL, MongoDB, Redis, MinIO and more.
   Protocol plugins (file, http, sftp, zip) separate *where* data is
   stored from *how* it is serialised.
+  See the lists of [storage plugins] and [protocol plugins].
 - **Easy to extend:** Write your own storage, protocol or mapping
   plugins in Python.
   They also work from C through embedded Python.
@@ -48,11 +49,6 @@ Main features:
   data models and instances.
   `dlite-codegen` generates C and Fortran code from your data models.
 - **Provenance:** Transactions record how instances evolve over time.
-
-
-Documentation
--------------
-The official documentation for DLite can be found on https://sintef.github.io/dlite/.
 
 
 Installation
@@ -69,26 +65,16 @@ Without `[full]` you get a minimal DLite installation that only depends on
 NumPy.
 This would disable most storage plugins, except for the built-in
 "json", "bson" and "rdf" (when compiled against Redland librdf).
-For alternative installation methods, see the [installation instructions].
 
 Binary wheels are provided for Linux, Windows and macOS (Apple Silicon).
-On other platforms, DLite can be [built from source](https://sintef.github.io/dlite/getting_started/build/build.html).
+See the [installation instructions] for the supported platforms and for
+how to build DLite from source.
 
 
-Usage
------
-All data in DLite is represented by an instance, which is described by
-a simple data model (aka Metadata).  An Instance is identified by a
-unique UUID and has a set of named dimensions and properties.  The
-dimensions are used to describe the shape of multi-dimensional
-properties.
-
-DLite Metadata are identified by a URI and have an (optional) human
-readable description.  Each dimension is given a name and description
-(optional) and each property is given a name, type, shape (optional),
-unit (optional) and description (optional).  The shape of a property
-refers to the named dimensions.  For example, a Metadata for a person
-serialised in YAML may look like:
+Example
+-------
+A data model describes the dimensions and properties of your data.
+Save the following data model of a person as `Person.yaml`:
 
 ```yaml
 uri: http://onto-ns.com/meta/0.1/Person
@@ -109,106 +95,39 @@ properties:
     description: List of skills.
 ```
 
-Assume that you have a file `Person.yaml` with this content.
-In Python, you can load this Metadata with
+Load the data model, create an instance of it and save the instance to a
+JSON file:
 
 ```python
 import dlite
+
 Person = dlite.Instance.from_location("yaml", "Person.yaml", options="mode=r")
-```
-
-where the first argument is the "driver", i.e. the name of the storage
-plugin to use for loading the Metadata.  The `options` argument is
-optional.  By providing `"mode=r"` you specify that the storage is
-opened in read-only mode.
-
-You can verify that Person is a Metadata
-
-```python
->>> isinstance(Person, dlite.Metadata)
-True
-```
-
-We can create an instance of `Person` with
-
-```python
 holmes = Person(
     dimensions={"nskills": 4},
     properties={
-      "name": "Sherlock Holmes",
-      "skills": ["observing", "chemistry", "violin", "boxing"],
-    }
-)
-```
-
-The `dimensions` argument must be supplied when a Metadata is
-instantiated.  It ensures that the shapes of all properties are
-initialised consistently.  The `properties` argument is optional.
-By specifying it, we initialise the properties to the provided values
-(otherwise, they will be initialised to zero).
-
-In this case we didn't initialise the age
-```python
->>> holmes.age
-0.0
->>> holmes.age = 34  # Assign the age
-```
-
-If you have [Pint] installed, you can also specify or access the age
-as a quantity with unit
-```python
->>> holmes.q.age = "34year"
->>> holmes.q.age
-<Quantity(34, 'year')>
->>> holmes.q.age.to("century").m
-0.34
-```
-
-We can view (a JSON representation of) the instance with
-
-```python
->>> print(holmes)
-{
-  "8cbd4c09-734d-4532-b35a-1e0dd5c3e8b5":  {
-    "meta": "http://onto-ns.com/meta/0.1/Person",
-    "dimensions": {
-      "nskills": 4
+        "name": "Sherlock Holmes",
+        "age": 34,
+        "skills": ["observing", "chemistry", "violin", "boxing"],
     },
-    "properties": {
-      "name": "Sherlock Holmes",
-      "age": 34,
-      "skills": ["observing", "chemistry", "violin", "boxing"]
-    }
-  }
-}
+)
+holmes.save("json", "holmes.json", options="mode=w")
 ```
 
-The instance can also be stored using the `save()` method
+The [quickstart] continues this example.
 
-```python
-holmes.save("yaml", "holmes.yaml", "mode=w")
-```
 
-which will produce a YAML file with the following content
+Documentation
+-------------
+The documentation is available at https://sintef.github.io/dlite/.
+Good starting points are:
 
-```yaml
-8cbd4c09-734d-4532-b35a-1e0dd5c3e8b5:
-  uuid: 8cbd4c09-734d-4532-b35a-1e0dd5c3e8b5
-  meta: http://onto-ns.com/meta/0.1/Person
-  dimensions:
-    nskills: 4
-  properties:
-    name: Sherlock Holmes
-    age: 34
-    skills:
-    - observing
-    - chemistry
-    - violin
-    - boxing
-```
-
-This was just a brief example.
-There is much more to DLite as will be revealed in the [documentation].
+- [What is DLite?]: The ideas behind DLite.
+- [Quickstart][quickstart]: Get going in a few minutes.
+- [Concepts]: Instances, data models, collections, plugins and mappings.
+- [Storage plugins] and [protocol plugins]: Overview of the plugins that
+  come with DLite, for the formats, databases and protocols they support.
+- [Python API], [C API] and [Fortran API].
+- [Development]: Build DLite from source and contribute to it.
 
 
 License
@@ -245,7 +164,14 @@ been supported by several projects, including:
 
 DLite is developed with the hope that it will be a delight to work with.
 
-[installation instructions]: https://sintef.github.io/dlite/getting_started/installation.html
-[documentation]: https://sintef.github.io/dlite/index.html
-[UUID]: https://en.wikipedia.org/wiki/Universally_unique_identifier
+[installation instructions]: https://sintef.github.io/dlite/get-started/installation.html
+[quickstart]: https://sintef.github.io/dlite/get-started/quickstart.html
+[What is DLite?]: https://sintef.github.io/dlite/get-started/what-is-dlite.html
+[Concepts]: https://sintef.github.io/dlite/concepts/index.html
+[Storage plugins]: https://sintef.github.io/dlite/reference/storage-plugins.html
+[protocol plugins]: https://sintef.github.io/dlite/reference/protocol-plugins.html
+[Python API]: https://sintef.github.io/dlite/reference/python-api/index.html
+[C API]: https://sintef.github.io/dlite/reference/c-api/index.html
+[Fortran API]: https://sintef.github.io/dlite/reference/fortran-api.html
+[Development]: https://sintef.github.io/dlite/development/index.html
 [Pint]: https://pint.readthedocs.io/

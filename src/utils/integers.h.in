@@ -67,10 +67,10 @@
 #endif
 
 #cmakedefine HAVE_LONG_LONG
-#cmakedefine HAVE_INTMAX_T
-#cmakedefine HAVE_UINTMAX_T
+#cmakedefine HAVE_INTMAX_T 1
+#cmakedefine HAVE_UINTMAX_T 1
 //#cmakedefine HAVE_UINTPTR_T  // Commented out because of conflicts on Windows
-#cmakedefine HAVE_PTRDIFF_T
+#cmakedefine HAVE_PTRDIFF_T 1
 
 #define SIZEOF_CHAR       @SIZEOF_CHAR@
 #define SIZEOF_SHORT      @SIZEOF_SHORT@

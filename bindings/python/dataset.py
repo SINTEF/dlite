@@ -40,6 +40,10 @@ EMMO = Namespace(
     label_annotations=True,
     check=True,
     triplestore=TS_EMMO,
+    # Don't use tripper's on-disk cache.  It is shared by all users of
+    # the EMMO namespace, which may use other versions of EMMO.  The
+    # labels are anyway read from TS_EMMO, which is already loaded.
+    reload=True,
 )
 
 # XXX TODO: Switch to EMMO.hasDimension when this relation is in EMMO.

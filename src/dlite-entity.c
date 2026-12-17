@@ -3198,7 +3198,9 @@ int scanobj(const char *src, const jsmntok_t *item, const char *key,
 {
   const char *val = src + item->start;
   int len = item->end - item->start;
-  int keylen = strcspn(key, "\"' \n\t");
+  int keylen;
+  if (!key) key = "";
+  keylen = strcspn(key, "\"' \n\t");
 
   switch (p->type) {
 
