@@ -17,6 +17,7 @@ fortran-api
 :caption: Plugins
 
 storage-plugins
+mapping-plugins
 protocol-plugins
 ```
 

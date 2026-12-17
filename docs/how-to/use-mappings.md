@@ -21,6 +21,9 @@ Mapping plugins implement the *instance mappings* described in
 [](../concepts/mappings.md).  To map individual properties via an
 ontology instead, see the property mappings on the same page.
 
+The [plugin reference](../reference/mapping-plugins.md) describes the
+plugin interface and how DLite selects mappings in detail.
+
 The examples on this page use the `Person` data model from the
 [quickstart], and the two data models `SimplePerson` and `Name`:
 
