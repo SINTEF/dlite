@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Instances and metadata &#8212; DLite</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=ae45cf6b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=2a2c677a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=30646c52"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'concepts/instances-and-metadata';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sintef.github.io/dlite/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Type system" href="type-system.html" />
+    <link rel="prev" title="Architecture" href="architecture.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.52" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="DLite - Home"/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how-to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how-to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Instances and metadata</a></li>
+<li class="toctree-l1"><a class="reference internal" href="type-system.html">Type system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="collections.html">Collections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">The DLite plugin system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mappings.html">Mappings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transactions.html">Transactions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Concepts</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Instances and metadata</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="instances-and-metadata">
+<h1>Instances and metadata<a class="headerlink" href="#instances-and-metadata" title="Link to this heading">#</a></h1>
+<p>This page explains how data are represented in DLite: instances,
+data models and the metadata hierarchy that describes them.
+See <a class="reference internal" href="architecture.html"><span class="std std-doc">Architecture</span></a> for an overview of the components of DLite.</p>
+<section id="datamodel-hierarchy">
+<h2>Datamodel hierarchy<a class="headerlink" href="#datamodel-hierarchy" title="Link to this heading">#</a></h2>
+<p><img alt="Datamodel hierarchy" src="../_images/datamodel-hierarchy.svg" /></p>
+<p><em><strong>Figure 1.</strong> Datamodel hierarchy.
+The instances colored orange are predefined, while the other may be defined by the user.
+Data instances 5 and 6 are what we normally will call a collection.</em></p>
+<p>Figure 1 shows the datamodel hierarchy implemented in DLite.
+As a user, you will almost always deal with only data models or data
+instances, but the hierarchy gives DLite a strong and theoretically
+well-defined schema.</p>
+<p>An <em>instance</em> in DLite is a formal representation of a dataset.  It is
+called an instance, because it is an instance of a data model.
+This is similar to instances of classes in object oriented programming.</p>
+<p>In DLite we often say that an instance is described by its data model
+(also called entity for historical reasons).
+The DLite data models are themselves formalised and described by their metadata.
+Hence, data models are instances, too.</p>
+<p>Data models are instances of the <em>EntitySchema</em>.
+The <em>EntitySchema</em> is an instance of the <em>BasicMetadataSchema</em>, which is an
+instance of itself (meaning that it can be used to describe itself).
+Hence, in DLite <strong>everything is an instance</strong>.  This has a practical
+implication that the API for instances can be applied to all data models
+as well.  Since the BasicMetadataSchema can describe itself, no more
+abstraction levels are needed, making the DLite metadata schema
+complete and well-defined.</p>
+<p>From Figure 1, one can also see that <em><a class="reference internal" href="collections.html"><span class="std std-doc">collections</span></a></em> are simply
+instances of the <em>CollectionEntity</em>.</p>
+<p>In DLite all instances that describe other instances (of a lower abstraction
+level) are called <em>metadata</em>.</p>
+<p>Compared to ontologies, <em>data instances</em> correspond to OWL individuals
+while <em>data models</em> correspond to OWL classes.
+OWL, which is based on first order logic, does not have concepts corresponding
+to the higher abstraction levels of EntitySchema and BasicMetadataSchema.</p>
+<p>A (so far unexplored possibility) with such a datamodel hierarchy is
+that it can enable cross-platform semantic interoperability between
+independent systems that describe their datamodel hierarchies using a
+common BasicMetadataSchema.
+Of course, this requires a common agreement on the BasicMetadataSchema.</p>
+<section id="data-models">
+<h3>Data models<a class="headerlink" href="#data-models" title="Link to this heading">#</a></h3>
+<p>A data model contains information about the data that constitutes the
+state of the object it describes.
+The data model does not contain the actual data, but describes what the
+different data fields are, in terms of name, data types, units,
+dimensionality etc.
+Information about data is often called metadata.
+Formal metadata enables for the correct interpretation of a set of
+data, which otherwise would be unreadable.</p>
+<p>An example of a data model is ‘Atom’, which can be defined as something
+that has a position, an atomic number (which characterizes the
+chemical element), mass, charge, etc.
+Another example of a completely different kind of data model can be a data
+reference-data model with properties such as name, description, license,
+access-url, media-type, format, etc. The first data model is suitable as
+an object in a simulation code, while the latter is more suitable for
+a data catalog distribution description (e.g. <a class="reference external" href="https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution">dcat:Distribution</a>).
+Data models allows for describing many aspects of the domain.
+While each data model describes a single unit of information, a set of
+data models can describe the complete domain.</p>
+<section id="uniqueness-immutability">
+<span id="uniqueness--immutability"></span><h4>Uniqueness &amp; immutability<a class="headerlink" href="#uniqueness-immutability" title="Link to this heading">#</a></h4>
+<p>To ensure consistency, a data model (or metadata) should never be
+changed once published.
+They are uniquely identified by their <em>URI</em>, which has 3 separate
+parts: a namespace, a version number and a name.
+An data model named ‘Particle’ is unlikely to have the same meaning and
+the set of parameters across all domains.
+In particle physics, it would constitute matter and
+radiation, while in other fields the term ‘Particle’ can be a general
+term to describe a small inclusion or innoculant.
+For this reason data models have namespaces, similar to how
+vocabularies are defined in OWL.
+The version number is a pragmatic solution to handle how properties of
+a data model might evolve during the development process.
+In order to handle different versions of a software, the data model
+version number can be used to identify the necessary transformation
+(instance mappings) between two versions of a data model.</p>
+<p>For example, the URI for the EntitySchema is
+http://onto-ns.com/meta/0.3/EntitySchema, with
+<code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/meta</span></code> being the namespace, <code class="docutils literal notranslate"><span class="pre">0.3</span></code> the version and
+<code class="docutils literal notranslate"><span class="pre">EntitySchema</span></code> the name.
+URIs do not have to be resolvable, but it is good practice that they
+resolves to their definition.</p>
+</section>
+</section>
+</section>
+<section id="data-model-semantics">
+<h2>Data model semantics<a class="headerlink" href="#data-model-semantics" title="Link to this heading">#</a></h2>
+<p><img alt="The datamodel of DLite." src="../_images/datamodel.svg" /></p>
+<p><em><strong>Figure 2</strong>. The DLite data model.</em></p>
+<p>The DLite data model is defined by the <a class="reference external" href="https://github.com/emmo-repo/datamodel">Datamodel ontology</a> and shown
+schematically in Figure 2.
+In orange we have the same hierarchy as shown in Figure 1, with <em>instance</em>
+as the most general concepts.</p>
+<p>All data models and metadata have the following fields:</p>
+<ul class="simple">
+<li><p><em>uri</em>: URI that uniquely identifies the data model.</p></li>
+<li><p><em>uuid</em>: An UUID calculated as a hash of the <em>uri</em>. Used for database lookup.</p></li>
+<li><p><em>meta</em>: The URI of the meta-metadata that this metadata is an instance of.
+If omitted, it defaults to the entity schema, which describes data models.</p></li>
+<li><p><em>description</em>: A human description of the data model.</p></li>
+<li><p><em>dimensions</em>: Common dimension used for array properties.</p></li>
+<li><p><em>properties</em>: Descriptions of each of the underlying data properties.</p></li>
+<li><p><em>relations</em>: A sequence of RDF subject-predicate-object triples with
+additional documentation.</p></li>
+</ul>
+<p>Properties describe data in terms of keyword-value pairs, dimensions
+enable efficient description of multi-dimensional arrays and relations
+can describe anything that can be represented in a knowledge base.
+Together they provide a general means to describe all types of data
+that can be represented digitally.
+Note however, that not all metadata uses all of these three ways to
+describe their instances.
+For example, data models have only dimensions and properties.
+Also note that dimensions and properties cannot have the same name, since
+they are accessed from the same namespace.</p>
+<section id="dimension">
+<h3>Dimension<a class="headerlink" href="#dimension" title="Link to this heading">#</a></h3>
+<p>A metadata dimension simply provides a <em>name</em> and a human <em>description</em> of a
+given dimension of an array property.</p>
+<p><strong>Convention</strong>: For metadata schemata, should the dimension names start with an
+“n” followed by the name of a property how’s length is defined by the dimension.
+For example, the dimension that determine the number of properties in a metadata
+schema should be named “nproperties”.</p>
+</section>
+<section id="property">
+<h3>Property<a class="headerlink" href="#property" title="Link to this heading">#</a></h3>
+<p>A property describes an element or item of an instance and has the following
+attributes:</p>
+<ul class="simple">
+<li><p><em>name</em>: a name identifying the property.</p></li>
+<li><p><em>type</em>: the type of the described property, f.ex. an integer.</p></li>
+<li><p><em>$ref</em>: formally a part of type.
+<code class="docutils literal notranslate"><span class="pre">$ref</span></code> is used together with the “ref” type, which is a special datatype for
+referring to other instances.</p></li>
+<li><p><em>shape</em>: The dimensions of multi-dimensional properties.
+This is a list of dimension expressions referring to the dimensions defined above.
+For instance, if a data model have dimensions with names <code class="docutils literal notranslate"><span class="pre">H</span></code>, <code class="docutils literal notranslate"><span class="pre">K</span></code> and <code class="docutils literal notranslate"><span class="pre">L</span></code> and
+a property with shape <code class="docutils literal notranslate"><span class="pre">[&quot;K&quot;,</span> <span class="pre">&quot;H+1&quot;]</span></code>, the property of an instance of this data
+model with dimension values <code class="docutils literal notranslate"><span class="pre">H=2,</span> <span class="pre">K=2,</span> <span class="pre">L=6</span></code> will have shape <code class="docutils literal notranslate"><span class="pre">[2,</span> <span class="pre">3]</span></code>.</p></li>
+<li><p><em>unit</em>: The unit of the property.</p></li>
+<li><p><em>description</em>: A human description of the property.</p></li>
+</ul>
+<p>Please note that <em>dims</em> is a deprecated alias for <em>shape</em>.  It will be removed in v0.7.0.</p>
+<p><strong>Convention</strong>: If a metadata schema has an array property of type ‘dimension’,
+‘property’ or ‘relation’, it should be named “dimensions”, “properties” and
+“relations”, respectively.  Their shape should be <code class="docutils literal notranslate"><span class="pre">[&quot;ndimensions&quot;]</span></code>,
+<code class="docutils literal notranslate"><span class="pre">[&quot;nproperties&quot;]</span></code> and <code class="docutils literal notranslate"><span class="pre">[&quot;nrelations&quot;]</span></code>, respectively.</p>
+</section>
+<section id="relation">
+<h3>Relation<a class="headerlink" href="#relation" title="Link to this heading">#</a></h3>
+<p>A RDF subject-predicate-object triplet.
+Relations are currently not explored in data models, but are included because of
+their generality.
+However, relations are heavily used in <a class="reference internal" href="collections.html"><span class="std std-doc">collections</span></a>.</p>
+</section>
+<section id="identifiers">
+<h3>Identifiers<a class="headerlink" href="#identifiers" title="Link to this heading">#</a></h3>
+<p>Instances are uniquely identified by a <a class="reference external" href="https://en.wikipedia.org/wiki/Universally_unique_identifier">universally unique identifier
+(UUID)</a>, which is a 128 bit label expressed as a string of the
+form <code class="docutils literal notranslate"><span class="pre">xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx</span></code>, where the <code class="docutils literal notranslate"><span class="pre">x</span></code>es are
+hexadecimal digits in the range [0-9a-fA-F].</p>
+<p>Since data models are a subclass of instances, as described above,
+they are also uniquely identified by their UUID. The UUID of a data
+model is calculated as a version 5 SHA1-based UUID hash of the data
+model URI using the DNS namespace (with an optional final hash (#) or
+slash (/) stripped off).</p>
+<p>Furthermore, to allow identifiers to be used in triplestores, they can
+also be normalised to (potentially) resolvable IRIs. The columns in
+the table below list the three representations of identifiers. Any
+representation can be considered an ID, while normalised IDs are valid
+IRIs.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Normalised ID</p></th>
+<th class="head"><p>Corresponding UUID</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>uuid</em></p></td>
+<td><p><em>ns</em> / <em>uuid</em></p></td>
+<td><p><em>uuid</em></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><em>uri</em> / <em>uuid</em></p></td>
+<td><p><em>uri</em> / <em>uuid</em></p></td>
+<td><p><em>uuid</em></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><em>uri</em></p></td>
+<td><p><em>uri</em></p></td>
+<td><p>hash of <em>uri</em></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><em>name</em></p></td>
+<td><p><em>ns</em> / <em>name</em></p></td>
+<td><p>hash of <em>name</em></p></td>
+<td><p>experimental, before v0.6.0</p></td>
+</tr>
+<tr class="row-even"><td><p><em>name</em></p></td>
+<td><p><em>ns</em> / <em>name</em></p></td>
+<td><p>hash of <em>ns</em> / <em>name</em></p></td>
+<td><p>experimental, v0.6.0+</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Explanation of the symbols used in the table</strong></p>
+<ul class="simple">
+<li><p><em>uuid</em> is a valid UUID. Ex: “0a46cacf-ce65-5b5b-a7d7-ad32deaed748”</p></li>
+<li><p><em>ns</em> is the predefined namespace string: “http://onto-ns.com/data”</p></li>
+<li><p><em>uri</em> is a valid URI with no query or fragment parts (as defined in
+the <a class="reference external" href="https://datatracker.ietf.org/doc/html/rfc3986">RFC 3986</a> standard). Ex: “http://onto-ns.com/meta/0.1/MyDatamodel”</p></li>
+<li><p><em>name</em> is a string that is neither a UUID or a URL. Ex: “aa6060”.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The support of name IDs is considered experimental!</p>
+<p>The way a UUID is calculated from an ID of the form of a <em>name</em> was changed
+in version 0.6.0.</p>
+<p>The reason for this change is to ensure that the same UUID is obtained,
+regardless of whether it is calculated from the <em>name</em> or its corresponding
+normalised ID.</p>
+<p>The behavior can be controlled with the <code class="docutils literal notranslate"><span class="pre">namespacedID</span></code> <a class="reference internal" href="../how-to/configure-behavior.html"><span class="std std-doc">behavior</span></a>.</p>
+</div>
+<p>Any ID can uniquely be converted to a normalised ID and any normalised
+ID can uniquely be converted to a UUID.  Most importantly, using a
+normalised ID or UUID as an ID will result in the same corresponding UUID.</p>
+<p>Going back is also possible. A UUID can be converted to a normalised
+ID (ex: <em>uuid</em> -&gt; <em>ns</em> / <em>uuid</em>) and a normalised `ID can be converted
+to an ID (ex: <em>uri</em> -&gt; <em>uri</em>). However, these conversions are not
+unique.</p>
+<p>The <em>id</em> form is convenient for human readable identifiers. But please
+note, that such <em>id</em>’s must be globally unique. it is therefore
+recommended to use normalised IDs instead. These are also valid IRIs
+and can be used knowledge bases.</p>
+<p>The tool <code class="docutils literal notranslate"><span class="pre">dlite-getuuid</span></code> can be used to manually convert URIs to their
+corresponding UUIDs (or normalised IRI).</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="architecture.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Architecture</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="type-system.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Type system</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datamodel-hierarchy">Datamodel hierarchy</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-models">Data models</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#uniqueness-immutability">Uniqueness &amp; immutability</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-model-semantics">Data model semantics</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dimension">Dimension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#property">Property</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relation">Relation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifiers">Identifiers</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/SINTEF/dlite/edit/master/docs/concepts/instances-and-metadata.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/concepts/instances-and-metadata.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright SINTEF.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>dlite &#8212; DLite</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/dlite.css?v=ae45cf6b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=2a2c677a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/python-api/dlite';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sintef.github.io/dlite/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="dlite.datamodel" href="datamodel.html" />
+    <link rel="prev" title="Python API" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.52" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt="DLite - Home"/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../concepts/index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../concepts/index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">APIs</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">dlite</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="datamodel.html"><code class="docutils literal notranslate"><span class="pre">dlite.datamodel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dataset.html"><code class="docutils literal notranslate"><span class="pre">dlite.dataset</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="factory.html"><code class="docutils literal notranslate"><span class="pre">dlite.factory</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="mappings.html"><code class="docutils literal notranslate"><span class="pre">dlite.mappings</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocol.html"><code class="docutils literal notranslate"><span class="pre">dlite.protocol</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf.html"><code class="docutils literal notranslate"><span class="pre">dlite.rdf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html"><code class="docutils literal notranslate"><span class="pre">dlite.utils</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c-api/index.html">C API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-arrays.html"><code class="docutils literal notranslate"><span class="pre">dlite-arrays.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-behavior.html"><code class="docutils literal notranslate"><span class="pre">dlite-behavior.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-bson.html"><code class="docutils literal notranslate"><span class="pre">dlite-bson.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-codegen.html"><code class="docutils literal notranslate"><span class="pre">dlite-codegen.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-collection.html"><code class="docutils literal notranslate"><span class="pre">dlite-collection.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-entity.html"><code class="docutils literal notranslate"><span class="pre">dlite-entity.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-errors.html"><code class="docutils literal notranslate"><span class="pre">dlite-errors.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-getlicense.html"><code class="docutils literal notranslate"><span class="pre">dlite-getlicense.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite.html"><code class="docutils literal notranslate"><span class="pre">dlite.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-json.html"><code class="docutils literal notranslate"><span class="pre">dlite-json.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-macros.html"><code class="docutils literal notranslate"><span class="pre">dlite-macros.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-mapping.html"><code class="docutils literal notranslate"><span class="pre">dlite-mapping.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-mapping-plugins.html"><code class="docutils literal notranslate"><span class="pre">dlite-mapping-plugins.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-misc.html"><code class="docutils literal notranslate"><span class="pre">dlite-misc.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-schemas.html"><code class="docutils literal notranslate"><span class="pre">dlite-schemas.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-storage.html"><code class="docutils literal notranslate"><span class="pre">dlite-storage.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-storage-plugins.html"><code class="docutils literal notranslate"><span class="pre">dlite-storage-plugins.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-store.html"><code class="docutils literal notranslate"><span class="pre">dlite-store.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-type-cast.html"><code class="docutils literal notranslate"><span class="pre">dlite-type-cast.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-type.html"><code class="docutils literal notranslate"><span class="pre">dlite-type.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/pathshash.html"><code class="docutils literal notranslate"><span class="pre">pathshash.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/triple.html"><code class="docutils literal notranslate"><span class="pre">triple.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/triplestore.html"><code class="docutils literal notranslate"><span class="pre">triplestore.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-pyembed.html"><code class="docutils literal notranslate"><span class="pre">dlite-pyembed.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-pyembed-utils.html"><code class="docutils literal notranslate"><span class="pre">dlite-pyembed-utils.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-python-mapping.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-mapping.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-python-path.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-path.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-python-protocol.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-protocol.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-python-singletons.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-singletons.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-python-storage.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-storage.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-bson.html"><code class="docutils literal notranslate"><span class="pre">bson.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-clp2.html"><code class="docutils literal notranslate"><span class="pre">clp2.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-dsl.html"><code class="docutils literal notranslate"><span class="pre">dsl.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-err.html"><code class="docutils literal notranslate"><span class="pre">err.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-execprocess.html"><code class="docutils literal notranslate"><span class="pre">execprocess.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-fileinfo.html"><code class="docutils literal notranslate"><span class="pre">fileinfo.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-fileutils.html"><code class="docutils literal notranslate"><span class="pre">fileutils.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-globmatch.html"><code class="docutils literal notranslate"><span class="pre">globmatch.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-infixcalc.html"><code class="docutils literal notranslate"><span class="pre">infixcalc.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-jsmn.html"><code class="docutils literal notranslate"><span class="pre">jsmn.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-jsmnx.html"><code class="docutils literal notranslate"><span class="pre">jsmnx.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-jstore.html"><code class="docutils literal notranslate"><span class="pre">jstore.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-map.html"><code class="docutils literal notranslate"><span class="pre">map.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-plugin.html"><code class="docutils literal notranslate"><span class="pre">plugin.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-rng.html"><code class="docutils literal notranslate"><span class="pre">rng.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-session.html"><code class="docutils literal notranslate"><span class="pre">session.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-sha1.html"><code class="docutils literal notranslate"><span class="pre">sha1.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-sha3.html"><code class="docutils literal notranslate"><span class="pre">sha3.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-strtob.html"><code class="docutils literal notranslate"><span class="pre">strtob.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-strutils.html"><code class="docutils literal notranslate"><span class="pre">strutils.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-tgen.html"><code class="docutils literal notranslate"><span class="pre">tgen.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-tmpfileplus.html"><code class="docutils literal notranslate"><span class="pre">tmpfileplus.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-unicode.html"><code class="docutils literal notranslate"><span class="pre">unicode.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-uri_encode.html"><code class="docutils literal notranslate"><span class="pre">uri_encode.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-urlsplit.html"><code class="docutils literal notranslate"><span class="pre">urlsplit.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-uuid4.html"><code class="docutils literal notranslate"><span class="pre">uuid4.h</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../fortran-api.html">Fortran API</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Plugins</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../storage-plugins.html">Storage plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mapping-plugins.html">Mapping plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../protocol-plugins.html">Protocol plugins</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tools and configuration</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../environment-variables.html">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cmake-options.html">CMake variables</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><code class="docutils literal notranslate"><span class="pre">dlite</span></code></span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-dlite">
+<span id="dlite"></span><h1><code class="docutils literal notranslate"><span class="pre">dlite</span></code><a class="headerlink" href="#module-dlite" title="Link to this heading">#</a></h1>
+<p>The main DLite API.  Everything on this page is available directly from
+the <code class="docutils literal notranslate"><span class="pre">dlite</span></code> package, for example as <code class="docutils literal notranslate"><span class="pre">dlite.Instance</span></code>.</p>
+<section id="instances-and-metadata">
+<h2>Instances and metadata<a class="headerlink" href="#instances-and-metadata" title="Link to this heading">#</a></h2>
+<p>.. py:class:: Instance(*args, **kwargs)
+:module: dlite
+:canonical: dlite.dlite.Instance</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents a DLite instance.</p>
+<p>This is the most central class in DLite.  It has a complex <code class="docutils literal notranslate"><span class="pre">__init__()</span></code>
+method and is intended to be instantiated with one of the following class
+methods:</p>
+<ul class="simple">
+<li><p>from_metaid(cls, metaid, dimensions, id=None)</p></li>
+<li><p>from_url(cls, url, metaid=None)</p></li>
+<li><p>from_storage(cls, storage, id=None, metaid=None)</p></li>
+<li><p>from_location(cls, driver, location, options=None, id=None)</p></li>
+<li><p>from_json(cls, jsoninput, id=None, metaid=None)</p></li>
+<li><p>from_bson(cls, bsoninput)</p></li>
+<li><p>from_dict(cls, d, id=None, single=None, check_storages=True)</p></li>
+<li><p>create_metadata(cls, uri, dimensions, properties, description)</p></li>
+</ul>
+<p>For details, see the documentation of the individual class methods.</p>
+<p>:param uuid: The UUID of the instance.
+:param uri: The URI of the instance.</p>
+<p>.. py:property:: Instance.thisown
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  The membership flag
+</pre></div>
+</div>
+<p>.. py:property:: Instance.uuid
+:module: dlite</p>
+<p>.. py:property:: Instance.uri
+:module: dlite</p>
+<p>.. py:method:: Instance.save_to_url(self, url)
+:module: dlite</p>
+<p>.. py:method:: Instance.save_to_storage(self, storage)
+:module: dlite</p>
+<p>.. py:method:: Instance.get_hash(self) -&gt; char *
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a hash of the instance.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.verify_hash(self, hash=None, recursive=false)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Verify the hash of the instance.
+
+  If `hash` is not None, this function verifies that the hash of
+  `inst` corresponds to the memory pointed to by `hash`.  The size
+  of the memory should be `DLITE_HASH_SIZE` bytes.
+
+  If `hash` is None and `inst` has a parent, this function will
+  instead verify that the parent hash stored in `inst` corresponds
+  to the value of the parent.
+
+  If `recursive` is true, all ancestors of `inst` are also
+  included in the verification.
+
+  Raises a DLiteVerifyError exception if the hash is not valid.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.snapshot(self)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Make a snapshot of the current state of the instance.  It can
+  be retrieved with `get_snapshot()`.
+
+  The instance will be a transaction whose parent is the snapshot.
+  If `inst` already has a parent, that will now be the parent of
+  the snapshot.
+
+  The reason that `inst` must be mutable, is that its hash will
+  change due to a change in its parent.
+
+  The snapshot will be assigned an URI of the form
+  "snapshot-XXXXXXXXXXXX" (or inst-&gt;uri#snapshot-XXXXXXXXXXXX
+  if inst-&gt;uri is not NULL) where each X is replaces with a
+  random character.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.get_snapshot(self, n=1) -&gt; Instance
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns shapshot number `n` of the current instance, where `n`
+  counts backward.  Hence, `n=0` returns the current instance,
+  `n=1` returns its parent, etc...
+
+  This function may pull snapshots back into memory. Use
+  `dlite_instance_pull()` if you know the storage where the snapshots are stored.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.pull_snapshot(self, storage, n) -&gt; Instance
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Like `dlite_instance_get_snapshot()`, except that possible stored
+  snapshots are pulled from a specified storage to memory.
+
+  Returns shapshot number `n` of the current instance, where `n`
+  counts backward.  Hence, `n=0` returns the current instance,
+  `n=1` returns its parent, etc...
+</pre></div>
+</div>
+<p>.. py:method:: Instance.push_snapshot(self, storage, n)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Push all ancestors of snapshot `n` from memory to storage,
+  where `n=0` corresponds to `inst`, `n=1` to the parent of
+  `inst`, etc...
+
+  No snapshot is pulled back from storage, so if the snapshots are
+  already in storage, this function has no effect.
+
+  This function starts pushing closest to the root to ensure
+  that the transaction is in a consistent state at all times.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.set_parent(self, parent)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Turn instance `inst` into a transaction node with parent
+  `parent`.  This requires that `inst` is mutable, and `parent`
+  is immutable.  If `inst` already has a parent, it will be
+  replaced.
+
+  Use `dlite_instance_freeze()` and `dlite_instance_is_frozen()` to
+  make and check that an instance is immutable, respectively.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.freeze(self)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Mark the instance as immutable.  This can never be reverted.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.is_frozen(self) -&gt; bool
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns whether the instance is frozen and immutable.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.verify_transaction(self) -&gt; bool
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Verifies a transaction.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.get_dimensions(self) -&gt; obj_t *
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns array with dimension sizes.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.get_dimension_size(self, name) -&gt; int
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns the size of dimension with given name or index.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.get_dimension_size_by_index(self, i) -&gt; int
+:module: dlite</p>
+<p>.. py:method:: Instance.get_property(self, name) -&gt; obj_t *
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns property with given name.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.get_property_by_index(self, i) -&gt; obj_t *
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns property with given index.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.set_property(self, name, obj)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Sets property with given name to `obj`.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.set_property_by_index(self, i, obj)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Sets property with given index to `obj`.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.get_property_as_string(self, name, width=0, prec=-2, flags=0) -&gt; char *
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return property `name` as a string.
+
+  :param width: Minimum field width. Unused if 0, auto if -1.
+  :param prec: Precision. Auto if -1, unused if -2.
+  :param flags: Or'ed sum of formatting flags:
+
+                - `0`: Default (json).
+                - `1`: Raw unquoted output.
+                - `2`: Quoted output.
+
+  :returns: Property as a string.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.set_property_from_string(self, name, s, flags=0)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Set property `name` to the value of string `s`.
+
+  `flags` is the or'ed sum of:
+    0  default (json)
+    1  raw unquoted input
+    2  quoted input
+    4  strip initial and final spaces
+</pre></div>
+</div>
+<p>.. py:method:: Instance.has_property(self, name) -&gt; bool
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns true if this instance has a property with given name.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.has_property_by_index(self, i) -&gt; bool
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns true if this instance has a property with given index.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.has_dimension(self, name) -&gt; bool
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns true if this instance has a dimension with given name.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.has_dimension_by_index(self, i) -&gt; bool
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns true if this instance has a dimension with given index.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.asbson(self)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a BSON representation of self.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.get_uri(self) -&gt; char *
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns instance uri.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.get_meta()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns reference to metadata.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.get_property_descr(name)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return a Property object for property `name`.
+</pre></div>
+</div>
+<p>.. py:property:: Instance.meta
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Reference to the metadata of this instance.
+</pre></div>
+</div>
+<p>.. py:property:: Instance.dimensions
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Dictionary with dimensions name-value pairs.
+</pre></div>
+</div>
+<p>.. py:property:: Instance.properties
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Dictionary with property name-value pairs.
+</pre></div>
+</div>
+<p>.. py:property:: Instance.is_data
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Whether this is a data instance.
+</pre></div>
+</div>
+<p>.. py:property:: Instance.is_meta
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Whether this is a metadata instance.
+</pre></div>
+</div>
+<p>.. py:property:: Instance.is_metameta
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Whether this is a meta-metadata instance.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.from_metaid(metaid, dimensions, id=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Create a new instance of metadata `metaid`.  `dimensions` must be a
+  sequence with the size of each dimension.  All values initialized
+  to zero.  If `id` is None, a random UUID is generated.  Otherwise
+  the UUID is derived from `id`.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.load(protocol, driver, location, options=None, id=None, metaid=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load the instance from storage:
+
+  :param protocol: Name of protocol plugin used for data transfer.
+  :param driver: Name of storage plugin for data parsing.
+  :param location: Location of resource.  Typically a URL or file path.
+  :param options: Options passed to the protocol and driver plugins.
+  :param id: ID of instance to load.
+  :param metaid: If given, the instance is tried mapped to this metadata
+                 before it is returned.
+
+  :returns: Instance loaded from storage.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.from_url(url, metaid=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load the instance from `url`.  The URL should be of one of the
+  the following forms:
+
+      driver://location?options#id
+      protocol+driver://location?options#id
+      protocol://location?driver=&lt;driver&gt;;options#id
+
+  where `protocol`, `driver`, `location`, `options` and `id` are
+  documented in the load() method.
+
+  If `metaid` is provided, the instance is tried mapped to this
+  metadata before it is returned.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.from_storage(storage, id=None, metaid=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load the instance from `storage`.  `id` is the id of the instance
+  in the storage (not required if the storage only contains more one
+  instance).
+  If `metaid` is provided, the instance is tried mapped to this
+  metadata before it is returned.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.from_location(driver, location, options=None, id=None, metaid=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load the instance from storage specified by `driver`, `location`
+  and `options`.  `id` is the id of the instance in the storage (not
+  required if the storage only contains more one instance).
+</pre></div>
+</div>
+<p>.. py:method:: Instance.from_json(jsoninput, id=None, metaid=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load the instance from json input.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.from_bson(bsoninput)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load the instance from bson input.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.from_dict(d, id=None, single=None, check_storages=True)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load the instance from dictionary.
+
+  :param d: Dict to parse.  It should be of the same form as returned
+            by the Instance.asdict() method.
+  :param id: Identity of the returned instance.
+
+             If `d` is in single-entity form with no explicit 'uuid' or
+             'uri', its identity will be assigned by `id`.  Otherwise
+             `id` must be consistent with the 'uuid' and/or 'uri'
+             fields of `d`.
+
+             If `d` is in multi-entity form, `id` is used to select the
+             instance to return.
+  :param single: A boolean, None or "auto".  Determines whether to
+                 assume that the dict is in single-entity form.
+                 If `single` is None or "auto", the form is inferred.
+  :param check_storages: Whether to check if the instance already exists
+                         in storages specified in `dlite.storage_path`.
+
+  :returns: New instance.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.from_bytes(driver, buffer, options=None, id=None, metaid=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load the instance with ID `id` from bytes `buffer` using the
+  given storage driver.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.to_bytes(driver, options=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Serialise this instance to a bytes object using the given
+  storage driver.
+
+  :param driver: Storage driver to use.
+  :param options: Driver options.  May be an URL query string or a dict.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.create_metadata(uri, dimensions, properties, description)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Create a new metadata entity (instance of entity schema) casted
+  to an instance.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.create_from_metaid(metaid, dimensions, id=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Create a new instance of metadata `metaid`.  `dimensions` must be a
+  sequence with the size of each dimension.  All values initialized
+  to zero.  If `id` is None, a random UUID is generated.  Otherwise
+  the UUID is derived from `id`.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.create_from_url(url, metaid=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load the instance from `url`.  The URL should be of the form
+  ``driver://location?options#id``.
+  If `metaid` is provided, the instance is tried mapped to this
+  metadata before it is returned.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.create_from_storage(storage, id=None, metaid=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load the instance from `storage`.  `id` is the id of the instance
+  in the storage (not required if the storage only contains more one
+  instance).
+  If `metaid` is provided, the instance is tried mapped to this
+  metadata before it is returned.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.create_from_location(driver, location, options=None, id=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load the instance from storage specified by `driver`, `location`
+  and `options`.  `id` is the id of the instance in the storage (not
+  required if the storage only contains more one instance).
+</pre></div>
+</div>
+<p>.. py:method:: Instance.get_uuids(driver, location, options=None, pattern=None)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a iterator over matching UUIDs in storage.
+
+  :param driver: Name of storage plugin for data parsing.
+  :param location: Location of resource.  Typically a URL or file path.
+  :param options: Options passed to the protocol and driver plugins.
+  :param pattern: A glob pattern matching metadata UUIDs.  If given,
+                  only matching UUIDs will be returned.
+
+  :returns: Iterator over all matching UUIDs in storage.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.save(*dest, location=None, options=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Saves this instance to url or storage.
+
+  Call signatures:
+    - save(storage)
+    - save(url)
+    - save(driver, location, options=None)
+    - save(protocol, driver, location, options=None)
+
+  :param storage: A dlite.Storage instance to store the instance to.
+  :param url: A URL for the storate to store to.
+  :param protocol: Name of protocol plugin to use for transferring the
+                   serialised data to `location`.
+  :param driver: Name of storage plugin for serialisation.
+  :param location: A string describing where to save the instance.
+  :param options: Options to the protocol and driver plugins. Should be
+                  a semicolon- or ampersand-separated string of key=value pairs.
+
+  .. admonition:: Notes
+
+     The URL may be given in any of the following forms:
+
+         driver://location?options#id
+         protocol+driver://location?options#id
+         protocol://location?driver=&lt;driver&gt;;options#id
+</pre></div>
+</div>
+<p>.. py:method:: Instance.copy(newid=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a copy of this instance.  If `newid` is given, it
+  will be the id of the new instance, otherwise it will be given
+  a random UUID.
+</pre></div>
+</div>
+<p>.. py:method:: Instance.asdict(soft7=None, uuid=None, single=None, listformat=False)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a dict representation of self.
+
+  :param soft7: Deprecated alias for `listformat` (negated).
+  :param uuid: Whether to include UUID in the dict.  The default is true
+               if `single=True` and URI is None, otherwise it is false.
+  :param single: Whether to return in single-entity format.
+                 If None, single-entity format is used for metadata and
+                 multi-entity format for data instances.
+  :param listformat: Whether to represent metadata dimensions and
+                     properties in list format instead of dict format (default).
+</pre></div>
+</div>
+<p>.. py:method:: Instance.asjson(indent=0, single=None, urikey=False, with_uuid=False, with_meta=False, with_arrays=None, no_parent=False, soft7=None, uuid=None, listformat=False)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a JSON representation of self.
+
+  :param indent: Number of spaces to indent each line with.
+  :param single: Whether to return single-entity format.  Default is
+                 single-entity format for metadata and multi-entity format
+                 for data instances.
+  :param urikey: Use uri (if it exists) as JSON key in multi-entity format.
+  :param with_uuid: Whether to include UUID in output.
+  :param with_meta: Always include "meta" field, even for entities.
+  :param with_arrays: Deprecated alias for `listformat`.
+  :param no_parent: Do not include transaction parent info.
+  :param soft7: Deprecated alias for `listformat` (negated).
+  :param uuid: Deprecated alias for `with_uuid`.
+  :param listformat: Whether to write metadata dimensions and
+                     properties in list format instead of dict format (default).
+</pre></div>
+</div>
+<p>.. py:method:: Instance.tojson(indent=0, single=False, urikey=False, with_uuid=False, with_meta=False, with_arrays=None, no_parent=False, soft7=None, uuid=None, listformat=False)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Deprecated alias for asjson().
+</pre></div>
+</div>
+<p>.. py:method:: Instance.get_copy()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a copy of self.
+
+  This method is deprecated.  Use copy() instead.
+</pre></div>
+</div>
+<p>.. py:property:: Instance.q
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  to work with quantities
+</pre></div>
+</div>
+<p>.. py:class:: Metadata(uri, dimensions, properties, description=’’)
+:module: dlite
+:canonical: dlite.dlite.Metadata</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.dlite.Instance</span></code></p>
+<p>A subclass of Instance for metadata.</p>
+<p>:param uri: URI of the new metadata.
+:param dimensions: Sequence of Dimension instances describing each dimension.
+:param properties: Sequence of Property instances describing each property.
+:param description: Description of metadata.</p>
+<p>.. py:property:: Metadata.props
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  A dict mapping property name to the `Property` object for the
+  described metadata.
+</pre></div>
+</div>
+<p>.. py:method:: Metadata.getprop(name)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns the metadata property object with the given name.
+</pre></div>
+</div>
+<p>.. py:method:: Metadata.dimnames()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a list of all dimension names in this metadata.
+</pre></div>
+</div>
+<p>.. py:method:: Metadata.propnames()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a list of all property names in this metadata.
+</pre></div>
+</div>
+<p>.. py:class:: Dimension(name, description=None)
+:module: dlite
+:canonical: dlite.dlite.Dimension</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A dimension represented by its name and description.
+Metadata can define a set of common dimensions for its properties that
+are referred to by the shape of each property.</p>
+<p>:param name: Dimension name.
+:param description: Dimension description.</p>
+<p>.. py:property:: Dimension.thisown
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  The membership flag
+</pre></div>
+</div>
+<p>.. py:property:: Dimension.name
+:module: dlite</p>
+<p>.. py:property:: Dimension.description
+:module: dlite</p>
+<p>.. py:method:: Dimension.asdict()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a dict representation of self.
+</pre></div>
+</div>
+<p>.. py:method:: Dimension.asstrings()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a representation of self as a tuple of strings.
+</pre></div>
+</div>
+<p>.. py:class:: Property(name, type, ref=None, shape=None, unit=None, description=None)
+:module: dlite
+:canonical: dlite.dlite.Property</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents a property.
+All metadata must have one or more properties that define the instances
+of the metadata.</p>
+<p>:param name: Property name.
+:param type: Property type. Ex: ‘int’, ‘blob14’, ‘float64’, ‘ref’…
+:param ref: Optional. URL to metadata. Only needed for <code class="docutils literal notranslate"><span class="pre">type='ref'</span></code>.
+:param shape: Optional. Specifies the dimensionality of property.  If <code class="docutils literal notranslate"><span class="pre">shape</span></code>
+is not given, the property is a scalar (dimensionality zero).
+It should be a sequence of dimension names.
+:param unit: Optional. The unit for properties with a unit. The unit should
+be a valid unit label defined by EMMO or a custom ontology.
+:param description: Optional: A human description of the property.</p>
+<p>.. py:property:: Property.thisown
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  The membership flag
+</pre></div>
+</div>
+<p>.. py:property:: Property.name
+:module: dlite</p>
+<p>.. py:property:: Property.size
+:module: dlite</p>
+<p>.. py:property:: Property.ref
+:module: dlite</p>
+<p>.. py:property:: Property.ndims
+:module: dlite</p>
+<p>.. py:property:: Property.unit
+:module: dlite</p>
+<p>.. py:property:: Property.description
+:module: dlite</p>
+<p>.. py:method:: Property.get_type(self) -&gt; char *
+:module: dlite</p>
+<p>.. py:method:: Property.get_dtype(self) -&gt; int
+:module: dlite</p>
+<p>.. py:method:: Property.get_shape(self) -&gt; obj_t *
+:module: dlite</p>
+<p>.. py:method:: Property.set_shape(self, arr)
+:module: dlite</p>
+<p>.. py:method:: Property.asdict(soft7=None, exclude_name=False)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a dict representation of self.
+
+  :param soft7: Deprecated and ignored.  The shape is always stored under
+                the "shape" key.
+  :param exclude_name: Whether to exclude "name" from the returned dict.
+</pre></div>
+</div>
+<p>.. py:method:: Property.asstrings()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a representation of self as a tuple of strings.
+</pre></div>
+</div>
+<p>.. py:property:: Property.type
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Type name.
+</pre></div>
+</div>
+<p>.. py:property:: Property.dtype
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Type number.
+</pre></div>
+</div>
+<p>.. py:property:: Property.shape
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Array of dimension indices.
+</pre></div>
+</div>
+<p>.. py:class:: Relation(s, p, o, d=None, id=None)
+:module: dlite
+:canonical: dlite.dlite.Relation</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A DLite relation representing an RDF triple.</p>
+<p>:param s: Subject IRI.
+:param p: Predicate IRI.
+:param o: Either an IRI for non-literal objects or the literal value for
+literal objects.
+:param d: The datatype IRI for literal objects.  It may have three forms:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>         - None: object is an IRI (rdfs:Resource).
+         - Starts with '@': object is a language-tagged plain literal
+           (rdf:langString). The language identifier follows the '@'-sign.
+           Ex: '@en' for english.
+         - Otherwise: object is a literal with datatype `d`. Ex: 'xsd:int'.
+</pre></div>
+</div>
+<p>As an internal implementation detail, relations also have an <code class="docutils literal notranslate"><span class="pre">id</span></code> field.
+It may change in the future, so please don’t rely on it.</p>
+<p>.. py:property:: Relation.thisown
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  The membership flag
+</pre></div>
+</div>
+<p>.. py:property:: Relation.s
+:module: dlite</p>
+<p>.. py:property:: Relation.p
+:module: dlite</p>
+<p>.. py:property:: Relation.o
+:module: dlite</p>
+<p>.. py:property:: Relation.d
+:module: dlite</p>
+<p>.. py:property:: Relation.id
+:module: dlite</p>
+<p>.. py:method:: Relation.copy()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a copy of self.
+</pre></div>
+</div>
+<p>.. py:method:: Relation.aspreferred()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns preferred Python representation.
+</pre></div>
+</div>
+<p>.. py:method:: Relation.asdict()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a dict representation of self.
+</pre></div>
+</div>
+<p>.. py:method:: Relation.asstrings()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a representation of self as a tuple of strings.
+</pre></div>
+</div>
+<p>.. py:class:: Collection(id=None)
+:module: dlite
+:canonical: dlite.dlite.Collection</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.dlite.Instance</span></code></p>
+<p>A collection of instances and relations between them.</p>
+<p>Instances added to a collection are referred to with a label,
+which is local to the collection.</p>
+<p>Iteration over a collection will iterate over the instances added
+to it.  Likewise, the len() of a collection will return the number
+of instances.</p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">get_relations()</span></code> method (or the convenience methods
+<code class="docutils literal notranslate"><span class="pre">get_subjects()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_predicates()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_objects()</span></code>) to iterate
+over relations.  The number of relations is available via the
+<code class="docutils literal notranslate"><span class="pre">nrelations</span></code> property.</p>
+<p>Relations are <code class="docutils literal notranslate"><span class="pre">(s,</span> <span class="pre">p,</span> <span class="pre">o,</span> <span class="pre">d=None)</span></code>-triples with an optional fourth field
+<code class="docutils literal notranslate"><span class="pre">d</span></code>, specifying the datatype of the object.  The datatype may have the
+following values:</p>
+<ul class="simple">
+<li><p>None: object is an IRI.</p></li>
+<li><p>Starts with ‘&#64;’: object is a language-tagged plain literal.
+The language identifier follows the ‘&#64;’-sign. e.g. <code class="docutils literal notranslate"><span class="pre">&#64;en</span></code></p></li>
+<li><p>Otherwise: object is a literal with datatype <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p></li>
+</ul>
+<p>:param id: URI or UUID of the new instance.  The default is to create a
+collection with no URI and random (version 4) UUID.</p>
+<p>.. py:method:: Collection.load(src, location=None, options=None, id=None, lazy=True)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Loads a collection from storage.
+
+  :param src: Storage instance | url | driver
+  :param location: File path to load from when `src` is a driver.
+  :param options: str
+                  Options passed to the storage plugin when `src` is a driver.
+  :param id: str
+             Id of collection to load.  Needed if there are more than
+             one instance in the storage.
+  :param lazy: bool
+               Whether to also save all instances referred to by the
+               collection.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.save(dst, location=None, options=None, include_instances=True)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Save collection.
+
+  :param dst: Storage instance | url | driver
+  :param location: str
+                   File path to write to when `dst` is a driver.
+  :param options: str
+                  Options passed to the storage plugin when `dst` is a driver.
+  :param include_instances: bool
+                            Whether to also save all instances referred to by the
+                            collection.
+</pre></div>
+</div>
+<p>.. py:property:: Collection.properties
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Dictionary with property name-value pairs.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.add(label, inst, force=False)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Add `inst` to collection with given label.
+  If `force` is true, a possible existing instance will be replaced.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.remove(label)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Remove instance with given label from collection.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.get(label, metaid=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return instance with given label.
+
+  If `metaid` is given, the instance is converted to an instance
+  of `metaid` using instance mappings.  If no such instance mapping
+  is registered, a DLiteError is raised.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.get_id(id)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return instance with given id.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.has(label)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns true if an instance has been added with the given label.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.has_id(id)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns true if an instance has been added with the given id.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.add_relation(s, p, o, d=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Add (subject, predicate, object) RDF triple to collection.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.remove_relations(s=None, p=None, o=None, d=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Remove all relations matching `s`, `p` and `o`.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.get_first_relation(s=None, p=None, o=None, d=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns the first relation matching `s`, `p` and `o`.
+  None is returned if there are no matching relations.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.get_instances(metaid=None, property_mappings=False, allow_incomplete=False, ureg=None, function_repo=None, **kwargs)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a generator over all instances in collection.
+
+  :param metaid: If given, only instances of this metadata will be
+                 returned.
+  :param property_mappings: Whether to also iterate over new instances
+                            of type `metaid` instantiated from property mappings.
+                            Hence, if `property_mappings` is true, `metaid` is required.
+  :param allow_incomplete: Allow "incomplete" property mappings.
+                           Properties with no mappings will be initialised to zero.
+  :param ureg: Optional custom Pint unit registry.  By default the builtin
+               Pint unit registry is used.
+  :param function_repo: Repository for mapping functions.  Should map
+                        function IRIs to function implementations.
+  :param kwargs: Additional keyword arguments passed to mapping_route().
+</pre></div>
+</div>
+<p>.. py:method:: Collection.get_labels()
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a generator over all labels.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.get_relations(s=None, p=None, o=None, d=None, rettype=’t’)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a generator over all relations matching the given
+  values of `s` (subject), `p` (predicate), `o` (object) and `d`
+  (datatype). See docstring for dlite.Collection for more info.
+
+  The following values for `rettype` are supported:
+  - 'I': Iterate over instances.
+  - 'R': Iterate over relation objects.
+  - 'T': Iterate over (s,p,o,d) tuples.
+  - 't': Iterate over (s,p,o) tuples.
+  - 's': Iterate over subjects.
+  - 'p': Iterate over predicates.
+  - 'o': Iterate over objects.
+  - 'd': Iterate over datatypes.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.get_subjects(p=None, o=None, d=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a generator over all subjects of relations matching the
+  given values of `p`, `o` and `d`.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.get_predicates(s=None, o=None, d=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a generator over all predicates of relations matching the
+  given values of `s`, `o` and `d`.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.get_objects(s=None, p=None, d=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a generator over all subjects of relations matching the
+  given values of `s`, `p` and `d`.
+</pre></div>
+</div>
+<p>.. py:method:: Collection.value(s=None, p=None, o=None, d=None, default=None, any=False)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return pointer to the value for a pair of two criteria.
+
+  Useful if one knows that there may only be one value.
+
+  :param s: Criteria to match. Two of these must not be None.
+  :param p: Criteria to match. Two of these must not be None.
+  :param o: Criteria to match. Two of these must not be None.
+  :param d: If not None, the required datatype of literal objects.
+  :param default: Value to return if no matches are found.
+  :param any: If true, return first matching value.
+
+  :returns: A pointer to the value of the `s`, `p` or `o` that is None.
+
+  :raises DLiteTypeError: Not exactly two of `s`, `p` and `o` are None.
+  :raises DLiteLookupError: No match can be found or more that one match
+if `any` is true.
+</pre></div>
+</div>
+</section>
+<section id="storages-and-plugins">
+<h2>Storages and plugins<a class="headerlink" href="#storages-and-plugins" title="Link to this heading">#</a></h2>
+<p>.. py:class:: Storage(driver_or_url, location=None, options=None)
+:module: dlite
+:canonical: dlite.dlite.Storage</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents a data storage.</p>
+<p>:param driver_or_url: Name of driver used to connect to the storage or, if <code class="docutils literal notranslate"><span class="pre">location</span></code> is not
+given, the URL to the storage:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>                         driver://location?options
+</pre></div>
+</div>
+<p>:type driver_or_url: :py:class:<code class="docutils literal notranslate"><span class="pre">string</span></code>
+:param location: The location to the storage. For file storages, this is the file name.
+:type location: :py:class:<code class="docutils literal notranslate"><span class="pre">string</span></code>
+:param options: Additional options passed to the driver as a list of semicolon-separated
+<code class="docutils literal notranslate"><span class="pre">key=value</span></code> pairs. See the documentation of the individual drivers to
+see which options they support.
+:type options: :py:class:<code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+<p>.. py:property:: Storage.thisown
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  The membership flag
+</pre></div>
+</div>
+<p>.. py:property:: Storage.location
+:module: dlite</p>
+<p>.. py:property:: Storage.options
+:module: dlite</p>
+<p>.. py:property:: Storage.flags
+:module: dlite</p>
+<p>.. py:property:: Storage.idflag
+:module: dlite</p>
+<p>.. py:method:: Storage.flush(self)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Flush storage.
+</pre></div>
+</div>
+<p>.. py:method:: Storage.delete(self, id)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Delete instance with given `id`.
+</pre></div>
+</div>
+<p>.. py:method:: Storage.get_driver(self) -&gt; char const *
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns name of driver for this storage.
+</pre></div>
+</div>
+<p>.. py:method:: Storage.help(self) -&gt; char *
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns documentation for storage plugin.
+</pre></div>
+</div>
+<p>.. py:method:: Storage.get_uuids(self, pattern=None) -&gt; char **
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns a list of UUIDs of all instances in the storage whos metadata matches `pattern`. If `pattern` is None, all UUIDs will be returned.
+</pre></div>
+</div>
+<p>.. py:property:: Storage.readable
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Whether the storage is readable.
+</pre></div>
+</div>
+<p>.. py:property:: Storage.writable
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Whether the storage is writable.
+</pre></div>
+</div>
+<p>.. py:property:: Storage.generic
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Whether the storage is generic, i.e. whether the storage can hold multiple instances, including both data and metadata.
+</pre></div>
+</div>
+<p>.. py:method:: Storage.load_plugins()
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Load all storage plugins.
+</pre></div>
+</div>
+<p>.. py:method:: Storage.plugin_help(name)
+:module: dlite
+:classmethod:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return documentation of storage plogin with this name.
+</pre></div>
+</div>
+<p>.. py:method:: Storage.instances(pattern=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns an iterator over all instances in storage whos
+  metadata URI matches `pattern`.
+</pre></div>
+</div>
+<p>.. py:method:: Storage.load(id, metaid=None)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Loads instance `id` from this storage and return it.
+
+  If `metaid` is provided, the returned instance will be
+  mapped to an instance of this type (if appropriate mappings
+  are available).
+</pre></div>
+</div>
+<p>.. py:method:: Storage.save(inst)
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Stores instance `inst` in this storage.
+</pre></div>
+</div>
+<p>.. py:property:: Storage.driver
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Name of driver associated with this storage
+</pre></div>
+</div>
+<p>.. py:class:: StorageIterator(s, pattern=None)
+:module: dlite
+:canonical: dlite.dlite.StorageIterator</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Iterates over instances in storage <code class="docutils literal notranslate"><span class="pre">s</span></code>.  If <code class="docutils literal notranslate"><span class="pre">pattern</span></code> is given, only
+instances whos metadata URI matches <code class="docutils literal notranslate"><span class="pre">pattern</span></code> are returned.</p>
+<p>.. py:property:: StorageIterator.thisown
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  The membership flag
+</pre></div>
+</div>
+<p>.. py:property:: StorageIterator.s
+:module: dlite</p>
+<p>.. py:property:: StorageIterator.state
+:module: dlite</p>
+<p>.. py:method:: StorageIterator.next(self) -&gt; Instance
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns next instance or None if exhausted.
+</pre></div>
+</div>
+<p>.. py:class:: StoragePluginIter()
+:module: dlite
+:canonical: dlite.dlite.StoragePluginIter</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Iterates over loaded storage plugins.</p>
+<p>.. py:property:: StoragePluginIter.thisown
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  The membership flag
+</pre></div>
+</div>
+<p>.. py:property:: StoragePluginIter.iter
+:module: dlite</p>
+<p>.. py:method:: StoragePluginIter.next(self) -&gt; char const *
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Returns name of next plugin or None if exhausted.
+</pre></div>
+</div>
+<p>.. py:class:: DLiteStorageBase()
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>.. py:class:: DLiteProtocolBase()
+:module: dlite
+:canonical: dlite.dlite.DLiteProtocolBase</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Base class for Python protocol plugins.</p>
+<p>.. py:class:: DLiteMappingBase()
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>.. py:function:: mapping(output_uri, instances) -&gt; Instance
+:module: dlite</p>
+<p>Returns a new instance of metadata <code class="docutils literal notranslate"><span class="pre">output_uri</span></code> by mapping the
+input instances.</p>
+<p>.. py:function:: mapping_plugin_unload(name=None) -&gt; int
+:module: dlite</p>
+<p>.. py:function:: python_mapping_unload()
+:module: dlite</p>
+<p>Unloads all currently loaded mappings.</p>
+</section>
+<section id="search-paths">
+<h2>Search paths<a class="headerlink" href="#search-paths" title="Link to this heading">#</a></h2>
+<p>Search paths for storages, plugins and templates.  They are instances of
+<code class="xref py py-class docutils literal notranslate"><span class="pre">dlite.FUPath</span></code>, which behaves like a list of paths.  See
+<a class="reference internal" href="../../how-to/search-paths.html"><span class="std std-doc">Search paths</span></a>.</p>
+<p>.. py:class:: FUPath(pathtype)
+:module: dlite
+:canonical: dlite.dlite.FUPath</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Proxy of C _FUPaths struct.</p>
+<p>.. py:property:: FUPath.thisown
+:module: dlite</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  The membership flag
+</pre></div>
+</div>
+<p>.. py:property:: FUPath.n
+:module: dlite</p>
+<p>.. py:method:: FUPath.getitem(self, index) -&gt; char const *
+:module: dlite</p>
+<p>.. py:method:: FUPath.insert(self, index, path)
+:module: dlite</p>
+<p>.. py:method:: FUPath.append(self, path)
+:module: dlite</p>
+<p>.. py:method:: FUPath.extend(self, paths, pathsep=None)
+:module: dlite</p>
+<p>.. py:method:: FUPath.get_pathsep(self) -&gt; char const *
+:module: dlite</p>
+<p>.. py:method:: FUPath.get_platform(self) -&gt; char const *
+:module: dlite</p>
+<p>.. py:method:: FUPath.set_platform(self, platform)
+:module: dlite</p>
+<p>.. py:data:: storage_path
+:module: dlite</p>
+<p>Proxy of C _FUPaths struct.</p>
+<p>.. py:data:: storage_plugin_path
+:module: dlite</p>
+<p>Proxy of C _FUPaths struct.</p>
+<p>.. py:data:: mapping_plugin_path
+:module: dlite</p>
+<p>Proxy of C _FUPaths struct.</p>
+<p>.. py:data:: python_storage_plugin_path
+:module: dlite</p>
+<p>Proxy of C _FUPaths struct.</p>
+<p>.. py:data:: python_mapping_plugin_path
+:module: dlite</p>
+<p>Proxy of C _FUPaths struct.</p>
+<p>.. py:data:: python_protocol_plugin_path
+:module: dlite</p>
+<p>Proxy of C _FUPaths struct.</p>
+<p>.. py:data:: template_path
+:module: dlite</p>
+<p>Proxy of C _FUPaths struct.</p>
+</section>
+<section id="getting-instances">
+<h2>Getting instances<a class="headerlink" href="#getting-instances" title="Link to this heading">#</a></h2>
+<p>.. py:function:: get_instance(id, metaid=None, check_storages=True)
+:module: dlite</p>
+<p>Return instance with given id.</p>
+<p>:param id: ID of instance to return.
+:param metaid: If given, dlite will try to convert the instance to a new
+instance of <code class="docutils literal notranslate"><span class="pre">metaid</span></code>.
+:param check_storages: Whether to check for the instance in storages listed
+in dlite.storage_path if the instance is not already in memory.</p>
+<p>:returns: DLite Instance.</p>
+<p>.. py:function:: get_collection(id)
+:module: dlite</p>
+<p>Returns a new reference to a collection with given id.</p>
+<p>.. py:function:: has_instance(id, check_storages=true) -&gt; bool
+:module: dlite</p>
+<p>Returns whether an instance with <code class="docutils literal notranslate"><span class="pre">id</span></code> exists.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">check_storages</span></code> is true, the instance is also searched for
+in the storage plugin path.</p>
+<p>.. py:function:: instance_cast(inst, newtype=None)
+:module: dlite</p>
+<p>Return instance converted to a new instance subclass.</p>
+<p>By default the convertion is done to the type of the underlying
+instance object.</p>
+<p>Any subclass of <code class="docutils literal notranslate"><span class="pre">dlite.Instance</span></code> can be provided as <code class="docutils literal notranslate"><span class="pre">newtype</span></code>.
+Only downcasting to subclasses of <code class="docutils literal notranslate"><span class="pre">inst</span></code> are permitted.  For
+casting to other types, <code class="docutils literal notranslate"><span class="pre">dlite.DLiteTypeError</span></code> is raised.</p>
+<p>.. py:function:: istore_get_uuids() -&gt; char **
+:module: dlite</p>
+<p>Returns a list of in-memory stored ids.</p>
+</section>
+<section id="identifiers-and-urls">
+<h2>Identifiers and URLs<a class="headerlink" href="#identifiers-and-urls" title="Link to this heading">#</a></h2>
+<p>.. py:function:: get_uuid(id=None)
+:module: dlite</p>
+<p>Returns an UUID, depending on:</p>
+<ul class="simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">id</span></code> is NULL or empty, generates a new random version 4 UUID.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">id</span></code> is not a valid UUID string, generates a new version 5 sha1-based
+UUID from <code class="docutils literal notranslate"><span class="pre">id</span></code> using the DNS namespace.</p></li>
+</ul>
+<p>Otherwise return <code class="docutils literal notranslate"><span class="pre">id</span></code> (which already must be a valid UUID).</p>
+<p>.. py:function:: normalise_id(id, uri=None) -&gt; char *
+:module: dlite</p>
+<p>Returns normalised copy of <code class="docutils literal notranslate"><span class="pre">id</span></code> which is a valid IRI.</p>
+<p>.. py:function:: get_idtype(id) -&gt; char const *
+:module: dlite</p>
+<p>Returns the type of <code class="docutils literal notranslate"><span class="pre">id</span></code>. Either Random, Hash or Copy.</p>
+<p>.. py:function:: join_meta_uri(name, version, namespace) -&gt; char *
+:module: dlite</p>
+<p>Returns a (metadata) uri by combining <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">version</span></code> and <code class="docutils literal notranslate"><span class="pre">namespace</span></code> as:</p>
+<p>namespace/version/name</p>
+<p>.. py:function:: split_meta_uri(uri)
+:module: dlite</p>
+<p>.. py:function:: join_url(driver, location, options=None, fragment=None) -&gt; char *
+:module: dlite</p>
+<p>Returns an url constructed from the arguments of the form:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>   driver://location?options#fragment
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">driver</span></code>, <code class="docutils literal notranslate"><span class="pre">options</span></code> and <code class="docutils literal notranslate"><span class="pre">fragment</span></code> arguments may be None.</p>
+<p>.. py:function:: split_url(url)
+:module: dlite</p>
+<p>Returns a (driver, location, options, fragment)-tuplet by splitting
+<code class="docutils literal notranslate"><span class="pre">url</span></code> of the form</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>   driver://location?options#fragment
+</pre></div>
+</div>
+<p>into four parts.</p>
+<p>.. py:function:: uriencode(INPUT) -&gt; char *
+:module: dlite</p>
+<p>Return percent-encoded copy of input.</p>
+<p>.. py:function:: uridecode(INPUT) -&gt; status_t
+:module: dlite</p>
+<p>Return percent-decoded copy of input.</p>
+</section>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading">#</a></h2>
+<p>.. py:function:: to_typename(type, size=-1) -&gt; char *
+:module: dlite</p>
+<p>Returns type name for given type number and size. If <code class="docutils literal notranslate"><span class="pre">size</span></code> is negative, only the name of <code class="docutils literal notranslate"><span class="pre">type</span></code> is returned.</p>
+<p>.. py:function:: from_typename(typename) -&gt; posstatus_t
+:module: dlite</p>
+<p>Returns type number and size from given type name.</p>
+<p>.. py:function:: to_typenumber(dtypename) -&gt; int
+:module: dlite</p>
+<p>Returns DLite type number corresponding to <code class="docutils literal notranslate"><span class="pre">dtypename</span></code>.</p>
+<p>.. py:function:: get_alignment(type, size) -&gt; size_t
+:module: dlite</p>
+<p>.. py:function:: standardise(v, prop, asdict=False)
+:module: dlite</p>
+<p>Represent property value <code class="docutils literal notranslate"><span class="pre">v</span></code> as a standard python type.
+If <code class="docutils literal notranslate"><span class="pre">asdict</span></code> is true, dimensions, properties and relations will be
+represented with a dict, otherwise as a list of strings.</p>
+<p>.. py:function:: format_dict(d, id=None, soft7=None, single=None, with_uuid=None, with_meta=False, with_parent=True, urikey=False, listformat=False)
+:module: dlite</p>
+<p>Return a copy of <code class="docutils literal notranslate"><span class="pre">d</span></code> formatted according to the given options.</p>
+<p>:param d: Input dict. This should be a dict-representation of a DLite
+instance.
+:param id: If given, return dict-representation of this id.
+Otherwise, return dict-representation of the store.
+:param soft7: Deprecated alias for <code class="docutils literal notranslate"><span class="pre">listformat</span></code> (negated).
+:param single: Whether to return in single-instance format.
+If None, single-instance format is used for metadata and
+multi-instance format for data instances.
+:param with_uuid: Whether to include UUID in the dict.  The default
+is true if <code class="docutils literal notranslate"><span class="pre">single=True</span></code> and URI is None, otherwise it
+is false.
+:param with_meta: Whether to always include “meta” (even for metadata)
+:param with_parent: Whether to include parent info for transactions.
+:param urikey: Whether the URI is the preferred keys in multi-instance
+format.
+:param listformat: Whether to represent metadata dimensions and
+properties in list format instead of dict format (default).</p>
+<p>.. admonition:: Notes</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  This method works with the dict-representation and does not
+  access instances.  The only exception is when `d` corresponds to
+  a data instance who's dimensions is a list of dimension lengths.
+  In this case the metadata is needed to get dimension names.
+</pre></div>
+</div>
+</section>
+<section id="errors-and-warnings">
+<h2>Errors and warnings<a class="headerlink" href="#errors-and-warnings" title="Link to this heading">#</a></h2>
+<p>See <a class="reference internal" href="../../how-to/handle-errors.html"><span class="std std-doc">Errors and exceptions</span></a> for how to work with errors, and
+<a class="reference internal" href="#exceptions"><span class="std std-ref">Exceptions</span></a> for the exceptions that DLite raises.</p>
+<p>.. py:class:: errctl(hide=(), show=(), filename=’<stderr>’)
+:module: dlite
+:canonical: dlite.dlite.errctl</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Context manager for temporary disabling specific DLite error
+messages or redirecting them.</p>
+<p>:param hide: Sequence of DLiteException subclasses or exception names
+corresponding to error messages to hide.  A single class or
+name is also allowed.
+May also be a boolean, in which case error messages will be
+hidden/shown.
+:param show: Sequence of DLiteException subclasses or exception names
+corresponding to error messages to show.  A single class or
+name is also allowed.
+May also be a boolean, in which case error messages will be
+shown/hidden.
+:param filename: Filename to redirect errors to.  The following values
+are handled specially:
+- “None” or empty: No output is written.
+- “<stderr>”: Write errors to stderr (default).
+- “<stdout>”: Write errors to stdout.</p>
+<p>.. py:data:: silent
+:module: dlite</p>
+<p>Context manager for temporary disabling specific DLite error
+messages or redirecting them.</p>
+<p>:param hide: Sequence of DLiteException subclasses or exception names
+corresponding to error messages to hide.  A single class or
+name is also allowed.
+May also be a boolean, in which case error messages will be
+hidden/shown.
+:param show: Sequence of DLiteException subclasses or exception names
+corresponding to error messages to show.  A single class or
+name is also allowed.
+May also be a boolean, in which case error messages will be
+shown/hidden.
+:param filename: Filename to redirect errors to.  The following values
+are handled specially:
+- “None” or empty: No output is written.
+- “<stderr>”: Write errors to stderr (default).
+- “<stdout>”: Write errors to stdout.</p>
+<p>.. py:class:: HideDLiteWarnings(hide=True, pattern=None)
+:module: dlite
+:canonical: dlite.dlite.HideDLiteWarnings</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Context manager for hiding warnings.</p>
+<p>:param hide: If true, hide warnings if <code class="docutils literal notranslate"><span class="pre">pattern</span></code> is None or <code class="docutils literal notranslate"><span class="pre">pattern</span></code>
+matches the warning message.
+If false, hide warnings if <code class="docutils literal notranslate"><span class="pre">pattern</span></code> is given and don’t
+match the warning message.
+:param pattern: Optional glob pattern matching the warning message.</p>
+<p>.. py:function:: errval() -&gt; int
+:module: dlite</p>
+<p>Returns the error code (error value) or the last error or zero if no errors
+have occured since the last call to dlite.errclr().</p>
+<p>.. py:function:: errmsg() -&gt; char const *
+:module: dlite</p>
+<p>Returns the error message of the last error.  An empty string is returned if
+no errors have occured since the last call to dlite.errclr().</p>
+<p>.. py:function:: errclr()
+:module: dlite</p>
+<p>Clear the last error (setting its error code to zero).</p>
+<p>.. py:function:: errcheck()
+:module: dlite</p>
+<p>Just check for errors, do nothing else.</p>
+<p>.. py:function:: errgetexc(code)
+:module: dlite</p>
+<p>Returns DLite exception corresponding to error code.</p>
+<p>.. py:function:: err_get_levelname() -&gt; char const *
+:module: dlite</p>
+<p>Get current lowest error level to report.</p>
+<p>.. py:function:: err_set_levelname(name) -&gt; char const *
+:module: dlite</p>
+<p>Set current lowest error level to report.</p>
+<p>.. py:function:: err_get_stream() -&gt; FILE *
+:module: dlite</p>
+<p>.. py:function:: err_set_stream(stream=None) -&gt; FILE *
+:module: dlite</p>
+<p>.. py:function:: err_set_file(filename)
+:module: dlite</p>
+<p>Set error log file. Special values includes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">None</span></code> or empty: Turn off error output.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;stderr&gt;</span></code>: Standard error.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;stdout&gt;</span></code>: Standard output.</p></li>
+</ul>
+<p>All other values are treated as a filename that will be opened in append mode.</p>
+<p>.. py:function:: get_warnings_hide() -&gt; int
+:module: dlite</p>
+<p>Return a list with the <code class="docutils literal notranslate"><span class="pre">[hide,</span> <span class="pre">pattern]</span></code> parameters for controlling whether
+warnings are shown.</p>
+<p>.. py:function:: set_warnings_hide(hide, pattern=None)
+:module: dlite</p>
+<p>Sets parameters controlling whether to hide warnings.</p>
+<p>.. py:function:: deprecation_warning(version_removed, descr)
+:module: dlite</p>
+<p>Issues a deprecation warning.</p>
+<p>:param version_removed: The version the deprecated feature is
+expected to be finally removed.
+:param descr: Description of the deprecated feature.</p>
+<p>Returns non-zero on error.</p>
+</section>
+<section id="behavior-changes">
+<h2>Behavior changes<a class="headerlink" href="#behavior-changes" title="Link to this heading">#</a></h2>
+<p>Behavior changes are configured with the <code class="docutils literal notranslate"><span class="pre">dlite.Behavior</span></code> object.  See
+<a class="reference internal" href="../../how-to/configure-behavior.html"><span class="std std-doc">Configure behavior changes</span></a>.</p>
+</section>
+<section id="miscellaneous">
+<h2>Miscellaneous<a class="headerlink" href="#miscellaneous" title="Link to this heading">#</a></h2>
+<p>.. py:function:: get_version() -&gt; char const *
+:module: dlite</p>
+<p>Returns the current version of DLite.</p>
+<p>.. py:function:: get_license() -&gt; char const *
+:module: dlite</p>
+<p>Returns DLite licenses information.</p>
+<p>.. py:function:: asbool(str) -&gt; bool
+:module: dlite</p>
+<p>Set error stream.</p>
+<p>.. py:function:: chk_semver(version, n=-1) -&gt; int
+:module: dlite</p>
+<p>Check if <code class="docutils literal notranslate"><span class="pre">version</span></code> is a valid semantic version 2.0.0 number.</p>
+<p>By default, the whole string is checked.  If <code class="docutils literal notranslate"><span class="pre">n</span></code> is non-negative, only
+the initial part of <code class="docutils literal notranslate"><span class="pre">version</span></code> is checked, at most <code class="docutils literal notranslate"><span class="pre">n</span></code> characters.</p>
+<p>Returns the length of the valid part of <code class="docutils literal notranslate"><span class="pre">version</span></code> or -1 if <code class="docutils literal notranslate"><span class="pre">version</span></code> is
+not a valid semantic number.</p>
+<p>.. py:function:: cmp_semver(v1, v2, n=-1) -&gt; int
+:module: dlite</p>
+<p>Compare semantic version strings <code class="docutils literal notranslate"><span class="pre">v1</span></code> and <code class="docutils literal notranslate"><span class="pre">v2</span></code>.</p>
+<p>Returns -1 if <code class="docutils literal notranslate"><span class="pre">v1</span> <span class="pre">&lt;</span> <span class="pre">v2</span></code>, 0 if <code class="docutils literal notranslate"><span class="pre">v1</span> <span class="pre">==</span> <span class="pre">v2</span></code> and 1 if <code class="docutils literal notranslate"><span class="pre">v1</span> <span class="pre">&gt;</span> <span class="pre">v2</span></code>.</p>
+<p>By default, the whole of <code class="docutils literal notranslate"><span class="pre">v1</span></code> and <code class="docutils literal notranslate"><span class="pre">v2</span></code> are compared.  If <code class="docutils literal notranslate"><span class="pre">n</span></code> is non-negative,
+only the initial part of <code class="docutils literal notranslate"><span class="pre">v1</span></code> and <code class="docutils literal notranslate"><span class="pre">v2</span></code> are compared, at most <code class="docutils literal notranslate"><span class="pre">n</span></code> characters.</p>
+<p>.. py:function:: globmatch(pattern, s) -&gt; int
+:module: dlite</p>
+<p>Match string ‘s’ against glob pattern ‘pattern’ and return zero on
+match.</p>
+<p>Understands the following patterns:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">*</span></code>: Any number of characters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">?</span></code>: Any single character.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[a-z]</span></code>: Any single character in the range a-z.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[^a-z]</span></code>: Any single character not in the range a-z.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\x</span></code>: Match x.</p></li>
+</ul>
+<p>.. py:function:: run_file(path, globals=None, locals=None)
+:module: dlite</p>
+<p>Run Python file <code class="docutils literal notranslate"><span class="pre">path</span></code> with the given globals and locals.</p>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h2>
+<p>.. py:data:: BASIC_METADATA_SCHEMA
+:module: dlite
+:value: ‘http://onto-ns.com/meta/0.1/BasicMetadataSchema’</p>
+<p>str(object=’’) -&gt; str
+str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</p>
+<p>Create a new string object from the given object. If encoding or
+errors is specified, then the object must expose a data buffer
+that will be decoded using the given encoding and error handler.
+Otherwise, returns the result of object.<strong>str</strong>() (if defined)
+or repr(object).
+encoding defaults to ‘utf-8’.
+errors defaults to ‘strict’.</p>
+<p>.. py:data:: ENTITY_SCHEMA
+:module: dlite
+:value: ‘http://onto-ns.com/meta/0.3/EntitySchema’</p>
+<p>str(object=’’) -&gt; str
+str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</p>
+<p>Create a new string object from the given object. If encoding or
+errors is specified, then the object must expose a data buffer
+that will be decoded using the given encoding and error handler.
+Otherwise, returns the result of object.<strong>str</strong>() (if defined)
+or repr(object).
+encoding defaults to ‘utf-8’.
+errors defaults to ‘strict’.</p>
+<p>.. py:data:: COLLECTION_ENTITY
+:module: dlite
+:value: ‘http://onto-ns.com/meta/0.1/Collection’</p>
+<p>str(object=’’) -&gt; str
+str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</p>
+<p>Create a new string object from the given object. If encoding or
+errors is specified, then the object must expose a data buffer
+that will be decoded using the given encoding and error handler.
+Otherwise, returns the result of object.<strong>str</strong>() (if defined)
+or repr(object).
+encoding defaults to ‘utf-8’.
+errors defaults to ‘strict’.</p>
+<p>.. py:data:: DATA_NS
+:module: dlite
+:value: ‘http://onto-ns.com/data’</p>
+<p>str(object=’’) -&gt; str
+str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</p>
+<p>Create a new string object from the given object. If encoding or
+errors is specified, then the object must expose a data buffer
+that will be decoded using the given encoding and error handler.
+Otherwise, returns the result of object.<strong>str</strong>() (if defined)
+or repr(object).
+encoding defaults to ‘utf-8’.
+errors defaults to ‘strict’.</p>
+</section>
+<section id="exceptions">
+<span id="id1"></span><h2>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading">#</a></h2>
+<p>All exceptions raised by DLite are subclasses of <code class="xref py py-exc docutils literal notranslate"><span class="pre">dlite.DLiteError</span></code>.</p>
+<p>.. py:exception:: DLiteError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Base exception for the dlite module.</p>
+<p>.. py:exception:: DLiteAttributeError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">AttributeError</span></code></p>
+<p>Cannot refer to or assign attribute or variable</p>
+<p>.. py:exception:: DLiteDivisionByZeroError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">ZeroDivisionError</span></code></p>
+<p>Division by zero</p>
+<p>.. py:exception:: DLiteIOError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">OSError</span></code></p>
+<p>I/O related error</p>
+<p>.. py:exception:: DLiteInconsistentDataError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>Inconsistent data</p>
+<p>.. py:exception:: DLiteIndexError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">IndexError</span></code></p>
+<p>Index out of range</p>
+<p>.. py:exception:: DLiteInvalidMetadataError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>Invalid metadata</p>
+<p>.. py:exception:: DLiteKeyError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">KeyError</span></code></p>
+<p>Mapping key is not found</p>
+<p>.. py:exception:: DLiteLookupError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">LookupError</span></code></p>
+<p>Error looking up item</p>
+<p>.. py:exception:: DLiteMappingError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code></p>
+<p>Error in instance mappings</p>
+<p>.. py:exception:: DLiteMemoryError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">MemoryError</span></code></p>
+<p>Out of memory</p>
+<p>.. py:exception:: DLiteMetadataExistError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code></p>
+<p>Metadata with given id already exists</p>
+<p>.. py:exception:: DLiteMissingInstanceError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">LookupError</span></code></p>
+<p>No instance with given id</p>
+<p>.. py:exception:: DLiteMissingMetadataError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">LookupError</span></code></p>
+<p>No metadata with given id</p>
+<p>.. py:exception:: DLiteNameError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">NameError</span></code></p>
+<p>Name not found</p>
+<p>.. py:exception:: DLiteNullReferenceError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code></p>
+<p>Unexpected NULL pointer when converting bindings</p>
+<p>.. py:exception:: DLiteOSError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">OSError</span></code></p>
+<p>Error calling a system function</p>
+<p>.. py:exception:: DLiteOptionError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>Invalid storage plugin option</p>
+<p>.. py:exception:: DLiteOverflowError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">OverflowError</span></code></p>
+<p>Result too large to be represented</p>
+<p>.. py:exception:: DLiteParseError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">OSError</span></code></p>
+<p>Cannot parse input</p>
+<p>.. py:exception:: DLitePermissionError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">PermissionError</span></code></p>
+<p>Not enough permissions</p>
+<p>.. py:exception:: DLiteProtocolError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code></p>
+<p>Error in a protocol plugin</p>
+<p>.. py:exception:: DLitePythonError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code></p>
+<p>Error calling Python API</p>
+<p>.. py:exception:: DLiteRuntimeError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code></p>
+<p>Unspecified run-time error</p>
+<p>.. py:exception:: DLiteSerialiseError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">OSError</span></code></p>
+<p>Cannot serialise output</p>
+<p>.. py:exception:: DLiteStorageLoadError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">OSError</span></code></p>
+<p>Cannot load storage plugin</p>
+<p>.. py:exception:: DLiteStorageOpenError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">OSError</span></code></p>
+<p>Cannot open storage plugin</p>
+<p>.. py:exception:: DLiteStorageSaveError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">OSError</span></code></p>
+<p>Cannot save storage plugin</p>
+<p>.. py:exception:: DLiteSyntaxError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">SyntaxError</span></code></p>
+<p>Invalid syntax</p>
+<p>.. py:exception:: DLiteSystemError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">SystemError</span></code></p>
+<p>Internal error in DLite.  Please report this</p>
+<p>.. py:exception:: DLiteTimeoutError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">TimeoutError</span></code></p>
+<p>Raised when a function times out</p>
+<p>.. py:exception:: DLiteTypeError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">TypeError</span></code></p>
+<p>Inappropriate argument type</p>
+<p>.. py:exception:: DLiteUnknownError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code></p>
+<p>Generic unknown error</p>
+<p>.. py:exception:: DLiteUnsupportedError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code></p>
+<p>Feature is not implemented/supported</p>
+<p>.. py:exception:: DLiteValueError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code>, :py:class:<code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>Inappropriate argument value (of correct type)</p>
+<p>.. py:exception:: DLiteVerifyError
+:module: dlite</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.DLiteError</span></code></p>
+<p>Object cannot be verified</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Python API</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="datamodel.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><code class="docutils literal notranslate"><span class="pre">dlite.datamodel</span></code></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#instances-and-metadata">Instances and metadata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#storages-and-plugins">Storages and plugins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#search-paths">Search paths</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-instances">Getting instances</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identifiers-and-urls">Identifiers and URLs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types">Types</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors-and-warnings">Errors and warnings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#behavior-changes">Behavior changes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#miscellaneous">Miscellaneous</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/SINTEF/dlite/edit/master/docs/reference/python-api/dlite.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/reference/python-api/dlite.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright SINTEF.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

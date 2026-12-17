@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Storage plugins &#8212; DLite</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=ae45cf6b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=2a2c677a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=30646c52"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how-to/use-storages';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sintef.github.io/dlite/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Write a storage plugin" href="write-storage-plugin.html" />
+    <link rel="prev" title="Representing a datamodel" href="define-a-datamodel.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.52" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="DLite - Home"/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts/index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts/index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Data models and data</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="define-a-datamodel.html">Representing a datamodel</a></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Storage plugins</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="write-storage-plugin.html">Write a storage plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-mongodb.html">MongoDB storage plugin</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="use-mappings.html">Mapping plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-protocols.html">Protocol plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="search-paths.html">Search paths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Programming languages</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="use-python.html">Python bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-fortran.html">Fortran bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generate-code.html">Code generation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Errors and behavior changes</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="handle-errors.html">Errors and exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configure-behavior.html">Configure behavior changes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">How-to guides</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Storage plugins</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="storage-plugins">
+<h1>Storage plugins<a class="headerlink" href="#storage-plugins" title="Link to this heading">#</a></h1>
+<section id="content">
+<h2>Content<a class="headerlink" href="#content" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="#introduction">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#how-to-make-storage-plugins-available">How to make storage plugins available</a></p></li>
+<li><p><a class="reference internal" href="#using-storages-implicitly-from-python">Using storages implicitly from Python</a></p></li>
+<li><p><a class="reference internal" href="#working-with-storages-in-python">Working with storages in Python</a></p></li>
+<li><p><a class="reference internal" href="#writing-storage-plugins">Writing storage plugins</a></p></li>
+<li><p><a class="reference internal" href="#working-with-storages-from-c-and-fortran">Working with storages from C and Fortran</a></p></li>
+<li><p><a class="reference internal" href="#guides-for-specific-storage-plugins">Guides for specific storage plugins</a></p></li>
+</ol>
+</section>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>A storage is in DLite an abstract concept that represent a generic data source or sink.
+It can be a file on disk, a local database or a database accessed via a web interface.
+Loading data from a storage into an instance and saving it back again is a key mechanism for interoperability at a syntactic level.</p>
+<p>DLite provides a plugin system that makes it easy to connect to new data sources via a common interface (using a <a class="reference external" href="https://en.wikipedia.org/wiki/Strategy_pattern">strategy design pattern</a>).
+Opening a storage takes in the general case four arguments, a <code class="docutils literal notranslate"><span class="pre">protocol</span></code> name identifying the <a class="reference internal" href="use-protocols.html"><span class="std std-doc">protocol plugin</span></a> to use for data transfer, a <code class="docutils literal notranslate"><span class="pre">driver</span></code> name identifying the storage plugin to use for parsing/serialisation, the <code class="docutils literal notranslate"><span class="pre">location</span></code> of the storage and a set of storage-specific <code class="docutils literal notranslate"><span class="pre">options</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">protocol</span></code> argument was introduced in v0.5.22 to provide a clear separation between transfer of raw data from/to the storage and parsing/serialisation of the data.</p>
+<p>Storage plugins can be categorised as either <em>generic</em> or <em>specific</em>.
+A generic storage plugin can store and retrieve any type of instance and metadata while a specific storage plugin typically deals with specific instances of one type of entity.
+DLite comes with a set of generic storage plugins, like json, yaml, rdf, hdf5, postgresql and mongodb.
+It also comes with a specific <code class="docutils literal notranslate"><span class="pre">Blob</span></code> and <code class="docutils literal notranslate"><span class="pre">Image</span></code> storage plugin, that can load and save instances of <code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/meta/0.1/Blob</span></code> and <code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/meta/0.1/Image</span></code>, respectively.
+Storage plugins can be written in either C or Python.</p>
+<p>For an overview of the whole plugin system, see <a class="reference internal" href="../concepts/plugins.html"><span class="std std-doc">plugin system</span></a>, and for a
+complete list of the plugins that ship with DLite, see the
+<a class="reference internal" href="../reference/storage-plugins.html"><span class="std std-doc">plugin reference</span></a>.</p>
+</section>
+<section id="how-to-make-storage-plugins-available">
+<h2>How to make storage plugins available<a class="headerlink" href="#how-to-make-storage-plugins-available" title="Link to this heading">#</a></h2>
+<p>As described below it is possible (and most often advisable) to create specific drivers (storage plugins) for your data.
+Additional storage plugins drivers can be made available by setting the environment variables
+<code class="docutils literal notranslate"><span class="pre">DLITE_STORAGE_PLUGIN_DIRS</span></code> or <code class="docutils literal notranslate"><span class="pre">DLITE_PYTHON_STORAGE_PLUGIN_DIRS</span></code> e.g.:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DLITE_STORAGE_PLUGIN_DIRS</span><span class="o">=</span>/path/to/new/folder:<span class="nv">$DLITE_STORAGE_PLUGIN_DIRS</span>
+</pre></div>
+</div>
+<p>Within python, the path to the directory containing plugins can be added as follows:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">dlite</span>
+<span class="n">dlite</span><span class="o">.</span><span class="n">python_storage_plugin_path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"/path/to/plugins/dir"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Often drivers are connected to very specific datamodel (entities).
+DLite will find these datamodels if the path to their directory is set with the
+environment variable <code class="docutils literal notranslate"><span class="pre">DLITE_STORAGES</span></code> or added within python with <code class="docutils literal notranslate"><span class="pre">dlite.storage_path.append</span></code> similarly to described above for drivers.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>Often, during development dlite will fail unexpectedly. This is typically either because of an error in the
+datamodel or the driver.
+The variable DLITE_PYDEBUG can be set as <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">DLITE_PYDEBUG=</span></code> to get python debugging information.
+This will give information about the driver.
+It is advisable to first check that the datamodel is valid with the command <code class="docutils literal notranslate"><span class="pre">dlite-validate</span> <span class="pre">datamodelfilename</span></code>.</p>
+</div>
+</section>
+<section id="using-storages-implicitly-from-python">
+<h2>Using storages implicitly from Python<a class="headerlink" href="#using-storages-implicitly-from-python" title="Link to this heading">#</a></h2>
+<p>For convenience DLite also has an interface for creating storages implicitly.</p>
+<section id="loading-an-instance">
+<h3>Loading an instance<a class="headerlink" href="#loading-an-instance" title="Link to this heading">#</a></h3>
+<p>If you only want to load a single instance from a storage, you can use one of the following class methods:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.load()</span></code>: load from a location using a specific protocol</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.from_location()</span></code>: load from a location</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.from_url()</span></code>: load from URL</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.from_bytes()</span></code>: load from a buffer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.from_dict()</span></code>: load from Python dict</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.from_json()</span></code>: load from a JSON string</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.from_bson()</span></code>: load from a BSON string</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.from_storage()</span></code>: load from a storage</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.from_metaid()</span></code>: create a new empty instance (not loading anything)</p></li>
+</ul>
+<p>For example</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">dlite</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">newinst</span> <span class="o">=</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Instance</span><span class="o">.</span><span class="n">from_location</span><span class="p">(</span><span class="s2">"json"</span><span class="p">,</span> <span class="s2">"newfile.json"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"ex:blob1"</span><span class="p">)</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">newinst</span><span class="o">.</span><span class="n">uri</span>
+    <span class="s1">'ex:blob1'</span>
+
+</pre></div>
+</div>
+<p>To load a YAML file from a web location, you can combine the <code class="docutils literal notranslate"><span class="pre">http</span></code> <a class="reference internal" href="use-protocols.html"><span class="std std-doc">protocol plugin</span></a> with the <code class="docutils literal notranslate"><span class="pre">yaml</span></code> storage plugin using <code class="docutils literal notranslate"><span class="pre">dlite.Instance.load()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/SINTEF/dlite/refs/heads/master/storages/python/tests-python/input/test_meta.yaml"</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Instance</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">protocol</span><span class="o">=</span><span class="s2">"http"</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">"yaml"</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="n">url</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</section>
+<section id="saving-an-instance">
+<h3>Saving an instance<a class="headerlink" href="#saving-an-instance" title="Link to this heading">#</a></h3>
+<p>Similarly, if you want to save an instance, you can use the following methods:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.save()</span></code>: save to location, optionally using a specific protocol.
+Can also take an open <code class="docutils literal notranslate"><span class="pre">dlite.Storage</span></code> object or an URL as argument.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.to_bytes()</span></code>: returns the instance as a bytes object</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.asdict()</span></code>: returns the instance as a python dict</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.asjson()</span></code>: returns the instance as a JSON string</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlite.Instance.asbson()</span></code>: returns the instance as a BSON string</p></li>
+</ul>
+<p>For example, saving <code class="docutils literal notranslate"><span class="pre">newinst</span></code> to  BSON, can be done with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="n">newinst</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"bson"</span><span class="p">,</span> <span class="s2">"newinst.bson"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s2">"mode=w"</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</section>
+</section>
+<section id="working-with-storages-in-python">
+<h2>Working with storages in Python<a class="headerlink" href="#working-with-storages-in-python" title="Link to this heading">#</a></h2>
+<p>For instance, to create a new file-based JSON storage can in Python be done with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="n">s</span> <span class="o">=</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Storage</span><span class="p">(</span><span class="s2">"json"</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="s2">"newfile.json"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s2">"mode=w"</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>where the first argument is the name of the driver to use.
+It is also possible to combine the three arguments into a URL as in</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="n">s</span> <span class="o">=</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Storage</span><span class="p">(</span><span class="s2">"json://newfile.json?mode=w"</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>Note that the URL form is less flexible, since the scheme part identifies the driver and can therefore not be used in the location of an external storage.</p>
+<p>The options are plugin specific, but most file-based plugins take a <code class="docutils literal notranslate"><span class="pre">mode</span></code> option, with the following three values:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">r</span></code>: Open existing file for read-only.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">w</span></code>: Truncate existing file or create new file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code>: Append to existing file or create new file.</p></li>
+</ul>
+<p>The values of <code class="docutils literal notranslate"><span class="pre">driver</span></code>, <code class="docutils literal notranslate"><span class="pre">location</span></code> and <code class="docutils literal notranslate"><span class="pre">options</span></code> are available as attributes:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="n">s</span><span class="o">.</span><span class="n">driver</span>
+    <span class="s1">'json'</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">s</span><span class="o">.</span><span class="n">location</span>
+    <span class="s1">'newfile.json'</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">s</span><span class="o">.</span><span class="n">options</span>
+    <span class="s1">'mode=w'</span>
+
+</pre></div>
+</div>
+<p>Currently, the Python interface does not implement a <code class="docutils literal notranslate"><span class="pre">close()</span></code> method to avoid risking unexpected crashes if one tries to access a closed storage object.
+If you want to ensure a storage is closed (and possible buffered data is committed), you can delete it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="k">del</span> <span class="n">s</span>
+
+</pre></div>
+</div>
+<p>Alternatively, you can open a storage in a <code class="docutils literal notranslate"><span class="pre">with</span></code>-statement.
+This is the preferred way, since it ensures that the storage is closed after use.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="k">with</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Storage</span><span class="p">(</span><span class="s2">"json"</span><span class="p">,</span> <span class="s2">"newfile.json"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s2">"mode=w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">s</span><span class="p">:</span>
+    <span class="o">...</span>     <span class="o">...</span>  <span class="c1"># doctest: +SKIP</span>
+
+</pre></div>
+</div>
+<p>Instances can be stored using the <code class="docutils literal notranslate"><span class="pre">save()</span></code> method:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="c1"># Create some Blob data instances</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">Blob</span> <span class="o">=</span> <span class="n">dlite</span><span class="o">.</span><span class="n">get_instance</span><span class="p">(</span><span class="s1">'http://onto-ns.com/meta/0.1/Blob'</span><span class="p">)</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">blob1</span> <span class="o">=</span> <span class="n">Blob</span><span class="p">(</span><span class="n">dims</span><span class="o">=</span><span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"ex:blob1"</span><span class="p">)</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">blob2</span> <span class="o">=</span> <span class="n">Blob</span><span class="p">(</span><span class="n">dims</span><span class="o">=</span><span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"ex:blob2"</span><span class="p">)</span>
+
+    <span class="c1"># Add the instances to the storage</span>
+    <span class="c1"># The option "mode=w" create a new JSON file (or overwrite it if it already exists)</span>
+    <span class="c1"># The option "single=no" make sure that we store in a format that can accomodate multiple instances.</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="k">with</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Storage</span><span class="p">(</span><span class="s2">"json"</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="s2">"newfile.json"</span><span class="p">,</span>
+    <span class="o">...</span>                    <span class="n">options</span><span class="o">=</span><span class="s2">"mode=w;single=no"</span><span class="p">)</span> <span class="k">as</span> <span class="n">s</span><span class="p">:</span>
+    <span class="o">...</span>     <span class="n">s</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">blob1</span><span class="p">)</span>
+    <span class="o">...</span>     <span class="n">s</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">blob2</span><span class="p">)</span>
+    <span class="o">...</span>     <span class="n">s</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">Blob</span><span class="p">)</span>  <span class="c1"># entities can also be saved</span>
+
+</pre></div>
+</div>
+<p>Note that we in the above example also store the Blob entity to the storage.
+That can be a good idea if you don’t have a proper metadata storage, since DLite needs the metadata in order to instantiate an instance.
+When loading an instance and the metadata is not already in memory, DLite will first look for the metadata in the current and all other open storages before checking <code class="docutils literal notranslate"><span class="pre">dlite.storage_path</span></code>.</p>
+<p>The instances can be loaded back from the storage with the <code class="docutils literal notranslate"><span class="pre">load()</span></code> method:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="k">with</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Storage</span><span class="p">(</span><span class="s2">"json"</span><span class="p">,</span> <span class="s2">"newfile.json"</span><span class="p">)</span> <span class="k">as</span> <span class="n">s</span><span class="p">:</span>
+    <span class="o">...</span>     <span class="n">inst1</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"ex:blob1"</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>Note that we in the above example have omitted the <code class="docutils literal notranslate"><span class="pre">options</span></code> argument to <code class="docutils literal notranslate"><span class="pre">dlite.Storage</span></code>, since default is <code class="docutils literal notranslate"><span class="pre">mode=r</span></code>.
+We also have to provide an <code class="docutils literal notranslate"><span class="pre">id</span></code> argument to <code class="docutils literal notranslate"><span class="pre">load()</span></code>, to specify which of the instances in the storage we want to load.
+We can easily see that the loaded instance has the same UUID as the blob we stored:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="n">inst1</span><span class="o">.</span><span class="n">uuid</span> <span class="o">==</span> <span class="n">blob1</span><span class="o">.</span><span class="n">uuid</span>
+    <span class="kc">True</span>
+
+</pre></div>
+</div>
+<p>In fact, even though <code class="docutils literal notranslate"><span class="pre">blob1</span></code> and <code class="docutils literal notranslate"><span class="pre">inst1</span></code> are different python objects, they share the same underlying memory:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="o">&gt;&gt;&gt;</span> <span class="nb">id</span><span class="p">(</span><span class="n">inst1</span><span class="p">)</span> <span class="o">==</span> <span class="nb">id</span><span class="p">(</span><span class="n">blob1</span><span class="p">)</span>
+    <span class="kc">False</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">blob1</span><span class="o">.</span><span class="n">content</span>
+    <span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">inst1</span><span class="o">.</span><span class="n">content</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\x01\x08</span><span class="s1">'</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">blob1</span><span class="o">.</span><span class="n">content</span>
+    <span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">uint8</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</section>
+<section id="writing-storage-plugins">
+<h2>Writing storage plugins<a class="headerlink" href="#writing-storage-plugins" title="Link to this heading">#</a></h2>
+<p>If DLite has no storage plugin for your format or database, you can
+write one yourself, in either Python or C:</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="write-storage-plugin.html">Write a storage plugin</a></li>
+</ul>
+</div>
+</section>
+<section id="working-with-storages-from-c-and-fortran">
+<h2>Working with storages from C and Fortran<a class="headerlink" href="#working-with-storages-from-c-and-fortran" title="Link to this heading">#</a></h2>
+<p>The C API for storages is documented in the <a class="reference internal" href="../reference/c-api/dlite-storage.html"><span class="std std-doc">C reference manual</span></a>.
+Conceptually it is similar to the Python interface, except that everything is implemented as functions.
+For an example, see <a class="reference external" href="https://github.com/SINTEF/dlite/tree/master/examples/ex1">ex1</a>.</p>
+<p>The Fortran interface is described in <a class="reference internal" href="use-fortran.html"><span class="std std-doc">Fortran bindings</span></a>.
+An example is available in <a class="reference external" href="https://github.com/SINTEF/dlite/tree/master/examples/ex4">ex4</a>.</p>
+</section>
+<section id="guides-for-specific-storage-plugins">
+<h2>Guides for specific storage plugins<a class="headerlink" href="#guides-for-specific-storage-plugins" title="Link to this heading">#</a></h2>
+<p>Some storage plugins have their own guide:</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="use-mongodb.html">MongoDB storage plugin</a></li>
+</ul>
+</div>
+<p>See the <a class="reference internal" href="../reference/storage-plugins.html"><span class="std std-doc">plugin reference</span></a> for the options of all storage plugins.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="define-a-datamodel.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Representing a datamodel</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="write-storage-plugin.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Write a storage plugin</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#content">Content</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-make-storage-plugins-available">How to make storage plugins available</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-storages-implicitly-from-python">Using storages implicitly from Python</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-an-instance">Loading an instance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-an-instance">Saving an instance</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-storages-in-python">Working with storages in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-storage-plugins">Writing storage plugins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-storages-from-c-and-fortran">Working with storages from C and Fortran</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#guides-for-specific-storage-plugins">Guides for specific storage plugins</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/SINTEF/dlite/edit/master/docs/how-to/use-storages.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/how-to/use-storages.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright SINTEF.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

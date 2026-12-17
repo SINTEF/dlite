@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>dlite.factory &#8212; DLite</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/dlite.css?v=ae45cf6b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=2a2c677a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/python-api/factory';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sintef.github.io/dlite/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="dlite.mappings" href="mappings.html" />
+    <link rel="prev" title="dlite.dataset" href="dataset.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.52" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt="DLite - Home"/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../concepts/index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../concepts/index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">APIs</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dlite.html"><code class="docutils literal notranslate"><span class="pre">dlite</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="datamodel.html"><code class="docutils literal notranslate"><span class="pre">dlite.datamodel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dataset.html"><code class="docutils literal notranslate"><span class="pre">dlite.dataset</span></code></a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">dlite.factory</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="mappings.html"><code class="docutils literal notranslate"><span class="pre">dlite.mappings</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocol.html"><code class="docutils literal notranslate"><span class="pre">dlite.protocol</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf.html"><code class="docutils literal notranslate"><span class="pre">dlite.rdf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html"><code class="docutils literal notranslate"><span class="pre">dlite.utils</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c-api/index.html">C API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-arrays.html"><code class="docutils literal notranslate"><span class="pre">dlite-arrays.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-behavior.html"><code class="docutils literal notranslate"><span class="pre">dlite-behavior.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-bson.html"><code class="docutils literal notranslate"><span class="pre">dlite-bson.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-codegen.html"><code class="docutils literal notranslate"><span class="pre">dlite-codegen.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-collection.html"><code class="docutils literal notranslate"><span class="pre">dlite-collection.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-entity.html"><code class="docutils literal notranslate"><span class="pre">dlite-entity.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-errors.html"><code class="docutils literal notranslate"><span class="pre">dlite-errors.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-getlicense.html"><code class="docutils literal notranslate"><span class="pre">dlite-getlicense.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite.html"><code class="docutils literal notranslate"><span class="pre">dlite.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-json.html"><code class="docutils literal notranslate"><span class="pre">dlite-json.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-macros.html"><code class="docutils literal notranslate"><span class="pre">dlite-macros.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-mapping.html"><code class="docutils literal notranslate"><span class="pre">dlite-mapping.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-mapping-plugins.html"><code class="docutils literal notranslate"><span class="pre">dlite-mapping-plugins.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-misc.html"><code class="docutils literal notranslate"><span class="pre">dlite-misc.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-schemas.html"><code class="docutils literal notranslate"><span class="pre">dlite-schemas.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-storage.html"><code class="docutils literal notranslate"><span class="pre">dlite-storage.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-storage-plugins.html"><code class="docutils literal notranslate"><span class="pre">dlite-storage-plugins.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-store.html"><code class="docutils literal notranslate"><span class="pre">dlite-store.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-type-cast.html"><code class="docutils literal notranslate"><span class="pre">dlite-type-cast.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-type.html"><code class="docutils literal notranslate"><span class="pre">dlite-type.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/pathshash.html"><code class="docutils literal notranslate"><span class="pre">pathshash.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/triple.html"><code class="docutils literal notranslate"><span class="pre">triple.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/triplestore.html"><code class="docutils literal notranslate"><span class="pre">triplestore.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-pyembed.html"><code class="docutils literal notranslate"><span class="pre">dlite-pyembed.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-pyembed-utils.html"><code class="docutils literal notranslate"><span class="pre">dlite-pyembed-utils.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-python-mapping.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-mapping.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-python-path.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-path.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-python-protocol.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-protocol.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-python-singletons.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-singletons.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/dlite-python-storage.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-storage.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-bson.html"><code class="docutils literal notranslate"><span class="pre">bson.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-clp2.html"><code class="docutils literal notranslate"><span class="pre">clp2.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-dsl.html"><code class="docutils literal notranslate"><span class="pre">dsl.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-err.html"><code class="docutils literal notranslate"><span class="pre">err.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-execprocess.html"><code class="docutils literal notranslate"><span class="pre">execprocess.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-fileinfo.html"><code class="docutils literal notranslate"><span class="pre">fileinfo.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-fileutils.html"><code class="docutils literal notranslate"><span class="pre">fileutils.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-globmatch.html"><code class="docutils literal notranslate"><span class="pre">globmatch.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-infixcalc.html"><code class="docutils literal notranslate"><span class="pre">infixcalc.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-jsmn.html"><code class="docutils literal notranslate"><span class="pre">jsmn.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-jsmnx.html"><code class="docutils literal notranslate"><span class="pre">jsmnx.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-jstore.html"><code class="docutils literal notranslate"><span class="pre">jstore.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-map.html"><code class="docutils literal notranslate"><span class="pre">map.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-plugin.html"><code class="docutils literal notranslate"><span class="pre">plugin.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-rng.html"><code class="docutils literal notranslate"><span class="pre">rng.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-session.html"><code class="docutils literal notranslate"><span class="pre">session.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-sha1.html"><code class="docutils literal notranslate"><span class="pre">sha1.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-sha3.html"><code class="docutils literal notranslate"><span class="pre">sha3.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-strtob.html"><code class="docutils literal notranslate"><span class="pre">strtob.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-strutils.html"><code class="docutils literal notranslate"><span class="pre">strutils.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-tgen.html"><code class="docutils literal notranslate"><span class="pre">tgen.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-tmpfileplus.html"><code class="docutils literal notranslate"><span class="pre">tmpfileplus.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-unicode.html"><code class="docutils literal notranslate"><span class="pre">unicode.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-uri_encode.html"><code class="docutils literal notranslate"><span class="pre">uri_encode.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-urlsplit.html"><code class="docutils literal notranslate"><span class="pre">urlsplit.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/utils-uuid4.html"><code class="docutils literal notranslate"><span class="pre">uuid4.h</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../fortran-api.html">Fortran API</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Plugins</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../storage-plugins.html">Storage plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mapping-plugins.html">Mapping plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../protocol-plugins.html">Protocol plugins</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tools and configuration</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../environment-variables.html">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cmake-options.html">CMake variables</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Python API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><code class="docutils literal notranslate"><span class="pre">dlite.factory</span></code></span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="dlite-factory">
+<span id="dlitefactory"></span><h1><code class="docutils literal notranslate"><span class="pre">dlite.factory</span></code><a class="headerlink" href="#dlite-factory" title="Link to this heading">#</a></h1>
+<section id="class-customisations">
+<h2>Class customisations<a class="headerlink" href="#class-customisations" title="Link to this heading">#</a></h2>
+<p>In order to handle special cases, the following methods may be
+defined/overridden in the class that is to be extended:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">_dlite_get_</span><span class="o">&lt;</span><span class="n">name</span><span class="o">&gt;</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+<span class="n">_dlite_set_</span><span class="o">&lt;</span><span class="n">name</span><span class="o">&gt;</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+<span class="n">_dlite__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">inst</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>.. py:exception:: FactoryError
+:module: dlite.factory</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Base exception for factory errors.</p>
+<p>.. py:exception:: IncompatibleClassError
+:module: dlite.factory</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~dlite.factory.FactoryError</span></code></p>
+<p>Raised if an extended class is not compatible with its dlite
+metadata.</p>
+<p>.. py:class:: MetaExtension(name, bases, attr)
+:module: dlite.factory</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">type</span></code></p>
+<p>Metaclass for BaseExtension.</p>
+<p>.. py:class:: BaseExtension(*args, instanceid=None, **kwargs)
+:module: dlite.factory</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Base class for extension.</p>
+<p>Except for <code class="docutils literal notranslate"><span class="pre">dlite_id</span></code>, all arguments are passed further to the <code class="docutils literal notranslate"><span class="pre">__init__()</span></code>
+function of the class we are inheriting from.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">instanceid</span></code> is given, the id of the underlying dlite instance
+will be set to it.</p>
+<p>.. py:method:: BaseExtension.dlite_assign(inst)
+:module: dlite.factory</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Assigns self from dlite instance `inst`.
+</pre></div>
+</div>
+<p>.. py:method:: BaseExtension.dlite_load(*args)
+:module: dlite.factory</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Loads dlite instance from storage and assign self from it.
+  The arguments `args` are passed to dlite.Instance.from_storage().
+</pre></div>
+</div>
+<p>.. py:function:: instancefactory(theclass, inst)
+:module: dlite.factory</p>
+<p>Returns an extended instance of <code class="docutils literal notranslate"><span class="pre">theclass</span></code> initiated from dlite
+instance <code class="docutils literal notranslate"><span class="pre">inst</span></code>.</p>
+<p>:param theclass: The class to instantiate an object from using <code class="docutils literal notranslate"><span class="pre">inst</span></code>.
+:param inst: A DLite Instance to use as source for a <code class="docutils literal notranslate"><span class="pre">theclass</span></code> instance
+object.</p>
+<p>:returns: A <code class="docutils literal notranslate"><span class="pre">theclass</span></code> instance object based on the DLite Instance <code class="docutils literal notranslate"><span class="pre">inst</span></code>.</p>
+<p>.. py:function:: objectfactory(obj, meta=None, deepcopy=False, cls=None, url=None, storage=None, id=None, instanceid=None)
+:module: dlite.factory</p>
+<p>Returns an extended copy of <code class="docutils literal notranslate"><span class="pre">obj</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">url</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span></code>, and <code class="docutils literal notranslate"><span class="pre">id</span></code> arguments are passed to <code class="docutils literal notranslate"><span class="pre">classfactory()</span></code>.</p>
+<p>:param obj: A Python object.
+:param meta: A DLite Metadata Instance.
+:param deepcopy: Whether to perform a deep copy.  Otherwise a shallow copy
+is performed.
+:param cls: A class to use for the new object. If this is not supplied,
+the new object will be of the same class as the original.
+:param url: If given and <code class="docutils literal notranslate"><span class="pre">meta</span></code> is not given, load metadata from this URL.
+It should be of the form <code class="docutils literal notranslate"><span class="pre">driver://location?options#id</span></code>.
+:param storage: If given and <code class="docutils literal notranslate"><span class="pre">meta</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code> are not given, load metadata
+from this storage.
+:param id: A unique ID referring to the metadata if <code class="docutils literal notranslate"><span class="pre">storage</span></code> is provided.
+:param instanceid: A DLite ID (UUID) to use for the underlying DLite Instance.</p>
+<p>:returns: A new, extended copy of the Python object <code class="docutils literal notranslate"><span class="pre">obj</span></code>.</p>
+<p>.. py:function:: classfactory(theclass, meta=None, url=None, storage=None, id=None)
+:module: dlite.factory</p>
+<p>Factory function that returns a new class that inherits from both
+<code class="docutils literal notranslate"><span class="pre">theclass</span></code> and <code class="docutils literal notranslate"><span class="pre">BaseExtension</span></code>.</p>
+<p>:param theclass: The class to extend.
+:param meta: Metadata instance.
+:param url: If given and <code class="docutils literal notranslate"><span class="pre">meta</span></code> is not given, load metadata from this URL.
+It should be of the form <code class="docutils literal notranslate"><span class="pre">driver://location?options#id</span></code>.
+:param storage: If given and <code class="docutils literal notranslate"><span class="pre">meta</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code> are not given, load metadata
+from this storage.
+:param id: A unique ID referring to the metadata if <code class="docutils literal notranslate"><span class="pre">storage</span></code> is provided.</p>
+<p>:returns: A new class based on <code class="docutils literal notranslate"><span class="pre">theclass</span></code> and <code class="docutils literal notranslate"><span class="pre">BaseExtensions</span></code>.</p>
+</section>
+<p>.. py:module:: dlite.factory</p>
+<p>A module that makes it easy to add dlite functionality to existing classes.</p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="dataset.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><code class="docutils literal notranslate"><span class="pre">dlite.dataset</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="mappings.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><code class="docutils literal notranslate"><span class="pre">dlite.mappings</span></code></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-customisations">Class customisations</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/SINTEF/dlite/edit/master/docs/reference/python-api/factory.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/reference/python-api/factory.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright SINTEF.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

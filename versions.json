@@ -1,6 +1,25 @@
 [
-  "v0.5.52",
-  "v0.5.50",
-  "v0.5.49",
-  "0.5.49"
+  {
+    "name": "latest (master)",
+    "version": "latest",
+    "url": "https://sintef.github.io/dlite/latest/"
+  },
+  {
+    "version": "v0.5.52",
+    "url": "https://sintef.github.io/dlite/versions/v0.5.52/",
+    "name": "v0.5.52 (stable)",
+    "preferred": true
+  },
+  {
+    "version": "v0.5.50",
+    "url": "https://sintef.github.io/dlite/versions/v0.5.50/"
+  },
+  {
+    "version": "0.5.49",
+    "url": "https://sintef.github.io/dlite/versions/0.5.49/"
+  },
+  {
+    "version": "v0.5.49",
+    "url": "https://sintef.github.io/dlite/versions/v0.5.49/"
+  }
 ]

@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Code generation &#8212; DLite</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=ae45cf6b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=2a2c677a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=30646c52"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how-to/generate-code';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sintef.github.io/dlite/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Errors and exceptions" href="handle-errors.html" />
+    <link rel="prev" title="Fortran bindings" href="use-fortran.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.52" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="DLite - Home"/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts/index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts/index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Data models and data</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="define-a-datamodel.html">Representing a datamodel</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="use-storages.html">Storage plugins</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="write-storage-plugin.html">Write a storage plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-mongodb.html">MongoDB storage plugin</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="use-mappings.html">Mapping plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-protocols.html">Protocol plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="search-paths.html">Search paths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Programming languages</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="use-python.html">Python bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-fortran.html">Fortran bindings</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Code generation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Errors and behavior changes</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="handle-errors.html">Errors and exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configure-behavior.html">Configure behavior changes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">How-to guides</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Code generation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="code-generation">
+<h1>Code generation<a class="headerlink" href="#code-generation" title="Link to this heading">#</a></h1>
+<section id="content">
+<h2>Content<a class="headerlink" href="#content" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="#introduction">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#example">Example</a></p></li>
+<li><p><a class="reference internal" href="#custom-extension-of-the-metadata-struct">Custom extension of the metadata struct</a></p></li>
+<li><p><a class="reference internal" href="#code-generation-of-meta-metadata">Code generation of meta-metadata</a></p></li>
+<li><p><a class="reference internal" href="#writing-a-template">Writing a template</a></p></li>
+</ol>
+</section>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>In C and Fortran, the layout of the data in memory must be known at
+compile time.  The <code class="docutils literal notranslate"><span class="pre">dlite-codegen</span></code> tool generates this code from a
+<a class="reference internal" href="../concepts/glossary.html#term-data-model"><span class="xref std std-term">data model</span></a>, so that you don’t have to write and maintain it by
+hand.  When the data model changes, you just generate the code again.
+Python doesn’t need generated code, since it creates the classes at
+runtime.</p>
+<p><code class="docutils literal notranslate"><span class="pre">dlite-codegen</span></code> is installed with DLite.  It takes a data model and a
+template, and writes the generated code:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">dlite-codegen -f c-header -o person.h Person.json</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">-f</span></code> option selects one of the templates that ship with DLite:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Template</p></th>
+<th class="head text-left"><p>Generates</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">c-header</span></code></p></td>
+<td class="text-left"><p>A C header with a struct for instances of the data model</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">c-meta-header</span></code></p></td>
+<td class="text-left"><p>A C header with a struct for the data model itself</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">c-source</span></code></p></td>
+<td class="text-left"><p>A C source file with the data model compiled into the program</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fortran-module</span></code></p></td>
+<td class="text-left"><p>A Fortran module with a derived type for the data model</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The input is a URL of the form <code class="docutils literal notranslate"><span class="pre">driver://location?options#id</span></code>.  A plain
+file name is read with the <code class="docutils literal notranslate"><span class="pre">json</span></code> storage plugin.  For other storage
+plugins, give the driver and, if the storage has more than one instance,
+the id of the data model.
+For example:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">dlite-codegen -f c-header -o person.h "yaml://Person.yaml#http://onto-ns.com/meta/0.1/Person"</span>
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">dlite-codegen</span> <span class="pre">--help</span></code> for all options.</p>
+<p>If you use CMake, the <code class="docutils literal notranslate"><span class="pre">dlite_codegen()</span></code> macro regenerates the code when
+the data model changes.  See <a class="reference internal" href="../reference/cli.html#dlite-codegen"><span class="std std-ref">dlite-codegen</span></a> in the command-line tools
+reference.
+For the Fortran template, see the <a class="reference internal" href="use-fortran.html#generated-modules"><span class="std std-ref">Fortran bindings</span></a>.</p>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
+<p>This example uses the <code class="docutils literal notranslate"><span class="pre">Person</span></code> data model from the <a class="reference internal" href="../get-started/quickstart.html"><span class="std std-doc">quickstart</span></a>, saved
+as <code class="docutils literal notranslate"><span class="pre">Person.json</span></code>.  Generate a header and run</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">dlite-codegen -f c-header -o person.h Person.json</span>
+</pre></div>
+</div>
+<p>The generated header declares the struct <code class="docutils literal notranslate"><span class="pre">Person</span></code>, with one field for
+each dimension and property of the data model:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_Person</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Person_HEAD</span><span class="w">                 </span><span class="cm">/*!&lt; Common head for all instances */</span>
+
+<span class="w">  </span><span class="cm">/* -- dimension values */</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">nskills</span><span class="p">;</span><span class="w">             </span><span class="cm">/*!&lt; Number of skills. */</span>
+
+<span class="w">  </span><span class="cm">/* -- property values */</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">name</span><span class="p">;</span><span class="w">                 </span><span class="cm">/*!&lt; Full name.  */</span>
+<span class="w">  </span><span class="n">float32_t</span><span class="w"> </span><span class="n">age</span><span class="p">;</span><span class="w">              </span><span class="cm">/*!&lt; Age of person.  */</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">skills</span><span class="p">;</span><span class="w">              </span><span class="cm">/*!&lt; List of skills. ; [nskills] */</span>
+
+<span class="w">  </span><span class="n">Person_TAIL</span>
+<span class="p">}</span><span class="w"> </span><span class="n">Person</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>An instance of <code class="docutils literal notranslate"><span class="pre">Person</span></code> is a valid DLite instance.  You can access its
+properties directly as struct fields, and cast it to <code class="docutils literal notranslate"><span class="pre">DLiteInstance</span> <span class="pre">*</span></code>
+to use the DLite C API:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"dlite.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"person.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">DLiteMeta</span><span class="w"> </span><span class="o">*</span><span class="n">meta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dlite_meta_load_url</span><span class="p">(</span><span class="s">"json://Person.json?mode=r"</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">dims</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">};</span><span class="w">  </span><span class="cm">/* nskills */</span>
+<span class="w">  </span><span class="n">Person</span><span class="w"> </span><span class="o">*</span><span class="n">ada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Person</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">dlite_instance_create</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span><span class="w"> </span><span class="n">dims</span><span class="p">,</span><span class="w"> </span><span class="s">"ada"</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">ada</span><span class="o">-&gt;</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strdup</span><span class="p">(</span><span class="s">"Ada Lovelace"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">ada</span><span class="o">-&gt;</span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">36</span><span class="p">;</span>
+<span class="w">  </span><span class="n">ada</span><span class="o">-&gt;</span><span class="n">skills</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strdup</span><span class="p">(</span><span class="s">"mathematics"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">ada</span><span class="o">-&gt;</span><span class="n">skills</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strdup</span><span class="p">(</span><span class="s">"poetry"</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">dlite_instance_save_url</span><span class="p">(</span><span class="s">"json://ada.json?mode=w"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">DLiteInstance</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">ada</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">dlite_instance_decref</span><span class="p">((</span><span class="n">DLiteInstance</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">ada</span><span class="p">);</span>
+<span class="w">  </span><span class="n">dlite_meta_decref</span><span class="p">(</span><span class="n">meta</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>DLite allocates the arrays when it creates the instance, and frees the
+strings when the instance is freed.  Define the macro <code class="docutils literal notranslate"><span class="pre">HAVE_DLITE</span></code>, or
+include <code class="docutils literal notranslate"><span class="pre">dlite.h</span></code> before the generated header.  Without them, the header
+can be used without DLite, but the instance is then just a plain struct.</p>
+<p>The program above loads the data model from <code class="docutils literal notranslate"><span class="pre">Person.json</span></code> at runtime.
+To compile the data model into the program instead, also generate a
+header for the data model itself and a source file:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">dlite-codegen -f c-meta-header -o person_schema.h Person.json</span>
+<span class="go">dlite-codegen -f c-source -o person.c Person.json</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">person.c</span></code> defines the function <code class="docutils literal notranslate"><span class="pre">get_person()</span></code>, which returns the data
+model.  Replace the call to <code class="docutils literal notranslate"><span class="pre">dlite_meta_load_url()</span></code> with</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"person_schema.h"</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">PersonSchema</span><span class="w"> </span><span class="o">*</span><span class="nf">get_person</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="p">...</span>
+<span class="n">DLiteMeta</span><span class="w"> </span><span class="o">*</span><span class="n">meta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">DLiteMeta</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">get_person</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>and compile <code class="docutils literal notranslate"><span class="pre">person.c</span></code> together with your program.
+The <a class="reference internal" href="../get-started/tutorial-c.html"><span class="std std-doc">C tutorial</span></a> and the example <a class="reference external" href="https://github.com/SINTEF/dlite/tree/master/examples/ex1">ex1</a> show the generated header in a
+complete program.</p>
+</section>
+<section id="custom-extension-of-the-metadata-struct">
+<h2>Custom extension of the metadata struct<a class="headerlink" href="#custom-extension-of-the-metadata-struct" title="Link to this heading">#</a></h2>
+<p>You can add your own fields to the generated struct, for example to
+cache derived values or to keep pointers to data that DLite should not
+save.  Define the macro <code class="docutils literal notranslate"><span class="pre">&lt;Name&gt;_HEAD</span></code> before you include the generated
+header.  It must start with <code class="docutils literal notranslate"><span class="pre">DLiteInstance_HEAD</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"dlite.h"</span>
+
+<span class="cp">#define Person_HEAD                              \</span>
+<span class="cp">  DLiteInstance_HEAD                             \</span>
+<span class="cp">  int nfriends;  </span><span class="cm">/* custom field, not saved */</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"person.h"</span>
+</pre></div>
+</div>
+<p>The custom fields come before the dimensions, so DLite must be told
+where the dimensions start.  Call <code class="docutils literal notranslate"><span class="pre">DLITE_UPDATE_EXTENEDE_META()</span></code> with
+the data model, the struct and the name of the first dimension, before
+you create or load any instances:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">DLiteMeta</span><span class="w"> </span><span class="o">*</span><span class="n">meta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dlite_meta_load_url</span><span class="p">(</span><span class="s">"json://Person.json?mode=r"</span><span class="p">);</span>
+<span class="n">DLITE_UPDATE_EXTENEDE_META</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span><span class="w"> </span><span class="n">Person</span><span class="p">,</span><span class="w"> </span><span class="n">nskills</span><span class="p">);</span>
+
+<span class="n">Person</span><span class="w"> </span><span class="o">*</span><span class="n">ada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Person</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">dlite_instance_create</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span><span class="w"> </span><span class="n">dims</span><span class="p">,</span><span class="w"> </span><span class="s">"ada"</span><span class="p">);</span>
+<span class="n">ada</span><span class="o">-&gt;</span><span class="n">nfriends</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>DLite only reads and writes the dimensions and properties, so the custom
+fields are not saved.  The test <a class="reference external" href="https://github.com/SINTEF/dlite/blob/master/tools/tests/test_ext_header.c">test_ext_header.c</a> shows a complete
+example.</p>
+</section>
+<section id="code-generation-of-meta-metadata">
+<h2>Code generation of meta-metadata<a class="headerlink" href="#code-generation-of-meta-metadata" title="Link to this heading">#</a></h2>
+<p>Metadata are themselves instances, of <a class="reference internal" href="../concepts/glossary.html#term-meta-metadata"><span class="xref std std-term">meta-metadata</span></a> like
+<code class="docutils literal notranslate"><span class="pre">EntitySchema</span></code>.  So you can also generate a struct for a data model
+itself.  This is what the <code class="docutils literal notranslate"><span class="pre">c-meta-header</span></code> template does.</p>
+<p>There is a subtle issue with this, which is a result of the memory
+layout of metadata in DLite.  The struct for an instance of
+<code class="docutils literal notranslate"><span class="pre">EntitySchema</span></code> ends with the arrays <code class="docutils literal notranslate"><span class="pre">__propdiminds[]</span></code> and
+<code class="docutils literal notranslate"><span class="pre">__propoffsets[]</span></code>, which have one element per property of the data
+model.  Their length depends on the data model, not on <code class="docutils literal notranslate"><span class="pre">EntitySchema</span></code>.
+Hence, it is not possible to generate one struct that fits every
+instance of <code class="docutils literal notranslate"><span class="pre">EntitySchema</span></code>.</p>
+<p>For this reason, <code class="docutils literal notranslate"><span class="pre">c-meta-header</span></code> takes the data model as input, not the
+meta-metadata.  It generates a struct for this specific data model,
+with arrays of the right length.  For <code class="docutils literal notranslate"><span class="pre">Person.json</span></code>, it generates the
+struct <code class="docutils literal notranslate"><span class="pre">PersonSchema</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define PersonSchema_TAIL                                                     \</span>
+<span class="cp">  size_t __propdims[2];       </span><span class="cm">/*!&lt; property dimension values */</span><span class="cp">               \</span>
+<span class="cp">  size_t __propdiminds[3];    </span><span class="cm">/*!&lt; index of first dim for each property */</span><span class="cp">    \</span>
+<span class="cp">  size_t __propoffsets[3];    </span><span class="cm">/*!&lt; offset of each property */</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_PersonSchema</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">PersonSchema_HEAD</span><span class="w">           </span><span class="cm">/*!&lt; Common head for all instances */</span>
+
+<span class="w">  </span><span class="cm">/* -- dimension values */</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ndimensions</span><span class="p">;</span><span class="w">         </span><span class="cm">/*!&lt; Number of dimensions. */</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">nproperties</span><span class="p">;</span><span class="w">         </span><span class="cm">/*!&lt; Number of properties. */</span>
+
+<span class="w">  </span><span class="cm">/* -- property values */</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">name</span><span class="p">;</span><span class="w">                 </span><span class="cm">/*!&lt; Entity name.  */</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">version</span><span class="p">;</span><span class="w">              </span><span class="cm">/*!&lt; Entity version.  */</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">namespace</span><span class="p">;</span><span class="w">            </span><span class="cm">/*!&lt; Entity namespace.  */</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">description</span><span class="p">;</span><span class="w">          </span><span class="cm">/*!&lt; Description of entity.  */</span>
+<span class="w">  </span><span class="n">DLiteDimension</span><span class="w"> </span><span class="o">*</span><span class="n">dimensions</span><span class="p">;</span><span class="w"> </span><span class="cm">/*!&lt; Entity dimensions. ; [ndimensions] */</span>
+<span class="w">  </span><span class="n">DLiteProperty</span><span class="w"> </span><span class="o">*</span><span class="n">properties</span><span class="p">;</span><span class="w">  </span><span class="cm">/*!&lt; Entity properties. ; [nproperties] */</span>
+
+<span class="w">  </span><span class="n">PersonSchema_TAIL</span>
+<span class="p">}</span><span class="w"> </span><span class="n">PersonSchema</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>The fields in the middle come from <code class="docutils literal notranslate"><span class="pre">EntitySchema</span></code>, while the sizes of
+the arrays in the tail come from <code class="docutils literal notranslate"><span class="pre">Person</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">c-source</span></code> template uses this struct to compile the data model into
+the program, as shown in the <a class="reference internal" href="#example">example</a>.
+Set the variable <code class="docutils literal notranslate"><span class="pre">struct_name</span></code> to give the struct another name.</p>
+</section>
+<section id="writing-a-template">
+<h2>Writing a template<a class="headerlink" href="#writing-a-template" title="Link to this heading">#</a></h2>
+<p>A template is a text file with <em>tags</em> in braces, which <code class="docutils literal notranslate"><span class="pre">dlite-codegen</span></code>
+replaces with values from the data model.  Use your own template with
+the <code class="docutils literal notranslate"><span class="pre">-t</span></code> option, or put it in a directory in the template <a class="reference internal" href="search-paths.html"><span class="std std-doc">search paths</span></a>
+(<code class="docutils literal notranslate"><span class="pre">DLITE_TEMPLATE_DIRS</span></code>) and select it by name with <code class="docutils literal notranslate"><span class="pre">-f</span></code>.  The name is the
+file name without the <code class="docutils literal notranslate"><span class="pre">.txt</span></code> extension.</p>
+<p>The following template documents a data model as a Markdown table:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># {name}
+
+{descr}
+
+URI: `{_uri}`
+
+| Property | Type | Shape | Unit | Description |
+|----------|------|-------|------|-------------|
+{list_properties:| {prop.name} | {prop.typename} | {prop.shape:{dim.name}{, }\.} | {prop.unit} | {prop.descr} |\n}\
+{@if: {footer?} }
+{footer}
+{@endif}\
+</pre></div>
+</div>
+<p>Running</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">dlite-codegen -t markdown-table.txt -v "footer=Generated by dlite-codegen." Person.json</span>
+</pre></div>
+</div>
+<p>gives</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gh"># Person</span>
+
+A person.
+
+URI: <span class="sb">`http://onto-ns.com/meta/0.1/Person`</span>
+
+| Property | Type | Shape | Unit | Description |
+|----------|------|-------|------|-------------|
+| name | string |  |  | Full name. |
+| age | float32 |  | year | Age of person. |
+| skills | string | nskills |  | List of skills. |
+
+Generated by dlite-codegen.
+</pre></div>
+</div>
+<section id="tags">
+<h3>Tags<a class="headerlink" href="#tags" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Tag</p></th>
+<th class="head text-left"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">{VAR}</span></code></p></td>
+<td class="text-left"><p>The value of variable <code class="docutils literal notranslate"><span class="pre">VAR</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">{VAR%FMT}</span></code></p></td>
+<td class="text-left"><p>The value, formatted.  See <a class="reference internal" href="#formats">formats</a></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">{LIST:TEMPL}</span></code></p></td>
+<td class="text-left"><p>Expands the sub-template <code class="docutils literal notranslate"><span class="pre">TEMPL</span></code> once for each item in <code class="docutils literal notranslate"><span class="pre">LIST</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">{VAR?}</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">1</span></code> if <code class="docutils literal notranslate"><span class="pre">VAR</span></code> is defined, otherwise <code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">{VAR=VALUE}</span></code></p></td>
+<td class="text-left"><p>Assigns <code class="docutils literal notranslate"><span class="pre">VALUE</span></code> to <code class="docutils literal notranslate"><span class="pre">VAR</span></code>.  Produces no output</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">{&#64;if:COND}</span></code> … <code class="docutils literal notranslate"><span class="pre">{&#64;elif:COND}</span></code> … <code class="docutils literal notranslate"><span class="pre">{&#64;else}</span></code> … <code class="docutils literal notranslate"><span class="pre">{&#64;endif}</span></code></p></td>
+<td class="text-left"><p>Conditional output</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">{&#64;eval:EXPR}</span></code></p></td>
+<td class="text-left"><p>The value of the integer expression <code class="docutils literal notranslate"><span class="pre">EXPR</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">{&#64;N}</span></code></p></td>
+<td class="text-left"><p>Pads with spaces up to column <code class="docutils literal notranslate"><span class="pre">N</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">{&#64;error:MESSAGE}</span></code></p></td>
+<td class="text-left"><p>Stops with an error</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Write <code class="docutils literal notranslate"><span class="pre">{{</span></code> and <code class="docutils literal notranslate"><span class="pre">}}</span></code> for literal braces.  A backslash at the end of a line
+joins it with the next line, and <code class="docutils literal notranslate"><span class="pre">\.</span></code> expands to nothing.  Use <code class="docutils literal notranslate"><span class="pre">\.</span></code> to
+separate closing braces, like <code class="docutils literal notranslate"><span class="pre">{prop.shape:{dim.name}{,</span> <span class="pre">}\.}</span></code> above.</p>
+<p>A condition is either an integer expression with the operators
+<code class="docutils literal notranslate"><span class="pre">|</span> <span class="pre">&amp;</span> <span class="pre">=</span> <span class="pre">!</span> <span class="pre">&gt;</span> <span class="pre">&lt;</span> <span class="pre">+</span> <span class="pre">-</span> <span class="pre">*</span> <span class="pre">/</span> <span class="pre">%</span> <span class="pre">^</span></code>, or a comparison of quoted strings, like
+<code class="docutils literal notranslate"><span class="pre">'{prop.unit}'</span> <span class="pre">=</span> <span class="pre">'m'</span></code>.  Note that a condition can’t end with <code class="docutils literal notranslate"><span class="pre">}</span></code>, since
+<code class="docutils literal notranslate"><span class="pre">}}</span></code> is read as a literal brace.  Add a space instead, like
+<code class="docutils literal notranslate"><span class="pre">{&#64;if:</span> <span class="pre">{footer?}</span> <span class="pre">}</span></code>.</p>
+</section>
+<section id="variables">
+<h3>Variables<a class="headerlink" href="#variables" title="Link to this heading">#</a></h3>
+<p>The most useful variables for a data model are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Variable</p></th>
+<th class="head text-left"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">version</span></code>, <code class="docutils literal notranslate"><span class="pre">namespace</span></code></p></td>
+<td class="text-left"><p>The parts of the URI of the data model</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">descr</span></code></p></td>
+<td class="text-left"><p>The description of the data model</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">_uri</span></code>, <code class="docutils literal notranslate"><span class="pre">_uuid</span></code></p></td>
+<td class="text-left"><p>The URI and UUID of the data model</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">meta.uri</span></code>, <code class="docutils literal notranslate"><span class="pre">meta.name</span></code>, …</p></td>
+<td class="text-left"><p>The same for its meta-metadata</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">_ndimensions</span></code>, <code class="docutils literal notranslate"><span class="pre">_nproperties</span></code></p></td>
+<td class="text-left"><p>The number of dimensions and properties</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">isdata</span></code>, <code class="docutils literal notranslate"><span class="pre">ismeta</span></code>, <code class="docutils literal notranslate"><span class="pre">ismetameta</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">1</span></code> or <code class="docutils literal notranslate"><span class="pre">0</span></code>, depending on the kind of the input</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dlite.version</span></code></p></td>
+<td class="text-left"><p>The version of DLite</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Within <code class="docutils literal notranslate"><span class="pre">{list_dimensions:...}</span></code>, each dimension has the variables
+<code class="docutils literal notranslate"><span class="pre">dim.name</span></code>, <code class="docutils literal notranslate"><span class="pre">dim.descr</span></code> and <code class="docutils literal notranslate"><span class="pre">dim.i</span></code> (the index).</p>
+<p>Within <code class="docutils literal notranslate"><span class="pre">{list_properties:...}</span></code>, each property has the variables</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Variable</p></th>
+<th class="head text-left"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">prop.name</span></code></p></td>
+<td class="text-left"><p>Name</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">prop.typename</span></code></p></td>
+<td class="text-left"><p>Type name, like <code class="docutils literal notranslate"><span class="pre">float32</span></code> or <code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">prop.type</span></code></p></td>
+<td class="text-left"><p>Type without size, like <code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">prop.cdecl</span></code></p></td>
+<td class="text-left"><p>C declaration, like <code class="docutils literal notranslate"><span class="pre">float32_t</span> <span class="pre">age</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">prop.ftype</span></code></p></td>
+<td class="text-left"><p>Fortran type</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">prop.unit</span></code></p></td>
+<td class="text-left"><p>Unit</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">prop.descr</span></code></p></td>
+<td class="text-left"><p>Description</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">prop.ndims</span></code></p></td>
+<td class="text-left"><p>Number of dimensions</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">prop.shape</span></code></p></td>
+<td class="text-left"><p>A list of the dimensions, with the variable <code class="docutils literal notranslate"><span class="pre">dim.name</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">prop.i</span></code></p></td>
+<td class="text-left"><p>Index</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All lists also define the variables <code class="docutils literal notranslate"><span class="pre">,</span></code> and <code class="docutils literal notranslate"><span class="pre">,</span> </code>, which are empty for
+the last item.  Use them for separators, like <code class="docutils literal notranslate"><span class="pre">{,</span> <span class="pre">}</span></code> above.
+Variables given with <code class="docutils literal notranslate"><span class="pre">-v</span></code> are also available, like <code class="docutils literal notranslate"><span class="pre">footer</span></code> above.
+See the <a class="reference external" href="https://github.com/SINTEF/dlite/tree/master/tools/templates">built-in templates</a> for more examples.</p>
+</section>
+<section id="formats">
+<h3>Formats<a class="headerlink" href="#formats" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">%FMT</span></code> part of a tag has the form <code class="docutils literal notranslate"><span class="pre">[ALIGN][WIDTH][.PREC][CASE]</span></code>.
+<code class="docutils literal notranslate"><span class="pre">ALIGN</span></code> is <code class="docutils literal notranslate"><span class="pre">-</span></code> for left alignment, <code class="docutils literal notranslate"><span class="pre">WIDTH</span></code> is the minimum width and
+<code class="docutils literal notranslate"><span class="pre">PREC</span></code> is the maximum number of characters.
+<code class="docutils literal notranslate"><span class="pre">CASE</span></code> converts the value:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Case</p></th>
+<th class="head text-left"><p>Conversion</p></th>
+<th class="head text-left"><p>Example (<code class="docutils literal notranslate"><span class="pre">name</span></code> = <code class="docutils literal notranslate"><span class="pre">MyData</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">s</span></code></p></td>
+<td class="text-left"><p>None</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">MyData</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">c</span></code></p></td>
+<td class="text-left"><p>Lower case</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">mydata</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></td>
+<td class="text-left"><p>Upper case</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">MYDATA</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">u</span></code></p></td>
+<td class="text-left"><p>Lower case with underscore</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">my_data</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">U</span></code></p></td>
+<td class="text-left"><p>Upper case with underscore</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">MY_DATA</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">m</span></code></p></td>
+<td class="text-left"><p>Lower camelCase</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">myData</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">M</span></code></p></td>
+<td class="text-left"><p>Upper CamelCase</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">MyData</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
+<td class="text-left"><p>Title case</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Mydata</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">i</span></code></p></td>
+<td class="text-left"><p>Valid C identifier</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">MyData</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">{name%U}</span></code> gives <code class="docutils literal notranslate"><span class="pre">MY_DATA</span></code>.</p>
+<p>The template language is implemented in <a class="reference internal" href="../reference/c-api/utils-tgen.html"><span class="std std-doc">tgen.h</span></a>, which documents all
+the details.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="use-fortran.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Fortran bindings</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="handle-errors.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Errors and exceptions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#content">Content</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-extension-of-the-metadata-struct">Custom extension of the metadata struct</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-generation-of-meta-metadata">Code generation of meta-metadata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-a-template">Writing a template</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tags">Tags</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables">Variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#formats">Formats</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/SINTEF/dlite/edit/master/docs/how-to/generate-code.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/how-to/generate-code.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright SINTEF.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
