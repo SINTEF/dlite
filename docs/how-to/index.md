@@ -9,6 +9,7 @@ Practical guides for common tasks.  They assume that you know the basic
 
 define-a-datamodel
 use-storages
+use-mappings
 use-protocols
 search-paths
 examples
@@ -21,13 +22,6 @@ examples
 use-python
 use-fortran
 generate-code
-```
-
-```{toctree}
-:maxdepth: 1
-:caption: Extending DLite
-
-write-storage-plugin
 ```
 
 ```{toctree}

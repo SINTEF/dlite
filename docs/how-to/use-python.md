@@ -189,7 +189,7 @@ To work with several instances in the same storage, open it with
 
 ```
 
-See [Storages] for more about storages, and the
+See [Storage plugins] for more about storages, and the
 [list of storage plugins] for the formats and databases that DLite
 supports.
 
@@ -259,7 +259,7 @@ See [Write a storage plugin] and [Protocol plugins].
 [Python API reference]: ../reference/python-api/index.md
 [search paths]: search-paths.md
 [Representing a datamodel]: define-a-datamodel.md
-[Storages]: use-storages.md
+[Storage plugins]: use-storages.md
 [list of storage plugins]: ../reference/storage-plugins.md
 [Collections]: ../concepts/collections.md
 [Errors and exceptions]: handle-errors.md

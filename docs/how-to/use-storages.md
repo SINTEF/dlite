@@ -1,5 +1,5 @@
-Storages
-========
+Storage plugins
+===============
 
 Content
 -------
@@ -226,7 +226,14 @@ In fact, even though `blob1` and `inst1` are different python objects, they shar
 
 Writing storage plugins
 -----------------------
-See [](write-storage-plugin.md).
+If DLite has no storage plugin for your format or database, you can
+write one yourself, in either Python or C:
+
+```{toctree}
+:maxdepth: 1
+
+write-storage-plugin
+```
 
 
 

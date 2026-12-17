@@ -31,94 +31,21 @@ Instance mappings
 An instance mapping plugin converts a sequence of input instances into
 an instance of a given output metadata.
 
-### Using instance mappings
-
-Instance mappings are typically invoked via a [collection]:
+Instance mappings are invoked when you ask for an instance of a
+metadata that you don't have, for example from a [collection]:
 
 ```python
 >>> substance = coll.get('C2H6', 'http://onto-ns.com/meta/0.1/Substance')
 ```
 
-If the instance labelled `'C2H6'` in the collection is an instance of
-some other metadata (say `Molecule`), DLite looks up a registered
-mapping plugin that takes `Molecule` instances as input and produces
-`Substance` instances, applies it and returns the result.  If no such
-mapping is registered, a `DLiteMappingError` is raised.
+If the instance labelled `'C2H6'` is an instance of some other metadata
+(say `Molecule`), DLite looks for mapping plugins that can produce a
+`Substance` from it.  If no plugin does it directly, DLite combines
+several plugins.  Each plugin has a *cost*, and DLite selects the
+combination with the lowest total cost.
 
-The top-level mapping function is also available directly:
-
-```python
->>> substance = dlite.mapping('http://onto-ns.com/meta/0.1/Substance',
-...                           [molecule])
-```
-
-If several mappings can produce the requested output, the one with the
-lowest cost is selected.  Mapping plugins have a `cost` attribute for
-this purpose.  The default cost is 25, while the trivial mapping to an
-existing input has cost zero.
-
-### Writing an instance mapping plugin
-
-A Python instance mapping plugin is a Python module defining a subclass
-of `dlite.DLiteMappingBase` with the following class attributes:
-
-| Attribute | Type | Description |
-|-----------|------|-------------|
-| `name` | str | Name of the mapping. |
-| `input_uris` | sequence of str | URIs of the metadata of the input instances. |
-| `output_uri` | str | URI of the metadata of the produced instance. |
-| `cost` | int | Cost of the mapping (optional, default is 25). |
-
-and a `map()` method that takes the sequence of input instances as
-argument and returns a new instance of `output_uri`:
-
-```python
-import dlite
-
-
-class Molecule2Substance(dlite.DLiteMappingBase):
-    name = 'Molecule2Substance'
-    input_uris = ['http://onto-ns.com/meta/0.1/Molecule']
-    output_uri = 'http://onto-ns.com/meta/0.1/Substance'
-    cost = 25
-
-    def map(self, instances):
-        molecule = instances[0]
-        substance = dlite.Instance.from_metaid(self.output_uri, [])
-        substance.id = molecule.name
-        substance.molecule_energy = molecule.groundstate_energy
-        return substance
-```
-
-For DLite to find the plugin, its module must be in the search path
-given by the `DLITE_PYTHON_MAPPING_PLUGIN_DIRS` environment variable or
-appended to `dlite.python_mapping_plugin_path` (see [Search paths]).
-
-:::{attention}
-The base class must be referred to by its **qualified name**
-(`dlite.DLiteMappingBase`).  Since DLite v0.5.23, plugins are evaluated
-in separate scopes, so unqualified names from the `dlite` module are not
-available in a plugin module.
-:::
-
-A complete, runnable example is provided in
-[examples/dehydrogenation], where `Molecule` instances from a simple
-workflow are mapped to `Substance` instances to compute reaction
-energies.
-
-Mapping plugins can also be written in C, using the same plugin
-mechanism as C storage plugins.  A C mapping plugin is a shared library
-defining a `get_dlite_mapping_api()` function returning a
-`DLiteMappingPlugin` struct.  See the [C reference manual] for details.
-
-### Unloading mapping plugins
-
-Loaded mapping plugins can be unloaded with:
-
-```python
->>> dlite.mapping_plugin_unload('Molecule2Substance')  # unload one
->>> dlite.mapping_plugin_unload()                     # unload all
-```
+See [](../how-to/use-mappings.md) for how to use and write mapping
+plugins.
 
 
 Property mappings
@@ -217,8 +144,5 @@ setting where datamodels and ontologies evolve independently.
 [tripper]: https://github.com/EMMC-ASBL/tripper
 [pint]: https://pint.readthedocs.io/
 [collection]: collections.md
-[Search paths]: ../how-to/search-paths.md
 [examples/mappings]: https://github.com/SINTEF/dlite/tree/master/examples/mappings
-[examples/dehydrogenation]: https://github.com/SINTEF/dlite/tree/master/examples/dehydrogenation
 [Elementary Multiperspective Material Ontology (EMMO)]: https://emmo-repo.github.io/
-[C reference manual]: ../reference/c-api/dlite-mapping.md
