@@ -7,6 +7,8 @@
 */
 #include <Python.h>
 
+#include "dlite-errors.h"
+
 
 /**
   Returns a borrowed reference to `__main__.__dict__` or NULL on error.

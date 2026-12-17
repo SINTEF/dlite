@@ -1,0 +1,8 @@
+/* Custom style for the DLite documentation */
+
+/* Most figures are drawn for a light background.  Give them a light
+   background in dark mode, such that they stay readable. */
+html[data-theme="dark"] .bd-content img:not(.only-dark):not(.only-light) {
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+}

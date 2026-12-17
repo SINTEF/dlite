@@ -133,7 +133,7 @@ int dlite_behavior_get(const char *name)
 
     dlite_info("Behavior change `%s` is not configured. "
                "It will be enabled by default from v%s. "
-               "See https://sintef.github.io/dlite/user_guide/configure_behavior_changes.html for more info.",
+               "See https://sintef.github.io/dlite/how-to/configure-behavior.html for more info.",
                 b->name, b->version_new);
   }
 

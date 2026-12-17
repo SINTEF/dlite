@@ -23,7 +23,7 @@ project(dlite
 set(dlite_VENDOR "SINTEF")
 set(dlite_LICENSE "MIT")
 set(dlite_CONTACT "Jesper Friis")
-set(dlite_LOGO "doc/figs/logo_circle.svg")
+set(dlite_LOGO "docs/_static/logo-circle.svg")
 set(dlite_LONG_DESCRIPTION "\
 DLite is a lightweight cross-platform C library, for working with and
 sharing scientific data in an interoperable way.
@@ -75,7 +75,7 @@ mark_as_advanced(FORTRAN_WERROR)
 option(WITH_HDF5        "Whether to build with HDF5 support"               YES)
 option(WITH_REDLAND     "Whether to build with RDF support (using librdf)" YES)
 option(WITH_THREADS     "Whether to build with threading support"          YES)
-option(WITH_DOC         "Whether to build documentation (sphinx+doxygen)"   NO)
+option(WITH_DOC         "Whether to build documentation (requires Python)"  NO)
 option(WITH_EXAMPLES    "Whether to build/run examples during testing"     YES)
 option(FORCE_EXAMPLES   "Whether to force building/running examples"        NO)
 option(ALLOW_WARNINGS   "Whether to not fail on compilation warnings"      YES)
@@ -1066,7 +1066,10 @@ endif()
 
 # Documentations
 if(WITH_DOC)
-  add_subdirectory(doc)
+  if(NOT WITH_PYTHON)
+    message(FATAL_ERROR "WITH_DOC requires WITH_PYTHON")
+  endif()
+  add_subdirectory(docs)
 endif()
 
 
@@ -1089,7 +1092,7 @@ else()
   set(arch "${CMAKE_SYSTEM_PROCESSOR}")
 endif()
 set(CPACK_PACKAGE_FILE_NAME "dlite-${dlite_VERSION}-${arch}")
-set(CPACK_PACKAGE_ICON "${dlite_SOURCE_DIR}/doc/figs/logo-circle.ico")
+set(CPACK_PACKAGE_ICON "${dlite_SOURCE_DIR}/docs/_static/logo-circle.ico")
 set(CPACK_RESOURCE_FILE_LICENSE "${dlite_SOURCE_DIR}/LICENSE")
 set(CPACK_RESOURCE_FILE_README "${dlite_SOURCE_DIR}/README.md")
 set(CPACK_PACKAGE_CHECKSUM "SHA256")

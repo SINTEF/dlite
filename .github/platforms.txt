@@ -44,8 +44,8 @@
 #     rebuilt (which happens when this file is changed on master) before
 #     they are tested.  Until then they are skipped with a warning.
 #
-# Remember to update the table of wheels in
-# doc/getting_started/installation.md when changing this file.
+# The table of wheels in the documentation (docs/get-started/installation.md)
+# is generated from this file.
 
 # SYSTEM   TYPE   ARCH    OS             DIST       USE    PY_CI  PY_RELEASE      MACOS
 manylinux  _2_28  x86_64  ubuntu-24.04   almalinux  wheel  11,15  11,12,13,14,15  -

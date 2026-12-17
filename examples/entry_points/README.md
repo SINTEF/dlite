@@ -31,4 +31,4 @@ which will utilise the resources made available in `mypackage`.
 See the documentation on [using-entry-points] for background.
 
 
-[using-entry-points]: https://sintef.github.io/dlite/user_guide/search_paths.html#using-entry-points
+[using-entry-points]: https://sintef.github.io/dlite/how-to/search-paths.html#using-entry-points
