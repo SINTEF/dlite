@@ -96,13 +96,13 @@ MU_TEST(test_sprint)
 
   /* More tests for issue #543 */
   m = dlite_json_sprint(NULL, 0, coll, 0, dliteJsonCompactRel);
-  mu_assert_int_eq(406, m);
+  mu_assert_int_eq(436, m);
 
   m = dlite_json_sprint(buf, sizeof(buf), coll, 0, dliteJsonCompactRel);
-  mu_assert_int_eq(406, m);
+  mu_assert_int_eq(436, m);
 
   m = dlite_json_sprint(buf, sizeof(buf), coll, 0, 0);
-  mu_assert_int_eq(446, m); //422
+  mu_assert_int_eq(476, m); //422
 
 
   /* Tests for proper quoting */
@@ -284,19 +284,19 @@ MU_TEST(test_check)
   mu_assert_int_eq(dliteJsonWithMeta | dliteJsonListFormat, flags);
 
   fmt = dlite_json_checkfile(THISDIR "test-read-data.json",
-                             "84309df9-c9bc-5551-9712-8f2b7e5d3bc4", &flags);
+                             "a3e5917b-462e-5ba7-a9fc-83ef2090579a", &flags);
   mu_assert_int_eq(dliteJsonMetaFormat, fmt);
   mu_assert_int_eq(dliteJsonWithMeta | dliteJsonListFormat, flags);
 
   fmt = dlite_json_checkfile(THISDIR "test-read-data.json",
-                             "http://data.org/dlite/1/test-c", &flags);
+                             "http://data.org/dlite/0.1/test-c", &flags);
   mu_assert_int_eq(dliteJsonMetaFormat, fmt);
   mu_assert_int_eq(dliteJsonUriKey | dliteJsonWithMeta | dliteJsonListFormat,
                    flags);
 
 
   fmt = dlite_json_checkfile(THISDIR "test-read-data.json",
-                             "http://data.org/dlite/1/empty", &flags);
+                             "http://data.org/dlite/0.1/empty", &flags);
   mu_assert_int_eq(dliteJsonMetaFormat, fmt);
   mu_assert_int_eq(dliteJsonUriKey | dliteJsonWithMeta | dliteJsonListFormat,
                    flags);

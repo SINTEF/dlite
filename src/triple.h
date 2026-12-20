@@ -79,5 +79,22 @@ char *triple_get_id(const char *namespace, const char *s, const char *p,
 */
 Triple *triple_copy(Triple *dest, const Triple *src);
 
+/**
+  Returns non-zero if triple `t` matches `s`, `p`, `o` and `d`.
+
+  Any of `s`, `p`, `o` or `d` may be NULL, in which case they match
+  anything.  Otherwise:
+
+  - `d` is the empty string: match only IRI objects (`t->d` is NULL).
+  - `d` starts with '@': match language-tagged literals with this language
+    tag, e.g. "@en".
+  - Any other `d`: match literals with datatype `d`, e.g. "xsd:string".
+
+  This is the matching rule used by all triplestore functions that take
+  `s`, `p`, `o` and `d` as search criteria.
+*/
+int triple_match(const Triple *t, const char *s, const char *p,
+                 const char *o, const char *d);
+
 
 #endif  /* _TRIPLE_H */

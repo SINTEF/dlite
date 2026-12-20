@@ -313,7 +313,7 @@ class Collection(Instance):
 
     def get_labels(self):
         """Returns a generator over all labels."""
-        return self.get_subjects(p='_is-a', o='Instance')
+        return self.get_subjects(p='rdf:type', o='dm:Instance')
 
     def get_relations(self, s=None, p=None, o=None, d=None, rettype='t'):
         """Returns a generator over all relations matching the given

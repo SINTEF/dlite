@@ -198,6 +198,68 @@ MU_TEST(test_clear)
 }
 
 
+/* The datatype `d` must be matched the same way by all functions:
+   NULL matches anything, "" only IRI objects. */
+MU_TEST(test_datatype_matching)
+{
+  TripleStore *ts2;
+  TripleState state;
+  const Triple *t;
+  int n;
+
+  mu_check((ts2 = triplestore_create()));
+  mu_assert_int_eq(0, triplestore_add(ts2, "a", "p", "x", NULL));
+  mu_assert_int_eq(0, triplestore_add(ts2, "b", "p", "x", "xsd:string"));
+  mu_assert_int_eq(0, triplestore_add(ts2, "c", "p", "x", "@en"));
+
+  /* empty datatype is rejected when adding */
+ ErrTry:
+  mu_check(triplestore_add(ts2, "d", "p", "x", ""));
+ ErrCatch(dliteValueError):
+  break;
+ ErrEnd;
+  mu_assert_int_eq(3, triplestore_length(ts2));
+
+  /* find() */
+  triplestore_init_state(ts2, &state);
+  n = 0;
+  while ((t = triplestore_find(&state, NULL, "p", "x", ""))) {
+    mu_assert_string_eq("a", t->s);
+    n++;
+  }
+  mu_assert_int_eq(1, n);
+  triplestore_deinit_state(&state);
+
+  triplestore_init_state(ts2, &state);
+  n = 0;
+  while (triplestore_find(&state, NULL, "p", "x", NULL)) n++;
+  mu_assert_int_eq(3, n);
+  triplestore_deinit_state(&state);
+
+  /* find_first() */
+  mu_check((t = triplestore_find_first(ts2, NULL, "p", NULL, "")));
+  mu_assert_string_eq("a", t->s);
+  mu_check((t = triplestore_find_first(ts2, NULL, "p", "x", "xsd:string")));
+  mu_assert_string_eq("b", t->s);
+  mu_check((t = triplestore_find_first(ts2, NULL, "p", "x", "@en")));
+  mu_assert_string_eq("c", t->s);
+
+  /* value() */
+  mu_assert_string_eq("a", triplestore_value(ts2, NULL, "p", "x", "",
+                                             NULL, 0));
+
+  /* remove() */
+  mu_assert_int_eq(1, triplestore_remove(ts2, NULL, "p", NULL, ""));
+  mu_assert_int_eq(2, triplestore_length(ts2));
+  mu_assert_int_eq(0, triplestore_remove(ts2, NULL, "p", NULL, ""));
+  mu_assert_int_eq(1, triplestore_remove(ts2, NULL, NULL, NULL,
+                                         "xsd:string"));
+  mu_assert_int_eq(1, triplestore_length(ts2));
+
+  triplestore_free(ts2);
+}
+
+
 MU_TEST(test_free)
 {
   triplestore_free(ts);
@@ -219,6 +281,7 @@ MU_TEST_SUITE(test_suite)
   MU_RUN_TEST(test_value);
   MU_RUN_TEST(test_remove);
   MU_RUN_TEST(test_clear);
+  MU_RUN_TEST(test_datatype_matching);
   MU_RUN_TEST(test_free);
 }
 

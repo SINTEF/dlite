@@ -11,6 +11,7 @@
 #include "dlite-macros.h"
 #include "dlite-entity.h"
 #include "dlite-storage.h"
+#include "dlite-behavior.h"
 
 
 #include "config.h"
@@ -367,19 +368,27 @@ MU_TEST(test_instance_get_hash)
                                                 "mode=r", "mydata");
   mu_check(inst);
 
-  hash = "90fdd20131148fa0eaec9a21705dc0f8bc2a794945929796264c576a49b9e112";
+  hash = "683e11045fd4da131f9dad7d381f0673e54a7cf3ef3a9ac291826b1dc1e8a10e";
   mu_assert_string_eq(hash, gethash(s, inst));
 
+  // hash with the original Keccak padding (sha3Hash behavior disabled)
+  mu_assert_int_eq(1, dlite_hash_is_sha3());
+  mu_assert_int_eq(0, dlite_behavior_set("sha3Hash", 0));
+  mu_assert_int_eq(0, dlite_hash_is_sha3());
+  hash = "90fdd20131148fa0eaec9a21705dc0f8bc2a794945929796264c576a49b9e112";
+  mu_assert_string_eq(hash, gethash(s, inst));
+  mu_assert_int_eq(0, dlite_behavior_set("sha3Hash", 1));
+
   // metadata
-  hash = "8f7e363b3873a007f01ec1cd4ff824a7f61311c9a5eec1bf65c1db4d7bdaa5e5";
+  hash = "265fa2591e942f933d805a9c20c575a2895a6f6a2e40e3f44bf5e547dc65f963";
   mu_assert_string_eq(hash, gethash(s, (DLiteInstance *)inst->meta));
 
   // metadata schema
-  hash = "729f64d23039e5a83c01d20459a824984269719b1ec3b4c07fabc76091493c1d";
+  hash = "221fd3d83a13dc338faf8618c3fc5cf447c21c830cdd9357b3dca7b63bf86e7d";
   mu_assert_string_eq(hash, gethash(s, (DLiteInstance *)inst->meta->meta));
 
   // basic metadata schema
-  hash = "19d8ad9bea47c12798167ee880fe3e17cd920c719eb4b92ab8fb7092b8d0441f";
+  hash = "ef8e67cecb337750ac7862174a6ba83bc61f9604244edd80a04c0516599ef90e";
   mu_assert_string_eq(hash, gethash(s, (DLiteInstance *)inst->meta->meta->meta));
 
   // basic metadata schema

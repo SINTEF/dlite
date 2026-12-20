@@ -1071,6 +1071,14 @@ char *dlite_instance_default_uri(const DLiteInstance *inst);
 
 
 /**
+  Returns non-zero if instance hashes are calculated with standard
+  FIPS 202 SHA3 and zero if they are calculated with the original Keccak
+  padding.  This is controlled by the `sha3Hash` behavior.  A negative
+  value is returned on error.
+ */
+int dlite_hash_is_sha3(void);
+
+/**
   Calculates a hash of instance `inst`.  The calculated hash is stored
   in `hash`, where `hashsize` is the size of `hash` in bytes.  It should
   be 32, 48 or 64.
@@ -1119,9 +1127,9 @@ int dlite_instance_is_frozen(const DLiteInstance *inst);
   due to change in its parent.
 
   The snapshot will be assigned an URI of the form
-  "snapshot-XXXXXXXXXXXX" (or inst->uri#snapshot-XXXXXXXXXXXX if
-  inst->uri is not NULL) where each X is replaces with a random
-  character.
+  "<id>/snapshot-XXXXXXXXXXXX", where <id> is inst->uri (with any
+  fragment stripped off) or inst->uuid if inst->uri is NULL and each X
+  is replaced with a random character.
 
   On error non-zero is returned and `inst` is unchanged.
  */

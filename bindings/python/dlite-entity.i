@@ -521,8 +521,8 @@ Call signatures:
            "change due to a change in its parent.\n"
            "\n"
            "The snapshot will be assigned an URI of the form\n"
-           "\"snapshot-XXXXXXXXXXXX\" (or inst->uri#snapshot-XXXXXXXXXXXX\n"
-           "if inst->uri is not NULL) where each X is replaces with a\n"
+           "\"<id>/snapshot-XXXXXXXXXXXX\", where <id> is the uri (or uuid\n"
+           "if the uri is None) of the instance and each X is replaced with a\n"
            "random character."
            ) snapshot;
   void snapshot(void) {

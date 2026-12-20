@@ -143,3 +143,21 @@ Triple *triple_copy(Triple *dest, const Triple *src)
   err(1, "allocation failure");
   return NULL;
 }
+
+
+/*
+  Returns non-zero if triple `t` matches `s`, `p`, `o` and `d`.
+  See triple.h for the matching rules.
+*/
+int triple_match(const Triple *t, const char *s, const char *p,
+                 const char *o, const char *d)
+{
+  if (s && strcmp(s, t->s) != 0) return 0;
+  if (p && strcmp(p, t->p) != 0) return 0;
+  if (o && strcmp(o, t->o) != 0) return 0;
+  if (d) {
+    if (!d[0]) return (t->d == NULL);
+    if (!t->d || strcmp(d, t->d) != 0) return 0;
+  }
+  return 1;
+}

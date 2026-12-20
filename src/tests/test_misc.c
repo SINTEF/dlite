@@ -61,6 +61,71 @@ MU_TEST(test_normalise_id)
   mu_assert_string_eq("http://", buf);
 }
 
+MU_TEST(test_strip_id_separator)
+{
+  char u0[37], u1[37], u2[37], buf[64];
+  int old = dlite_behavior_get("stripIdSeparator");
+
+  dlite_behavior_set("stripIdSeparator", 1);
+  dlite_get_uuid(u0, "http://ex.org/a");
+  dlite_get_uuid(u1, "http://ex.org/a/");
+  dlite_get_uuid(u2, "http://ex.org/a#");
+  mu_assert_string_eq(u0, u1);
+  mu_assert_string_eq(u0, u2);
+  mu_assert_int_eq(dliteIdCopy, dlite_get_uuid(u1, UUID "/"));
+  mu_assert_string_eq(UUID, u1);
+  dlite_normalise_id(buf, sizeof(buf), "http://ex.org/a#", NULL);
+  mu_assert_string_eq("http://ex.org/a", buf);
+
+  dlite_behavior_set("stripIdSeparator", 0);
+  dlite_get_uuid(u1, "http://ex.org/a/");
+  mu_check(strcmp(u0, u1) != 0);
+  dlite_normalise_id(buf, sizeof(buf), "http://ex.org/a#", NULL);
+  mu_assert_string_eq("http://ex.org/a#", buf);
+
+  dlite_behavior_set("stripIdSeparator", old);
+}
+
+MU_TEST(test_normalise_instance_id)
+{
+  char buf[256], uuid[DLITE_UUID_LENGTH+1];
+  const char *uri = "http://example.com/inst";
+  const char *snapshot = UUID "/snapshot-abc";
+
+  /* no uri -> <metauri>/<uuid> */
+  mu_check(dlite_normalise_instance_id(buf, sizeof(buf), UUID, NULL, NS) > 0);
+  mu_assert_string_eq(NS "/" UUID, buf);
+
+  /* no uri nor metauri -> <default-ns>/<uuid> */
+  mu_check(dlite_normalise_instance_id(buf, sizeof(buf), UUID, NULL,
+                                       NULL) > 0);
+  mu_assert_string_eq("http://onto-ns.com/data/" UUID, buf);
+
+  /* uri equal to uuid is not considered a uri */
+  mu_check(dlite_normalise_instance_id(buf, sizeof(buf), UUID, UUID, NS) > 0);
+  mu_assert_string_eq(NS "/" UUID, buf);
+
+  /* uri corresponding to the uuid -> uri */
+  dlite_get_uuid(uuid, uri);
+  mu_assert_int_eq((int)strlen(uri),
+                   dlite_normalise_instance_id(buf, sizeof(buf), uuid, uri,
+                                               NS));
+  mu_assert_string_eq(uri, buf);
+
+  /* uri not corresponding to the uuid (like snapshots) -> <metauri>/<uuid> */
+  mu_check(dlite_normalise_instance_id(buf, sizeof(buf), UUID, snapshot,
+                                       NS) > 0);
+  mu_assert_string_eq(NS "/" UUID, buf);
+
+  /* invalid uuid */
+  ErrTry:
+    mu_check(dlite_normalise_instance_id(buf, sizeof(buf), "abc", NULL,
+                                         NS) < 0);
+  ErrCatch(dliteValueError):
+    break;
+  ErrEnd;
+}
+
 MU_TEST(test_normalise_idn)
 {
   char buf[256];
@@ -305,6 +370,8 @@ MU_TEST_SUITE(test_suite)
   MU_RUN_TEST(test_isuuid);
   MU_RUN_TEST(test_idtype);
   MU_RUN_TEST(test_normalise_id);
+  MU_RUN_TEST(test_strip_id_separator);
+  MU_RUN_TEST(test_normalise_instance_id);
   MU_RUN_TEST(test_normalise_idn);
   MU_RUN_TEST(test_get_uuid);
   MU_RUN_TEST(test_get_uuidn);

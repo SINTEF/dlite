@@ -7,7 +7,7 @@ import pathlib
 import re
 
 import rdflib
-from rdflib import Literal, RDF, URIRef
+from rdflib import BNode, Literal, RDF, RDFS, URIRef, XSD
 from rdflib.util import guess_format
 
 import dlite
@@ -17,7 +17,70 @@ import dlite
 PUBLIC_ID = "http://onto-ns.com/data/"
 
 # Namespaces
-DM = rdflib.Namespace("http://emmo.info/datamodel/0.0.2#")
+DM = rdflib.Namespace("https://w3id.org/emmo/domain/datamodel#")
+DCTERMS = rdflib.Namespace("http://purl.org/dc/terms/")
+PROV = rdflib.Namespace("http://www.w3.org/ns/prov#")
+SPDX = rdflib.Namespace("http://spdx.org/rdf/terms#")
+DCAT = rdflib.Namespace("http://www.w3.org/ns/dcat#")
+
+# Namespaces previously used for the datamodel ontology.  They are
+# still accepted when parsing, but are deprecated.
+OLD_DM_NAMESPACES = (
+    "http://emmo.info/datamodel/0.0.2#",
+    "http://emmo.info/datamodel#",
+)
+
+# Prefixes used for CURIEs in collection relations
+PREFIXES = {
+    "dm": str(DM),
+    "rdf": str(RDF),
+    "rdfs": str(RDFS),
+    "xsd": str(XSD),
+    "dcterms": str(DCTERMS),
+    "prov": str(PROV),
+    "spdx": str(SPDX),
+    "dcat": str(DCAT),
+}
+
+
+def _upgrade_term(term):
+    """Returns `term` with a deprecated datamodel namespace replaced with
+    the current namespace."""
+    if isinstance(term, URIRef):
+        for ns in OLD_DM_NAMESPACES:
+            if term.startswith(ns):
+                return DM[term[len(ns):]]
+    return term
+
+
+def upgrade_graph(graph):
+    """Returns `graph` with all IRIs in deprecated datamodel namespaces
+    replaced with the corresponding IRIs in the current namespace.
+
+    If `graph` doesn't use a deprecated namespace, it is returned
+    unchanged.  Otherwise a new graph is returned and a deprecation
+    warning is issued.
+    """
+    if not any(
+        _upgrade_term(term) is not term
+        for triple in graph
+        for term in triple
+    ):
+        return graph
+    dlite.deprecation_warning(
+        "0.7.0",
+        f"Parsing RDF with deprecated datamodel namespaces "
+        f"{OLD_DM_NAMESPACES}.  Please re-serialise with the current "
+        f"namespace: {DM}",
+    )
+    newgraph = rdflib.Graph()
+    for prefix, ns in graph.namespaces():
+        if str(ns) not in OLD_DM_NAMESPACES:
+            newgraph.bind(prefix, ns, override=False)
+    newgraph.bind("dm", DM)
+    for s, p, o in graph:
+        newgraph.add((_upgrade_term(s), _upgrade_term(p), _upgrade_term(o)))
+    return newgraph
 
 
 def _is_valid_uri(value):
@@ -28,16 +91,19 @@ def _is_valid_uri(value):
 
 
 def _get_uri(inst, base_uri):
-    """Returns a uri for `inst`."""
+    """Returns the IRI of `inst`.
+
+    If `base_uri` is given, it is prepended to the uri or uuid of the
+    instance (unless the uri already is a valid URI).  Otherwise the IRI
+    returned by `dlite.normalise_instance_id()` is returned.
+    """
+    if not base_uri:
+        return dlite.normalise_instance_id(inst.uuid, inst.uri, inst.meta.uri)
     if inst.uri:
-        if _is_valid_uri(inst.uri) or not base_uri:
+        if _is_valid_uri(inst.uri):
             return inst.uri
-        else:
-            return base_uri + inst.uri
-    elif base_uri:
-        return base_uri + inst.uuid
-    else:
-        return inst.uuid
+        return base_uri + inst.uri
+    return base_uri + inst.uuid
 
 
 def _value(graph, subject=None, predicate=None, object=None, **kwargs):
@@ -57,6 +123,157 @@ def _value(graph, subject=None, predicate=None, object=None, **kwargs):
 def _ref(value):
     """Return a URIRef if value is a valid URI, else a literal."""
     return URIRef(value) if _is_valid_uri(value) else Literal(value)
+
+
+def _is_iri(value):
+    """Returns true if `value` looks like an absolute IRI or a CURIE."""
+    return bool(re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]+$", value))
+
+
+def _expand(term, this, labels, prefixes=PREFIXES):
+    """Return term in a collection relation as a URIRef.
+
+    Arguments:
+        term: Subject, predicate or IRI object of a collection relation.
+        this: IRI of the collection.
+        labels: Set of instance labels in the collection.
+        prefixes: Dict mapping prefixes to namespaces.
+    """
+    if term in labels:
+        return URIRef(f"{this}#{term}")
+    if _is_iri(term):
+        prefix, reference = term.split(":", 1)
+        if prefix in prefixes and not reference.startswith("//"):
+            return URIRef(prefixes[prefix] + reference)
+        return URIRef(term)
+    dlite.deprecation_warning(
+        "0.7.0",
+        f"Serialising a collection relation with \"{term}\" as subject, "
+        f"predicate or IRI object, which is neither an instance label nor "
+        f"an IRI or CURIE.  It is serialised as <{this}#{term}>.  This "
+        "will raise an error",
+    )
+    return URIRef(f"{this}#{term}")
+
+
+def _compact(node, this):
+    """Inverse of _expand().  Returns `node` as a string."""
+    value = str(node)
+    if value.startswith(f"{this}#"):
+        return value[len(this) + 1:]
+    for prefix, ns in PREFIXES.items():
+        if value.startswith(ns) and len(value) > len(ns):
+            return f"{prefix}:{value[len(ns):]}"
+    return value
+
+
+def _collection_to_graph(coll, graph, base_uri=""):
+    """Serialise collection `coll` to rdflib Graph object `graph`.
+
+    Labels are serialised as `<collection-iri>#label` with a `rdfs:label`
+    annotation and are related to the collection with `dcterms:hasPart`.
+    `dm:hasHash` relations are expanded to `spdx:checksum`.
+
+    CURIEs are expanded using the predefined prefixes in `PREFIXES` and
+    the namespaces bound in `graph`.
+    """
+    for prefix, ns in PREFIXES.items():
+        graph.bind(prefix, ns, override=False)
+    prefixes = {prefix: str(ns) for prefix, ns in graph.namespaces()}
+    prefixes.update(PREFIXES)
+
+    this = _get_uri(coll, base_uri)
+    labels = set(coll.get_labels())
+
+    graph.add((URIRef(this), RDF.type, DM.Collection))
+    graph.add((URIRef(this), DM.hasUUID, Literal(coll.uuid)))
+    for label in sorted(labels):
+        iri = URIRef(f"{this}#{label}")
+        graph.add((URIRef(this), DCTERMS.hasPart, iri))
+        graph.add((iri, RDFS.label, Literal(label)))
+
+    for s, p, o, d in coll.get_relations(rettype="T"):
+        subj = _expand(s, this, labels, prefixes)
+        pred = _expand(p, this, labels, prefixes)
+        if p == "dm:hasHash":
+            checksum = BNode()
+            graph.add((subj, SPDX.checksum, checksum))
+            graph.add((checksum, RDF.type, SPDX.Checksum))
+            graph.add(
+                (checksum, SPDX.algorithm, SPDX.checksumAlgorithm_sha3_256)
+            )
+            graph.add(
+                (
+                    checksum,
+                    SPDX.checksumValue,
+                    Literal(o, datatype=XSD.hexBinary),
+                )
+            )
+            continue
+        if d is None:
+            obj = _expand(o, this, labels, prefixes)
+        elif d.startswith("@"):
+            obj = Literal(o, lang=d[1:])
+        else:
+            obj = Literal(o, datatype=_expand(d, this, labels, prefixes))
+        graph.add((subj, pred, obj))
+
+    return graph
+
+
+def _collection_from_graph(graph, rdfid, dlite_id, uuid):
+    """Return a new collection with relations from `graph`.
+
+    All triples in `graph` are considered to be relations in the
+    collection, except for the ones describing the collection itself,
+    the label annotations and the checksums.
+    """
+    this = str(rdfid)
+    labels = {
+        iri: str(graph.value(iri, RDFS.label) or _compact(iri, this))
+        for iri in graph.objects(rdfid, DCTERMS.hasPart)
+    }
+    checksums = set(graph.objects(None, SPDX.checksum))
+
+    def term(node):
+        return labels[node] if node in labels else _compact(node, this)
+
+    relations = []
+    for s, p, o in graph:
+        if s == rdfid or s in checksums:
+            continue
+        if s in labels and p == RDFS.label:
+            continue
+        if p == SPDX.checksum:
+            algorithm = graph.value(o, SPDX.algorithm)
+            if algorithm != SPDX.checksumAlgorithm_sha3_256:
+                raise ValueError(
+                    f"unsupported checksum algorithm for {s}: {algorithm}"
+                )
+            value = _value(graph, o, SPDX.checksumValue)
+            relations.append(
+                [term(s), "dm:hasHash", str(value), "xsd:hexBinary"]
+            )
+        elif isinstance(o, Literal):
+            if o.language:
+                d = f"@{o.language}"
+            elif o.datatype:
+                d = _compact(o.datatype, this)
+            else:
+                d = "xsd:string"
+            relations.append([term(s), term(p), str(o), d])
+        else:
+            relations.append([term(s), term(p), term(o)])
+
+    dct = {
+        "uuid": uuid,
+        "meta": dlite.COLLECTION_ENTITY,
+        "dimensions": {"nrelations": len(relations)},
+        "properties": {"relations": relations},
+    }
+    if dlite_id != uuid:
+        dct["uri"] = dlite_id
+    return dlite.Instance.from_dict(dct, single=True, check_storages=False)
 
 
 def to_graph(
@@ -80,6 +297,12 @@ def to_graph(
     if graph is None:
         graph = rdflib.Graph()
         graph.bind("dm", DM)
+    if inst.meta.uri == dlite.COLLECTION_ENTITY:
+        if base_uri and base_uri[-1] not in "#/":
+            base_uri += "/"
+        if base_prefix is not None:
+            graph.bind(base_prefix, base_uri)
+        return _collection_to_graph(inst, graph, base_uri=base_uri)
     if include_meta or (include_meta is None and inst.is_data):
         to_graph(inst.meta, graph)
     if base_uri and base_uri[-1] not in "#/":
@@ -215,9 +438,18 @@ def from_graph(graph, id=None):
     is returned.  It is an error if `id` is None and `graph` contains more
     than one instances.
 
+    Collections are recognised by the type `dm:Collection`.  All triples
+    in `graph`, except for the ones describing the collection itself,
+    are then considered to be relations in the collection.
+
     Returns new DLite instance.
     """
-    if id is None:
+    graph = upgrade_graph(graph)
+    collections = set(graph.subjects(RDF.type, DM.Collection))
+    if id is None and len(collections) == 1:
+        # The labels in a collection are also of type dm:Instance
+        (rdfid,) = collections
+    elif id is None:
         g = itertools.chain(
             graph.subjects(RDF.type, DM.Entity),
             graph.subjects(RDF.type, DM.DataInstance),
@@ -259,6 +491,16 @@ def from_graph(graph, id=None):
 
     if dlite.has_instance(uuid):
         return dlite.get_instance(uuid)
+
+    if (rdfid, RDF.type, DM.Collection) in graph:
+        dlite_id = str(dlite_id)
+        # Don't assign an URI to collections serialised without one
+        if not id and str(rdfid) != dlite.normalise_instance_id(
+            uuid, None, dlite.COLLECTION_ENTITY
+        ):
+            if dlite.get_uuid(str(rdfid)) == uuid:
+                dlite_id = str(rdfid)
+        return _collection_from_graph(graph, rdfid, dlite_id, uuid)
 
     metaid = _value(graph, rdfid, DM.instanceOf)
     if dlite.has_instance(metaid):

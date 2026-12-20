@@ -616,8 +616,8 @@ void *dlite_type_copy(void *dest, const void *src, DLiteType dtype, size_t size)
     {
       DLiteDimension *d=dest;
       const DLiteDimension *s=src;
-      d->name = strdup(s->name);
-      d->description = strdup(s->description);
+      d->name = (s->name) ? strdup(s->name) : NULL;
+      d->description = (s->description) ? strdup(s->description) : NULL;
     }
     break;
   case dliteProperty:
@@ -646,9 +646,10 @@ void *dlite_type_copy(void *dest, const void *src, DLiteType dtype, size_t size)
     {
       DLiteRelation *d=dest;
       const DLiteRelation *s=src;
-      d->s = strdup(s->s);
-      d->p = strdup(s->p);
-      d->o = strdup(s->o);
+      d->s = (s->s) ? strdup(s->s) : NULL;
+      d->p = (s->p) ? strdup(s->p) : NULL;
+      d->o = (s->o) ? strdup(s->o) : NULL;
+      d->d = (s->d) ? strdup(s->d) : NULL;
       d->id = (s->id) ? strdup(s->id) : NULL;
     }
     break;

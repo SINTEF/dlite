@@ -28,8 +28,17 @@ static DLiteBehavior behavior_table[] = {
   { "storageQuery",                "0.5.23",  "0.6.0",   "0.8.0",
     "Fix typo and rename method queue() to query() in storage plugins.", -1},
   { "namespacedID",                "0.5.30",  "0.6.0",   "1.0.0",
-    "Prefix instance IDs that are neither an URI or an UUID with the URI of "
-    "the metadata.", -1},
+    "Calculate the UUID of instance IDs that are neither a URI nor a UUID "
+    "from the ID prefixed with the namespace http://onto-ns.com/data.", -1},
+  /* The new behavior is the default from the start (version_new is the
+     current version), see issue #1365. */
+  { "sha3Hash",                    "0.5.53",  "0.5.52",  "0.7.0",
+    "Compute instance hashes with standard FIPS 202 SHA3-256 instead of the "
+    "original Keccak padding.", -1},
+  { "stripIdSeparator",            "0.5.53",  "0.5.52",  "0.7.0",
+    "Strip a final hash (#) or slash (/) from IDs before calculating the "
+    "UUID or normalised ID, such that e.g. http://example.com/a, "
+    "http://example.com/a/ and http://example.com/a# are the same ID.", -1},
   { NULL,                          NULL,      NULL,      NULL,     NULL, 0 }
 };
 
