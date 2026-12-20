@@ -222,5 +222,14 @@ test-command = [
 [tool.cibuildwheel.macos]
 repair-wheel-command = "delocate-wheel --require-archs {delocate_archs} -w {dest_dir} -v {wheel} --dylibs-only"
 
+[tool.cibuildwheel.windows]
+# dlite.dll and dlite-utils.dll are already in the wheel, next to
+# _dlite.pyd.  delvewheel cannot find them (they are not in PATH), and
+# must not vendor mangled copies of them: the tools in share/dlite/bin
+# and the storage plugins must share them, and thereby the DLite state,
+# with the extension module.  delvewheel still checks that no other
+# DLLs are missing.
+repair-wheel-command = "delvewheel repair --exclude dlite.dll;dlite-utils.dll -w {dest_dir} {wheel}"
+
 [tool.cibuildwheel.linux]
 environment-pass = ["CI_PIP_CACHE_DIR"]
