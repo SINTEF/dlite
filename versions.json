@@ -5,10 +5,14 @@
     "url": "https://sintef.github.io/dlite/latest/"
   },
   {
-    "version": "v0.5.52",
-    "url": "https://sintef.github.io/dlite/versions/v0.5.52/",
-    "name": "v0.5.52 (stable)",
+    "version": "v0.5.53",
+    "url": "https://sintef.github.io/dlite/versions/v0.5.53/",
+    "name": "v0.5.53 (stable)",
     "preferred": true
+  },
+  {
+    "version": "v0.5.52",
+    "url": "https://sintef.github.io/dlite/versions/v0.5.52/"
   },
   {
     "version": "v0.5.50",

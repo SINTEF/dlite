@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>dlite-type.h &#8212; DLite</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/dlite.css?v=ae45cf6b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=2a2c677a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/c-api/dlite-type';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://sintef.github.io/dlite/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v0.5.53';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pathshash.h" href="pathshash.html" />
+    <link rel="prev" title="dlite-type-cast.h" href="dlite-type-cast.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.52" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt="DLite - Home"/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="DLite - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../concepts/index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../get-started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../concepts/index.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../license.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/SINTEF/dlite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/DLite-Python/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">APIs</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../python-api/index.html">Python API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../python-api/dlite.html"><code class="docutils literal notranslate"><span class="pre">dlite</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python-api/datamodel.html"><code class="docutils literal notranslate"><span class="pre">dlite.datamodel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python-api/dataset.html"><code class="docutils literal notranslate"><span class="pre">dlite.dataset</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python-api/factory.html"><code class="docutils literal notranslate"><span class="pre">dlite.factory</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python-api/mappings.html"><code class="docutils literal notranslate"><span class="pre">dlite.mappings</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python-api/protocol.html"><code class="docutils literal notranslate"><span class="pre">dlite.protocol</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python-api/rdf.html"><code class="docutils literal notranslate"><span class="pre">dlite.rdf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python-api/utils.html"><code class="docutils literal notranslate"><span class="pre">dlite.utils</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">C API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dlite-arrays.html"><code class="docutils literal notranslate"><span class="pre">dlite-arrays.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-behavior.html"><code class="docutils literal notranslate"><span class="pre">dlite-behavior.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-bson.html"><code class="docutils literal notranslate"><span class="pre">dlite-bson.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-codegen.html"><code class="docutils literal notranslate"><span class="pre">dlite-codegen.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-collection.html"><code class="docutils literal notranslate"><span class="pre">dlite-collection.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-entity.html"><code class="docutils literal notranslate"><span class="pre">dlite-entity.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-errors.html"><code class="docutils literal notranslate"><span class="pre">dlite-errors.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-getlicense.html"><code class="docutils literal notranslate"><span class="pre">dlite-getlicense.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite.html"><code class="docutils literal notranslate"><span class="pre">dlite.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-json.html"><code class="docutils literal notranslate"><span class="pre">dlite-json.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-macros.html"><code class="docutils literal notranslate"><span class="pre">dlite-macros.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-mapping.html"><code class="docutils literal notranslate"><span class="pre">dlite-mapping.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-mapping-plugins.html"><code class="docutils literal notranslate"><span class="pre">dlite-mapping-plugins.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-misc.html"><code class="docutils literal notranslate"><span class="pre">dlite-misc.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-schemas.html"><code class="docutils literal notranslate"><span class="pre">dlite-schemas.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-storage.html"><code class="docutils literal notranslate"><span class="pre">dlite-storage.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-storage-plugins.html"><code class="docutils literal notranslate"><span class="pre">dlite-storage-plugins.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-store.html"><code class="docutils literal notranslate"><span class="pre">dlite-store.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-type-cast.html"><code class="docutils literal notranslate"><span class="pre">dlite-type-cast.h</span></code></a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">dlite-type.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="pathshash.html"><code class="docutils literal notranslate"><span class="pre">pathshash.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="triple.html"><code class="docutils literal notranslate"><span class="pre">triple.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="triplestore.html"><code class="docutils literal notranslate"><span class="pre">triplestore.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-pyembed.html"><code class="docutils literal notranslate"><span class="pre">dlite-pyembed.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-pyembed-utils.html"><code class="docutils literal notranslate"><span class="pre">dlite-pyembed-utils.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-python-mapping.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-mapping.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-python-path.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-path.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-python-protocol.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-protocol.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-python-singletons.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-singletons.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="dlite-python-storage.html"><code class="docutils literal notranslate"><span class="pre">dlite-python-storage.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-bson.html"><code class="docutils literal notranslate"><span class="pre">bson.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-clp2.html"><code class="docutils literal notranslate"><span class="pre">clp2.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-dsl.html"><code class="docutils literal notranslate"><span class="pre">dsl.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-err.html"><code class="docutils literal notranslate"><span class="pre">err.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-execprocess.html"><code class="docutils literal notranslate"><span class="pre">execprocess.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-fileinfo.html"><code class="docutils literal notranslate"><span class="pre">fileinfo.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-fileutils.html"><code class="docutils literal notranslate"><span class="pre">fileutils.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-globmatch.html"><code class="docutils literal notranslate"><span class="pre">globmatch.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-infixcalc.html"><code class="docutils literal notranslate"><span class="pre">infixcalc.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-jsmn.html"><code class="docutils literal notranslate"><span class="pre">jsmn.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-jsmnx.html"><code class="docutils literal notranslate"><span class="pre">jsmnx.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-jstore.html"><code class="docutils literal notranslate"><span class="pre">jstore.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-map.html"><code class="docutils literal notranslate"><span class="pre">map.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-plugin.html"><code class="docutils literal notranslate"><span class="pre">plugin.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-rng.html"><code class="docutils literal notranslate"><span class="pre">rng.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-session.html"><code class="docutils literal notranslate"><span class="pre">session.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-sha1.html"><code class="docutils literal notranslate"><span class="pre">sha1.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-sha3.html"><code class="docutils literal notranslate"><span class="pre">sha3.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-strtob.html"><code class="docutils literal notranslate"><span class="pre">strtob.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-strutils.html"><code class="docutils literal notranslate"><span class="pre">strutils.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-tgen.html"><code class="docutils literal notranslate"><span class="pre">tgen.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-tmpfileplus.html"><code class="docutils literal notranslate"><span class="pre">tmpfileplus.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-unicode.html"><code class="docutils literal notranslate"><span class="pre">unicode.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-uri_encode.html"><code class="docutils literal notranslate"><span class="pre">uri_encode.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-urlsplit.html"><code class="docutils literal notranslate"><span class="pre">urlsplit.h</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils-uuid4.html"><code class="docutils literal notranslate"><span class="pre">uuid4.h</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../fortran-api.html">Fortran API</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Plugins</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../storage-plugins.html">Storage plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mapping-plugins.html">Mapping plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../protocol-plugins.html">Protocol plugins</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tools and configuration</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../environment-variables.html">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cmake-options.html">CMake variables</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">C API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><code class="docutils literal notranslate"><span class="pre">dlite-type.h</span></code></span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="dlite-type-h">
+<span id="dlite-typeh"></span><h1><code class="docutils literal notranslate"><span class="pre">dlite-type.h</span></code><a class="headerlink" href="#dlite-type-h" title="Link to this heading">#</a></h1>
+<p>Data types for instance properties.</p>
+<p>Data types for instance properties</p>
+<p>The types of properties is in DLite described by its <code class="docutils literal notranslate"><span class="pre">dtype</span></code> (a type
+number from enum DLiteType) and <code class="docutils literal notranslate"><span class="pre">size</span></code> (size in bytes of a single
+data point).</p>
+<p>Note that the type (<code class="docutils literal notranslate"><span class="pre">dtype</span></code> and <code class="docutils literal notranslate"><span class="pre">size</span></code>) concerns a single data
+point.  The dimensionality (<code class="docutils literal notranslate"><span class="pre">ndims</span></code> and <code class="docutils literal notranslate"><span class="pre">shape</span></code>) of a property comes
+in addition and is not treated by the functions in this file.</p>
+<p>The properties can have most of the basic types found in C, with
+some additions, as summarised in the table below:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>type</p></th>
+<th class="head"><p>dtype</p></th>
+<th class="head"><p>sizes</p></th>
+<th class="head"><p>pointer</p></th>
+<th class="head"><p>description</p></th>
+<th class="head"><p>examples names</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>blob</p></td>
+<td><p>dliteBlob</p></td>
+<td><p>any</p></td>
+<td><p>uint8_t *</p></td>
+<td><p>binary blob, sequence of bytes</p></td>
+<td><p>blob32, blob128</p></td>
+</tr>
+<tr class="row-odd"><td><p>bool</p></td>
+<td><p>dliteBool</p></td>
+<td><p>sizeof(bool)</p></td>
+<td><p>bool *</p></td>
+<td><p>boolean</p></td>
+<td><p>bool</p></td>
+</tr>
+<tr class="row-even"><td><p>int</p></td>
+<td><p>dliteInt</p></td>
+<td><p>1, 2, 4, {8}</p></td>
+<td><p>int8_t *, int16_t *, …</p></td>
+<td><p>signed integer</p></td>
+<td><p>(int), int8, int16, int32, {int64}</p></td>
+</tr>
+<tr class="row-odd"><td><p>uint</p></td>
+<td><p>dliteUInt</p></td>
+<td><p>1, 2, 4, {8}</p></td>
+<td><p>uint8_t *, uint16_t *, …</p></td>
+<td><p>unsigned integer</p></td>
+<td><p>(uint), uint8, uint16, uint32, {uint64}</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>dliteFloat</p></td>
+<td><p>4, 8, {10, 16}</p></td>
+<td><p>float32_t *, float64_t *, …</p></td>
+<td><p>floating point</p></td>
+<td><p>(float), (double), float32, float64, {float80, float128}</p></td>
+</tr>
+<tr class="row-odd"><td><p>fixstring</p></td>
+<td><p>dliteFixString</p></td>
+<td><p>any</p></td>
+<td><p>char *</p></td>
+<td><p>fix-sized NUL-terminated string</p></td>
+<td><p>string20</p></td>
+</tr>
+<tr class="row-even"><td><p>string</p></td>
+<td><p>dliteStringPtr</p></td>
+<td><p>sizeof(char *)</p></td>
+<td><p>char **</p></td>
+<td><p>pointer to NUL-terminated string</p></td>
+<td><p>string</p></td>
+</tr>
+<tr class="row-odd"><td><p>ref</p></td>
+<td><p>dliteRef</p></td>
+<td><p>sizeof(DLiteRef)</p></td>
+<td><p>DLiteRef *</p></td>
+<td><p>pointer to instance pointer</p></td>
+<td><p>http://onto-ns.com/meta/0.1/Person</p></td>
+</tr>
+<tr class="row-even"><td><p>dimension</p></td>
+<td><p>dliteDimension</p></td>
+<td><p>sizeof(DLiteDimension)</p></td>
+<td><p>DLiteDimension *</p></td>
+<td><p>only intended for metadata</p></td>
+<td><p>dimension</p></td>
+</tr>
+<tr class="row-odd"><td><p>property</p></td>
+<td><p>dliteProperty</p></td>
+<td><p>sizeof(DLiteProperty)</p></td>
+<td><p>DLiteProperty *</p></td>
+<td><p>only intended for metadata</p></td>
+<td><p>property</p></td>
+</tr>
+<tr class="row-even"><td><p>relation</p></td>
+<td><p>dliteRelation</p></td>
+<td><p>sizeof(DLiteRelation)</p></td>
+<td><p>DLiteRelation *</p></td>
+<td><p>subject-predicate-object triple</p></td>
+<td><p>relation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The column “pointer” shows the C type of the <code class="docutils literal notranslate"><span class="pre">ptr</span></code> argument for
+functions like dlite_instance_get_property() and
+dlite_instance_set_property().  Note that this pointer type is the
+same regardless we are referring to a scalar or an array.  For arrays
+the pointer points to the first element.</p>
+<p>The column “examples names” shows examples of how these types whould
+be written when specifying the type of a property.</p>
+<ul class="simple">
+<li><p>The type names in parenthesis are included for portability with
+older code, but not encouraged because they may vary between
+platforms.</p></li>
+<li><p>The type names in curly brackets may not be defined on all
+platforms.  The headers “integers.h” and “floats.h” provides
+macros like <code class="docutils literal notranslate"><span class="pre">HAVE_INT64_T</span></code>, <code class="docutils literal notranslate"><span class="pre">HAVE_FLOAT128_T</span></code>… that can be
+used to check for availability.</p></li>
+</ul>
+<p>Some additional notes:</p>
+<ul class="simple">
+<li><p><em>blob</em>: is a sequence of bytes of length <code class="docutils literal notranslate"><span class="pre">size</span></code>.  When writing
+the type name, you should always append the size as shown in
+the examples in table.</p></li>
+<li><p><em>bool</em>: corresponds to the bool type as defined in &lt;stdbool.h&gt;.
+To support systems lacking &lt;stdbool.h&gt; you can use “boolean.h”
+provided by dlite.</p></li>
+<li><p><em>fixstring</em>: corresponds to <code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">fixstring[size]</span></code> in C. The
+size includes the terminating NUL.</p></li>
+<li><p><em>string</em>: corresponds to <code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*string</span></code> in C, pointing to memory
+allocated with malloc().  If you free a string, you should always
+set the pointer to NULL, since functions like dlite_entity_free()
+otherwise will try to free it again, causing memory corruption.</p></li>
+<li><p><em>relation</em>: a subject-predicate-object triple defined in
+<code class="docutils literal notranslate"><span class="pre">triplestore.h</span></code>.  In addition have all triples an id, allowing
+a relation to refer to another relation.</p></li>
+<li><p><em>dimension</em>: Name and description of a dimension.  Only intended
+for metadata.</p></li>
+<li><p><em>property</em>: Name and full description of a property.  Only intended
+for metadata.</p></li>
+</ul>
+<p>.. c:macro:: alignof(type)</p>
+<p>Expands to the struct alignment of type</p>
+<p>.. c:macro:: padding_at(type, offset)</p>
+<p>Expands to the amount of padding that should be added before <code class="docutils literal notranslate"><span class="pre">type</span></code>
+if <code class="docutils literal notranslate"><span class="pre">type</span></code> is to be added to a struct at offset <code class="docutils literal notranslate"><span class="pre">offset</span></code>.</p>
+<p>.. c:enum:: _DLiteType</p>
+<p>Basic data types</p>
+<p>.. c:enum:: _DLiteTypeFlag</p>
+<p>Some flags for printing or scanning dlite types</p>
+<p>.. c:type:: int (*DLiteTypeCast)(void *dest, DLiteType dest_type, size_t dest_size, const void *src, DLiteType src_type, size_t src_size)</p>
+<p>Function prototype that copies value from <code class="docutils literal notranslate"><span class="pre">src</span></code> to <code class="docutils literal notranslate"><span class="pre">dest</span></code>.  If
+<code class="docutils literal notranslate"><span class="pre">dest_type</span></code> and <code class="docutils literal notranslate"><span class="pre">dest_size</span></code> differs from <code class="docutils literal notranslate"><span class="pre">src_type</span></code> and <code class="docutils literal notranslate"><span class="pre">src_size</span></code>
+the value will be casted, if possible.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">dest_type</span></code> contains allocated data, new memory should be
+allocated for <code class="docutils literal notranslate"><span class="pre">dest</span></code>.  Information may get lost in this case.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>   Returns non-zero on error or if the cast is not supported.
+</pre></div>
+</div>
+<p>.. c:function:: const char *dlite_type_get_dtypename(DLiteType dtype)</p>
+<p>Returns descriptive name for <code class="docutils literal notranslate"><span class="pre">dtype</span></code> or NULL on error.</p>
+<p>.. c:function:: const char *dlite_type_get_enum_name(DLiteType dtype)</p>
+<p>Returns enum name for <code class="docutils literal notranslate"><span class="pre">dtype</span></code> or NULL on error.</p>
+<p>.. c:function:: DLiteType dlite_type_get_dtype(const char *dtypename)</p>
+<p>Returns the dtype corresponding to <code class="docutils literal notranslate"><span class="pre">dtypename</span></code> or -1 on error.</p>
+<p>.. c:function:: int dlite_type_set_typename(DLiteType dtype, size_t size, char *typename, size_t n)</p>
+<p>Writes the type name corresponding to <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and <code class="docutils literal notranslate"><span class="pre">size</span></code> to <code class="docutils literal notranslate"><span class="pre">typename</span></code>,
+which must be of size <code class="docutils literal notranslate"><span class="pre">n</span></code>.  Returns non-zero on error.</p>
+<p>.. c:function:: int dlite_type_set_ftype(DLiteType dtype, size_t size, char *ftype, size_t n)</p>
+<p>Writes the Fortran type declaration corresponding to <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and <code class="docutils literal notranslate"><span class="pre">size</span></code>
+to <code class="docutils literal notranslate"><span class="pre">ftype</span></code>, which must be of size <code class="docutils literal notranslate"><span class="pre">n</span></code>.  Returns non-zero on error.</p>
+<p>The kinds refer to the named constants in the intrinsic module
+<code class="docutils literal notranslate"><span class="pre">iso_fortran_env</span></code>.  Unsigned integers are mapped to the next larger
+signed integer kind (uint64 is mapped to int64).  References and
+relations are mapped to <code class="docutils literal notranslate"><span class="pre">type(dlite_instance)</span></code> and <code class="docutils literal notranslate"><span class="pre">type(dlite_relation)</span></code>
+from the <code class="docutils literal notranslate"><span class="pre">dlite</span></code> module.  A blob is mapped to <code class="docutils literal notranslate"><span class="pre">integer(int8)</span></code>, with an
+extra dimension of length equal to the blob size.</p>
+<p>.. c:function:: int dlite_type_set_isoctype(DLiteType dtype, size_t size, char *isoctype, size_t n)</p>
+<p>Writes the Fortran ISO_C_BINDING type name corresponding to <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and
+<code class="docutils literal notranslate"><span class="pre">size</span></code> to <code class="docutils literal notranslate"><span class="pre">isoctype</span></code>, which must be of size <code class="docutils literal notranslate"><span class="pre">n</span></code>.
+Returns non-zero on error.</p>
+<p>.. c:function:: int dlite_type_set_cdecl(DLiteType dtype, size_t size, const char *name, size_t nref, char *pcdecl, size_t n, int native)</p>
+<p>Writes C declaration to <code class="docutils literal notranslate"><span class="pre">cdecl</span></code> of a C variable with given <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and <code class="docutils literal notranslate"><span class="pre">size</span></code>.
+The size of the memory pointed to by <code class="docutils literal notranslate"><span class="pre">cdecl</span></code> must be at least <code class="docutils literal notranslate"><span class="pre">n</span></code> bytes.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">native</span></code> is non-zero, the native typename will be written to <code class="docutils literal notranslate"><span class="pre">pcdecl</span></code>
+(e.g. “double”) instead of the portable typename (e.g. “float64_t”).</p>
+<p><code class="docutils literal notranslate"><span class="pre">name</span></code> is the name of the C variable.</p>
+<p><code class="docutils literal notranslate"><span class="pre">nref</span></code> is the number of extra * to add in front of <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p>
+<p>Returns the number of bytes written or -1 on error.</p>
+<p>.. c:function:: bool dlite_is_type(const char *name)</p>
+<p>Returns true if name is a DLiteType, otherwise false.</p>
+<p>.. c:function:: int dlite_type_set_dtype_and_size(const char *typename, DLiteType *dtype, size_t *size)</p>
+<p>Assigns <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and <code class="docutils literal notranslate"><span class="pre">size</span></code> from <code class="docutils literal notranslate"><span class="pre">typename</span></code>.</p>
+<p>Characters other than alphanumerics or underscore may follow the
+type name.</p>
+<p>Returns non-zero on error.</p>
+<p>.. c:function:: int dlite_type_is_allocated(DLiteType dtype)</p>
+<p>Returns non-zero if <code class="docutils literal notranslate"><span class="pre">dtype</span></code> contains allocated data, like dliteStringPtr.</p>
+<p>.. c:function:: void *dlite_type_copy(void *dest, const void *src, DLiteType dtype, size_t size)</p>
+<p>Copies value of given dtype from <code class="docutils literal notranslate"><span class="pre">src</span></code> to <code class="docutils literal notranslate"><span class="pre">dest</span></code>.  If the dtype contains
+allocated data, new memory will be allocated for <code class="docutils literal notranslate"><span class="pre">dest</span></code>.</p>
+<p>Returns a pointer to the memory area <code class="docutils literal notranslate"><span class="pre">dest</span></code> or NULL on error.</p>
+<p>.. c:function:: void *dlite_type_clear(void *p, DLiteType dtype, size_t size)</p>
+<p>Clears the memory pointed to by <code class="docutils literal notranslate"><span class="pre">p</span></code>.  Its type is gived by <code class="docutils literal notranslate"><span class="pre">dtype</span></code>
+and <code class="docutils literal notranslate"><span class="pre">size</span></code>.</p>
+<p>Returns a pointer to the memory area <code class="docutils literal notranslate"><span class="pre">p</span></code> or NULL on error.</p>
+<p>.. c:function:: int dlite_type_print(char *dest, size_t n, const void *p, DLiteType dtype, size_t size, int width, int prec, DLiteTypeFlag flags)</p>
+<p>Serialises data of type <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and size <code class="docutils literal notranslate"><span class="pre">size</span></code> pointed to by <code class="docutils literal notranslate"><span class="pre">p</span></code>.
+The string representation is written to <code class="docutils literal notranslate"><span class="pre">dest</span></code>.  No more than
+<code class="docutils literal notranslate"><span class="pre">n</span></code> bytes are written (incl. the terminating NUL).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">prec</span></code> arguments corresponds to the printf() minimum
+field width and precision/length modifier.  If you set them to -1, a
+suitable value will selected according to <code class="docutils literal notranslate"><span class="pre">type</span></code>.  To ignore their
+effect, set <code class="docutils literal notranslate"><span class="pre">width</span></code> to zero or <code class="docutils literal notranslate"><span class="pre">prec</span></code> to -2.</p>
+<p>Returns number of bytes written to <code class="docutils literal notranslate"><span class="pre">dest</span></code>.  If the output is
+truncated because it exceeds <code class="docutils literal notranslate"><span class="pre">n</span></code>, the number of bytes that would
+have been written if <code class="docutils literal notranslate"><span class="pre">n</span></code> was large enough is returned.  On error, a
+negative value is returned.</p>
+<p>.. c:function:: int dlite_type_aprint(char **dest, size_t *n, size_t pos, const void *p, DLiteType dtype, size_t size, int width, int prec, DLiteTypeFlag flags)</p>
+<p>Like dlite_type_print(), but prints to allocated buffer.</p>
+<p>Prints to position <code class="docutils literal notranslate"><span class="pre">pos</span></code> in <code class="docutils literal notranslate"><span class="pre">*dest</span></code>, which should point to a buffer
+of size <code class="docutils literal notranslate"><span class="pre">*n</span></code>.  <code class="docutils literal notranslate"><span class="pre">*dest</span></code> is reallocated if needed.</p>
+<p>Returns number or bytes written or a negative number on error.</p>
+<p>.. c:function:: int dlite_type_scan(const char *src, int len, void *p, DLiteType dtype, size_t size, DLiteTypeFlag flags)</p>
+<p>Scans a value from <code class="docutils literal notranslate"><span class="pre">src</span></code> and write it to memory pointed to by <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">len</span></code> is non-negative, at most <code class="docutils literal notranslate"><span class="pre">len</span></code> bytes are read from <code class="docutils literal notranslate"><span class="pre">src</span></code>.</p>
+<p>The type and size of the scanned data is described by <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and <code class="docutils literal notranslate"><span class="pre">size</span></code>,
+respectively.</p>
+<p>For allocated types, the memory pointed to by <code class="docutils literal notranslate"><span class="pre">p</span></code> should either be
+initialized to zero or contain valid data.</p>
+<p>Returns number of characters consumed or -1 on error.</p>
+<p>.. c:function:: int dlite_type_update_sha3(sha3_context *c, const void *ptr, DLiteType dtype, size_t size)</p>
+<p>Update sha3 hash context <code class="docutils literal notranslate"><span class="pre">c</span></code> from data pointed to by <code class="docutils literal notranslate"><span class="pre">ptr</span></code>.
+The data is described by <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and <code class="docutils literal notranslate"><span class="pre">size</span></code>.</p>
+<p>Returns non-zero on error.</p>
+<p>.. c:function:: size_t dlite_type_get_alignment(DLiteType dtype, size_t size)</p>
+<p>Returns the struct alignment of the given type or 0 on error.</p>
+<p>.. c:function:: size_t dlite_type_padding_at(DLiteType dtype, size_t size, size_t offset)</p>
+<p>Returns the amount of padding that should be added before <code class="docutils literal notranslate"><span class="pre">type</span></code>,
+if <code class="docutils literal notranslate"><span class="pre">type</span></code> (of size <code class="docutils literal notranslate"><span class="pre">size</span></code>) is to be added to a struct at offset <code class="docutils literal notranslate"><span class="pre">offset</span></code>.</p>
+<p>.. c:function:: int dlite_type_get_member_offset(size_t prev_offset, size_t prev_size, DLiteType dtype, size_t size)</p>
+<p>Returns the offset the current struct member with dtype <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and
+size <code class="docutils literal notranslate"><span class="pre">size</span></code>.  The offset of the previous struct member is <code class="docutils literal notranslate"><span class="pre">prev_offset</span></code>
+and its size is <code class="docutils literal notranslate"><span class="pre">prev_size</span></code>.</p>
+<p>Returns -1 on error.</p>
+<p>.. c:function:: int dlite_type_ndcast(int ndims, void *dest, DLiteType dest_type, size_t dest_size, const size_t *dest_dims, const int *dest_strides, const void *src, DLiteType src_type, size_t src_size, const size_t *src_dims, const int *src_strides, DLiteTypeCast castfun)</p>
+<p>Copies n-dimensional array <code class="docutils literal notranslate"><span class="pre">src</span></code> to <code class="docutils literal notranslate"><span class="pre">dest</span></code> by calling <code class="docutils literal notranslate"><span class="pre">castfun</span></code> on
+each element.  <code class="docutils literal notranslate"><span class="pre">dest</span></code> must have sufficient size to hold the result.</p>
+<p>If either <code class="docutils literal notranslate"><span class="pre">dest_strides</span></code> or <code class="docutils literal notranslate"><span class="pre">src_strides</span></code>  are NULL, the memory is
+assumed to be C-contiguous.</p>
+<p>This function is rather general function that allows <code class="docutils literal notranslate"><span class="pre">src</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dest</span></code> to have different type and memory layout.  By e.g. inverting
+the order of <code class="docutils literal notranslate"><span class="pre">dest_dims</span></code> and <code class="docutils literal notranslate"><span class="pre">dest_strides</span></code> you can copy an
+n-dimensional array from C to Fortran order.</p>
+<p>Arguments:
+- ndims: Number of dimensions for both source and destination.
+Zero means scalar.
+- dest: Pointer to destination memory.  It must be large enough.
+- dest_type: Destination data type
+- dest_size: Size of each element in destination
+- dest_dims: Destination dimensions.  Length: <code class="docutils literal notranslate"><span class="pre">ndims</span></code>, required if ndims &gt; 0
+- dest_strides: Destination strides.  Length: <code class="docutils literal notranslate"><span class="pre">ndims</span></code>, optional
+- src: Pointer to source memory.
+- src_type: Source data type.
+- src_size: Size of each element in source.
+- src_dims: Source dimensions.  Length: <code class="docutils literal notranslate"><span class="pre">ndims</span></code>, required if ndims &gt; 0
+- src_strides: Source strides.  Length: <code class="docutils literal notranslate"><span class="pre">ndims</span></code>, optional
+- castfun: Function that is doing the actually casting. Called on each
+element.</p>
+<p>Returns non-zero on error.</p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="dlite-type-cast.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><code class="docutils literal notranslate"><span class="pre">dlite-type-cast.h</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="pathshash.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><code class="docutils literal notranslate"><span class="pre">pathshash.h</span></code></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/SINTEF/dlite/edit/master/docs/reference/c-api/dlite-type.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/reference/c-api/dlite-type.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright SINTEF.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
