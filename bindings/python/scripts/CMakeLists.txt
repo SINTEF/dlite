@@ -26,10 +26,8 @@ function(test_failure name)
 endfunction()
 
 # Check for yaml
-execute_process(
-  COMMAND ${Python3_EXECUTABLE} -c "import yaml"
-  RESULT_VARIABLE missing_yaml
-)
+include(FindPythonModule)
+find_python_module(yaml)
 
 
 # Install
@@ -91,7 +89,7 @@ test_success(
 )
 
 # Tests depending on yaml
-if(NOT ${missing_yaml})
+if(PY_YAML)
   # Test valid yaml
   test_success(
     dlite-validate-valid1-yaml
