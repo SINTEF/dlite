@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "utils/compat.h"
 #include "utils/err.h"
 #include "utils/sha3.h"
 #include "utils/strutils.h"

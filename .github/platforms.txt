@@ -53,7 +53,7 @@ musllinux  _1_2   x86_64  ubuntu-24.04   alpine     wheel  11,15  11,15         
 manylinux  _2_28  i686    ubuntu-24.04   almalinux  wheel  11,15  11,12,13,14,15  -
 musllinux  _1_2   i686    ubuntu-24.04   alpine     wheel  11     11              -
 win        -      amd64   windows-2022   -          wheel  11,15  11,12,13,14,15  -
-macosx     -      arm64   macos-14       -          wheel  11,15  11,12,13,14,15  11.0
+macosx     -      arm64   macos-15       -          wheel  11,15  11,12,13,14,15  11.0
 ubuntu     -      x86_64  ubuntu-latest  ubuntu     test   11,15  -               -
 # Native builds are tested with the oldest and a recent Python version
 ubuntu     -      x86_64  ubuntu-24.04   -          native 11     -               -
