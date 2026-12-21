@@ -128,8 +128,23 @@ int main(int argc, char *argv[])
     }
   }
 
-  dlite_root = (with_env) ? dlite_root_get() : DLITE_ROOT;
-  dlite_root = (with_env) ? dlite_pkg_root_get() : DLITE_PKG_ROOT;
+  /* The root directories are only needed for the install paths.  Don't
+     look them up otherwise, since dlite_pkg_root_get() imports the dlite
+     Python package, which is not available yet when dlite-env is used
+     during the build (with --build). */
+  if (with_install) {
+    dlite_root = (with_env) ? dlite_root_get() : DLITE_ROOT;
+    if (with_env) {
+      /* Fall back to the configured package root if it cannot be found
+         from the dlite Python package. */
+      ErrTry:
+        dlite_pkg_root = dlite_pkg_root_get();
+      ErrOther:
+        break;
+      ErrEnd;
+    }
+    if (!dlite_pkg_root) dlite_pkg_root = DLITE_PKG_ROOT;
+  }
 
   /* Create environment */
   if (with_env)  {
