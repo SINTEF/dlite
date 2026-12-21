@@ -142,7 +142,14 @@ static void stream_free(void *context)
 }
 
 /* Filter for the stream returned by find. Used to handle object and
-   datatype. */
+   datatype, following the same matching rules as triple_match():
+
+   - `d` is NULL: match anything
+   - `d` is the empty string: match only IRI objects
+   - `d` starts with '@': match literals with this language tag
+   - otherwise: match literals with datatype `d`.  Plain literals with
+     neither datatype nor language tag have datatype xsd:string (RDF 1.1).
+*/
 static librdf_statement *stream_map(librdf_stream *stream, void *context,
                                     librdf_statement *item)
 {
@@ -158,13 +165,17 @@ static librdf_statement *stream_map(librdf_stream *stream, void *context,
     if (c->d) {
       char *lang = librdf_node_get_literal_value_language(no);
       librdf_uri *uri = librdf_node_get_literal_value_datatype_uri(no);
-      if (lang) {
-        if ((c->d[0] != '@') || (strcmp(c->d+1, lang) != 0)) return NULL;
-      }
-      if (uri) {
+      if (c->d[0] == '\0') return NULL;  /* only match IRIs */
+      if (c->d[0] == '@') {
+        if (!lang || strcmp(c->d+1, lang) != 0) return NULL;
+      } else if (uri) {
         if (strcmp(c->d, (char *)librdf_uri_as_string(uri)) != 0) return NULL;
+      } else if (lang) {
+        return NULL;
+      } else if (strcmp(c->d, "xsd:string") != 0 &&
+                 strcmp(c->d, XSD "string") != 0) {
+        return NULL;
       }
-      if (c->d[0] == '\0' && (lang || uri)) return NULL;
     }
   } else {
     librdf_uri *iri = librdf_node_get_uri(no);
@@ -190,6 +201,10 @@ static librdf_statement *stream_map(librdf_stream *stream, void *context,
 static librdf_stream *find(TripleStore *ts, const char *s, const char *p,
                            const char *o, const char *d)
 {
+  /* Whether the object can be matched with an exact literal node.  Not
+     for xsd:string, which must also match plain literals. */
+  int exact = (o && d && *d && strcmp(d, "xsd:string") != 0 &&
+               strcmp(d, XSD "string") != 0);
   librdf_node *ns=NULL, *np=NULL, *no=NULL;
   librdf_uri *dt=NULL;
   librdf_statement *statement=NULL;
@@ -203,7 +218,7 @@ static librdf_stream *find(TripleStore *ts, const char *s, const char *p,
                                                   (const unsigned char *)p)))
     FAIL1("error creating node for predicate: '%s'", p);
 
-  if (o && d && *d) {
+  if (exact) {
     const char *lang=NULL;
     if (d[0] == '@')
       lang = d+1;
@@ -222,7 +237,7 @@ static librdf_stream *find(TripleStore *ts, const char *s, const char *p,
   if (!(stream = librdf_model_find_statements(ts->model, statement)))
     FAIL4("error finding statements matching (%s, %s, %s) (d=%s)", s, p, o, d);
 
-  if ((o || d) && !(o && d && *d)) {
+  if ((o || d) && !exact) {
     void *context = stream_get_context(o, d);
     if (librdf_stream_add_map(stream, stream_map, stream_free, context))
       FAIL("error adding mapping function to stream");
@@ -526,6 +541,10 @@ int triplestore_add(TripleStore *ts, const char *s, const char *p,
 {
   librdf_node *ns=NULL, *np=NULL, *no=NULL;
   librdf_uri *uri=NULL;
+  if (d && !d[0])
+    return err(dliteValueError, "empty datatype for triple (%s, %s, %s).  "
+               "Use NULL for IRI objects and \"xsd:string\" for plain "
+               "literals", s, p, o);
   if (!(ns = new_uri_node(ts, s)))
     FAIL1("error creating node for subject: '%s'", s);
   if (!(np = new_uri_node(ts, p)))
@@ -573,9 +592,9 @@ int triplestore_add_triples(TripleStore *ts, const Triple *triples, size_t n)
 
 
 /*
-  Removes a triple identified by `s`, `p` and `o`.  Any of these may
-  be NULL, allowing for multiple matches.  The object is assumed to
-  be a literal with no language.
+  Removes triples matching `s`, `p`, `o` and `d`.  Any of these may
+  be NULL, allowing for multiple matches.  `d` is matched as in
+  triplestore_find().
 
   Returns the number of triples removed or -1 on error.
 */
@@ -698,7 +717,7 @@ const Triple *triplestore_poll(TripleState *state)
   literal objects whos XML language abbreviation matches the string
   following the '@'-sign.
 
-  if `d` is NUL (empty string), it will match non-literal objects.
+  If `d` is the empty string, it will match IRI (non-literal) objects.
 
   Any other non-NULL `d` will match literal objects whos datatype are `d`.
 

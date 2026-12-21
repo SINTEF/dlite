@@ -143,6 +143,13 @@ int triplestore_add_triples(TripleStore *ts, const Triple *triples,
            (ts->size - ts->true_length)*sizeof(Triple));
   }
 
+  /* check datatypes before adding anything */
+  for (i=0; i<n; i++)
+    if (triples[i].d && !triples[i].d[0])
+      return err(dliteValueError, "empty datatype for triple (%s, %s, %s).  "
+                 "Use NULL for IRI objects and \"xsd:string\" for plain "
+                 "literals", triples[i].s, triples[i].p, triples[i].o);
+
   /* append triples (avoid duplicates) */
   for (i=0; i<n; i++) {
     Triple *t = ts->triples + ts->true_length;
@@ -225,10 +232,7 @@ int triplestore_remove(TripleStore *ts, const char *s, const char *p,
   while (--i >= 0) {
     const Triple *t = ts->triples + i;
     if (!t->id) continue;
-    if ((!s || strcmp(s, t->s) == 0) &&
-        (!p || strcmp(p, t->p) == 0) &&
-        (!o || strcmp(o, t->o) == 0) &&
-        (!d || (t->d && strcmp(d, t->d) == 0))) {
+    if (triple_match(t, s, p, o, d)) {
       if (_remove_by_index(ts, i) == 0) n++;
     }
   }
@@ -279,12 +283,7 @@ const Triple *triplestore_find_first(const TripleStore *ts, const char *s,
   size_t i;
   for (i=0; i<ts->true_length; i++) {
     const Triple *t = ts->triples + i;
-    if (t->id &&
-        (!s || strcmp(s, t->s) == 0) &&
-        (!p || strcmp(p, t->p) == 0) &&
-        (!o || strcmp(o, t->o) == 0) &&
-        (!d || (t->d && strcmp(d, t->d) == 0)))
-      return t;
+    if (t->id && triple_match(t, s, p, o, d)) return t;
   }
   return NULL;
 }
@@ -387,7 +386,7 @@ const Triple *triplestore_poll(TripleState *state)
   literal objects whos XML language abbreviation matches the string
   following the '@'-sign.
 
-  if `d` is NUL (empty string), it will match non-literal objects.
+  If `d` is the empty string, it will match IRI (non-literal) objects.
 
   Any other non-NULL `d` will match literal objects whos datatype are `d`.
 
@@ -405,12 +404,7 @@ const Triple *triplestore_find(TripleState *state,
   TripleStore *ts = state->ts;
   while (state->pos < ts->true_length) {
     const Triple *t = ts->triples + state->pos++;
-    if (t->id &&
-        (!s || strcmp(s, t->s) == 0) &&
-        (!p || strcmp(p, t->p) == 0) &&
-        (!o || strcmp(o, t->o) == 0) &&
-        (!d || (!d[0] && !t->d) || (t->d && strcmp(d, t->d) == 0)))
-      return t;
+    if (t->id && triple_match(t, s, p, o, d)) return t;
   }
   return NULL;
 }

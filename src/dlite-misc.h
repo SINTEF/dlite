@@ -87,13 +87,44 @@ DLiteIdType dlite_idtypen(const char *id, int len);
     Ex: "http://onto-ns.com/meta/0.1/MyDatamodel"
   - *name* is a string that is neither a UUID or a URL. Ex: "aa6060"
 
-  A final hash or slash in `id` is stripped off.
+  A final hash or slash in `id` is stripped off (if the stripIdSeparator
+  behavior is enabled).
 
   Return the number of bytes written `buff` (excluding the terminating
   NUL) or would have been written to `buff` if it is not large enough.
   A negative number is returned on error.
  */
 int dlite_normalise_id(char *buff, size_t n, const char *id, const char *uri);
+
+/**
+  Write a normalised IRI identifying an instance to `buff`, which is a
+  buffer of size `n`.
+
+  Arguments:
+    - buff: Output buffer.  May be NULL if `n` is zero.
+    - n: Size of `buff`.
+    - uuid: UUID of the instance.  Required.
+    - uri: URI of the instance or NULL.
+    - metauri: URI of the metadata of the instance or NULL.
+
+  The IRI is obtained by normalising an identifier of the instance
+  with dlite_normalise_id():
+
+  - If `uri` is given (and is not just `uuid`), its normalised form
+    (normalised with the default namespace) is used if it corresponds
+    to `uuid`.
+  - Otherwise, `uuid` is normalised with `metauri` as namespace,
+    resulting in `<metauri>/<uuid>`.  If `metauri` is NULL, the
+    default namespace "http://onto-ns.com/data" is used.
+
+  Hence, the UUID corresponding to the returned IRI is always `uuid`.
+
+  Return the number of bytes written `buff` (excluding the terminating
+  NUL) or would have been written to `buff` if it is not large enough.
+  A negative number is returned on error.
+ */
+int dlite_normalise_instance_id(char *buff, size_t n, const char *uuid,
+                                const char *uri, const char *metauri);
 
 /**
   Like dlite_normalise_id(), but takes `len`, the the length of `id` as an
@@ -129,7 +160,10 @@ int dlite_normalise_idn(char *buff, size_t n,
   - *name* is a string that is neither a UUID or a URL. Ex: "aa6060"
 
   A version 4 UUID is used for the random UUID and a version 5 UUID
-  (with the DNS namespace) is used fhr the hash.
+  (with the DNS namespace) is used for the hash.
+
+  A final hash or slash in `id` is stripped off before the UUID is
+  calculated (if the stripIdSeparator behavior is enabled).
 
   Returns the DLite ID type or a negative error code on error.
  */

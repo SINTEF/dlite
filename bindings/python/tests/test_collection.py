@@ -107,9 +107,9 @@ rel = coll.get_first_relation()
 assert rel.s == "dog"
 assert rel.p == "is-a"
 assert rel.o == "animal"
-rel = coll.get_first_relation(p="_has-meta")
+rel = coll.get_first_relation(p="dcterms:conformsTo")
 assert rel.s == "inst1"
-assert rel.p == "_has-meta"
+assert rel.p == "dcterms:conformsTo"
 assert rel.o == "http://onto-ns.com/meta/0.1/MyEntity"
 
 (i1,) = coll.get_instances()
@@ -127,7 +127,7 @@ assert label1 == "inst1"
 
 rels = list(coll.get_relations())
 assert len(rels) == 4
-rels = list(coll.get_relations(p="_is-a"))
+rels = list(coll.get_relations(p="rdf:type"))
 assert len(rels) == 1
 rels = list(coll.get_relations(p="_xxx"))
 assert len(rels) == 0
@@ -135,13 +135,13 @@ assert len(rels) == 0
 assert list(coll.get_subjects()) == ["dog", "inst1", "inst1", "inst1"]
 assert list(coll.get_predicates()) == [
     "is-a",
-    "_is-a",
-    "_has-uuid",
-    "_has-meta",
+    "rdf:type",
+    "dm:hasUUID",
+    "dcterms:conformsTo",
 ]
 assert list(coll.get_objects()) == [
     "animal",
-    "Instance",
+    "dm:Instance",
     inst1.uuid,
     inst1.meta.uri,
 ]
@@ -161,9 +161,9 @@ assert isinstance(coll["meta"], dlite.Metadata)
 
 # Test Collection.value()
 assert coll.value(s="dog", p="is-a") == "animal"
-assert coll.value(p="_is-a", o="Instance", any=1) == "inst1"
+assert coll.value(p="rdf:type", o="dm:Instance", any=1) == "inst1"
 assert coll.value(p="is-a", o="x", default="y", any=1) == "y"
-assert coll.value(s="meta", p="_has-uuid", d="xsd:anyURI") == (
+assert coll.value(s="meta", p="dm:hasUUID", d="xsd:string") == (
     "96f31fc3-3838-5cb8-8d90-eddee6ff59ca"
 )
 
@@ -177,12 +177,90 @@ with raises(dlite.DLiteLookupError):
     coll.value(s="dog", p="x")
 
 with raises(dlite.DLiteLookupError):
-    coll.value(p="_is-a", o="Instance")
+    coll.value(p="rdf:type", o="dm:Instance")
 
 with raises(dlite.DLiteLookupError):
-    coll.value(s="meta", p="_has-uuid", d="xsd:int")
+    coll.value(s="meta", p="dm:hasUUID", d="xsd:int")
 
 
 # String representation
 s = str(coll)
 print(s)
+
+
+# Test relations for transaction parents and hashes (issue #1365)
+coll2 = dlite.Collection()
+mutable = dlite.Instance.from_metaid(e.uri, [1, 1])
+coll2.add("mutable", mutable)
+assert coll2.get_first_relation(s="mutable", p="dm:hasHash") is None
+assert coll2.get_first_relation(s="mutable", p="prov:wasRevisionOf") is None
+
+frozen = dlite.Instance.from_metaid(e.uri, [1, 1])
+frozen.snapshot()
+frozen.freeze()
+coll2.add("frozen", frozen)
+rel = coll2.get_first_relation(s="frozen", p="prov:wasRevisionOf")
+# The parent IRI always corresponds to the parent UUID.  Its form
+# depends on the namespacedID behavior, since that gives the snapshot
+# (parent) an URI in the default namespace.
+assert dlite.get_uuid(rel.o) == frozen._get_parent_uuid()
+if not dlite.Behavior.namespacedID:
+    assert rel.o == f"{frozen.meta.uri}/{frozen._get_parent_uuid()}"
+assert rel.d is None
+
+# Hashes are only stored for standard SHA3-256 hashes (sha3Hash behavior)
+sha3 = dlite.Behavior.sha3Hash
+rel = coll2.get_first_relation(s="frozen", p="dm:hasHash")
+if sha3:
+    assert rel.o == frozen.get_hash()
+    assert rel.d == "xsd:hexBinary"
+else:
+    assert rel is None
+
+# A collection hash doesn't depend on whether the instance hashes are stored
+coll3 = dlite.Collection()
+coll3.add("frozen", frozen)
+hash3 = coll3.get_hash()
+coll3.remove_relations(p="dm:hasHash")
+assert coll3.get_first_relation(p="dm:hasHash") is None
+assert coll3.get_hash() == hash3
+
+# Saving adds missing hashes of frozen instances
+coll3.save(f"json://{outdir}/coll_frozen.json?mode=w")
+rel = coll3.get_first_relation(s="frozen", p="dm:hasHash")
+if sha3:
+    assert rel.o == frozen.get_hash()
+else:
+    assert rel is None
+assert coll3.get_hash() == hash3
+
+# ...and they are verified (with a warning on mismatch) when loaded
+coll3b = dlite.Collection.from_location(
+    "json", outdir / "coll_frozen.json", id=coll3.uuid
+)
+assert coll3b.get_hash() == hash3
+
+coll2.remove("frozen")
+assert coll2.get_first_relation(s="frozen") is None
+
+
+# Test loading a collection stored with the old relations.
+# The old relations are converted to the new ones and the old (Keccak)
+# hash is dropped.
+# Create the instance with the UUID stored in legacy_coll.json.  It is
+# the UUID of "legacy-inst" without the namespacedID behavior.
+legacy_inst = dlite.Instance.from_metaid(
+    e.uri, [1, 1], id="f08d6d54-69c6-5495-b860-e64d9fd68cf8"
+)
+legacy = dlite.Collection.from_location(
+    "json", indir / "legacy_coll.json",
+    id="c5a9c3b6-6a0e-4cbe-9a63-0b8a7bfe5d1a",
+)
+assert set(legacy.get_relations(rettype="T")) == {
+    ("inst", "rdf:type", "dm:Instance", None),
+    ("inst", "dm:hasUUID", legacy_inst.uuid, "xsd:string"),
+    ("inst", "dcterms:conformsTo", legacy_inst.meta.uri, None),
+    ("inst", "has-descr", "test instance", None),
+}
+assert list(legacy.get_labels()) == ["inst"]
+assert legacy["inst"] == legacy_inst

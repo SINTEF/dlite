@@ -1,0 +1,17 @@
+{
+  "c5a9c3b6-6a0e-4cbe-9a63-0b8a7bfe5d1a": {
+    "meta": "http://onto-ns.com/meta/0.1/Collection",
+    "dimensions": {
+      "nrelations": 5
+    },
+    "properties": {
+      "relations": [
+        ["inst", "_is-a", "Instance"],
+        ["inst", "_has-uuid", "f08d6d54-69c6-5495-b860-e64d9fd68cf8", "xsd:anyURI"],
+        ["inst", "_has-meta", "http://onto-ns.com/meta/0.1/MyEntity"],
+        ["inst", "_has-hash", "0123456789abcdef"],
+        ["inst", "has-descr", "test instance"]
+      ]
+    }
+  }
+}

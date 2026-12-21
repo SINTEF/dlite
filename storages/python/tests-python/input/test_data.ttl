@@ -1,4 +1,4 @@
-@prefix ns1: <http://emmo.info/datamodel/0.0.2#> .
+@prefix ns1: <https://w3id.org/emmo/domain/datamodel#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <52522ba5-6bfe-4a64-992d-e9ec4080fbac> a ns1:DataInstance ;

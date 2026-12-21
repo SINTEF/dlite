@@ -100,6 +100,13 @@ For example, the URI for the EntitySchema is
 http://onto-ns.com/meta/0.3/EntitySchema, with
 `http://onto-ns.com/meta` being the namespace, `0.3` the version and
 `EntitySchema` the name.
+The version should be a [semantic version][SemVer] number of the form
+`MAJOR.MINOR[.PATCH[-pre-release]]`, i.e. the PATCH part may be omitted.
+DLite warns when metadata with a http(s) URI has a version that doesn't
+match this form.
+This also makes metadata URIs distinguishable from other URIs, like the
+snapshot URI `http://example.com/data/a/snapshot-XXXX`, whose second
+last segment `a` is not a version number.
 URIs do not have to be resolvable, but it is good practice that they
 resolves to their definition.
 
@@ -180,69 +187,65 @@ However, relations are heavily used in [collections].
 
 
 ### Identifiers
-Instances are uniquely identified by a [universally unique identifier
-(UUID)][UUID], which is a 128 bit label expressed as a string of the
-form `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx`, where the `x`es are
-hexadecimal digits in the range [0-9a-fA-F].
+Every instance is uniquely identified by a [UUID], a string of the form
+`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` of hexadecimal digits.
+An instance may also have a URI (data models always have one).
+Instance URIs must not contain a fragment (`#`).
 
-Since data models are a subclass of instances, as described above,
-they are also uniquely identified by their UUID. The UUID of a data
-model is calculated as a version 5 SHA1-based UUID hash of the data
-model URI using the DNS namespace (with an optional final hash (#) or
-slash (/) stripped off).
+**IDs.**
+When creating or looking up an instance, the ID can be given in any of
+the forms below.
+DLite converts it to a UUID:
 
-Furthermore, to allow identifiers to be used in triplestores, they can
-also be normalised to (potentially) resolvable IRIs. The columns in
-the table below list the three representations of identifiers. Any
-representation can be considered an ID, while normalised IDs are valid
-IRIs.
+| ID form         | Example                                   | UUID                      |
+|-----------------|-------------------------------------------|---------------------------|
+| (none)          |                                           | random (version 4)        |
+| *uuid*          | `0a46cacf-ce65-5b5b-a7d7-ad32deaed748`    | *uuid*                    |
+| *uri* / *uuid*  | `http://example.com/0a46cacf-ce65-...`    | *uuid*                    |
+| *uri*           | `http://onto-ns.com/meta/0.1/MyDatamodel` | hash of *uri*             |
+| *name*          | `aa6060`                                  | hash of *name* (see note) |
 
-| ID             | Normalised ID  | Corresponding UUID    | Note                        |
-|----------------|----------------|-----------------------|-----------------------------|
-| *uuid*         | *ns* / *uuid*  | *uuid*                |                             |
-| *uri* / *uuid* | *uri* / *uuid* | *uuid*                |                             |
-| *uri*          | *uri*          | hash of *uri*         |                             |
-| *name*         | *ns* / *name*  | hash of *name*        | experimental, before v0.6.0 |
-| *name*         | *ns* / *name*  | hash of *ns* / *name* | experimental, v0.6.0+       |
-|                |                |                       |                             |
+where a *name* is any string that is neither a UUID nor a URI.
+Hashes are version 5 UUIDs (SHA-1, DNS namespace).
+A final `#` or `/` is ignored, so `http://example.com/a`,
+`http://example.com/a/` and `http://example.com/a#` are the same ID
+(`stripIdSeparator` [behavior]).
 
-**Explanation of the symbols used in the table**
+Name IDs are convenient, but they must be globally unique and are
+considered experimental; prefer URIs.
+Unless the `namespacedID` [behavior] is enabled (the default from
+v0.6.0), the UUID of a *name* is the hash of the *name* itself and not
+of `http://onto-ns.com/data/<name>`.
 
-- *uuid* is a valid UUID. Ex: "0a46cacf-ce65-5b5b-a7d7-ad32deaed748"
-- *ns* is the predefined namespace string: "http://onto-ns.com/data"
-- *uri* is a valid URI with no query or fragment parts (as defined in
-  the [RFC 3986] standard). Ex: "http://onto-ns.com/meta/0.1/MyDatamodel"
-- *name* is a string that is neither a UUID or a URL. Ex: "aa6060".
+**IRIs.**
+Where an IRI is needed (e.g. in RDF), an instance is identified by:
 
-```{note}
-The support of name IDs is considered experimental!
+- its URI, if the URI maps to its UUID;
+- otherwise `<metadata-uri>/<uuid>`, e.g.
+  `http://onto-ns.com/meta/0.1/MyDatamodel/0a46cacf-ce65-5b5b-a7d7-ad32deaed748`.
+  This covers instances without a URI, instances with a *name* ID
+  (unless `namespacedID` is enabled) and snapshots of instances without
+  a URI (whose URIs have the form `<uuid>/snapshot-XXXX`).
 
-The way a UUID is calculated from an ID of the form of a *name* was changed
-in version 0.6.0.
+This IRI is returned by `dlite.normalise_instance_id(uuid, uri,
+metauri)` and used when instances and [collections] are serialised to
+RDF (unless a `base_uri` is given).
+When only an ID string is known, `dlite.normalise_id(id)` returns its
+IRI, using the default namespace `http://onto-ns.com/data` for UUIDs and
+names (e.g. `http://onto-ns.com/data/<uuid>`).
+All these IRIs map back to the same UUID, so any of them can be used to
+look up the instance.
+The tool `dlite-getuuid` converts IDs to UUIDs or IRIs.
 
-The reason for this change is to ensure that the same UUID is obtained,
-regardless of whether it is calculated from the *name* or its corresponding
-normalised ID.
-
-The behavior can be controlled with the `namespacedID` [behavior].
-```
-
-Any ID can uniquely be converted to a normalised ID and any normalised
-ID can uniquely be converted to a UUID.  Most importantly, using a
-normalised ID or UUID as an ID will result in the same corresponding UUID.
-
-Going back is also possible. A UUID can be converted to a normalised
-ID (ex: *uuid* -> *ns* / *uuid*) and a normalised `ID can be converted
-to an ID (ex: *uri* -> *uri*). However, these conversions are not
-unique.
-
-The *id* form is convenient for human readable identifiers. But please
-note, that such *id*'s must be globally unique. it is therefore
-recommended to use normalised IDs instead. These are also valid IRIs
-and can be used knowledge bases.
-
-The tool `dlite-getuuid` can be used to manually convert URIs to their
-corresponding UUIDs (or normalised IRI).
+**Properties and labels.**
+By convention, a property (or dimension) of an instance is identified
+by `<instance-iri>#<property-name>` and its definition in the data
+model by `<metadata-uri>#<property-name>`.
+Labels in a collection are serialised as `<collection-iri>#<label>`.
+These IRIs are used when serialising to RDF, but are not IDs: DLite
+does not resolve them.
+A label identifies the instance within the collection, while the
+instance itself is identified by its `dm:hasUUID` relation.
 
 
 
@@ -251,6 +254,7 @@ corresponding UUIDs (or normalised IRI).
 [collections]: collections.md
 [dcat:Distribution]: https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution
 [UUID]: https://en.wikipedia.org/wiki/Universally_unique_identifier
+[SemVer]: https://semver.org/
 [Datamodel ontology]: https://github.com/emmo-repo/datamodel
 [behavior]: ../how-to/configure-behavior.md
 

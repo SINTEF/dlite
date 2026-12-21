@@ -1,4 +1,4 @@
-@prefix ns1: <http://emmo.info/datamodel/0.0.2#> .
+@prefix ns1: <https://w3id.org/emmo/domain/datamodel#> .
 
 <http://onto-ns.com/meta/0.2/myentity> a ns1:Entity ;
     ns1:hasDescription "test entity with explicit meta"@en ;

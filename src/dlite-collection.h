@@ -13,25 +13,69 @@
   Collections are a special type of instances that hold a set of
   instances and relations between them.
 
-  A set of pre-defined relations are used to manage the collection itself.
-  In order to not distinguish these relations from user-defined relations,
-  their predicate are prefixed with a single underscore.  The pre-defined
-  relations are:
+  A set of pre-defined relations are used to manage the collection
+  itself.  They use the vocabulary of the EMMO datamodel ontology
+  (https://w3id.org/emmo/domain/datamodel) and other standard
+  vocabularies, written as CURIEs with the prefixes listed in
+  `dlite_collection_prefixes`.  The pre-defined relations are:
 
-  subject | predicate       | object
-  ------- | --------------- | ----------
-  label   | "_is-a"         | "Instance"
-  label   | "_has-uuid"     | uuid
-  label   | "_has-meta"     | metadata uri
-  label   | "_has-hash"     | hash of instance
-  label   | "_has-dimmap"   | relation-id  -> (instdim, "_maps-to", coldim)
-  instdim | "_maps-to"      | colldim
-  coldim  | "_has-size"     | size
+  subject | predicate            | object                 | datatype
+  ------- | -------------------- | ---------------------- | -------------
+  label   | "rdf:type"           | "dm:Instance"          | (IRI)
+  label   | "dm:hasUUID"         | uuid                   | "xsd:string"
+  label   | "dcterms:conformsTo" | metadata uri           | (IRI)
+  label   | "prov:wasRevisionOf" | uri of parent instance | (IRI)
+  label   | "dm:hasHash"         | hex-encoded hash       | "xsd:hexBinary"
+  label   | "_has-dimmap"        | relation-id  -> (instdim, "_maps-to", coldim)
+  instdim | "_maps-to"           | colldim                |
+  coldim  | "_has-size"          | size                   |
+
+  A subject is a label (of an instance in the collection) if and only
+  if it has a `rdf:type dm:Instance` relation.  Labels are plain names
+  that are local to the collection.  When the collection is serialised
+  to RDF, a label is turned into the IRI `<collection-uri>#<label>`.
+
+  The `prov:wasRevisionOf` relation is only added for instances that
+  have a transaction parent.  The object is the normalised id of the
+  parent, see dlite_normalise_instance_id().  That is the parent uri if
+  it is known and corresponds to the uuid of the parent, otherwise
+  `<metadata-uri>/<uuid>`.
+
+  The `dm:hasHash` relation is only added for frozen (immutable)
+  instances.  The hash is a standard SHA3-256 hash (see the `sha3Hash`
+  behavior).
 
   The "_has-dimmap" relations links an instance label to a "_maps-to"
   relation that maps a dimension in the instance (`instdim`) to a
   common dimension in the collection (`colldim`).
+
+  Other relations may be added freely.  Use `NULL` as datatype for IRI
+  objects and e.g. "xsd:string" for literals.
+
+  Collections stored with the relations used before DLite v0.5.53
+  ("_is-a", "_has-uuid", "_has-meta" and "_has-hash") are converted to
+  the new relations when loaded.  This conversion is deprecated and
+  will be removed in v0.7.0.
 */
+
+/** Namespace of the EMMO datamodel ontology (prefix "dm"). */
+#define DLITE_DM_NS "https://w3id.org/emmo/domain/datamodel#"
+
+/** @name Pre-defined collection relations */
+/** @{ */
+#define DLITE_COLL_TYPE      "rdf:type"            /*!< label is-a ... */
+#define DLITE_COLL_INSTANCE  "dm:Instance"         /*!< class of labels */
+#define DLITE_COLL_HASUUID   "dm:hasUUID"          /*!< uuid of instance */
+#define DLITE_COLL_HASMETA   "dcterms:conformsTo"  /*!< metadata of inst */
+#define DLITE_COLL_HASPARENT "prov:wasRevisionOf"  /*!< transaction parent */
+#define DLITE_COLL_HASHASH   "dm:hasHash"          /*!< hash of instance */
+/** @} */
+
+/**
+  NULL-terminated array of (prefix, namespace) pairs for the CURIEs
+  used by collections.
+*/
+extern const char *dlite_collection_prefixes[][2];
 
 /** A specialised instance for collections */
 typedef struct _DLiteCollection {

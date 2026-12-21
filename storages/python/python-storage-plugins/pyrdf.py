@@ -6,7 +6,9 @@ from rdflib.util import guess_format
 
 import dlite
 from dlite.options import Options
-from dlite.rdf import DM, PUBLIC_ID, from_graph, from_rdf, to_graph, to_rdf
+from dlite.rdf import (
+    DM, PUBLIC_ID, from_graph, from_rdf, to_graph, to_rdf, upgrade_graph,
+)
 
 if TYPE_CHECKING:  # pragma: no cover
     from typing import Generator, Optional
@@ -54,6 +56,7 @@ class pyrdf(dlite.DLiteStorageBase):
         self.graph = rdflib.Graph()
         if self.options.mode in "ra":
             self.graph.parse(location, format=self.format, publicID=PUBLIC_ID)
+            self.graph = upgrade_graph(self.graph)
 
     def close(self) -> None:
         """Closes this storage."""

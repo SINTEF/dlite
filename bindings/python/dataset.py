@@ -35,6 +35,9 @@ TS_EMMO.parse("https://w3id.org/emmo/1.0.0")
 
 EMMO_VERSIONIRI = TS_EMMO.value("https://w3id.org/emmo", OWL.versionIRI)
 
+# The datamodel ontology
+DM = Namespace("https://w3id.org/emmo/domain/datamodel#")
+
 EMMO = Namespace(
     iri="https://w3id.org/emmo#",
     label_annotations=True,
@@ -562,7 +565,7 @@ def add_data(
     triples = []
     triples.extend([
         (iri, RDF.type, metairi),
-        (iri, OTEIO.hasUUID, Literal(inst.uuid, datatype=XSD.string)),
+        (iri, DM.hasUUID, Literal(inst.uuid, datatype=XSD.string)),
         (iri, RDF.value, Literal(inst.asjson(), datatype=RDF.JSON)),
     ])
     if inst.uri:
@@ -571,7 +574,7 @@ def add_data(
         )
     ts.add_triples(triples)
 
-    used_namespaces = {"oteio": OTEIO}
+    used_namespaces = {"oteio": OTEIO, "dm": DM}
     for prefix, ns in used_namespaces.items():
         if prefix not in ts.namespaces:
             ts.bind(prefix, ns)
