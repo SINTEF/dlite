@@ -348,6 +348,17 @@ int dlite_use_build_root(void);
 void dlite_set_use_build_root(int v);
 
 /**
+  Returns non-zero if DLite is in offline mode, i.e. if the environment
+  variable DLITE_OFFLINE is set and is not false.
+
+  In offline mode, dlite_instance_get() doesn't try to download
+  instances (typically metadata) that cannot be found locally from
+  their URL.  Instances can still be loaded explicitly with the http
+  storage plugin.
+ */
+int dlite_offline(void);
+
+/**
   Returns pointer to installation root.  It may be altered with environment
   variable DLITE_ROOT.
 */

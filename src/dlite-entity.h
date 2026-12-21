@@ -528,7 +528,9 @@ DLiteInstance *dlite_instance_has(const char *id, bool check_storages);
   If the instance exists in the in-memory store it is returned (with
   its refcount increased by one).  Otherwise it is searched for in the
   storage plugin path (initiated from the DLITE_STORAGES environment
-  variable).
+  variable).  If `id` is a http or https URL, it is finally tried
+  downloaded from that URL, unless the DLITE_OFFLINE environment variable
+  is set.
 
   It is an error if the instance cannot be found.
 */

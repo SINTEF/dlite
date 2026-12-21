@@ -687,7 +687,9 @@ DLiteInstance *dlite_instance_has(const char *id, bool check_storages)
   If the instance exists in the in-memory store it is returned (with
   its refcount increased by one).  Otherwise it is searched for in the
   storage plugin path (initiated from the DLITE_STORAGES environment
-  variable).
+  variable).  If `id` is a http or https URL, it is finally tried
+  downloaded from that URL, unless the DLITE_OFFLINE environment variable
+  is set.
 
   It is an error message if the instance cannot be found.
 */
@@ -798,8 +800,10 @@ DLiteInstance *dlite_instance_get(const char *id)
   }
   dlite_storage_paths_iter_stop(iter);
 
-  /* Try to fetch the instance from http://onto-ns.com/ */
-  if (strncmp(id, "http://", 7) == 0 || strncmp(id, "https://", 8) == 0) {
+  /* Try to fetch the instance from its URL, e.g. from the entity service
+     at http://onto-ns.com/, unless DLITE_OFFLINE is set */
+  if ((strncmp(id, "http://", 7) == 0 || strncmp(id, "https://", 8) == 0) &&
+      !dlite_offline()) {
     static const char *saved_id = NULL;
     if (!(saved_id && strcmp(saved_id, id) == 0)) {
       /* FIXME: There is a small chance for a race-condition when used
