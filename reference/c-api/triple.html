@@ -633,6 +633,18 @@ triple_set_default_namespace() will be used.</p>
 <p>Existing memory hold by <code class="docutils literal notranslate"><span class="pre">dest</span></code> is not free’ed.  So if <code class="docutils literal notranslate"><span class="pre">dest</span></code> may
 hold some memory, call <code class="docutils literal notranslate"><span class="pre">triple_clean()</span></code> before calling this
 function.</p>
+<p>.. c:function:: int triple_match(const Triple *t, const char *s, const char *p, const char *o, const char *d)</p>
+<p>Returns non-zero if triple <code class="docutils literal notranslate"><span class="pre">t</span></code> matches <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">o</span></code> and <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p>
+<p>Any of <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">o</span></code> or <code class="docutils literal notranslate"><span class="pre">d</span></code> may be NULL, in which case they match
+anything.  Otherwise:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">d</span></code> is the empty string: match only IRI objects (<code class="docutils literal notranslate"><span class="pre">t-&gt;d</span></code> is NULL).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">d</span></code> starts with ‘&#64;’: match language-tagged literals with this language
+tag, e.g. “&#64;en”.</p></li>
+<li><p>Any other <code class="docutils literal notranslate"><span class="pre">d</span></code>: match literals with datatype <code class="docutils literal notranslate"><span class="pre">d</span></code>, e.g. “xsd:string”.</p></li>
+</ul>
+<p>This is the matching rule used by all triplestore functions that take
+<code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">o</span></code> and <code class="docutils literal notranslate"><span class="pre">d</span></code> as search criteria.</p>
 </section>
 
 

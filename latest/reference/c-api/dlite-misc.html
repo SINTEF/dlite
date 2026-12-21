@@ -805,7 +805,31 @@ additional argument.</p>
 Ex: “http://onto-ns.com/meta/0.1/MyDatamodel”</p></li>
 <li><p><em>name</em> is a string that is neither a UUID or a URL. Ex: “aa6060”</p></li>
 </ul>
-<p>A final hash or slash in <code class="docutils literal notranslate"><span class="pre">id</span></code> is stripped off.</p>
+<p>A final hash or slash in <code class="docutils literal notranslate"><span class="pre">id</span></code> is stripped off (if the stripIdSeparator
+behavior is enabled).</p>
+<p>Return the number of bytes written <code class="docutils literal notranslate"><span class="pre">buff</span></code> (excluding the terminating
+NUL) or would have been written to <code class="docutils literal notranslate"><span class="pre">buff</span></code> if it is not large enough.
+A negative number is returned on error.</p>
+<p>.. c:function:: int dlite_normalise_instance_id(char *buff, size_t n, const char *uuid, const char *uri, const char *metauri)</p>
+<p>Write a normalised IRI identifying an instance to <code class="docutils literal notranslate"><span class="pre">buff</span></code>, which is a
+buffer of size <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p>
+<p>Arguments:
+- buff: Output buffer.  May be NULL if <code class="docutils literal notranslate"><span class="pre">n</span></code> is zero.
+- n: Size of <code class="docutils literal notranslate"><span class="pre">buff</span></code>.
+- uuid: UUID of the instance.  Required.
+- uri: URI of the instance or NULL.
+- metauri: URI of the metadata of the instance or NULL.</p>
+<p>The IRI is obtained by normalising an identifier of the instance
+with dlite_normalise_id():</p>
+<ul class="simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">uri</span></code> is given (and is not just <code class="docutils literal notranslate"><span class="pre">uuid</span></code>), its normalised form
+(normalised with the default namespace) is used if it corresponds
+to <code class="docutils literal notranslate"><span class="pre">uuid</span></code>.</p></li>
+<li><p>Otherwise, <code class="docutils literal notranslate"><span class="pre">uuid</span></code> is normalised with <code class="docutils literal notranslate"><span class="pre">metauri</span></code> as namespace,
+resulting in <code class="docutils literal notranslate"><span class="pre">&lt;metauri&gt;/&lt;uuid&gt;</span></code>.  If <code class="docutils literal notranslate"><span class="pre">metauri</span></code> is NULL, the
+default namespace “http://onto-ns.com/data” is used.</p></li>
+</ul>
+<p>Hence, the UUID corresponding to the returned IRI is always <code class="docutils literal notranslate"><span class="pre">uuid</span></code>.</p>
 <p>Return the number of bytes written <code class="docutils literal notranslate"><span class="pre">buff</span></code> (excluding the terminating
 NUL) or would have been written to <code class="docutils literal notranslate"><span class="pre">buff</span></code> if it is not large enough.
 A negative number is returned on error.</p>
@@ -834,7 +858,9 @@ Ex: “http://onto-ns.com/meta/0.1/MyDatamodel”</p></li>
 <li><p><em>name</em> is a string that is neither a UUID or a URL. Ex: “aa6060”</p></li>
 </ul>
 <p>A version 4 UUID is used for the random UUID and a version 5 UUID
-(with the DNS namespace) is used fhr the hash.</p>
+(with the DNS namespace) is used for the hash.</p>
+<p>A final hash or slash in <code class="docutils literal notranslate"><span class="pre">id</span></code> is stripped off before the UUID is
+calculated (if the stripIdSeparator behavior is enabled).</p>
 <p>Returns the DLite ID type or a negative error code on error.</p>
 <p>.. c:function:: DLiteIdType dlite_get_uuidn(char *buff, const char *id, size_t len)</p>
 <p>Like dlite_get_uuid(), but takes the the length of <code class="docutils literal notranslate"><span class="pre">id</span></code> as an

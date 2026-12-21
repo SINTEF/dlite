@@ -651,7 +651,9 @@ It may be NULL if it hasn’t been set.</p>
 language-tagged plain text literal.  The language code should follow
 directly after the ‘&#64;’ sign.  Ex: “&#64;en”.</p>
 <p>Otherwise, the object is considered to be a literal with datatype
-specified by <code class="docutils literal notranslate"><span class="pre">d</span></code>.  Ex: “xsd:integer”.</p>
+specified by <code class="docutils literal notranslate"><span class="pre">d</span></code>.  Ex: “xsd:integer”.  Use “xsd:string” for plain
+literals.  An empty <code class="docutils literal notranslate"><span class="pre">d</span></code> is an error.</p>
+<p>Returns non-zero on error.</p>
 <p>.. c:function:: int triplestore_add_en(TripleStore *ts, const char *s, const char *p, const char *o)</p>
 <p>Adds a single triple to store.  The object is considered to be an
 english literal.  Returns non-zero on error.</p>
@@ -661,17 +663,18 @@ Returns non-zero on error.</p>
 <p>.. c:function:: int triplestore_add_triples(TripleStore *ts, const Triple *triples, size_t n)</p>
 <p>Adds <code class="docutils literal notranslate"><span class="pre">n</span></code> triples to store.  Returns non-zero on error.</p>
 <p>.. c:function:: int triplestore_remove(TripleStore *ts, const char *s, const char *p, const char *o, const char *d)</p>
-<p>Removes a triple identified by <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code> and <code class="docutils literal notranslate"><span class="pre">o</span></code>.  Any of these may
-be NULL, allowing for multiple matches.  Returns the number of
-triples removed.</p>
+<p>Removes triples matching <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">o</span></code> and <code class="docutils literal notranslate"><span class="pre">d</span></code>.  Any of these may
+be NULL, allowing for multiple matches.  <code class="docutils literal notranslate"><span class="pre">d</span></code> is matched as in
+triplestore_find().  Returns the number of triples removed.</p>
 <p>.. c:function:: void triplestore_clear(TripleStore *ts)</p>
 <p>Removes all relations in triplestore and releases all references to
 external memory.  Only references to running iterators is kept.</p>
 <p>.. c:function:: const Triple *triplestore_get(const TripleStore *ts, const char *id)</p>
 <p>Returns a pointer to triple with given id or NULL if no match can be found.</p>
 <p>.. c:function:: const Triple *triplestore_find_first(const TripleStore *ts, const char *s, const char *p, const char *o, const char *d)</p>
-<p>Returns a pointer to first triple matching <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code> and <code class="docutils literal notranslate"><span class="pre">o</span></code> or NULL
-if no match can be found.  Any of <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code> or <code class="docutils literal notranslate"><span class="pre">o</span></code> may be NULL.</p>
+<p>Returns a pointer to first triple matching <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">o</span></code> and <code class="docutils literal notranslate"><span class="pre">d</span></code> or
+NULL if no match can be found.  Any of these may be NULL.  <code class="docutils literal notranslate"><span class="pre">d</span></code> is
+matched as in triplestore_find().</p>
 <p>.. c:function:: void triplestore_init_state(TripleStore *ts, TripleState *state)</p>
 <p>Initiates a TripleState for triplestore_find().</p>
 <p>.. c:function:: void triplestore_deinit_state(TripleState *state)</p>
@@ -691,7 +694,7 @@ they will match anything.</p>
 <p>If <code class="docutils literal notranslate"><span class="pre">d</span></code> starts with ‘&#64;’, it will match language-tagged plain text
 literal objects whos XML language abbreviation matches the string
 following the ‘&#64;’-sign.</p>
-<p>if <code class="docutils literal notranslate"><span class="pre">d</span></code> is NUL (empty string), it will match non-literal objects.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">d</span></code> is the empty string, it will match IRI (non-literal) objects.</p>
 <p>Any other non-NULL <code class="docutils literal notranslate"><span class="pre">d</span></code> will match literal objects whos datatype are <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p>
 <p>When no more matches can be found, NULL is returned.  NULL is also
 returned on error.</p>

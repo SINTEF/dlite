@@ -602,52 +602,92 @@
 <p>A DLite Collection.</p>
 <p>Collections are a special type of instances that hold a set of
 instances and relations between them.</p>
-<p>A set of pre-defined relations are used to manage the collection itself.
-In order to not distinguish these relations from user-defined relations,
-their predicate are prefixed with a single underscore.  The pre-defined
-relations are:</p>
+<p>A set of pre-defined relations are used to manage the collection
+itself.  They use the vocabulary of the EMMO datamodel ontology
+(https://w3id.org/emmo/domain/datamodel) and other standard
+vocabularies, written as CURIEs with the prefixes listed in
+<code class="docutils literal notranslate"><span class="pre">dlite_collection_prefixes</span></code>.  The pre-defined relations are:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>subject</p></th>
 <th class="head"><p>predicate</p></th>
 <th class="head"><p>object</p></th>
+<th class="head"><p>datatype</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>label</p></td>
-<td><p>“_is-a”</p></td>
-<td><p>“Instance”</p></td>
+<td><p>“rdf:type”</p></td>
+<td><p>“dm:Instance”</p></td>
+<td><p>(IRI)</p></td>
 </tr>
 <tr class="row-odd"><td><p>label</p></td>
-<td><p>“_has-uuid”</p></td>
+<td><p>“dm:hasUUID”</p></td>
 <td><p>uuid</p></td>
+<td><p>“xsd:string”</p></td>
 </tr>
 <tr class="row-even"><td><p>label</p></td>
-<td><p>“_has-meta”</p></td>
+<td><p>“dcterms:conformsTo”</p></td>
 <td><p>metadata uri</p></td>
+<td><p>(IRI)</p></td>
 </tr>
 <tr class="row-odd"><td><p>label</p></td>
-<td><p>“_has-hash”</p></td>
-<td><p>hash of instance</p></td>
+<td><p>“prov:wasRevisionOf”</p></td>
+<td><p>uri of parent instance</p></td>
+<td><p>(IRI)</p></td>
 </tr>
 <tr class="row-even"><td><p>label</p></td>
+<td><p>“dm:hasHash”</p></td>
+<td><p>hex-encoded hash</p></td>
+<td><p>“xsd:hexBinary”</p></td>
+</tr>
+<tr class="row-odd"><td><p>label</p></td>
 <td><p>“_has-dimmap”</p></td>
 <td><p>relation-id  -&gt; (instdim, “_maps-to”, coldim)</p></td>
+<td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>instdim</p></td>
+<tr class="row-even"><td><p>instdim</p></td>
 <td><p>“_maps-to”</p></td>
 <td><p>colldim</p></td>
+<td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>coldim</p></td>
+<tr class="row-odd"><td><p>coldim</p></td>
 <td><p>“_has-size”</p></td>
 <td><p>size</p></td>
+<td><p></p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>A subject is a label (of an instance in the collection) if and only
+if it has a <code class="docutils literal notranslate"><span class="pre">rdf:type</span> <span class="pre">dm:Instance</span></code> relation.  Labels are plain names
+that are local to the collection.  When the collection is serialised
+to RDF, a label is turned into the IRI <code class="docutils literal notranslate"><span class="pre">&lt;collection-uri&gt;#&lt;label&gt;</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">prov:wasRevisionOf</span></code> relation is only added for instances that
+have a transaction parent.  The object is the normalised id of the
+parent, see dlite_normalise_instance_id().  That is the parent uri if
+it is known and corresponds to the uuid of the parent, otherwise
+<code class="docutils literal notranslate"><span class="pre">&lt;metadata-uri&gt;/&lt;uuid&gt;</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">dm:hasHash</span></code> relation is only added for frozen (immutable)
+instances.  The hash is a standard SHA3-256 hash (see the <code class="docutils literal notranslate"><span class="pre">sha3Hash</span></code>
+behavior).</p>
 <p>The “_has-dimmap” relations links an instance label to a “_maps-to”
 relation that maps a dimension in the instance (<code class="docutils literal notranslate"><span class="pre">instdim</span></code>) to a
 common dimension in the collection (<code class="docutils literal notranslate"><span class="pre">colldim</span></code>).</p>
+<p>Other relations may be added freely.  Use <code class="docutils literal notranslate"><span class="pre">NULL</span></code> as datatype for IRI
+objects and e.g. “xsd:string” for literals.</p>
+<p>Collections stored with the relations used before DLite v0.5.53
+(“_is-a”, “_has-uuid”, “_has-meta” and “_has-hash”) are converted to
+the new relations when loaded.  This conversion is deprecated and
+will be removed in v0.7.0.</p>
+<p>.. c:macro:: DLITE_DM_NS</p>
+<p>Namespace of the EMMO datamodel ontology (prefix “dm”).</p>
+<p>.. c:macro:: DLITE_COLL_TYPE</p>
+<p>&#64;{</p>
+<p>&#64;}</p>
+<p>.. c:var:: extern const char *dlite_collection_prefixes[][2]</p>
+<p>NULL-terminated array of (prefix, namespace) pairs for the CURIEs
+used by collections.</p>
 <p>.. c:struct:: _DLiteCollection</p>
 <p>A specialised instance for collections</p>
 <p>.. c:member:: DLiteRelation *relations</p>

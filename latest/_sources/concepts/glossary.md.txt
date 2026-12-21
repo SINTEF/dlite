@@ -61,7 +61,7 @@ entity schema
 ID
   A string that identifies an {term}`instance`.  It may be a
   {term}`UUID`, a {term}`URI`, a URI followed by a UUID, or a name.
-  Any ID can be converted to a {term}`normalised ID` and to a UUID.  See
+  Any ID can be converted to a {term}`IRI` and to a UUID.  See
   [Identifiers](instances-and-metadata.md#identifiers).
 
 instance
@@ -74,6 +74,12 @@ instance mapping
   {term}`data model` to an instance of another data model.  Instance
   mappings are implemented by {term}`mapping plugins <mapping plugin>`.
   See [](mappings.md).
+
+IRI
+  Internationalized Resource Identifier, a generalisation of a
+  {term}`URI` used in RDF and {term}`triplestores <triplestore>`.  Any
+  {term}`ID` can be converted to an IRI.  See
+  [Identifiers](instances-and-metadata.md#identifiers).
 
 label
   A name that identifies an {term}`instance` within a
@@ -97,11 +103,6 @@ metadata
 meta-metadata
   {term}`Metadata` that describes metadata, like the
   {term}`entity schema` and the {term}`basic metadata schema`.
-
-normalised ID
-  An {term}`ID` that is a valid IRI, such that it can be used in a
-  {term}`triplestore`.  See
-  [Identifiers](instances-and-metadata.md#identifiers).
 
 property
   A named data item of an {term}`instance`.  A {term}`data model`

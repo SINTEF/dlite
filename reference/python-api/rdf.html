@@ -601,6 +601,13 @@
 <p>.. py:module:: dlite.rdf</p>
 <p>Module for representing DLite entities and instances with rdflib.</p>
 <p>It uses the datamodel ontology: https://github.com/emmo-repo/datamodel-ontology</p>
+<p>.. py:function:: upgrade_graph(graph)
+:module: dlite.rdf</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">graph</span></code> with all IRIs in deprecated datamodel namespaces
+replaced with the corresponding IRIs in the current namespace.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">graph</span></code> doesn’t use a deprecated namespace, it is returned
+unchanged.  Otherwise a new graph is returned and a deprecation
+warning is issued.</p>
 <p>.. py:function:: to_graph(inst, graph=None, base_uri=’’, base_prefix=None, include_meta=None)
 :module: dlite.rdf</p>
 <p>Serialise DLite instance to a rdflib Graph object.</p>
@@ -636,6 +643,9 @@ For rdflib 6.0 or newer, use the <code class="docutils literal notranslate"><spa
 <p>If <code class="docutils literal notranslate"><span class="pre">id</span></code> is None and <code class="docutils literal notranslate"><span class="pre">graph</span></code> only contain one instance, that instance
 is returned.  It is an error if <code class="docutils literal notranslate"><span class="pre">id</span></code> is None and <code class="docutils literal notranslate"><span class="pre">graph</span></code> contains more
 than one instances.</p>
+<p>Collections are recognised by the type <code class="docutils literal notranslate"><span class="pre">dm:Collection</span></code>.  All triples
+in <code class="docutils literal notranslate"><span class="pre">graph</span></code>, except for the ones describing the collection itself,
+are then considered to be relations in the collection.</p>
 <p>Returns new DLite instance.</p>
 <p>.. py:function:: from_rdf(source=None, location=None, file=None, data=None, format=None, id=None, publicID=’http://onto-ns.com/data/’, **kwargs)
 :module: dlite.rdf</p>

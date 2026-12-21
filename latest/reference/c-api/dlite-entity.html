@@ -1171,6 +1171,11 @@ is described by arguments <code class="docutils literal notranslate"><span class
 <p>Return a newly allocated default instance URI constructed from
 the metadata URI and the UUID of the instance, as <code class="docutils literal notranslate"><span class="pre">&lt;meta_uri&gt;/&lt;uuid&gt;</span></code>.</p>
 <p>Returns NULL on error.</p>
+<p>.. c:function:: int dlite_hash_is_sha3(void)</p>
+<p>Returns non-zero if instance hashes are calculated with standard
+FIPS 202 SHA3 and zero if they are calculated with the original Keccak
+padding.  This is controlled by the <code class="docutils literal notranslate"><span class="pre">sha3Hash</span></code> behavior.  A negative
+value is returned on error.</p>
 <p>.. c:function:: int dlite_instance_get_hash(const DLiteInstance *inst, unsigned char *hash, int hashsize)</p>
 <p>Calculates a hash of instance <code class="docutils literal notranslate"><span class="pre">inst</span></code>.  The calculated hash is stored
 in <code class="docutils literal notranslate"><span class="pre">hash</span></code>, where <code class="docutils literal notranslate"><span class="pre">hashsize</span></code> is the size of <code class="docutils literal notranslate"><span class="pre">hash</span></code> in bytes.  It should
@@ -1198,9 +1203,9 @@ snapshot.</p>
 <p>The reason that <code class="docutils literal notranslate"><span class="pre">inst</span></code> must be mutable, is that its hash will change
 due to change in its parent.</p>
 <p>The snapshot will be assigned an URI of the form
-“snapshot-XXXXXXXXXXXX” (or inst-&gt;uri#snapshot-XXXXXXXXXXXX if
-inst-&gt;uri is not NULL) where each X is replaces with a random
-character.</p>
+“<id>/snapshot-XXXXXXXXXXXX”, where <id> is inst-&gt;uri (with any
+fragment stripped off) or inst-&gt;uuid if inst-&gt;uri is NULL and each X
+is replaced with a random character.</p>
 <p>On error non-zero is returned and <code class="docutils literal notranslate"><span class="pre">inst</span></code> is unchanged.</p>
 <p>.. c:function:: const DLiteInstance *dlite_instance_get_snapshot(const DLiteInstance *inst, int n)</p>
 <p>Returns a borrowed reference to shapshot number <code class="docutils literal notranslate"><span class="pre">n</span></code> of <code class="docutils literal notranslate"><span class="pre">inst</span></code>, where

@@ -533,11 +533,140 @@ It allows providing context to the instances and represent the knowledge of a do
 <span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Array of relations (s-p-o triples).</span>
 </pre></div>
 </div>
-<p>When instances are added to a collection, they are give a label local
+<p>When instances are added to a collection, they are given a label local
 to the collection.</p>
 <section id="semantics-of-a-collection">
 <h2>Semantics of a collection<a class="headerlink" href="#semantics-of-a-collection" title="Link to this heading">#</a></h2>
-<p>TODO: add text when issue <a class="reference external" href="https://github.com/SINTEF/dlite/issues/1365">#1365</a> is concluded.</p>
+<p>The relations of a collection are stored as subject-predicate-object
+triples with an optional datatype.
+Predicates and IRI objects are written as CURIEs (like <code class="docutils literal notranslate"><span class="pre">dm:hasUUID</span></code>)
+or full IRIs.
+The datatype is <code class="docutils literal notranslate"><span class="pre">None</span></code> for IRI objects.
+For literal objects, it is an XSD datatype (like <code class="docutils literal notranslate"><span class="pre">xsd:string</span></code>) or a
+language tag (like <code class="docutils literal notranslate"><span class="pre">&#64;en</span></code>).</p>
+<p>When an instance is added to a collection, the following relations are
+added to describe it:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>subject</p></th>
+<th class="head"><p>predicate</p></th>
+<th class="head"><p>object</p></th>
+<th class="head"><p>datatype</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>label</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rdf:type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dm:Instance</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>label</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dm:hasUUID</span></code></p></td>
+<td><p>UUID of the instance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xsd:string</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>label</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dcterms:conformsTo</span></code></p></td>
+<td><p>URI of its metadata</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>label</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">prov:wasRevisionOf</span></code></p></td>
+<td><p>URI of its parent</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>label</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dm:hasHash</span></code></p></td>
+<td><p>hex-encoded SHA3-256 hash</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xsd:hexBinary</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">prov:wasRevisionOf</span></code> relation is only added if the instance has a
+transaction parent (see <a class="reference internal" href="transactions.html"><span class="std std-doc">transactions</span></a>).
+Its object is the IRI of the parent, see <a class="reference internal" href="instances-and-metadata.html#identifiers"><span class="std std-ref">IRIs of instances</span></a>.
+That is the URI of the parent or, if the parent has no URI,
+<code class="docutils literal notranslate"><span class="pre">&lt;metadata-uri&gt;/&lt;UUID&gt;</span></code>, where <code class="docutils literal notranslate"><span class="pre">&lt;metadata-uri&gt;</span></code> is the URI of the
+metadata of the parent and <code class="docutils literal notranslate"><span class="pre">&lt;UUID&gt;</span></code> is the UUID of the parent.
+The <code class="docutils literal notranslate"><span class="pre">dm:hasHash</span></code> relation is only added for frozen (immutable) instances.
+If it is missing, it is added when the collection is saved.
+When a collection is loaded, the stored hashes are verified and a
+warning is issued if they don’t match.</p>
+<p>A subject in a collection is a label if and only if it has the relation
+<code class="docutils literal notranslate"><span class="pre">rdf:type</span> <span class="pre">dm:Instance</span></code>.
+Labels are plain names that are local to the collection.
+You can add other relations as well, for example relations between
+labels or relations with IRI subjects.</p>
+<p>The prefixes used for the predefined relations are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>prefix</p></th>
+<th class="head"><p>namespace</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dm</span></code></p></td>
+<td><p>https://w3id.org/emmo/domain/datamodel#</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rdf</span></code></p></td>
+<td><p>http://www.w3.org/1999/02/22-rdf-syntax-ns#</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rdfs</span></code></p></td>
+<td><p>http://www.w3.org/2000/01/rdf-schema#</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xsd</span></code></p></td>
+<td><p>http://www.w3.org/2001/XMLSchema#</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dcterms</span></code></p></td>
+<td><p>http://purl.org/dc/terms/</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prov</span></code></p></td>
+<td><p>http://www.w3.org/ns/prov#</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spdx</span></code></p></td>
+<td><p>http://spdx.org/rdf/terms#</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dcat</span></code></p></td>
+<td><p>http://www.w3.org/ns/dcat#</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="serialisation-to-rdf">
+<h3>Serialisation to RDF<a class="headerlink" href="#serialisation-to-rdf" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">dlite.rdf</span></code> module can serialise a collection to RDF and load it
+back with <code class="docutils literal notranslate"><span class="pre">to_rdf()</span></code>/<code class="docutils literal notranslate"><span class="pre">to_graph()</span></code> and <code class="docutils literal notranslate"><span class="pre">from_rdf()</span></code>/<code class="docutils literal notranslate"><span class="pre">from_graph()</span></code>.
+In RDF:</p>
+<ul class="simple">
+<li><p>The collection is a <code class="docutils literal notranslate"><span class="pre">dm:Collection</span></code> with a <code class="docutils literal notranslate"><span class="pre">dm:hasUUID</span></code> relation.</p></li>
+<li><p>The collection IRI is defined as for any instance (see <a class="reference internal" href="instances-and-metadata.html#identifiers"><span class="std std-ref">IRIs of instances</span></a>).
+That is its URI or, if the collection has no URI,
+<code class="docutils literal notranslate"><span class="pre">&lt;metadata-uri&gt;/&lt;UUID&gt;</span></code>, where <code class="docutils literal notranslate"><span class="pre">&lt;metadata-uri&gt;</span></code> is the URI of the
+collection entity (<code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/meta/0.1/Collection</span></code>).</p></li>
+<li><p>Each label is turned into the IRI <code class="docutils literal notranslate"><span class="pre">&lt;collection-iri&gt;#&lt;label&gt;</span></code>.
+It has an <code class="docutils literal notranslate"><span class="pre">rdfs:label</span></code> annotation with the label and is linked to the
+collection with <code class="docutils literal notranslate"><span class="pre">dcterms:hasPart</span></code>.</p></li>
+<li><p>CURIEs are expanded with the prefixes above and the namespaces bound
+in the graph.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dm:hasHash</span></code> is expanded to an <code class="docutils literal notranslate"><span class="pre">spdx:checksum</span></code> with the algorithm
+<code class="docutils literal notranslate"><span class="pre">spdx:checksumAlgorithm_sha3_256</span></code>.</p></li>
+</ul>
+<p>A subject or IRI object that is neither a label nor an IRI/CURIE, is
+serialised as <code class="docutils literal notranslate"><span class="pre">&lt;collection-iri&gt;#&lt;name&gt;</span></code> with a deprecation warning.
+This will raise an error from DLite v0.7.0.</p>
+</section>
+<section id="backward-compatibility">
+<h3>Backward compatibility<a class="headerlink" href="#backward-compatibility" title="Link to this heading">#</a></h3>
+<p>Before DLite v0.5.53, collections used the relations <code class="docutils literal notranslate"><span class="pre">_is-a</span> <span class="pre">Instance</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_has-uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">_has-meta</span></code> and <code class="docutils literal notranslate"><span class="pre">_has-hash</span></code>.
+These are converted to the new relations when a collection is loaded,
+and a deprecation warning is issued.
+Old <code class="docutils literal notranslate"><span class="pre">_has-hash</span></code> relations are dropped, since they were calculated with
+the original Keccak padding.
+Save the collection again to store it with the new relations.
+Support for the old relations will be removed in v0.7.0.</p>
+</section>
 </section>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
@@ -547,9 +676,9 @@ to the collection.</p>
     <span class="c1"># Since the content of the instances are unimportant, we simply create a</span>
     <span class="c1"># Blob metadata (comes with DLite) and create some instances of it.</span>
     <span class="o">&gt;&gt;&gt;</span> <span class="n">Blob</span> <span class="o">=</span> <span class="n">dlite</span><span class="o">.</span><span class="n">get_instance</span><span class="p">(</span><span class="s1">'http://onto-ns.com/meta/0.1/Blob'</span><span class="p">)</span>
-    <span class="o">&gt;&gt;&gt;</span> <span class="n">blob1</span> <span class="o">=</span> <span class="n">Blob</span><span class="p">(</span><span class="n">dims</span><span class="o">=</span><span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"ex:blob1"</span><span class="p">)</span>
-    <span class="o">&gt;&gt;&gt;</span> <span class="n">blob2</span> <span class="o">=</span> <span class="n">Blob</span><span class="p">(</span><span class="n">dims</span><span class="o">=</span><span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"ex:blob2"</span><span class="p">)</span>
-    <span class="o">&gt;&gt;&gt;</span> <span class="n">blob3</span> <span class="o">=</span> <span class="n">Blob</span><span class="p">(</span><span class="n">dims</span><span class="o">=</span><span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"ex:blob3"</span><span class="p">)</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">blob1</span> <span class="o">=</span> <span class="n">Blob</span><span class="p">(</span><span class="n">dimensions</span><span class="o">=</span><span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"ex:blob1"</span><span class="p">)</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">blob2</span> <span class="o">=</span> <span class="n">Blob</span><span class="p">(</span><span class="n">dimensions</span><span class="o">=</span><span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"ex:blob2"</span><span class="p">)</span>
+    <span class="o">&gt;&gt;&gt;</span> <span class="n">blob3</span> <span class="o">=</span> <span class="n">Blob</span><span class="p">(</span><span class="n">dimensions</span><span class="o">=</span><span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"ex:blob3"</span><span class="p">)</span>
 
     <span class="c1"># Create a collection</span>
     <span class="o">&gt;&gt;&gt;</span> <span class="n">coll</span> <span class="o">=</span> <span class="n">dlite</span><span class="o">.</span><span class="n">Collection</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"ex:coll"</span><span class="p">)</span>
@@ -571,75 +700,28 @@ to the collection.</p>
     <span class="c1"># Print the content of the collection</span>
     <span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">coll</span><span class="p">)</span>
     <span class="p">{</span>
-      <span class="s2">"uuid"</span><span class="p">:</span> <span class="s2">"622d1aa3-4233-56bf-bab9-9b9d8c2aeab0"</span><span class="p">,</span>
-      <span class="s2">"uri"</span><span class="p">:</span> <span class="s2">"ex:coll"</span><span class="p">,</span>
-      <span class="s2">"meta"</span><span class="p">:</span> <span class="s2">"http://onto-ns.com/meta/0.1/Collection"</span><span class="p">,</span>
-      <span class="s2">"dimensions"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"nrelations"</span><span class="p">:</span> <span class="mi">12</span>
-      <span class="p">},</span>
-      <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"relations"</span><span class="p">:</span> <span class="p">[</span>
-          <span class="p">[</span>
-            <span class="s2">"blob1"</span><span class="p">,</span>
-            <span class="s2">"_is-a"</span><span class="p">,</span>
-            <span class="s2">"Instance"</span>
-          <span class="p">],</span>
-          <span class="p">[</span>
-            <span class="s2">"blob1"</span><span class="p">,</span>
-            <span class="s2">"_has-uuid"</span><span class="p">,</span>
-            <span class="s2">"a8645591-cc43-563f-8005-8ec63852ab6f"</span>
-          <span class="p">],</span>
-          <span class="p">[</span>
-            <span class="s2">"blob1"</span><span class="p">,</span>
-            <span class="s2">"_has-meta"</span><span class="p">,</span>
-            <span class="s2">"http://onto-ns.com/meta/0.1/Blob"</span>
-          <span class="p">],</span>
-          <span class="p">[</span>
-            <span class="s2">"blob2"</span><span class="p">,</span>
-            <span class="s2">"_is-a"</span><span class="p">,</span>
-            <span class="s2">"Instance"</span>
-          <span class="p">],</span>
-          <span class="p">[</span>
-            <span class="s2">"blob2"</span><span class="p">,</span>
-            <span class="s2">"_has-uuid"</span><span class="p">,</span>
-            <span class="s2">"3fa5a23e-e744-5dd6-94b5-28de06017bef"</span>
-          <span class="p">],</span>
-          <span class="p">[</span>
-            <span class="s2">"blob2"</span><span class="p">,</span>
-            <span class="s2">"_has-meta"</span><span class="p">,</span>
-            <span class="s2">"http://onto-ns.com/meta/0.1/Blob"</span>
-          <span class="p">],</span>
-          <span class="p">[</span>
-            <span class="s2">"blob3"</span><span class="p">,</span>
-            <span class="s2">"_is-a"</span><span class="p">,</span>
-            <span class="s2">"Instance"</span>
-          <span class="p">],</span>
-          <span class="p">[</span>
-            <span class="s2">"blob3"</span><span class="p">,</span>
-            <span class="s2">"_has-uuid"</span><span class="p">,</span>
-            <span class="s2">"f6cc739b-db7a-5fa1-808e-a6788033077d"</span>
-          <span class="p">],</span>
-          <span class="p">[</span>
-            <span class="s2">"blob3"</span><span class="p">,</span>
-            <span class="s2">"_has-meta"</span><span class="p">,</span>
-            <span class="s2">"http://onto-ns.com/meta/0.1/Blob"</span>
-          <span class="p">],</span>
-          <span class="p">[</span>
-            <span class="s2">"blob1"</span><span class="p">,</span>
-            <span class="s2">"emmo:hasPart"</span><span class="p">,</span>
-            <span class="s2">"blob2"</span>
-          <span class="p">],</span>
-          <span class="p">[</span>
-            <span class="s2">"blob1"</span><span class="p">,</span>
-            <span class="s2">"emmo:hasPart"</span><span class="p">,</span>
-            <span class="s2">"blob3"</span>
-          <span class="p">],</span>
-          <span class="p">[</span>
-            <span class="s2">"blob2"</span><span class="p">,</span>
-            <span class="s2">"emmo:hasProperPart"</span><span class="p">,</span>
-            <span class="s2">"blob3"</span>
+      <span class="s2">"622d1aa3-4233-56bf-bab9-9b9d8c2aeab0"</span><span class="p">:</span>  <span class="p">{</span>
+        <span class="s2">"uri"</span><span class="p">:</span> <span class="s2">"ex:coll"</span><span class="p">,</span>
+        <span class="s2">"meta"</span><span class="p">:</span> <span class="s2">"http://onto-ns.com/meta/0.1/Collection"</span><span class="p">,</span>
+        <span class="s2">"dimensions"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"nrelations"</span><span class="p">:</span> <span class="mi">12</span>
+        <span class="p">},</span>
+        <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">"relations"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">[</span><span class="s2">"blob1"</span><span class="p">,</span> <span class="s2">"rdf:type"</span><span class="p">,</span> <span class="s2">"dm:Instance"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"blob1"</span><span class="p">,</span> <span class="s2">"dm:hasUUID"</span><span class="p">,</span> <span class="s2">"a8645591-cc43-563f-8005-8ec63852ab6f"</span><span class="p">,</span> <span class="s2">"xsd:string"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"blob1"</span><span class="p">,</span> <span class="s2">"dcterms:conformsTo"</span><span class="p">,</span> <span class="s2">"http://onto-ns.com/meta/0.1/Blob"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"blob2"</span><span class="p">,</span> <span class="s2">"rdf:type"</span><span class="p">,</span> <span class="s2">"dm:Instance"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"blob2"</span><span class="p">,</span> <span class="s2">"dm:hasUUID"</span><span class="p">,</span> <span class="s2">"3fa5a23e-e744-5dd6-94b5-28de06017bef"</span><span class="p">,</span> <span class="s2">"xsd:string"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"blob2"</span><span class="p">,</span> <span class="s2">"dcterms:conformsTo"</span><span class="p">,</span> <span class="s2">"http://onto-ns.com/meta/0.1/Blob"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"blob3"</span><span class="p">,</span> <span class="s2">"rdf:type"</span><span class="p">,</span> <span class="s2">"dm:Instance"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"blob3"</span><span class="p">,</span> <span class="s2">"dm:hasUUID"</span><span class="p">,</span> <span class="s2">"f6cc739b-db7a-5fa1-808e-a6788033077d"</span><span class="p">,</span> <span class="s2">"xsd:string"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"blob3"</span><span class="p">,</span> <span class="s2">"dcterms:conformsTo"</span><span class="p">,</span> <span class="s2">"http://onto-ns.com/meta/0.1/Blob"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"blob1"</span><span class="p">,</span> <span class="s2">"emmo:hasPart"</span><span class="p">,</span> <span class="s2">"blob2"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"blob1"</span><span class="p">,</span> <span class="s2">"emmo:hasPart"</span><span class="p">,</span> <span class="s2">"blob3"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"blob2"</span><span class="p">,</span> <span class="s2">"emmo:hasProperPart"</span><span class="p">,</span> <span class="s2">"blob3"</span><span class="p">]</span>
           <span class="p">]</span>
-        <span class="p">]</span>
+        <span class="p">}</span>
       <span class="p">}</span>
     <span class="p">}</span>
 
@@ -695,7 +777,11 @@ to the collection.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#semantics-of-a-collection">Semantics of a collection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#semantics-of-a-collection">Semantics of a collection</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#serialisation-to-rdf">Serialisation to RDF</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backward-compatibility">Backward compatibility</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
 </ul>
   </nav></div>

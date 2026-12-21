@@ -603,6 +603,13 @@ version number can be used to identify the necessary transformation
 http://onto-ns.com/meta/0.3/EntitySchema, with
 <code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/meta</span></code> being the namespace, <code class="docutils literal notranslate"><span class="pre">0.3</span></code> the version and
 <code class="docutils literal notranslate"><span class="pre">EntitySchema</span></code> the name.
+The version should be a <a class="reference external" href="https://semver.org/">semantic version</a> number of the form
+<code class="docutils literal notranslate"><span class="pre">MAJOR.MINOR[.PATCH[-pre-release]]</span></code>, i.e. the PATCH part may be omitted.
+DLite warns when metadata with a http(s) URI has a version that doesn’t
+match this form.
+This also makes metadata URIs distinguishable from other URIs, like the
+snapshot URI <code class="docutils literal notranslate"><span class="pre">http://example.com/data/a/snapshot-XXXX</span></code>, whose second
+last segment <code class="docutils literal notranslate"><span class="pre">a</span></code> is not a version number.
 URIs do not have to be resolvable, but it is good practice that they
 resolves to their definition.</p>
 </section>
@@ -680,93 +687,82 @@ However, relations are heavily used in <a class="reference internal" href="colle
 </section>
 <section id="identifiers">
 <h3>Identifiers<a class="headerlink" href="#identifiers" title="Link to this heading">#</a></h3>
-<p>Instances are uniquely identified by a <a class="reference external" href="https://en.wikipedia.org/wiki/Universally_unique_identifier">universally unique identifier
-(UUID)</a>, which is a 128 bit label expressed as a string of the
-form <code class="docutils literal notranslate"><span class="pre">xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx</span></code>, where the <code class="docutils literal notranslate"><span class="pre">x</span></code>es are
-hexadecimal digits in the range [0-9a-fA-F].</p>
-<p>Since data models are a subclass of instances, as described above,
-they are also uniquely identified by their UUID. The UUID of a data
-model is calculated as a version 5 SHA1-based UUID hash of the data
-model URI using the DNS namespace (with an optional final hash (#) or
-slash (/) stripped off).</p>
-<p>Furthermore, to allow identifiers to be used in triplestores, they can
-also be normalised to (potentially) resolvable IRIs. The columns in
-the table below list the three representations of identifiers. Any
-representation can be considered an ID, while normalised IDs are valid
-IRIs.</p>
+<p>Every instance is uniquely identified by a <a class="reference external" href="https://en.wikipedia.org/wiki/Universally_unique_identifier">UUID</a>, a string of the form
+<code class="docutils literal notranslate"><span class="pre">xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</span></code> of hexadecimal digits.
+An instance may also have a URI (data models always have one).
+Instance URIs must not contain a fragment (<code class="docutils literal notranslate"><span class="pre">#</span></code>).</p>
+<p><strong>IDs.</strong>
+When creating or looking up an instance, the ID can be given in any of
+the forms below.
+DLite converts it to a UUID:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>ID</p></th>
-<th class="head"><p>Normalised ID</p></th>
-<th class="head"><p>Corresponding UUID</p></th>
-<th class="head"><p>Note</p></th>
+<tr class="row-odd"><th class="head"><p>ID form</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>UUID</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><em>uuid</em></p></td>
-<td><p><em>ns</em> / <em>uuid</em></p></td>
-<td><p><em>uuid</em></p></td>
+<tr class="row-even"><td><p>(none)</p></td>
 <td><p></p></td>
+<td><p>random (version 4)</p></td>
 </tr>
-<tr class="row-odd"><td><p><em>uri</em> / <em>uuid</em></p></td>
-<td><p><em>uri</em> / <em>uuid</em></p></td>
+<tr class="row-odd"><td><p><em>uuid</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0a46cacf-ce65-5b5b-a7d7-ad32deaed748</span></code></p></td>
 <td><p><em>uuid</em></p></td>
-<td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><em>uri</em></p></td>
-<td><p><em>uri</em></p></td>
+<tr class="row-even"><td><p><em>uri</em> / <em>uuid</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">http://example.com/0a46cacf-ce65-...</span></code></p></td>
+<td><p><em>uuid</em></p></td>
+</tr>
+<tr class="row-odd"><td><p><em>uri</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/meta/0.1/MyDatamodel</span></code></p></td>
 <td><p>hash of <em>uri</em></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><em>name</em></p></td>
-<td><p><em>ns</em> / <em>name</em></p></td>
-<td><p>hash of <em>name</em></p></td>
-<td><p>experimental, before v0.6.0</p></td>
 </tr>
 <tr class="row-even"><td><p><em>name</em></p></td>
-<td><p><em>ns</em> / <em>name</em></p></td>
-<td><p>hash of <em>ns</em> / <em>name</em></p></td>
-<td><p>experimental, v0.6.0+</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aa6060</span></code></p></td>
+<td><p>hash of <em>name</em> (see note)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><strong>Explanation of the symbols used in the table</strong></p>
+<p>where a <em>name</em> is any string that is neither a UUID nor a URI.
+Hashes are version 5 UUIDs (SHA-1, DNS namespace).
+A final <code class="docutils literal notranslate"><span class="pre">#</span></code> or <code class="docutils literal notranslate"><span class="pre">/</span></code> is ignored, so <code class="docutils literal notranslate"><span class="pre">http://example.com/a</span></code>,
+<code class="docutils literal notranslate"><span class="pre">http://example.com/a/</span></code> and <code class="docutils literal notranslate"><span class="pre">http://example.com/a#</span></code> are the same ID
+(<code class="docutils literal notranslate"><span class="pre">stripIdSeparator</span></code> <a class="reference internal" href="../how-to/configure-behavior.html"><span class="std std-doc">behavior</span></a>).</p>
+<p>Name IDs are convenient, but they must be globally unique and are
+considered experimental; prefer URIs.
+Unless the <code class="docutils literal notranslate"><span class="pre">namespacedID</span></code> <a class="reference internal" href="../how-to/configure-behavior.html"><span class="std std-doc">behavior</span></a> is enabled (the default from
+v0.6.0), the UUID of a <em>name</em> is the hash of the <em>name</em> itself and not
+of <code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/data/&lt;name&gt;</span></code>.</p>
+<p><strong>IRIs.</strong>
+Where an IRI is needed (e.g. in RDF), an instance is identified by:</p>
 <ul class="simple">
-<li><p><em>uuid</em> is a valid UUID. Ex: “0a46cacf-ce65-5b5b-a7d7-ad32deaed748”</p></li>
-<li><p><em>ns</em> is the predefined namespace string: “http://onto-ns.com/data”</p></li>
-<li><p><em>uri</em> is a valid URI with no query or fragment parts (as defined in
-the <a class="reference external" href="https://datatracker.ietf.org/doc/html/rfc3986">RFC 3986</a> standard). Ex: “http://onto-ns.com/meta/0.1/MyDatamodel”</p></li>
-<li><p><em>name</em> is a string that is neither a UUID or a URL. Ex: “aa6060”.</p></li>
+<li><p>its URI, if the URI maps to its UUID;</p></li>
+<li><p>otherwise <code class="docutils literal notranslate"><span class="pre">&lt;metadata-uri&gt;/&lt;uuid&gt;</span></code>, e.g.
+<code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/meta/0.1/MyDatamodel/0a46cacf-ce65-5b5b-a7d7-ad32deaed748</span></code>.
+This covers instances without a URI, instances with a <em>name</em> ID
+(unless <code class="docutils literal notranslate"><span class="pre">namespacedID</span></code> is enabled) and snapshots of instances without
+a URI (whose URIs have the form <code class="docutils literal notranslate"><span class="pre">&lt;uuid&gt;/snapshot-XXXX</span></code>).</p></li>
 </ul>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The support of name IDs is considered experimental!</p>
-<p>The way a UUID is calculated from an ID of the form of a <em>name</em> was changed
-in version 0.6.0.</p>
-<p>The reason for this change is to ensure that the same UUID is obtained,
-regardless of whether it is calculated from the <em>name</em> or its corresponding
-normalised ID.</p>
-<p>The behavior can be controlled with the <code class="docutils literal notranslate"><span class="pre">namespacedID</span></code> <a class="reference internal" href="../how-to/configure-behavior.html"><span class="std std-doc">behavior</span></a>.</p>
-</div>
-<p>Any ID can uniquely be converted to a normalised ID and any normalised
-ID can uniquely be converted to a UUID.  Most importantly, using a
-normalised ID or UUID as an ID will result in the same corresponding UUID.</p>
-<p>Going back is also possible. A UUID can be converted to a normalised
-ID (ex: <em>uuid</em> -&gt; <em>ns</em> / <em>uuid</em>) and a normalised `ID can be converted
-to an ID (ex: <em>uri</em> -&gt; <em>uri</em>). However, these conversions are not
-unique.</p>
-<p>The <em>id</em> form is convenient for human readable identifiers. But please
-note, that such <em>id</em>’s must be globally unique. it is therefore
-recommended to use normalised IDs instead. These are also valid IRIs
-and can be used knowledge bases.</p>
-<p>The tool <code class="docutils literal notranslate"><span class="pre">dlite-getuuid</span></code> can be used to manually convert URIs to their
-corresponding UUIDs (or normalised IRI).</p>
+<p>This IRI is returned by <code class="docutils literal notranslate"><span class="pre">dlite.normalise_instance_id(uuid,</span> <span class="pre">uri,</span> <span class="pre">metauri)</span></code> and used when instances and <a class="reference internal" href="collections.html"><span class="std std-doc">collections</span></a> are serialised to
+RDF (unless a <code class="docutils literal notranslate"><span class="pre">base_uri</span></code> is given).
+When only an ID string is known, <code class="docutils literal notranslate"><span class="pre">dlite.normalise_id(id)</span></code> returns its
+IRI, using the default namespace <code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/data</span></code> for UUIDs and
+names (e.g. <code class="docutils literal notranslate"><span class="pre">http://onto-ns.com/data/&lt;uuid&gt;</span></code>).
+All these IRIs map back to the same UUID, so any of them can be used to
+look up the instance.
+The tool <code class="docutils literal notranslate"><span class="pre">dlite-getuuid</span></code> converts IDs to UUIDs or IRIs.</p>
+<p><strong>Properties and labels.</strong>
+By convention, a property (or dimension) of an instance is identified
+by <code class="docutils literal notranslate"><span class="pre">&lt;instance-iri&gt;#&lt;property-name&gt;</span></code> and its definition in the data
+model by <code class="docutils literal notranslate"><span class="pre">&lt;metadata-uri&gt;#&lt;property-name&gt;</span></code>.
+Labels in a collection are serialised as <code class="docutils literal notranslate"><span class="pre">&lt;collection-iri&gt;#&lt;label&gt;</span></code>.
+These IRIs are used when serialising to RDF, but are not IDs: DLite
+does not resolve them.
+A label identifies the instance within the collection, while the
+instance itself is identified by its <code class="docutils literal notranslate"><span class="pre">dm:hasUUID</span></code> relation.</p>
 </section>
 </section>
 </section>
