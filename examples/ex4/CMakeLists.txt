@@ -53,8 +53,14 @@ add_test(
   WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
   )
 
+# Let DLite find the Chemistry data model locally.  Otherwise DLite
+# tries to download it from its URI (http://sintef.no/calm/0.1/Chemistry),
+# which doesn't serve it, before the generated module falls back to its
+# embedded copy of the data model.  That takes several seconds to time out.
 set_property(TEST dlite-example-4 PROPERTY
-  ENVIRONMENT "DLITE_ROOT=${DLITE_ROOT}")
+  ENVIRONMENT
+    "DLITE_ROOT=${DLITE_ROOT}"
+    "DLITE_STORAGES=${CMAKE_CURRENT_SOURCE_DIR}/Chemistry-0.1.json")
 if(UNIX)
   # Prepend to LD_LIBRARY_PATH instead of replacing it, since it may also
   # be needed to find other libraries, like the Python library that
