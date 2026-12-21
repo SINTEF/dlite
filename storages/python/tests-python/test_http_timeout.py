@@ -17,6 +17,11 @@ importskip("requests")  # skip this test if requests is not available
 # Non-routable address (RFC 1918), which should never answer
 url = "http://10.255.255.1/meta/0.1/NoSuchEntity"
 
+# Load the storage plugins before measuring any time.  Otherwise the
+# first call would include loading all Python storage plugins, which may
+# take a few seconds on a busy CI runner.
+dlite.Storage.load_plugins()
+
 
 def elapsed(func, *args, **kwargs):
     """Calls `func`, which must fail, and returns the elapsed time."""
