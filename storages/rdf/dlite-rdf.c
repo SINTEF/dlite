@@ -27,7 +27,7 @@
 #define _P "dm"                           /*!< prefix */
 #endif
 #ifndef _V
-#define _V "http://emmo.info/datamodel#"  /*!< value */
+#define _V "https://w3id.org/emmo/domain/datamodel#"  /*!< value */
 #endif
 
 

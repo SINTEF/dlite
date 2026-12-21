@@ -121,7 +121,7 @@ MU_TEST(test_load2)
 {
   char *url = "json://"
     STRINGIFY(DLITE_ROOT)  // cppcheck-suppress unknownMacro
-    "/src/tests/test-read-data.json#http://data.org/dlite/1/test-c";
+    "/src/tests/test-read-data.json#http://data.org/dlite/0.1/test-c";
   printf("\n--- test_load2: %s ---\n", url);
 
   DLiteInstance *inst2 = dlite_instance_load_url(url);
@@ -134,7 +134,7 @@ MU_TEST(test_load2)
 MU_TEST(test_load3)
 {
   char *url = "json://" STRINGIFY(DLITE_ROOT) "/src/tests/test-read-data.json"
-    "#b4d095c3-bd42-513a-8ef5-2be5484d5f4d";
+    "#ed5e8f36-4d5b-5003-9015-85368ec58618";
   printf("\n--- test_load3: %s ---\n", url);
 
   DLiteInstance *inst2 = dlite_instance_load_url(url);
@@ -147,7 +147,7 @@ MU_TEST(test_load3)
 MU_TEST(test_load4)
 {
   int stat;
-  char *url = "json://" STRINGIFY(DLITE_ROOT) "/src/tests/test-read-data.json#http://data.org/dlite/1/A";
+  char *url = "json://" STRINGIFY(DLITE_ROOT) "/src/tests/test-read-data.json#http://data.org/dlite/0.1/A";
   printf("\n--- test_load4: %s ---\n", url);
 
   DLiteInstance *inst2 = dlite_instance_load_url(url);

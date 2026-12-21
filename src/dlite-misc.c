@@ -121,7 +121,8 @@ DLiteIdType dlite_idtypen(const char *id, int len)
     Ex: "http://onto-ns.com/meta/0.1/MyDatamodel"
   - *name* is a string that is neither a UUID or a URL. Ex: "aa6060"
 
-  A final hash or slash in `id` is stripped off.
+  A final hash or slash in `id` is stripped off (if the stripIdSeparator
+  behavior is enabled).
 
   Return the number of bytes written `buff` (excluding the terminating
   NUL) or would have been written to `buff` if it is not large enough.
@@ -146,6 +147,9 @@ int dlite_normalise_idn(char *buff, size_t n,
     return 0;
   }
 
+  if (len > 1 && id[len-1] && strchr("/#", id[len-1]) &&
+      dlite_behavior_get("stripIdSeparator")) len--;
+
   // id: uri/uuid, uri
   if (isurln(id, len))
     return snprintf(buff, n, "%.*s", (int)len, id);
@@ -156,6 +160,42 @@ int dlite_normalise_idn(char *buff, size_t n,
   // id: uuid, id
   return snprintf(buff, n, "%s%s%.*s", uri, sep, (int)len, id);
 }
+
+
+/*
+  Write a normalised IRI identifying an instance to `buff`, which is a
+  buffer of size `n`.  See dlite-misc.h for details.
+ */
+int dlite_normalise_instance_id(char *buff, size_t n, const char *uuid,
+                                const char *uri, const char *metauri)
+{
+  char u[DLITE_UUID_LENGTH+1];
+  if (!uuid || strlen(uuid) != DLITE_UUID_LENGTH ||
+      dlite_get_uuid(u, uuid) != dliteIdCopy)
+    return errx(dliteValueError, "invalid instance uuid: %s",
+                (uuid) ? uuid : "NULL");
+
+  /* Use the normalised uri if it corresponds to `uuid` (a uri that is
+     just the uuid is not considered to be a uri) */
+  if (uri && *uri && strcmp(uri, uuid) != 0) {
+    char *iri=NULL;
+    int m, ok=0;
+    if ((m = dlite_normalise_id(NULL, 0, uri, NULL)) < 0) return m;
+    if (!(iri = malloc(m+1)))
+      return err(dliteMemoryError, "allocation failure");
+    if (dlite_normalise_id(iri, m+1, uri, NULL) >= 0 &&
+        dlite_get_uuid(u, iri) >= 0 && strcmp(u, uuid) == 0) {
+      ok = 1;
+      m = snprintf(buff, n, "%s", iri);
+    }
+    free(iri);
+    if (ok) return m;
+  }
+
+  /* Otherwise use <metauri>/<uuid> */
+  return dlite_normalise_id(buff, n, uuid, metauri);
+}
+
 
 
 /*
@@ -197,6 +237,9 @@ static void uuid5n(char *buff, const char *id, size_t len)
   A version 4 UUID is used for the random UUID and a version 5 UUID
   (with the DNS namespace) is used for the hash.
 
+  A final hash or slash in `id` is stripped off before the UUID is
+  calculated (if the stripIdSeparator behavior is enabled).
+
   Returns the DLite ID type or a negative error code on error.
  */
 DLiteIdType dlite_get_uuid(char *buff, const char *id)
@@ -228,6 +271,8 @@ DLiteIdType _dlite_get_uuidn(char *buff, const char *id, size_t len,
       return err(dliteRuntimeError, "cannot generate version 4 UUID");
     type = dliteIdRandom;
   } else {
+    if (len > 1 && id[len-1] && strchr("/#", id[len-1]) &&
+        dlite_behavior_get("stripIdSeparator")) len--;
     if (len == DLITE_UUID_LENGTH && isuuid(id)) {  // id: uuid
       strncpy(buff, id, DLITE_UUID_LENGTH);
       buff[DLITE_UUID_LENGTH] = '\0';

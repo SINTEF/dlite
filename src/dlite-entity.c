@@ -21,6 +21,7 @@
 #include "dlite-entity.h"
 #include "dlite-storage-plugins.h"
 #include "dlite-schemas.h"
+#include "dlite-behavior.h"
 
 #ifdef min
 #undef min
@@ -34,6 +35,7 @@
 
 /* Forward declarations */
 int dlite_meta_init(DLiteMeta *meta);
+static void _check_meta_version(const DLiteMeta *meta);
 DLiteInstance *_instance_load_casted(const DLiteStorage *s, const char *id,
                                      const char *metaid, int lookup);
 
@@ -450,7 +452,17 @@ static DLiteInstance *_instance_create(const DLiteMeta *meta,
   /* Initialise header */
   if ((idtype = dlite_get_uuid(uuid, id)) < 0) goto fail;
   memcpy(inst->uuid, uuid, sizeof(uuid));
-  if (idtype == dliteIdHash) inst->uri = strdup(id);
+  if (idtype == dliteIdHash) {
+    /* Fragments are not allowed in instance URIs.  A final hash is
+       ok, since it is stripped off.  Accept the "#snapshot-" URIs of
+       snapshots created before v0.5.53 without warning. */
+    const char *h = strchr(id, '#');
+    if (h && h[1] && strncmp(h, "#snapshot-", 10) != 0)
+      dlite_deprecation_warning("0.7.0", "instance URIs with a fragment "
+                                "(containing '#') will be an error from "
+                                "v0.7.0");
+    inst->uri = strdup(id);
+  }
   inst->meta = (DLiteMeta *)meta;
 
   /* Set dimensions */
@@ -479,6 +491,7 @@ static DLiteInstance *_instance_create(const DLiteMeta *meta,
   }
 
   /* Further initialisation if metadata..,  */
+  if (dlite_meta_is_metameta(meta)) _check_meta_version((DLiteMeta *)inst);
   if (dlite_meta_is_metameta(meta) && dlite_meta_init((DLiteMeta *)inst))
     goto fail;
 
@@ -2077,6 +2090,16 @@ char *dlite_instance_default_uri(const DLiteInstance *inst)
 
 
 /*
+  Returns non-zero if instance hashes are calculated with standard
+  FIPS 202 SHA3 and zero if they are calculated with the original Keccak
+  padding.  A negative value is returned on error.
+ */
+int dlite_hash_is_sha3(void)
+{
+  return dlite_behavior_get("sha3Hash");
+}
+
+/*
   Calculates a hash of instance `inst`.  The calculated hash is stored
   in `hash`, where `hashsize` is the size of `hash` in bytes.  It should
   be 32, 48 or 64.
@@ -2098,7 +2121,7 @@ int dlite_instance_get_hash(const DLiteInstance *inst,
     return inst->meta->_gethash(inst, hash, hashsize);
 
   sha3_Init(&c, bitsize);
-  sha3_SetFlags(&c, SHA3_FLAGS_KECCAK);
+  if (!dlite_hash_is_sha3()) sha3_SetFlags(&c, SHA3_FLAGS_KECCAK);
 
   if (inst->_parent) {
     sha3_Update(&c, inst->_parent->uuid, DLITE_UUID_LENGTH);
@@ -2175,9 +2198,9 @@ int dlite_instance_is_frozen(const DLiteInstance *inst)
   due to change in its parent.
 
   The snapshot will be assigned an URI of the form
-  "snapshot-XXXXXXXXXXXX" (or inst->uri#snapshot-XXXXXXXXXXXX if
-  inst->uri is not NULL) where each X is replaces with a random
-  character.
+  "<id>/snapshot-XXXXXXXXXXXX", where <id> is inst->uri (with any
+  fragment stripped off) or inst->uuid if inst->uri is NULL and each X
+  is replaced with a random character.
 
   On error non-zero is returned and `inst` is unchanged.
  */
@@ -2203,7 +2226,7 @@ int dlite_instance_snapshot(DLiteInstance *inst)
     sid[i] = randchars[n];
   }
   sid[SID_LEN] = '\0';
-  if (asprintf(&uri, "%.*s#snapshot-%s", len, id, sid) < 0)
+  if (asprintf(&uri, "%.*s/snapshot-%s", len, id, sid) < 0)
     FAIL1("error formatting uri for snapshot of %s", id);
 
   if (!(snapshot = dlite_instance_copy(inst, uri))) goto fail;
@@ -2551,6 +2574,50 @@ dlite_meta_create(const char *uri, const char *description,
 
   Returns non-zero on error.
  */
+/*
+  Returns non-zero if `version` has the form
+  MAJOR.MINOR[.PATCH[-pre-release]], where MAJOR, MINOR and PATCH are
+  non-negative integers and pre-release is a non-empty string of
+  alphanumerical characters, dots and hyphens.
+ */
+static int _is_meta_version(const char *version)
+{
+  const char *s = version;
+  int i;
+  for (i=0; i<3; i++) {
+    if (i > 0) {
+      if (*s != '.') return (i == 2 && *s == '\0');
+      s++;
+    }
+    if (!isdigit((unsigned char)*s)) return 0;
+    while (isdigit((unsigned char)*s)) s++;
+  }
+  if (*s == '\0') return 1;
+  if (*s++ != '-' || *s == '\0') return 0;
+  for (; *s; s++)
+    if (!isalnum((unsigned char)*s) && *s != '.' && *s != '-') return 0;
+  return 1;
+}
+
+/* Warns if `meta` has a http(s) URI whose version part is not of the
+   form MAJOR.MINOR[.PATCH[-pre-release]].  Other URIs, like file URIs
+   of external schemas, are not checked. */
+static void _check_meta_version(const DLiteMeta *meta)
+{
+  char *version=NULL;
+  if (!meta->uri) return;
+  if (strncmp(meta->uri, "http://", 7) && strncmp(meta->uri, "https://", 8))
+    return;
+  if (dlite_split_meta_uri(meta->uri, NULL, &version, NULL)) {
+    dlite_errclr();
+    return;
+  }
+  if (!_is_meta_version(version))
+    warnx("version \"%s\" in metadata uri %s is not of the form "
+          "MAJOR.MINOR[.PATCH[-pre-release]]", version, meta->uri);
+  free(version);
+}
+
 int dlite_meta_init(DLiteMeta *meta)
 {
   size_t i, size;

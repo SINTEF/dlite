@@ -16,10 +16,26 @@
 #include "dlite.h"
 
 
+/* Prefixes for the CURIEs used by collections. */
+const char *dlite_collection_prefixes[][2] = {
+  {"dm",      DLITE_DM_NS},
+  {"rdf",     "http://www.w3.org/1999/02/22-rdf-syntax-ns#"},
+  {"rdfs",    "http://www.w3.org/2000/01/rdf-schema#"},
+  {"xsd",     "http://www.w3.org/2001/XMLSchema#"},
+  {"dcterms", "http://purl.org/dc/terms/"},
+  {"prov",    "http://www.w3.org/ns/prov#"},
+  {"spdx",    "http://spdx.org/rdf/terms#"},
+  {"dcat",    "http://www.w3.org/ns/dcat#"},
+  {NULL,      NULL}
+};
+
 
 /**************************************************************
  * Collection
  **************************************************************/
+
+static int _add_hash(DLiteCollection *coll, const char *label,
+                     const DLiteInstance *inst);
 
 /* Initialise additional data in a collection */
 int dlite_collection_init(DLiteInstance *inst)
@@ -42,7 +58,7 @@ int dlite_collection_deinit(DLiteInstance *inst)
 
   /* Release references to all instances. */
   dlite_collection_init_state(coll, &state);
-  while ((r=dlite_collection_find(coll,&state, NULL, "_has-uuid", NULL,
+  while ((r=dlite_collection_find(coll,&state, NULL, DLITE_COLL_HASUUID, NULL,
                                   NULL))) {
     if ((inst2 = dlite_instance_get(r->o))) {
       dlite_instance_decref(inst2);  // remove ref from collection
@@ -60,7 +76,7 @@ int dlite_collection_deinit(DLiteInstance *inst)
 /* Help function for dlite_collection_gethash().
    Returns 1 if a > b, 0 if a == b and -1 if a < b. */
 int _cmp_triple(const void *a, const void *b) {
-  const Triple *t1=*(Triple **)a, *t2=*(Triple **)b;
+  const Triple *t1=a, *t2=b;
   int v;
   if ((v = strcmp(t1->s, t2->s))) return v;
   if ((v = strcmp(t1->p, t2->p))) return v;
@@ -90,13 +106,14 @@ int dlite_collection_gethash(const DLiteInstance *inst, uint8_t *hash,
   const uint8_t *buf;
   unsigned bitsize = hashsize * 8;
   TripleState state;
-  const Triple *t, **triples=NULL;
+  const Triple *t;
+  Triple *triples=NULL;
   size_t i=0, n=triplestore_length(coll->rstore);
   int retval=1;
 
   /* Initiate calculation of hash */
   sha3_Init(&c, bitsize);
-  sha3_SetFlags(&c, SHA3_FLAGS_KECCAK);
+  if (!dlite_hash_is_sha3()) sha3_SetFlags(&c, SHA3_FLAGS_KECCAK);
 
   if (coll->_parent) {
     sha3_Update(&c, coll->_parent->uuid, DLITE_UUID_LENGTH);
@@ -104,39 +121,47 @@ int dlite_collection_gethash(const DLiteInstance *inst, uint8_t *hash,
   }
   sha3_Update(&c, coll->meta->uri, strlen(coll->meta->uri));
 
-  /* Calculate the hash of a sorted copy of the relations */
+  /* Calculate the hash of a sorted copy of the relations.  Note that
+     we must copy the triples, since some triplestore backends return
+     a pointer to an internal buffer that is reused in the next call. */
   triplestore_init_state(coll->rstore, &state);
-  if (!(triples = malloc(n * sizeof(Triple *))))
+  if (n && !(triples = calloc(n, sizeof(Triple))))
     FAILCODE(dliteMemoryError, "allocation failure");
   while ((t = triplestore_next(&state))) {
-    triples[i++] = t;
+    assert(i < n);
+    triple_copy(triples + i++, t);
   }
   assert(i == n);
-  qsort((void *)triples, n, sizeof(Triple *), _cmp_triple);
+  qsort((void *)triples, n, sizeof(Triple), _cmp_triple);
   for (i=0; i<n; i++) {
-    if (strcmp(triples[i]->p, "_has-hash") == 0) continue;
-    if (strcmp(triples[i]->p, "_has-uuid") == 0) {
-      if ((t = triplestore_find_first(coll->rstore,
-                                      triples[i]->s, "_has-hash", NULL,
-                                      NULL))) {
-        _sha3_update_triple(&c, t);
+    /* Hashes of instances are included together with their uuid, such
+       that the collection hash doesn't depend on whether the hash of an
+       instance is stored in the collection or not. */
+    if (strcmp(triples[i].p, DLITE_COLL_HASHASH) == 0) continue;
+    if (strcmp(triples[i].p, DLITE_COLL_HASUUID) == 0) {
+      char hex[2*DLITE_HASH_SIZE+1];
+      if ((t = triplestore_find_first(coll->rstore, triples[i].s,
+                                      DLITE_COLL_HASHASH, NULL, NULL))) {
+        strncpy(hex, t->o, sizeof(hex));
+        hex[sizeof(hex)-1] = '\0';
       } else {
         uint8_t hash[DLITE_HASH_SIZE];
-        DLiteInstance * inst;
-        char hex[2*DLITE_HASH_SIZE+1];
-        if (!(inst = dlite_instance_get(triples[i]->o))) goto fail;
-        if (dlite_instance_get_hash(inst, hash, DLITE_HASH_SIZE))
+        DLiteInstance *inst2;
+        if (!(inst2 = dlite_instance_get(triples[i].o))) goto fail;
+        int stat = dlite_instance_get_hash(inst2, hash, DLITE_HASH_SIZE);
+        dlite_instance_decref(inst2);
+        if (stat)
           FAILCODE1(dliteValueError,
-                    "error calculating hash of instance '%s'", triples[i]->o);
+                    "error calculating hash of instance '%s'", triples[i].o);
         if (strhex_encode(hex, sizeof(hex), hash, DLITE_HASH_SIZE) < 0)
           FAILCODE1(dliteValueError,
-                    "failed hex-encoding hash of '%s'", triples[i]->o);
-        sha3_Update(&c, triples[i]->s, strlen(triples[i]->s));
-        sha3_Update(&c, "_has-hash", 9);
-        sha3_Update(&c, hex, 2*DLITE_HASH_SIZE);
+                    "failed hex-encoding hash of '%s'", triples[i].o);
       }
+      sha3_Update(&c, triples[i].s, strlen(triples[i].s));
+      sha3_Update(&c, DLITE_COLL_HASHASH, strlen(DLITE_COLL_HASHASH));
+      sha3_Update(&c, hex, strlen(hex));
     }
-    _sha3_update_triple(&c, triples[i]);
+    _sha3_update_triple(&c, triples + i);
   }
 
   buf = sha3_Finalize(&c);
@@ -144,7 +169,10 @@ int dlite_collection_gethash(const DLiteInstance *inst, uint8_t *hash,
   retval = 0;
  fail:
   triplestore_deinit_state(&state);
-  free((void *)triples);
+  if (triples) {
+    for (i=0; i<n; i++) triple_clean(triples + i);
+    free(triples);
+  }
   return retval;
 }
 
@@ -157,23 +185,79 @@ int dlite_collection_getdim(const DLiteInstance *inst, size_t i)
   return triplestore_length(coll->rstore);
 }
 
+/* Help function for dlite_collection_loadprop().
+
+   Converts relations in `rel` from the representation used before
+   v0.5.53 to the current representation.  `rel` is a shallow copy, so
+   only pointers to static strings may be assigned to it.
+
+   Returns 1 if the relation should be kept, 0 if it should be dropped
+   and -1 if it was not changed. */
+static int _convert_legacy_relation(DLiteRelation *rel)
+{
+  int changed = 0;
+  if (rel->d && !rel->d[0]) {
+    rel->d = "xsd:string";
+    changed = 1;
+  }
+  if (strcmp(rel->p, "_is-a") == 0 && strcmp(rel->o, "Instance") == 0) {
+    rel->p = DLITE_COLL_TYPE;
+    rel->o = DLITE_COLL_INSTANCE;
+    rel->d = NULL;
+    return 1;
+  } else if (strcmp(rel->p, "_has-uuid") == 0) {
+    rel->p = DLITE_COLL_HASUUID;
+    rel->d = "xsd:string";
+    return 1;
+  } else if (strcmp(rel->p, "_has-meta") == 0) {
+    rel->p = DLITE_COLL_HASMETA;
+    rel->d = NULL;
+    return 1;
+  } else if (strcmp(rel->p, "_has-hash") == 0) {
+    /* Old hashes were calculated with Keccak padding.  Drop them. */
+    return 0;
+  }
+  return (changed) ? 1 : -1;
+}
+
 /* Loads instance relations to triplestore.  Returns -1 on error. */
 int dlite_collection_loadprop(const DLiteInstance *inst, size_t i)
 {
-  int retval = 0;
+  int retval = 0, nlegacy = 0;
   DLiteCollection *coll = (DLiteCollection *)inst;
+  DLiteRelation *rels = NULL;
   TripleState state;
   const Triple *t;
+  size_t j, n=0;
   if (i != 0) return errx(dliteIndexError,
                          "index out of range: %lu", (unsigned long)i);
   triplestore_clear(coll->rstore);
-  if (triplestore_add_triples(coll->rstore, coll->relations, coll->nrelations))
-    return -1;
+
+  /* Convert relations stored with the old representation */
+  if (coll->nrelations &&
+      !(rels = calloc(coll->nrelations, sizeof(DLiteRelation))))
+    return err(dliteMemoryError, "allocation failure");
+  for (j=0; j<coll->nrelations; j++) {
+    DLiteRelation rel = coll->relations[j];
+    int stat = _convert_legacy_relation(&rel);
+    if (stat >= 0) nlegacy++;
+    if (stat != 0) rels[n++] = rel;
+  }
+  if (nlegacy)
+    dlite_deprecation_warning("0.7.0",
+      "Collection relations \"_is-a\", \"_has-uuid\", \"_has-meta\" and "
+      "\"_has-hash\" and relations with empty datatype are deprecated.  "
+      "They are converted to the new relations on load, which will be "
+      "removed in v0.7.0.  Save the collection to store it with the new "
+      "relations.");
+  retval = triplestore_add_triples(coll->rstore, rels, n);
+  free(rels);
+  if (retval) return -1;
 
   /* Iterate over all newly added triples and load instances corresponding
-     to "_has-uuid" relations. */
+     to "dm:hasUUID" relations. */
   triplestore_init_state(coll->rstore, &state);
-  while ((t = triplestore_find(&state, NULL, "_has-uuid", NULL, NULL))) {
+  while ((t = triplestore_find(&state, NULL, DLITE_COLL_HASUUID, NULL, NULL))) {
     DLiteInstance *inst2 = dlite_instance_get(t->o);
     if (!inst2) retval = errx(dliteStorageLoadError,
                               "cannot get instance \"%s\" labeled \"%s\" "
@@ -266,6 +350,28 @@ DLiteInstance *dlite_collection_to_instance(DLiteCollection *coll)
 }
 
 
+/* Help function for dlite_collection_load().
+   Warns if the hash of `inst` doesn't match its stored hash. */
+static void _check_hash(const DLiteCollection *coll, const char *label,
+                        DLiteInstance *inst)
+{
+  const Triple *t;
+  uint8_t hash[DLITE_HASH_SIZE];
+  char hex[2*DLITE_HASH_SIZE+1];
+  if (!dlite_hash_is_sha3()) return;
+  if (!(t = dlite_collection_find_first(coll, label, DLITE_COLL_HASHASH,
+                                        NULL, NULL))) return;
+  if (dlite_instance_get_hash(inst, hash, DLITE_HASH_SIZE) ||
+      strhex_encode(hex, sizeof(hex), hash, DLITE_HASH_SIZE) < 0) {
+    dlite_errclr();
+    warnx("cannot calculate hash of instance labeled '%s' in collection %s",
+          label, coll->uuid);
+  } else if (strcasecmp(hex, t->o) != 0) {
+    warnx("hash of instance labeled '%s' in collection %s does not match "
+          "its stored hash", label, coll->uuid);
+  }
+}
+
 /*
   Loads collection with given id from storage `s`.  If `lazy` is zero,
   all its instances are also loaded.  Otherwise, instances are loaded
@@ -279,6 +385,7 @@ DLiteCollection *dlite_collection_load(DLiteStorage *s, const char *id,
   DLiteCollection *coll;
   DLiteCollectionState state;
   const Triple *t, *t2;
+  char *label=NULL, *uuid=NULL;
 
   if (!(coll = (DLiteCollection *)dlite_instance_load(s, id)))
     return NULL;
@@ -289,22 +396,36 @@ DLiteCollection *dlite_collection_load(DLiteStorage *s, const char *id,
   }
 
   dlite_collection_init_state(coll, &state);
-  while ((t = dlite_collection_find(coll, &state, NULL, "_has-uuid", NULL,
-                                    NULL))) {
-    if (!(t2 = dlite_collection_find_first(coll, t->s, "_has-meta", NULL,
-                                           NULL)))
+  while ((t = dlite_collection_find(coll, &state, NULL, DLITE_COLL_HASUUID,
+                                    NULL, NULL))) {
+    DLiteInstance *inst;
+    int is_coll;
+    /* Copy label and uuid, since some triplestore backends reuse the
+       memory pointed to by `t` in the next call. */
+    if (!(label = strdup(t->s)) || !(uuid = strdup(t->o)))
+      FAILCODE(dliteMemoryError, "allocation failure");
+    if (!(t2 = dlite_collection_find_first(coll, label, DLITE_COLL_HASMETA,
+                                           NULL, NULL)))
       FAILCODE1(dliteInconsistentDataError,
-                "collection inconsistency - no \"_has-meta\" relation for "
-                "instance: %s", t->s);
-    if (strcmp(t2->o, DLITE_COLLECTION_ENTITY) == 0) {
-      if (!dlite_collection_load(s, t->o, 0)) goto fail;
+                "collection inconsistency - no \"" DLITE_COLL_HASMETA "\" "
+                "relation for instance: %s", label);
+    is_coll = (strcmp(t2->o, DLITE_COLLECTION_ENTITY) == 0);
+    if (is_coll) {
+      if (!(inst = (DLiteInstance *)dlite_collection_load(s, uuid, 0)))
+        goto fail;
     } else {
-      if (!dlite_instance_load(s, t->o)) goto fail;
+      if (!(inst = dlite_instance_load(s, uuid))) goto fail;
     }
+    _check_hash(coll, label, inst);
+    free(label);
+    free(uuid);
+    label = uuid = NULL;
   }
   dlite_collection_deinit_state(&state);
   return coll;
  fail:
+  if (label) free(label);
+  if (uuid) free(uuid);
   dlite_collection_deinit_state(&state);
   if (coll) dlite_collection_decref(coll);
   return NULL;
@@ -336,6 +457,59 @@ DLiteCollection *dlite_collection_load_url(const char *url, int lazy)
 }
 
 
+/* Help function for dlite_collection_save().
+   Adds a "dm:hasHash" relation for all frozen instances that miss it.
+   Returns non-zero on error. */
+static int _add_missing_hashes(DLiteCollection *coll)
+{
+  DLiteCollectionState state;
+  const Triple *t;
+  char **labels=NULL;
+  size_t i, n=0, size=0;
+  int retval=1;
+  if (!dlite_hash_is_sha3()) return 0;
+
+  /* Collect labels first, since we cannot add relations while
+     iterating and some triplestore backends reuse the memory pointed
+     to by `t` in nested calls. */
+  dlite_collection_init_state(coll, &state);
+  while ((t = dlite_collection_find(coll, &state, NULL, DLITE_COLL_HASUUID,
+                                    NULL, NULL))) {
+    if (n >= size) {
+      char **p;
+      size = (size) ? 2*size : 8;
+      if (!(p = realloc(labels, size*sizeof(char *)))) {
+        dlite_collection_deinit_state(&state);
+        FAILCODE(dliteMemoryError, "allocation failure");
+      }
+      labels = p;
+    }
+    if (!(labels[n++] = strdup(t->s))) {
+      dlite_collection_deinit_state(&state);
+      FAILCODE(dliteMemoryError, "allocation failure");
+    }
+  }
+  dlite_collection_deinit_state(&state);
+
+  for (i=0; i<n; i++) {
+    const DLiteInstance *inst;
+    if (dlite_collection_find_first(coll, labels[i], DLITE_COLL_HASHASH,
+                                    NULL, NULL)) continue;
+    /* Skip instances that are not available */
+    if (!(inst = dlite_collection_get(coll, labels[i]))) {
+      dlite_errclr();
+      continue;
+    }
+    if (!dlite_instance_is_frozen(inst)) continue;
+    if (_add_hash(coll, labels[i], inst)) goto fail;
+  }
+  retval = 0;
+ fail:
+  for (i=0; i<n; i++) free(labels[i]);
+  free(labels);
+  return retval;
+}
+
 /*
   Saves collection and all its instances to storage `s`.
   Returns non-zero on error.
@@ -346,6 +520,7 @@ int dlite_collection_save(DLiteCollection *coll, DLiteStorage *s)
   DLiteInstance *inst;
   const DLiteMeta *e = dlite_get_collection_entity();
   int stat=0;
+  if ((stat = _add_missing_hashes(coll))) return stat;
   if ((stat = dlite_instance_save(s, (DLiteInstance *)coll))) return stat;
   dlite_collection_init_state(coll, &state);
   while ((inst = dlite_collection_next(coll, &state))) {
@@ -475,6 +650,21 @@ const DLiteRelation *dlite_collection_find_first(const DLiteCollection *coll,
   return dlite_collection_find(coll, NULL, s, p, o, d);
 }
 
+/* Adds "dm:hasHash" relation for instance `inst` with given label.
+   Returns non-zero on error. */
+static int _add_hash(DLiteCollection *coll, const char *label,
+                     const DLiteInstance *inst)
+{
+  uint8_t hash[DLITE_HASH_SIZE];
+  char hex[2*DLITE_HASH_SIZE+1];
+  if (!inst) return 1;
+  if (dlite_instance_get_hash(inst, hash, DLITE_HASH_SIZE)) return 1;
+  if (strhex_encode(hex, sizeof(hex), hash, DLITE_HASH_SIZE) < 0)
+    return errx(dliteValueError, "failed hex-encoding hash of '%s'", label);
+  return dlite_collection_add_relation(coll, label, DLITE_COLL_HASHASH, hex,
+                                       "xsd:hexBinary");
+}
+
 /*
   Adds instance `inst` to collection, making `coll` the owner of the instance.
   Hence `coll` "steals" the reference to `inst`.
@@ -484,15 +674,47 @@ const DLiteRelation *dlite_collection_find_first(const DLiteCollection *coll,
 int dlite_collection_add_new(DLiteCollection *coll, const char *label,
                              DLiteInstance *inst)
 {
-  if (dlite_collection_find(coll, NULL, label, "_is-a", "Instance", NULL))
+  if (dlite_collection_find(coll, NULL, label, DLITE_COLL_TYPE,
+                            DLITE_COLL_INSTANCE, NULL))
     return errx(dliteValueError,
                 "instance with label '%s' is already in the collection",
                 label);
 
-  dlite_collection_add_relation(coll, label, "_is-a", "Instance", NULL);
-  dlite_collection_add_relation(coll, label, "_has-uuid", inst->uuid,
-                                "xsd:anyURI");
-  dlite_collection_add_relation(coll, label, "_has-meta", inst->meta->uri, NULL);
+  if (dlite_collection_add_relation(coll, label, DLITE_COLL_TYPE,
+                                    DLITE_COLL_INSTANCE, NULL) ||
+      dlite_collection_add_relation(coll, label, DLITE_COLL_HASUUID,
+                                    inst->uuid, "xsd:string") ||
+      dlite_collection_add_relation(coll, label, DLITE_COLL_HASMETA,
+                                    inst->meta->uri, NULL))
+    return 1;
+
+  if (inst->_parent) {
+    const DLiteInstance *parent = inst->_parent->parent;
+    const char *metauri = (parent) ? parent->meta->uri : inst->meta->uri;
+    const char *uri = (parent) ? parent->uri : NULL;
+    char *parent_iri;
+    int m, stat;
+    /* The parent is identified by its normalised id.  A parent always
+       has the same metadata as the instance, so we can use that if the
+       parent is not in memory. */
+    if ((m = dlite_normalise_instance_id(NULL, 0, inst->_parent->uuid, uri,
+                                         metauri)) < 0) return 1;
+    if (!(parent_iri = malloc(m+1)))
+      return err(dliteMemoryError, "allocation failure");
+    if (dlite_normalise_instance_id(parent_iri, m+1, inst->_parent->uuid,
+                                    uri, metauri) < 0) {
+      free(parent_iri);
+      return 1;
+    }
+    stat = dlite_collection_add_relation(coll, label, DLITE_COLL_HASPARENT,
+                                         parent_iri, NULL);
+    free(parent_iri);
+    if (stat) return 1;
+  }
+
+  if (dlite_instance_is_frozen(inst) && dlite_hash_is_sha3() > 0)
+    if (_add_hash(coll, label, inst)) return 1;
+
   return 0;
 }
 
@@ -518,8 +740,10 @@ int dlite_collection_remove(DLiteCollection *coll, const char *label)
   DLiteCollectionState state;
   DLiteInstance *inst;
   const DLiteRelation *r;
-  if (dlite_collection_remove_relations(coll, label, "_is-a", "Instance", NULL) > 0) {
-    r = dlite_collection_find(coll, NULL, label, "_has-uuid", NULL, NULL);
+  if (dlite_collection_remove_relations(coll, label, DLITE_COLL_TYPE,
+                                        DLITE_COLL_INSTANCE, NULL) > 0) {
+    r = dlite_collection_find(coll, NULL, label, DLITE_COLL_HASUUID, NULL,
+                              NULL);
     assert(r);
 
     /* Removes reference hold by collection to the instance. We have
@@ -539,8 +763,14 @@ int dlite_collection_remove(DLiteCollection *coll, const char *label)
     //*dlite_collection_deinit_state(&state);
     UNUSED(state);
 
-    dlite_collection_remove_relations(coll, label, "_has-uuid", NULL, NULL);
-    dlite_collection_remove_relations(coll, label, "_has-meta", NULL, NULL);
+    dlite_collection_remove_relations(coll, label, DLITE_COLL_HASUUID, NULL,
+                                      NULL);
+    dlite_collection_remove_relations(coll, label, DLITE_COLL_HASMETA, NULL,
+                                      NULL);
+    dlite_collection_remove_relations(coll, label, DLITE_COLL_HASPARENT, NULL,
+                                      NULL);
+    dlite_collection_remove_relations(coll, label, DLITE_COLL_HASHASH, NULL,
+                                      NULL);
     dlite_collection_remove_relations(coll, label, "_has-dimmap", NULL, NULL);
     return 0;
   }
@@ -555,7 +785,7 @@ const DLiteInstance *dlite_collection_get(const DLiteCollection *coll,
                                           const char *label)
 {
   const DLiteRelation *r;
-  if ((r = dlite_collection_find(coll, NULL, label, "_has-uuid", NULL,
+  if ((r = dlite_collection_find(coll, NULL, label, DLITE_COLL_HASUUID, NULL,
                                  NULL))) {
     DLiteInstance *inst = dlite_instance_get(r->o);
     if (!inst) FAILCODE2(dliteKeyError,
@@ -583,7 +813,8 @@ const DLiteInstance *dlite_collection_get_id(const DLiteCollection *coll,
   const DLiteRelation *r;
   char uuid[DLITE_UUID_LENGTH+1];
   if (dlite_get_uuid(uuid, id) < 0) return NULL;
-  if ((r = dlite_collection_find(coll, NULL, NULL, "_has-uuid", uuid, NULL)))
+  if ((r = dlite_collection_find(coll, NULL, NULL, DLITE_COLL_HASUUID, uuid,
+                                 NULL)))
     return dlite_instance_get(id);
   return NULL;
 }
@@ -617,7 +848,7 @@ DLiteInstance *dlite_collection_get_new(const DLiteCollection *coll,
  */
 int dlite_collection_has(const DLiteCollection *coll, const char *label)
 {
-  return (dlite_collection_find_first(coll, label, "_has-uuid", NULL,
+  return (dlite_collection_find_first(coll, label, DLITE_COLL_HASUUID, NULL,
                                       NULL)) ? 1 : 0;
 }
 
@@ -629,7 +860,7 @@ int dlite_collection_has_id(const DLiteCollection *coll, const char *id)
 {
   char uuid[DLITE_UUID_LENGTH+1];
   if (dlite_get_uuid(uuid, id) < 0) return 0;
-  return (dlite_collection_find_first(coll, NULL, "_has-uuid", uuid,
+  return (dlite_collection_find_first(coll, NULL, DLITE_COLL_HASUUID, uuid,
                                       NULL)) ? 1 : 0;
 }
 
@@ -662,7 +893,7 @@ DLiteInstance *dlite_collection_next_new(DLiteCollection *coll,
 {
   UNUSED(coll);
   const Triple *t;
-  while ((t = triplestore_find(state, NULL, "_has-uuid", NULL, NULL)))
+  while ((t = triplestore_find(state, NULL, DLITE_COLL_HASUUID, NULL, NULL)))
     return dlite_instance_get(t->o);
   return NULL;
 }
@@ -677,7 +908,8 @@ int dlite_collection_count(DLiteCollection *coll)
   int count=0;
   TripleState state;
   triplestore_init_state(coll->rstore, &state);
-  while (triplestore_find(&state, NULL, "_is-a", "Instance", NULL)) count++;
+  while (triplestore_find(&state, NULL, DLITE_COLL_TYPE, DLITE_COLL_INSTANCE,
+                          NULL)) count++;
   triplestore_deinit_state(&state);
   return count;
 }

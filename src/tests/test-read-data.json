@@ -1,6 +1,6 @@
 {
-  "84309df9-c9bc-5551-9712-8f2b7e5d3bc4": {
-    "uri": "http://data.org/dlite/1/A",
+  "a3e5917b-462e-5ba7-a9fc-83ef2090579a": {
+    "uri": "http://data.org/dlite/0.1/A",
     "meta": "http://onto-ns.com/meta/0.3/EntitySchema",
     "description": "dummy entity",
     "dimensions": [
@@ -19,14 +19,14 @@
       }
     ]
   },
-  "http://data.org/dlite/1/test-c": {
+  "http://data.org/dlite/0.1/test-c": {
     "meta": "http://onto-ns.com/meta/0.3/EntitySchema",
     "dimensions": [],
     "properties": []
   },
-  "http://data.org/dlite/1/empty": {
+  "http://data.org/dlite/0.1/empty": {
     "name": "empty",
-    "version": "1",
+    "version": "0.1",
     "namespace": "dlite",
     "meta": "http://onto-ns.com/meta/0.3/EntitySchema",
     "dimensions": [],
@@ -36,7 +36,7 @@
     "uri": "http://data.org/test-a",
     "meta": {
       "name": "A",
-      "version": "1",
+      "version": "0.1",
       "namespace": "http://data.org/dlite"
     },
     "dimensions": {
@@ -54,7 +54,7 @@
     }
   },
   "32df761f-6572-441f-94d0-fb01b78e949b": {
-    "meta": "http://data.org/dlite/1/A",
+    "meta": "http://data.org/dlite/0.1/A",
     "dimensions": {
       "N": 0
     },
@@ -64,7 +64,7 @@
     }
   },
   "http://data.org/data3": {
-    "meta": "http://data.org/dlite/1/A",
+    "meta": "http://data.org/dlite/0.1/A",
     "dimensions": {
       "N": 1
     },

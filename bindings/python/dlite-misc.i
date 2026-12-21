@@ -28,6 +28,22 @@
     return buf;
   }
 
+  char *normalise_instance_id(const char *uuid, const char *uri,
+                              const char *metauri)
+  {
+    int n;
+    char *buf;
+    if ((n = dlite_normalise_instance_id(NULL, 0, uuid, uri, metauri)) < 0)
+      return NULL;
+    if (!(buf = malloc(++n)))
+      return dlite_err(dliteMemoryError, "allocation failure"), NULL;
+    if (dlite_normalise_instance_id(buf, n, uuid, uri, metauri) < 0) {
+      free(buf);
+      return NULL;
+    }
+    return buf;
+  }
+
   void split_meta_uri(const char *uri, char **name, char **version,
                       char **namespace) {
     dlite_split_meta_uri(uri, name, version, namespace);
@@ -128,6 +144,18 @@ const char *get_idtype(const char *id);
          normalise_id;
 %newobject normalise_id;
 char *normalise_id(const char *id, const char *uri=NULL);
+
+%feature("docstring", "\
+Returns a normalised IRI identifying an instance with the given `uuid`,
+`uri` and metadata uri `metauri`.
+
+If `uri` is given and its normalised form corresponds to `uuid`, it is
+returned.  Otherwise `<metauri>/<uuid>` is returned.  The UUID
+corresponding to the returned IRI is always `uuid`.
+") normalise_instance_id;
+%newobject normalise_instance_id;
+char *normalise_instance_id(const char *uuid, const char *uri=NULL,
+                            const char *metauri=NULL);
 
 
 %feature("docstring", "\

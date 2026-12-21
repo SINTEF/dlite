@@ -129,7 +129,7 @@ print(to_rdf(dlite_config, format="turtle", include_meta=False, decode=True))
 
 # Try now to go from RDF to data model
 turtle = """
-@prefix dm: <http://emmo.info/datamodel/0.0.2#> .
+@prefix dm: <https://w3id.org/emmo/domain/datamodel#> .
 
 <6de3394f-615f-4b18-bae6-efcff13a2f0f> a dm:DataInstance ;
     dm:hasProperty

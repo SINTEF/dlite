@@ -138,7 +138,10 @@ size_t triplestore_length(TripleStore *ts);
   directly after the '@' sign.  Ex: "@en".
 
   Otherwise, the object is considered to be a literal with datatype
-  specified by `d`.  Ex: "xsd:integer".
+  specified by `d`.  Ex: "xsd:integer".  Use "xsd:string" for plain
+  literals.  An empty `d` is an error.
+
+  Returns non-zero on error.
  */
 int triplestore_add(TripleStore *ts, const char *s, const char *p,
                     const char *o, const char *d);
@@ -167,9 +170,9 @@ int triplestore_add_triples(TripleStore *ts, const Triple *triples, size_t n);
 
 
 /**
-  Removes a triple identified by `s`, `p` and `o`.  Any of these may
-  be NULL, allowing for multiple matches.  Returns the number of
-  triples removed.
+  Removes triples matching `s`, `p`, `o` and `d`.  Any of these may
+  be NULL, allowing for multiple matches.  `d` is matched as in
+  triplestore_find().  Returns the number of triples removed.
 */
 int triplestore_remove(TripleStore *ts, const char *s,
                        const char *p, const char *o, const char *d);
@@ -188,8 +191,9 @@ const Triple *triplestore_get(const TripleStore *ts, const char *id);
 
 
 /**
-  Returns a pointer to first triple matching `s`, `p` and `o` or NULL
-  if no match can be found.  Any of `s`, `p` or `o` may be NULL.
+  Returns a pointer to first triple matching `s`, `p`, `o` and `d` or
+  NULL if no match can be found.  Any of these may be NULL.  `d` is
+  matched as in triplestore_find().
  */
 const Triple *triplestore_find_first(const TripleStore *ts, const char *s,
                                      const char *p, const char *o,
@@ -233,7 +237,7 @@ const Triple *triplestore_poll(TripleState *state);
   literal objects whos XML language abbreviation matches the string
   following the '@'-sign.
 
-  if `d` is NUL (empty string), it will match non-literal objects.
+  If `d` is the empty string, it will match IRI (non-literal) objects.
 
   Any other non-NULL `d` will match literal objects whos datatype are `d`.
 
