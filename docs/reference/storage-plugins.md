@@ -370,6 +370,12 @@ with any driver (see [protocol plugins]).
 | Option | Description |
 |--------|-------------|
 | `single` | Whether the input is assumed to be in single-entity form.  The default (`auto`) infers it. |
+| `timeout` | Timeout in seconds (default: 3).  It is both the maximum total time for connecting to the server, regardless of how many IP addresses the host name resolves to, and the maximum time to wait for the server to send data. |
+
+DLite also uses this plugin to download metadata with a http or https
+URI that is not found locally, e.g. from the entity service at
+<http://onto-ns.com/>.  Set the `DLITE_OFFLINE` environment variable to
+turn this off (see [environment variables]).
 
 ## image
 
@@ -432,3 +438,4 @@ docstring, which is the authoritative documentation:
 [#886]: https://github.com/SINTEF/dlite/issues/886
 [OO-LD]: https://github.com/OO-LD
 [JSON Schema]: https://json-schema.org/
+[environment variables]: environment-variables.md

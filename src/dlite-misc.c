@@ -635,6 +635,25 @@ void dlite_set_use_build_root(int v)
 }
 
 /*
+  Returns non-zero if DLite is in offline mode, i.e. if the environment
+  variable DLITE_OFFLINE is set and is not false.
+
+  The environment variable is read on each call, such that offline mode
+  can be changed at runtime.
+ */
+int dlite_offline(void)
+{
+  char *endptr, *p = getenv("DLITE_OFFLINE");
+  int v;
+  if (!p) return 0;
+  if (!*p) return 1;
+  if ((v = strtob(p, &endptr)) >= 0 && !*endptr) return v;
+  warn("environment variable DLITE_OFFLINE must have a valid boolean "
+       "value: %s", p);
+  return 0;
+}
+
+/*
   Returns pointer to installation root.  It may be altered with environment
   variable DLITE_ROOT.
 */

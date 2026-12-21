@@ -11,6 +11,7 @@ set(python-tests
   test_template
   test_template-jinja
   test_http
+  test_http_timeout
   test_image
   test_table_storage
   test_oold
