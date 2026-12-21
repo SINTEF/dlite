@@ -364,9 +364,16 @@ MU_TEST(test_instance_get_hash)
 {
   char *hash;
   char s[65];
+  int sha3;
   DLiteInstance *inst = dlite_instance_load_loc("json", "myentity.json",
                                                 "mode=r", "mydata");
   mu_check(inst);
+
+  /* The expected hashes below are standard SHA3-256 hashes.  Enable the
+     sha3Hash behavior, since it may be disabled with the DLITE_BEHAVIOR
+     environment variable. */
+  sha3 = dlite_behavior_get("sha3Hash");
+  mu_assert_int_eq(0, dlite_behavior_set("sha3Hash", 1));
 
   hash = "683e11045fd4da131f9dad7d381f0673e54a7cf3ef3a9ac291826b1dc1e8a10e";
   mu_assert_string_eq(hash, gethash(s, inst));
@@ -395,6 +402,9 @@ MU_TEST(test_instance_get_hash)
   mu_assert_string_eq(hash, gethash(s, (DLiteInstance *)inst->meta->meta->meta->meta));
 
   dlite_instance_decref(inst);
+
+  /* Restore the sha3Hash behavior */
+  mu_assert_int_eq(0, dlite_behavior_set("sha3Hash", sha3));
 }
 
 

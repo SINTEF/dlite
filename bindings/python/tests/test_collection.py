@@ -200,11 +200,22 @@ frozen.snapshot()
 frozen.freeze()
 coll2.add("frozen", frozen)
 rel = coll2.get_first_relation(s="frozen", p="prov:wasRevisionOf")
-assert rel.o == f"{frozen.meta.uri}/{frozen._get_parent_uuid()}"
+# The parent IRI always corresponds to the parent UUID.  Its form
+# depends on the namespacedID behavior, since that gives the snapshot
+# (parent) an URI in the default namespace.
+assert dlite.get_uuid(rel.o) == frozen._get_parent_uuid()
+if not dlite.Behavior.namespacedID:
+    assert rel.o == f"{frozen.meta.uri}/{frozen._get_parent_uuid()}"
 assert rel.d is None
+
+# Hashes are only stored for standard SHA3-256 hashes (sha3Hash behavior)
+sha3 = dlite.Behavior.sha3Hash
 rel = coll2.get_first_relation(s="frozen", p="dm:hasHash")
-assert rel.o == frozen.get_hash()
-assert rel.d == "xsd:hexBinary"
+if sha3:
+    assert rel.o == frozen.get_hash()
+    assert rel.d == "xsd:hexBinary"
+else:
+    assert rel is None
 
 # A collection hash doesn't depend on whether the instance hashes are stored
 coll3 = dlite.Collection()
@@ -217,7 +228,10 @@ assert coll3.get_hash() == hash3
 # Saving adds missing hashes of frozen instances
 coll3.save(f"json://{outdir}/coll_frozen.json?mode=w")
 rel = coll3.get_first_relation(s="frozen", p="dm:hasHash")
-assert rel.o == frozen.get_hash()
+if sha3:
+    assert rel.o == frozen.get_hash()
+else:
+    assert rel is None
 assert coll3.get_hash() == hash3
 
 # ...and they are verified (with a warning on mismatch) when loaded
@@ -233,7 +247,11 @@ assert coll2.get_first_relation(s="frozen") is None
 # Test loading a collection stored with the old relations.
 # The old relations are converted to the new ones and the old (Keccak)
 # hash is dropped.
-legacy_inst = dlite.Instance.from_metaid(e.uri, [1, 1], id="legacy-inst")
+# Create the instance with the UUID stored in legacy_coll.json.  It is
+# the UUID of "legacy-inst" without the namespacedID behavior.
+legacy_inst = dlite.Instance.from_metaid(
+    e.uri, [1, 1], id="f08d6d54-69c6-5495-b860-e64d9fd68cf8"
+)
 legacy = dlite.Collection.from_location(
     "json", indir / "legacy_coll.json",
     id="c5a9c3b6-6a0e-4cbe-9a63-0b8a7bfe5d1a",

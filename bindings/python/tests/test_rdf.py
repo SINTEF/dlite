@@ -70,8 +70,14 @@ assert (
     URIRef(f"{C}#blob1"), DCTERMS.relation, URIRef(f"{C}#blob2")
 ) in g
 checksum = g.value(URIRef(f"{C}#blob2"), SPDX.checksum)
-assert g.value(checksum, SPDX.algorithm) == SPDX.checksumAlgorithm_sha3_256
-assert str(g.value(checksum, SPDX.checksumValue)) == blob2.get_hash()
+if dlite.Behavior.sha3Hash:
+    assert g.value(checksum, SPDX.algorithm) == (
+        SPDX.checksumAlgorithm_sha3_256
+    )
+    assert str(g.value(checksum, SPDX.checksumValue)) == blob2.get_hash()
+else:
+    # Hashes are only stored for standard SHA3-256 hashes
+    assert checksum is None
 
 # Round trip
 relations = set(coll.get_relations(rettype="T"))

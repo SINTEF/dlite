@@ -52,8 +52,13 @@ with raises(MissingUnitError):
 # ============================================
 Fluid = dlite.get_instance("http://onto-ns.org/meta/dlite/0.1/FluidData")
 
+# The hashes depend on the sha3Hash behavior (standard SHA3-256 or the
+# original Keccak padding)
+sha3 = dlite.Behavior.sha3Hash
 assert Fluid.get_hash() == (
     '4de426b5edfb47f8b52250a5b21947f15e421cdd56f2b746419abe1afa2f822c'
+    if sha3 else
+    '9559cf53acd9f248d713e351ec432b515032f1fbaa345b03a104035c68d34f36'
 )
 
 ts = Triplestore(backend="rdflib")
@@ -87,9 +92,13 @@ fluid2.TemperatureField = [[20., 24., 28., 32.], [22, 26, 30, 34]]
 
 assert fluid1.get_hash() == (
     "0754ab081d45458a189fdcfec56a64224a4d0596cafaa679c2d5fd4875d94ba9"
+    if sha3 else
+    "412b7387f8c13c9d1aaa65ca21d59957be5635b41c7c3851b268de508817f7f8"
 )
 assert fluid2.get_hash() == (
     "dc89ea582d7b0f88220dbf13ed1995f11a488a9ec643cadbee46a95a6138eaf1"
+    if sha3 else
+    "c4289ff03f880526fc0f87038302673e44101c2b648be2c57a4db84fe6779f67"
 )
 
 add_data(ts, fluid1)
