@@ -921,7 +921,9 @@ instance can be found.</p>
 <p>If the instance exists in the in-memory store it is returned (with
 its refcount increased by one).  Otherwise it is searched for in the
 storage plugin path (initiated from the DLITE_STORAGES environment
-variable).</p>
+variable).  If <code class="docutils literal notranslate"><span class="pre">id</span></code> is a http or https URL, it is finally tried
+downloaded from that URL, unless the DLITE_OFFLINE environment variable
+is set.</p>
 <p>It is an error if the instance cannot be found.</p>
 <p>.. c:function:: DLiteInstance *dlite_instance_get_casted(const char *id, const char *metaid)</p>
 <p>Like dlite_instance_get(), but maps the instance with the given id

@@ -97,6 +97,18 @@ DLITE_USE_BUILD_ROOT is set).
       - a glob pattern (/path/to/*.json)
     In the two last cases, the file extension must match the driver name.
 
+    If an instance (typically metadata) with a http or https URI is not
+    found in memory or in any of these storages, DLite finally tries to
+    download it from its URI with the `http` storage plugin.  This can be
+    turned off with `DLITE_OFFLINE`.
+
+  - **DLITE_OFFLINE**: If defined and not false, DLite doesn't try to
+    download instances that are not found locally from their URI.  Use
+    this when working offline or behind a firewall, to avoid waiting for
+    the download to time out.  Instances can still be loaded explicitly
+    with the `http` storage plugin.  The values are interpreted as for
+    `DLITE_BEHAVIOR`.
+
   - **DLITE_IMPORTSKIP_EXITCODE**: Exit code from tests that fail to
     load a python module with `importskip()`.  Define this to 1 at
     configure time if you want the tests not to be skipped if they

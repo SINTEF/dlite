@@ -1301,9 +1301,16 @@ with any driver (see <a class="reference internal" href="../how-to/use-protocols
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">single</span></code></p></td>
 <td><p>Whether the input is assumed to be in single-entity form.  The default (<code class="docutils literal notranslate"><span class="pre">auto</span></code>) infers it.</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timeout</span></code></p></td>
+<td><p>Timeout in seconds (default: 3).  It is both the maximum total time for connecting to the server, regardless of how many IP addresses the host name resolves to, and the maximum time to wait for the server to send data.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
+<p>DLite also uses this plugin to download metadata with a http or https
+URI that is not found locally, e.g. from the entity service at
+<a class="reference external" href="http://onto-ns.com/">http://onto-ns.com/</a>.  Set the <code class="docutils literal notranslate"><span class="pre">DLITE_OFFLINE</span></code> environment variable to
+turn this off (see <a class="reference internal" href="environment-variables.html"><span class="std std-doc">environment variables</span></a>).</p>
 </section>
 <section id="image">
 <h2>image<a class="headerlink" href="#image" title="Link to this heading">#</a></h2>

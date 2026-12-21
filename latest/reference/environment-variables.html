@@ -653,7 +653,7 @@ has the same meaning as for <code class="docutils literal notranslate"><span cla
 paths apart from the defaults, which is either in the installation
 root (if DLITE_USE_BUILD_ROOT is not set) or build directory (if
 DLITE_USE_BUILD_ROOT is set).</p>
-<ul class="simple">
+<ul>
 <li><p><strong>DLITE_PKG_ROOT</strong>: With Python, this is the root directory of the installed
 DLite python package.  Without Python, this is the same as DLITE_ROOT.</p></li>
 <li><p><strong>DLITE_STORAGE_PLUGIN_DIRS</strong>: Search path for DLite storage plugins.
@@ -671,13 +671,23 @@ The paths are separated by “;” on Windows and “:” on Linux.</p></li>
 <li><p><strong>DLITE_STORAGES</strong>: DLite storages for looking up metadata and instances.
 The storages is separated by “|”. Each storage should be specified by
 either</p>
-<ul>
+<ul class="simple">
 <li><p>an URL (driver://location?options)</p></li>
 <li><p>a file path (/path/to/storage.json)</p></li>
 <li><p>a glob pattern (/path/to/*.json)
 In the two last cases, the file extension must match the driver name.</p></li>
 </ul>
+<p>If an instance (typically metadata) with a http or https URI is not
+found in memory or in any of these storages, DLite finally tries to
+download it from its URI with the <code class="docutils literal notranslate"><span class="pre">http</span></code> storage plugin.  This can be
+turned off with <code class="docutils literal notranslate"><span class="pre">DLITE_OFFLINE</span></code>.</p>
 </li>
+<li><p><strong>DLITE_OFFLINE</strong>: If defined and not false, DLite doesn’t try to
+download instances that are not found locally from their URI.  Use
+this when working offline or behind a firewall, to avoid waiting for
+the download to time out.  Instances can still be loaded explicitly
+with the <code class="docutils literal notranslate"><span class="pre">http</span></code> storage plugin.  The values are interpreted as for
+<code class="docutils literal notranslate"><span class="pre">DLITE_BEHAVIOR</span></code>.</p></li>
 <li><p><strong>DLITE_IMPORTSKIP_EXITCODE</strong>: Exit code from tests that fail to
 load a python module with <code class="docutils literal notranslate"><span class="pre">importskip()</span></code>.  Define this to 1 at
 configure time if you want the tests not to be skipped if they

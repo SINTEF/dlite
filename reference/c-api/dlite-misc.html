@@ -667,6 +667,13 @@ installation root.</p>
 <p>Sets whether paths should refer to build root.  Default is the
 installation root, unless the environment variable
 DLITE_USE_BUILD_ROOT is set and is not false.</p>
+<p>.. c:function:: int dlite_offline(void)</p>
+<p>Returns non-zero if DLite is in offline mode, i.e. if the environment
+variable DLITE_OFFLINE is set and is not false.</p>
+<p>In offline mode, dlite_instance_get() doesn’t try to download
+instances (typically metadata) that cannot be found locally from
+their URL.  Instances can still be loaded explicitly with the http
+storage plugin.</p>
 <p>.. c:function:: const char *dlite_root_get(void)</p>
 <p>Returns pointer to installation root.  It may be altered with environment
 variable DLITE_ROOT.</p>
