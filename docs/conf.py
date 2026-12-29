@@ -151,13 +151,8 @@ html_logo = "_static/logo.svg"
 html_favicon = "_static/favicon.ico"
 html_static_path = ["_static"]
 templates_path = ["_templates"]
-# Roboto, the font used by the Material theme of the related projects
-# (tripper, EMMOntoPy, TableStack), such that the documentation looks alike
-html_css_files = [
-    "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;"
-    "0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap",
-    "dlite.css",
-]
+# dlite.css also loads the self-hosted Roboto fonts in _static/fonts/
+html_css_files = ["dlite.css"]
 
 # The CD workflow sets DOCS_VERSION to "latest" or to the release tag.
 # It also publishes versions.json, which the version switcher reads.
