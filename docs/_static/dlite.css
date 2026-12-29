@@ -105,3 +105,14 @@ html[data-theme="dark"] .bd-content img:not(.only-dark):not(.only-light) {
   background-color: #f8f9fa;
   border-radius: 0.25rem;
 }
+
+/* Colour swatches in the figure style guide */
+.swatch {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.4em;
+  vertical-align: -0.2em;
+  border-radius: 0.2em;
+  border: 1px solid var(--pst-color-border);
+}
