@@ -1,7 +1,106 @@
-/* Custom style for the DLite documentation */
+/* Custom style for the DLite documentation.
 
-/* Most figures are drawn for a light background.  Give them a light
-   background in dark mode, such that they stay readable. */
+   The header and fonts are styled like the Material for MkDocs theme
+   used by the related projects (tripper, EMMOntoPy, TableStack), such
+   that the documentation of these projects looks alike.  The colours
+   are taken from the DLite figure palette. */
+
+:root {
+  --dlite-primary: #4872ae;       /* blue, main */
+  --dlite-primary-dark: #002855;  /* blue, dark (SINTEF blue) */
+  --dlite-primary-light: #8ca7cc; /* blue, light */
+  --dlite-on-primary: #ffffff;
+
+  --pst-font-family-base: "Roboto", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Helvetica, Arial, sans-serif;
+  --pst-font-family-heading: var(--pst-font-family-base);
+  --pst-font-family-monospace: "Roboto Mono", SFMono-Regular, Menlo,
+    Consolas, monospace;
+}
+
+html[data-theme="light"] {
+  --pst-color-primary: var(--dlite-primary);
+  --pst-color-link: var(--dlite-primary);
+  --pst-color-link-hover: var(--dlite-primary-dark);
+  --pst-color-secondary: #2a9898;  /* teal, main */
+}
+
+html[data-theme="dark"] {
+  --pst-color-primary: var(--dlite-primary-light);
+  --pst-color-link: var(--dlite-primary-light);
+  --pst-color-link-hover: #ffffff;
+  --pst-color-secondary: #8fc7c6;  /* teal, light */
+}
+
+
+/* Coloured header bar with white text and icons */
+.bd-header {
+  background-color: var(--dlite-primary) !important;
+  box-shadow: 0 0 0.2rem rgba(0, 0, 0, 0.1), 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
+}
+html[data-theme="dark"] .bd-header {
+  background-color: var(--dlite-primary-dark) !important;
+}
+.bd-header,
+.bd-header .navbar-nav .nav-link,
+.bd-header .nav-link,
+.bd-header .btn,
+.bd-header .fa-brands,
+.bd-header .fa-solid,
+.bd-header .theme-switch-button i {
+  color: var(--dlite-on-primary) !important;
+}
+.bd-header .navbar-nav .nav-link:hover,
+.bd-header .navbar-nav li.current > .nav-link {
+  text-decoration-color: var(--dlite-on-primary);
+  border-bottom-color: var(--dlite-on-primary);
+}
+.bd-header .navbar-nav li.current > .nav-link {
+  font-weight: 500;
+}
+
+/* White logo on the coloured header */
+.bd-header .navbar-brand img {
+  filter: brightness(0) invert(1);
+}
+
+/* Search button and version switcher on the coloured header */
+.bd-header .search-button-field,
+.bd-header .version-switcher__button,
+.bd-header .related-projects .btn {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--dlite-on-primary) !important;
+}
+.bd-header .search-button-field:hover,
+.bd-header .version-switcher__button:hover,
+.bd-header .related-projects .btn:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+.bd-header .search-button-field .kbd-shortcut__modifier,
+.bd-header .search-button-field kbd {
+  background-color: transparent;
+  color: var(--dlite-on-primary);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+}
+
+/* Related projects dropdown */
+.related-projects .dropdown-item {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+}
+.related-projects .related-descr {
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--pst-color-text-muted);
+}
+
+
+/* Figures come in a light and a dark version, selected with the
+   only-light and only-dark classes.  The remaining images are drawn for
+   a light background, so give them a light background in dark mode. */
 html[data-theme="dark"] .bd-content img:not(.only-dark):not(.only-light) {
   background-color: #f8f9fa;
   border-radius: 0.25rem;

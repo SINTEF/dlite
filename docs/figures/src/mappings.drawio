@@ -1,0 +1,64 @@
+<mxfile host="drawio">
+  <diagram name="mappings" id="mappings">
+    <mxGraphModel grid="1" gridSize="10" page="0" background="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" value="Ontology concept&#10;ThermodynamicTemperature" style="ellipse;fillColor=#c6b05f;strokeColor=#7f6e2a;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;html=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="0" width="280" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Source data model" style="rounded=1;arcSize=6;fillColor=none;strokeColor=#002855;fontColor=#002855;fontFamily=Helvetica;fontSize=14;fontStyle=1;strokeWidth=2;verticalAlign=bottom;align=center;spacingTop=4;spacingBottom=4;spacingLeft=12;spacingRight=12;html=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="150" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="temperature&#10;unit: °C" style="rounded=1;arcSize=14;fillColor=#4872ae;strokeColor=#002855;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="170" width="180" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Target data model" style="rounded=1;arcSize=6;fillColor=none;strokeColor=#002855;fontColor=#002855;fontFamily=Helvetica;fontSize=14;fontStyle=1;strokeWidth=2;verticalAlign=bottom;align=center;spacingTop=4;spacingBottom=4;spacingLeft=12;spacingRight=12;html=0;" vertex="1" parent="1">
+          <mxGeometry x="580" y="150" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="T&#10;unit: K" style="rounded=1;arcSize=14;fillColor=#4872ae;strokeColor=#002855;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="610" y="170" width="180" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="" style="endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;strokeColor=#7f6e2a;strokeWidth=1.5;html=0;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="170" as="sourcePoint" />
+            <mxPoint x="268" y="32" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="120" y="32" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" value="mapsTo" style="text;strokeColor=none;fillColor=none;fontColor=#7f6e2a;fontFamily=Courier New;fontSize=12;align=left;verticalAlign=middle;fontStyle=0;html=0;" vertex="1" parent="1">
+          <mxGeometry x="126" y="90" width="80" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="" style="endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;strokeColor=#7f6e2a;strokeWidth=1.5;html=0;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="170" as="sourcePoint" />
+            <mxPoint x="552" y="32" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="700" y="32" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" value="mapsTo" style="text;strokeColor=none;fillColor=none;fontColor=#7f6e2a;fontFamily=Courier New;fontSize=12;align=left;verticalAlign=middle;fontStyle=0;html=0;" vertex="1" parent="1">
+          <mxGeometry x="614" y="90" width="80" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="Mapping function&#10;unit conversion" style="rounded=1;arcSize=14;fillColor=#8e70b0;strokeColor=#4d3566;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="330" y="168" width="160" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="" style="endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;strokeColor=#44484d;strokeWidth=1.5;html=0;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="212" y="196" as="sourcePoint" />
+            <mxPoint x="328" y="196" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" value="" style="endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;strokeColor=#44484d;strokeWidth=1.5;html=0;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="492" y="196" as="sourcePoint" />
+            <mxPoint x="608" y="196" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

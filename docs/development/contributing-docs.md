@@ -123,19 +123,75 @@ We make use of the [MyST Markdown extension] to convert all markdown syntax to r
 
 Figures
 -------
-Please place figures in the `docs/figures/` directory, in SVG format, and
-the editable source of the figure (for example a `.drawio` file) in
-`docs/figures/src/`.
-If you use [draw.io], you can save the figure as an SVG with the diagram
-embedded, such that it can be edited directly.
-Figures are not rendered when the documentation is built, so no extra
-tools are needed for that.
+Figures live in `docs/figures/` and come in two versions, one for light
+and one for dark backgrounds:
+
+- `docs/figures/src/<name>.drawio`: the editable [draw.io] source,
+  drawn with the light version of the palette below;
+- `docs/figures/<name>-light.svg` and `docs/figures/<name>-dark.svg`:
+  generated from the source.
+
+After changing a source, regenerate the SVG files with
+
+```shell
+python docs/figures/build_figures.py [NAME ...]
+```
+
+It needs the draw.io desktop application (set the `DRAWIO` environment
+variable if its executable isn't called `drawio`), and makes the dark
+version by swapping the dark and light shades of the palette.
+Commit both the source and the generated SVG files: the figures are not
+rendered when the documentation is built.
+
+Include a figure with both versions, such that the theme shows the one
+matching the light or dark mode:
+
+````markdown
+```{image} ../figures/<name>-light.svg
+:alt: Description of the figure
+:class: only-light
+:align: center
+```
+```{image} ../figures/<name>-dark.svg
+:alt: Description of the figure
+:class: only-dark
+:align: center
+```
+````
+
+In `README.md`, which is shown both on GitHub and PyPI, use a
+`<picture>` element with a `prefers-color-scheme: dark` source instead.
+
+**Palette.**
+All figures use the same eight colour families, each with a dark, a main
+and a light shade:
+
+| Colour | Dark | Main | Light |
+|--------|------|------|-------|
+| blue   | `#002855` | `#4872ae` | `#8ca7cc` |
+| teal   | `#005353` | `#2a9898` | `#8fc7c6` |
+| green  | `#345f2b` | `#6da361` | `#b1d2aa` |
+| ochre  | `#7f6e2a` | `#c6b05f` | `#ebdeaf` |
+| orange | `#804816` | `#cd854b` | `#f1c3a2` |
+| red    | `#641922` | `#b25258` | `#d39596` |
+| purple | `#4d3566` | `#8e70b0` | `#bdabd4` |
+| grey   | `#44484d` | `#81878d` | `#b7bbbf` |
+
+In the source, use the colours by role:
+
+- **fill:** main;
+- **outlines, arrows and text on the background:** dark;
+- **text on a main fill:** `#1e1f24`;
+- **items stacked behind others:** light;
+- **shadow:** draw.io shadow (the build script sets its colour).
+
+`build_figures.py` warns about colours that are not in the palette.
+Don't rely on colour alone to distinguish things: teal/grey and
+blue/purple are hard to tell apart for colour-blind readers, so use
+labels or line styles as well.
 
 Small diagrams can also be drawn directly in the Markdown source with
 [Mermaid].
-
-The older figures in `docs/_static/` will be moved to `docs/figures/`
-when they are redrawn.
 
 
 Examples

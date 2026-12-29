@@ -1,0 +1,58 @@
+<mxfile host="drawio">
+  <diagram name="storage-protocol" id="storage-protocol">
+    <mxGraphModel grid="1" gridSize="10" page="0" background="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" value="Application" style="rounded=1;arcSize=14;fillColor=#4872ae;strokeColor=#002855;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="0" y="40" width="140" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Storage plugin&#10;json, yaml, bson, …" style="rounded=1;arcSize=14;fillColor=#cd854b;strokeColor=#804816;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="40" width="170" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="Protocol plugin&#10;file, http, sftp, zip" style="rounded=1;arcSize=14;fillColor=#2a9898;strokeColor=#005353;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="490" y="40" width="170" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Resource&#10;file, web, database" style="shape=cylinder3;boundedLbl=1;size=10;fillColor=#81878d;strokeColor=#44484d;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;html=0;" vertex="1" parent="1">
+          <mxGeometry x="750" y="34" width="140" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="" style="endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;strokeColor=#44484d;strokeWidth=1.5;html=0;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="142" y="72.0" as="sourcePoint" />
+            <mxPoint x="228" y="72.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" value="instances" style="text;strokeColor=none;fillColor=none;fontColor=#44484d;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;fontStyle=0;html=0;" vertex="1" parent="1">
+          <mxGeometry x="142" y="46.0" width="86" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="" style="endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;strokeColor=#44484d;strokeWidth=1.5;html=0;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="402" y="72.0" as="sourcePoint" />
+            <mxPoint x="488" y="72.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c10" value="bytes" style="text;strokeColor=none;fillColor=none;fontColor=#44484d;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;fontStyle=0;html=0;" vertex="1" parent="1">
+          <mxGeometry x="402" y="46.0" width="86" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="" style="endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;strokeColor=#44484d;strokeWidth=1.5;html=0;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="662" y="72.0" as="sourcePoint" />
+            <mxPoint x="748" y="72.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c12" value="bytes" style="text;strokeColor=none;fillColor=none;fontColor=#44484d;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;fontStyle=0;html=0;" vertex="1" parent="1">
+          <mxGeometry x="662" y="46.0" width="86" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="parse and serialise" style="text;strokeColor=none;fillColor=none;fontColor=#804816;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;fontStyle=2;html=0;" vertex="1" parent="1">
+          <mxGeometry x="230" y="0" width="170" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="transfer" style="text;strokeColor=none;fillColor=none;fontColor=#005353;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;fontStyle=2;html=0;" vertex="1" parent="1">
+          <mxGeometry x="490" y="0" width="170" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="dlite.Instance.load(protocol=&quot;http&quot;, driver=&quot;yaml&quot;, location=url)" style="text;strokeColor=none;fillColor=none;fontColor=#44484d;fontFamily=Courier New;fontSize=13;align=center;verticalAlign=middle;fontStyle=0;html=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="130" width="890" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -7,6 +7,10 @@ Directives:
     tested with.  It is generated from `.github/platforms.txt`, which is the
     single source of truth for the supported platforms.
 
+``behavior-table``
+    Table of the behavior changes, generated from the behavior table in
+    `src/dlite-behavior.c`.
+
 ``fortran-module``
     Reference documentation for a Fortran module, generated from its
     FORD-style documentation comments (see fortran_doc.py).
@@ -15,6 +19,7 @@ It also works around a limitation in Hawkmoth, see `patch_hawkmoth()`.
 """
 
 import importlib.util
+import re
 from pathlib import Path
 
 from clang.cindex import CursorKind, TokenKind
@@ -28,6 +33,7 @@ import fortran_doc
 ROOTDIR = Path(__file__).resolve().parents[2]
 PLATFORMS_TXT = ROOTDIR / ".github" / "platforms.txt"
 PLATFORMS_PY = ROOTDIR / ".github" / "scripts" / "platforms.py"
+BEHAVIOR_C = ROOTDIR / "src" / "dlite-behavior.c"
 
 # Human readable names of the SYSTEM and ARCH columns
 SYSTEM_NAMES = {
@@ -107,6 +113,53 @@ class WheelsTable(Directive):
             make_table(
                 ("Platform", "Architecture", "Tested Python versions"),
                 wheel_rows(),
+            )
+        ]
+
+
+def behavior_rows():
+    """Return a list of (name, added, default, removed, description) for
+    the behavior changes in the behavior table in src/dlite-behavior.c."""
+    text = BEHAVIOR_C.read_text(encoding="utf-8")
+    match = re.search(r"behavior_table\[\]\s*=\s*\{(.*?)\n\};", text, re.DOTALL)
+    if not match:
+        raise RuntimeError(f"cannot find behavior_table in {BEHAVIOR_C}")
+    table = re.sub(r"/\*.*?\*/", "", match.group(1), flags=re.DOTALL)
+    rows = []
+    for entry in re.findall(r"\{(.*?)\}", table, re.DOTALL):
+        # Each field is a sequence of adjacent C string literals
+        fields = [
+            "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', field))
+            for field in re.findall(r'((?:\s*"(?:[^"\\]|\\.)*")+)', entry)
+        ]
+        if len(fields) != 5:  # the NULL sentinel
+            continue
+        name, added, new, removed, descr = (
+            f.replace('\\"', '"') for f in fields
+        )
+        # A behavior whose new version is not later than the version it
+        # was added in, is enabled by default from the start
+        if _version_tuple(new) <= _version_tuple(added):
+            new = added
+        rows.append((name, added, new, removed, descr))
+    return rows
+
+
+def _version_tuple(version):
+    """Return a tuple of integers for comparing version numbers."""
+    return tuple(int(v) for v in re.findall(r"\d+", version))
+
+
+class BehaviorTable(Directive):
+    """Directive for the table of behavior changes."""
+
+    def run(self):
+        env = self.state.document.settings.env
+        env.note_dependency(str(BEHAVIOR_C))
+        return [
+            make_table(
+                ("Name", "Added", "Default from", "Removed", "Description"),
+                behavior_rows(),
             )
         ]
 
@@ -288,5 +341,6 @@ def patch_hawkmoth():
 def setup(app):
     patch_hawkmoth()
     app.add_directive("wheels-table", WheelsTable)
+    app.add_directive("behavior-table", BehaviorTable)
     app.add_directive("fortran-module", FortranModule)
     return {"parallel_read_safe": True, "parallel_write_safe": True}

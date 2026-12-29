@@ -3,7 +3,16 @@ Protocol plugins
 Protocol plugins is a new feature of DLite that allow a clear separation between serialising/parsing DLite instances to/from external data representations and transferring data to/from external data resources.
 This is illustrated in the Figure below.
 
-![DLite storage and protocol plugins.](../_static/storage-protocol.svg)
+```{image} ../figures/storage-protocol-light.svg
+:alt: DLite storage and protocol plugins
+:class: only-light
+:align: center
+```
+```{image} ../figures/storage-protocol-dark.svg
+:alt: DLite storage and protocol plugins
+:class: only-dark
+:align: center
+```
 
 It allows to mix and match different protocol and storage plugins, thereby reducing the total number of plugins that has to be implemented.
 
@@ -42,13 +51,13 @@ In the example below the data `b"hello world"`  is first saved to the file `hell
 
 Creating protocol plugins
 -------------------------
-Currently, DLite is shipped with the following protocols: *file*, *http*, *sftp* and *zip*.
-New protocols will be available if the path to the directory is added to the `dlite.python_protocol_plugin_path` path variable.
+DLite comes with the protocols *file*, *http*, *sftp* and *zip*.
+You can write your own:
 
-A protocol plugin is a Python module defining a class subclassing `dlite.DLiteProtocolBase`
-with the same name as the module.
-All methods operate on bytes objects.
-Please see the existing plugins (in `bindings/python/python-protocol-plugins/` in the [DLite repository]), for how to implement a new plugin.
+```{toctree}
+:maxdepth: 1
+
+write-protocol-plugin
+```
 
 
-[DLite repository]: https://github.com/SINTEF/dlite

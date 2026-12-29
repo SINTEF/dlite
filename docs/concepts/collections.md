@@ -19,6 +19,27 @@ DLite collections are implemented as a list of RDF relations using the vocabular
 When instances are added to a collection, they are given a label local
 to the collection.
 
+```{image} ../figures/collections-light.svg
+:alt: A collection
+:class: only-light
+:align: center
+```
+```{image} ../figures/collections-dark.svg
+:alt: A collection
+:class: only-dark
+:align: center
+```
+
+_**Figure.** A collection with two labels, `sample` and `result`.
+Each label refers to an instance via its UUID (`dm:hasUUID`).
+Relations can link labels to each other (`prov:wasDerivedFrom`) and to
+ontology concepts (`rdf:type`).
+The labels also conform to the data model of their instances
+(`dcterms:conformsTo`, not shown)._
+
+See [](../how-to/work-with-collections.md) for how to work with
+collections in Python.
+
 
 Semantics of a collection
 -------------------------

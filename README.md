@@ -19,7 +19,11 @@ engineering data with simple, self-describing data models, and for moving
 that data between files, databases, programming languages and ontologies
 without losing its meaning.
 
-![DLite overview](https://raw.githubusercontent.com/SINTEF/dlite/master/docs/_static/overview.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)"
+          srcset="https://raw.githubusercontent.com/SINTEF/dlite/master/docs/figures/overview-dark.svg">
+  <img alt="DLite overview" src="https://raw.githubusercontent.com/SINTEF/dlite/master/docs/figures/overview-light.svg">
+</picture>
 
 Main features:
 

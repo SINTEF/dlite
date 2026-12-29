@@ -27,5 +27,6 @@ protocol-plugins
 
 cli
 environment-variables
+behavior-table
 cmake-options
 ```

@@ -8,7 +8,16 @@ This is shown in Figure 1, where we assume that the instance `A` (which, e.g., c
 
 We call an instance a *transaction* after we have taken a snapshot of it, i.e. when it contains a reference to an immutable previous ("parent") instance.
 
-![transactions](../_static/transactions.png)
+```{image} ../figures/transactions-light.svg
+:alt: Transactions
+:class: only-light
+:align: center
+```
+```{image} ../figures/transactions-dark.svg
+:alt: Transactions
+:class: only-dark
+:align: center
+```
 
 **Figure 1**: *Creating a transaction by taking snapshots.
 (a) initial state of your system described by instance `A`.
@@ -67,7 +76,16 @@ dlite_instance_snapshot(B);
 ```
 The result of these commands are shown in Figure 2.
 
-![transactions-branch](../_static/transactions-branch.png)
+```{image} ../figures/transactions-branch-light.svg
+:alt: Branching a transaction
+:class: only-light
+:align: center
+```
+```{image} ../figures/transactions-branch-dark.svg
+:alt: Branching a transaction
+:class: only-dark
+:align: center
+```
 
 **Figure 2**: *Creating a new branch, from a snapshot of a transaction.
 (a) Create a copy (`B`) of latest snapshot of transaction `A`.

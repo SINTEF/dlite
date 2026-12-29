@@ -1,0 +1,91 @@
+<mxfile host="drawio">
+  <diagram name="architecture" id="architecture">
+    <mxGraphModel grid="1" gridSize="10" page="0" background="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" value="Language bindings" style="rounded=1;arcSize=6;fillColor=none;strokeColor=#345f2b;fontColor=#345f2b;fontFamily=Helvetica;fontSize=14;fontStyle=1;strokeWidth=2;verticalAlign=top;align=center;spacingTop=4;spacingBottom=4;spacingLeft=12;spacingRight=12;html=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="390" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Python" style="rounded=1;arcSize=14;fillColor=#6da361;strokeColor=#345f2b;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="15" y="48" width="110" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="C" style="rounded=1;arcSize=14;fillColor=#6da361;strokeColor=#345f2b;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="140" y="48" width="110" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Fortran" style="rounded=1;arcSize=14;fillColor=#6da361;strokeColor=#345f2b;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="265" y="48" width="110" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="Tools" style="rounded=1;arcSize=6;fillColor=none;strokeColor=#4d3566;fontColor=#4d3566;fontFamily=Helvetica;fontSize=14;fontStyle=1;strokeWidth=2;verticalAlign=top;align=center;spacingTop=4;spacingBottom=4;spacingLeft=12;spacingRight=12;html=0;" vertex="1" parent="1">
+          <mxGeometry x="410" y="0" width="390" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="dlite-codegen" style="rounded=1;arcSize=14;fillColor=#8e70b0;strokeColor=#4d3566;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="422" y="48" width="116" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="dlite-validate" style="rounded=1;arcSize=14;fillColor=#8e70b0;strokeColor=#4d3566;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="547" y="48" width="116" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="dlite-getuuid" style="rounded=1;arcSize=14;fillColor=#8e70b0;strokeColor=#4d3566;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="672" y="48" width="116" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="Storage plugins" style="rounded=1;arcSize=6;fillColor=none;strokeColor=#804816;fontColor=#804816;fontFamily=Helvetica;fontSize=14;fontStyle=1;strokeWidth=2;verticalAlign=top;align=center;spacingTop=4;spacingBottom=4;spacingLeft=12;spacingRight=12;html=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="130" width="390" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="json" style="rounded=1;arcSize=14;fillColor=#cd854b;strokeColor=#804816;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="15" y="172" width="84" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="yaml" style="rounded=1;arcSize=14;fillColor=#cd854b;strokeColor=#804816;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="108" y="172" width="84" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="bson" style="rounded=1;arcSize=14;fillColor=#cd854b;strokeColor=#804816;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="201" y="172" width="84" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="rdf" style="rounded=1;arcSize=14;fillColor=#cd854b;strokeColor=#804816;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="294" y="172" width="84" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="hdf5" style="rounded=1;arcSize=14;fillColor=#cd854b;strokeColor=#804816;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="15" y="220" width="84" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="csv" style="rounded=1;arcSize=14;fillColor=#cd854b;strokeColor=#804816;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="108" y="220" width="84" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="mongodb" style="rounded=1;arcSize=14;fillColor=#cd854b;strokeColor=#804816;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="201" y="220" width="84" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="postgresql" style="rounded=1;arcSize=14;fillColor=#cd854b;strokeColor=#804816;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="294" y="220" width="84" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="Protocol plugins" style="rounded=1;arcSize=6;fillColor=none;strokeColor=#005353;fontColor=#005353;fontFamily=Helvetica;fontSize=14;fontStyle=1;strokeWidth=2;verticalAlign=top;align=center;spacingTop=4;spacingBottom=4;spacingLeft=12;spacingRight=12;html=0;" vertex="1" parent="1">
+          <mxGeometry x="410" y="130" width="185" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="file" style="rounded=1;arcSize=14;fillColor=#2a9898;strokeColor=#005353;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="422" y="172" width="74" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="http" style="rounded=1;arcSize=14;fillColor=#2a9898;strokeColor=#005353;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="505" y="172" width="74" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="sftp" style="rounded=1;arcSize=14;fillColor=#2a9898;strokeColor=#005353;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="422" y="220" width="74" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="zip" style="rounded=1;arcSize=14;fillColor=#2a9898;strokeColor=#005353;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="505" y="220" width="74" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="Mapping plugins" style="rounded=1;arcSize=6;fillColor=none;strokeColor=#7f6e2a;fontColor=#7f6e2a;fontFamily=Helvetica;fontSize=14;fontStyle=1;strokeWidth=2;verticalAlign=top;align=center;spacingTop=4;spacingBottom=4;spacingLeft=12;spacingRight=12;html=0;" vertex="1" parent="1">
+          <mxGeometry x="615" y="130" width="185" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="property&#10;mappings" style="rounded=1;arcSize=14;fillColor=#c6b05f;strokeColor=#7f6e2a;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="630" y="166" width="155" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="instance&#10;mappings" style="rounded=1;arcSize=14;fillColor=#c6b05f;strokeColor=#7f6e2a;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=12;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="630" y="222" width="155" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="Embedded Python (runs plugins written in Python)" style="rounded=1;arcSize=14;fillColor=#81878d;strokeColor=#44484d;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="0" y="300" width="800" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="Core C library: instances, data models, collections, transactions, plugin API" style="rounded=1;arcSize=14;fillColor=#4872ae;strokeColor=#002855;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=center;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="356" width="800" height="48" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

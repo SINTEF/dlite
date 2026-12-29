@@ -150,7 +150,14 @@ html_title = "DLite"
 html_logo = "_static/logo.svg"
 html_favicon = "_static/favicon.ico"
 html_static_path = ["_static"]
-html_css_files = ["dlite.css"]
+templates_path = ["_templates"]
+# Roboto, the font used by the Material theme of the related projects
+# (tripper, EMMOntoPy, TableStack), such that the documentation looks alike
+html_css_files = [
+    "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;"
+    "0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap",
+    "dlite.css",
+]
 
 # The CD workflow sets DOCS_VERSION to "latest" or to the release tag.
 # It also publishes versions.json, which the version switcher reads.
@@ -165,7 +172,12 @@ html_theme_options = {
             "icon": "fa-brands fa-python",
         },
     ],
-    "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
+    "navbar_end": [
+        "related-projects",
+        "version-switcher",
+        "theme-switcher",
+        "navbar-icon-links",
+    ],
     "switcher": {
         "json_url": "https://sintef.github.io/dlite/versions.json",
         "version_match": docs_version,
