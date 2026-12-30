@@ -17,6 +17,22 @@ Search paths can be extended in different three ways:
 * [appending to DLite path variables] (from Python)
 * [using entry points] (only in user-defined Python packages)
 
+```{image} ../figures/plugin-discovery-light.svg
+:alt: How DLite finds plugins
+:class: only-light
+:align: center
+```
+```{image} ../figures/plugin-discovery-dark.svg
+:alt: How DLite finds plugins
+:class: only-dark
+:align: center
+```
+
+_**Figure.** How DLite finds plugins.  The search paths are configured
+from default paths, environment variables, Python path variables and
+entry points.  When a plugin is requested by name, DLite looks it up
+in the search paths and loads it._
+
 The table below lists the lists the name of the environment variables and Python path variables corresponding to the different types of search paths.
 
 | Search path type        | Environment variable name         | Python variable name              |

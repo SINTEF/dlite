@@ -123,19 +123,12 @@ We make use of the [MyST Markdown extension] to convert all markdown syntax to r
 
 Figures
 -------
-Please place figures in the `docs/figures/` directory, in SVG format, and
-the editable source of the figure (for example a `.drawio` file) in
-`docs/figures/src/`.
-If you use [draw.io], you can save the figure as an SVG with the diagram
-embedded, such that it can be edited directly.
-Figures are not rendered when the documentation is built, so no extra
-tools are needed for that.
+Figures are drawn in [draw.io] with a common colour palette and come in
+a light and a dark version.  See [](figure-style.md) for the style, the
+palette and how to make and include figures.
 
 Small diagrams can also be drawn directly in the Markdown source with
 [Mermaid].
-
-The older figures in `docs/_static/` will be moved to `docs/figures/`
-when they are redrawn.
 
 
 Examples

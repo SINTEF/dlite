@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=ae45cf6b" />
+    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=c95853d3" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -213,6 +213,22 @@
       
       
         <div class="navbar-item">
+<div class="dropdown related-projects">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-label="Related projects">
+    Related projects
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="https://emmc-asbl.github.io/tripper/">
+      Tripper <span class="related-descr">triplestore wrapper for Python</span></a></li>
+    <li><a class="dropdown-item" href="https://emmo-repo.github.io/EMMOntoPy/">
+      EMMOntoPy <span class="related-descr">working with ontologies in Python</span></a></li>
+    <li><a class="dropdown-item" href="https://materialscommons.github.io/tablestack/">
+      TableStack <span class="related-descr">stacks of tables</span></a></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
 <div class="version-switcher__container dropdown pst-js-only">
   <button id="pst-version-switcher-button-2"
     type="button"
@@ -371,6 +387,22 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
+<div class="dropdown related-projects">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-label="Related projects">
+    Related projects
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="https://emmc-asbl.github.io/tripper/">
+      Tripper <span class="related-descr">triplestore wrapper for Python</span></a></li>
+    <li><a class="dropdown-item" href="https://emmo-repo.github.io/EMMOntoPy/">
+      EMMOntoPy <span class="related-descr">working with ontologies in Python</span></a></li>
+    <li><a class="dropdown-item" href="https://materialscommons.github.io/tablestack/">
+      TableStack <span class="related-descr">stacks of tables</span></a></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
 <div class="version-switcher__container dropdown pst-js-only">
   <button id="pst-version-switcher-button-3"
     type="button"
@@ -457,7 +489,11 @@
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="use-mappings.html">Mapping plugins</a></li>
-<li class="toctree-l1"><a class="reference internal" href="use-protocols.html">Protocol plugins</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="use-protocols.html">Protocol plugins</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="write-protocol-plugin.html">Write a protocol plugin</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="work-with-collections.html">Work with collections</a></li>
 <li class="toctree-l1"><a class="reference internal" href="search-paths.html">Search paths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
 </ul>
@@ -538,14 +574,20 @@
 <h2>Reading error messages<a class="headerlink" href="#reading-error-messages" title="Link to this heading">#</a></h2>
 <p>Errors occuring in the C-code are written to standard errors as they happen, by default.
 An error happening deep inside a nested function may be appended to by the calling functions.
-For instance, if you try to read json input from an invalid path like “/”, you may see the following error message printed to stderr:</p>
-<p><img alt="Error message example" src="../_images/dlite-error.png" /></p>
-<p><em><strong>Figure.</strong> Example of a colourised nested error message printed to standard error.</em></p>
-<p>The initial <strong>DLiteOtherError</strong> means that the inner nested function <em>cannot read from stream</em>. As a hint, it also asks whether <em>it is a regular file with read permissions?</em>
-The colon (:) followed by <em>Is a directory</em> is a system message that DLite appends.
-The next line is appended by the calling function.
-It tells that the file (or a directory in this case) that can’t be read is “/”.
-The last line assigns the type <strong>DLiteStorageLoadError</strong> to the error and tells us that it is a JSON file that can’t be loaded.</p>
+For instance, if you try to create an instance of a data model with one
+dimension, but give no dimensions, you will see the following error
+message printed to stderr:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>** DLiteValueError: ndims=0, but http://example.com/meta/0.1/Molecule has 1 dimension(s)
+ - DLiteParseError: http://example.com/meta/0.1/Molecule has 1 dimensions (0 given)
+</pre></div>
+</div>
+<p>The first line is the error reported by the innermost function: the
+number of dimensions (<code class="docutils literal notranslate"><span class="pre">ndims=0</span></code>) doesn’t match the data model.
+Each following line, starting with <code class="docutils literal notranslate"><span class="pre">-</span></code>, is appended by a calling
+function and adds context.
+The last line also determines the type of the error, here
+<strong>DLiteParseError</strong>.
+In Python, this is the type of the raised exception.</p>
 </section>
 <section id="python-exceptions">
 <h2>Python exceptions<a class="headerlink" href="#python-exceptions" title="Link to this heading">#</a></h2>

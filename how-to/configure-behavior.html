@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=ae45cf6b" />
+    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=c95853d3" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -213,6 +213,22 @@
       
       
         <div class="navbar-item">
+<div class="dropdown related-projects">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-label="Related projects">
+    Related projects
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="https://emmc-asbl.github.io/tripper/">
+      Tripper <span class="related-descr">triplestore wrapper for Python</span></a></li>
+    <li><a class="dropdown-item" href="https://emmo-repo.github.io/EMMOntoPy/">
+      EMMOntoPy <span class="related-descr">working with ontologies in Python</span></a></li>
+    <li><a class="dropdown-item" href="https://materialscommons.github.io/tablestack/">
+      TableStack <span class="related-descr">stacks of tables</span></a></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
 <div class="version-switcher__container dropdown pst-js-only">
   <button id="pst-version-switcher-button-2"
     type="button"
@@ -371,6 +387,22 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
+<div class="dropdown related-projects">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-label="Related projects">
+    Related projects
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="https://emmc-asbl.github.io/tripper/">
+      Tripper <span class="related-descr">triplestore wrapper for Python</span></a></li>
+    <li><a class="dropdown-item" href="https://emmo-repo.github.io/EMMOntoPy/">
+      EMMOntoPy <span class="related-descr">working with ontologies in Python</span></a></li>
+    <li><a class="dropdown-item" href="https://materialscommons.github.io/tablestack/">
+      TableStack <span class="related-descr">stacks of tables</span></a></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
 <div class="version-switcher__container dropdown pst-js-only">
   <button id="pst-version-switcher-button-3"
     type="button"
@@ -457,7 +489,11 @@
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="use-mappings.html">Mapping plugins</a></li>
-<li class="toctree-l1"><a class="reference internal" href="use-protocols.html">Protocol plugins</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="use-protocols.html">Protocol plugins</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="write-protocol-plugin.html">Write a protocol plugin</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="work-with-collections.html">Work with collections</a></li>
 <li class="toctree-l1"><a class="reference internal" href="search-paths.html">Search paths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
 </ul>
@@ -543,7 +579,10 @@ most cases get a warning of the form</p>
 <p>If <code class="docutils literal notranslate"><span class="pre">DLITE_BEHAVIOR_&lt;NAME&gt;</span></code> is defined without a value or its value is one of “true”, “.true.”, “on”, “yes” or 1, the behavior change will be enabled.</p>
 <p>If <code class="docutils literal notranslate"><span class="pre">DLITE_BEHAVIOR_&lt;NAME&gt;</span></code> is one of “false”, “.false.”, “off”, “no” or 0, the behavior change will be disabled.</p>
 <p>It is also possible to enable/disable all defined behavior changes by setting the environment variable <code class="docutils literal notranslate"><span class="pre">DLITE_BEHAVIOR</span></code>. This can be overwritten for individual behavior changes by setting <code class="docutils literal notranslate"><span class="pre">DLITE_BEHAVIOR_&lt;NAME&gt;</span></code>.</p>
-<p>Currently the different scheduled behavior changes are only documented in the <a class="reference external" href="https://github.com/SINTEF/dlite/blob/6f38fb49ea2dbb6252bf44cd6d239a6adff6050e/src/dlite-behavior.c#L23">behavior table</a> in the source code.  In this table you can find a description of the behavior change <code class="docutils literal notranslate"><span class="pre">&lt;NAME&gt;</span></code> in addition to the version it was added, the version it will be turned on by default and the version it is planned for removal.</p>
+<p>The scheduled behavior changes are listed in the <a class="reference internal" href="../reference/behavior-table.html"><span class="std std-doc">behavior table</span></a>, with
+the version each behavior was added in, the version from which it is
+enabled by default and the version in which the old behavior is planned
+to be removed.</p>
 </section>
 
 

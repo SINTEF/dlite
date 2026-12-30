@@ -5,7 +5,16 @@ engineering data with simple, self-describing data models.  It moves that
 data between files, databases, programming languages and ontologies
 without losing its meaning.
 
-![DLite overview](../_static/overview.svg)
+```{image} ../figures/overview-light.svg
+:alt: DLite overview
+:class: only-light
+:align: center
+```
+```{image} ../figures/overview-dark.svg
+:alt: DLite overview
+:class: only-dark
+:align: center
+```
 
 
 ## The basic idea

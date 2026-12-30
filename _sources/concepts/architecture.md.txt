@@ -18,7 +18,16 @@ The main components of DLite are shown in Figure 1, including bindings
 to several programming languages, tools, the plugin framework for
 storages, and mappings.
 
-![DLite Architecture](../_static/architecture.svg)
+```{image} ../figures/architecture-light.svg
+:alt: DLite architecture
+:class: only-light
+:align: center
+```
+```{image} ../figures/architecture-dark.svg
+:alt: DLite architecture
+:class: only-dark
+:align: center
+```
 
 _**Figure 1.** DLite Architecture._
 

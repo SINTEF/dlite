@@ -42,7 +42,16 @@ or a SFTP server, respectively.
 This separation of concerns reduces the number of plugins that has to be
 written from *N* formats × *M* transports to *N* + *M* plugins.
 
-![DLite storage and protocol plugins.](../_static/storage-protocol.png)
+```{image} ../figures/storage-protocol-light.svg
+:alt: DLite storage and protocol plugins
+:class: only-light
+:align: center
+```
+```{image} ../figures/storage-protocol-dark.svg
+:alt: DLite storage and protocol plugins
+:class: only-dark
+:align: center
+```
 
 - A [storage plugin] (driver) parses a byte sequence into instances and
   serialises instances back to bytes.  Examples: `json`, `yaml`, `csv`,

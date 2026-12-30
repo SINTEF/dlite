@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=ae45cf6b" />
+    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=c95853d3" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -60,7 +60,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Examples" href="examples.html" />
-    <link rel="prev" title="Protocol plugins" href="use-protocols.html" />
+    <link rel="prev" title="Work with collections" href="work-with-collections.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -211,6 +211,22 @@
 </button>
         </div>
       
+      
+        <div class="navbar-item">
+<div class="dropdown related-projects">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-label="Related projects">
+    Related projects
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="https://emmc-asbl.github.io/tripper/">
+      Tripper <span class="related-descr">triplestore wrapper for Python</span></a></li>
+    <li><a class="dropdown-item" href="https://emmo-repo.github.io/EMMOntoPy/">
+      EMMOntoPy <span class="related-descr">working with ontologies in Python</span></a></li>
+    <li><a class="dropdown-item" href="https://materialscommons.github.io/tablestack/">
+      TableStack <span class="related-descr">stacks of tables</span></a></li>
+  </ul>
+</div></div>
       
         <div class="navbar-item">
 <div class="version-switcher__container dropdown pst-js-only">
@@ -371,6 +387,22 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
+<div class="dropdown related-projects">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-label="Related projects">
+    Related projects
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="https://emmc-asbl.github.io/tripper/">
+      Tripper <span class="related-descr">triplestore wrapper for Python</span></a></li>
+    <li><a class="dropdown-item" href="https://emmo-repo.github.io/EMMOntoPy/">
+      EMMOntoPy <span class="related-descr">working with ontologies in Python</span></a></li>
+    <li><a class="dropdown-item" href="https://materialscommons.github.io/tablestack/">
+      TableStack <span class="related-descr">stacks of tables</span></a></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
 <div class="version-switcher__container dropdown pst-js-only">
   <button id="pst-version-switcher-button-3"
     type="button"
@@ -457,7 +489,11 @@
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="use-mappings.html">Mapping plugins</a></li>
-<li class="toctree-l1"><a class="reference internal" href="use-protocols.html">Protocol plugins</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="use-protocols.html">Protocol plugins</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="write-protocol-plugin.html">Write a protocol plugin</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="work-with-collections.html">Work with collections</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Search paths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
 </ul>
@@ -571,6 +607,12 @@
 <li><p><a class="reference internal" href="#appending-to-dlite-path-variables">appending to DLite path variables</a> (from Python)</p></li>
 <li><p><a class="reference internal" href="#using-entry-points">using entry points</a> (only in user-defined Python packages)</p></li>
 </ul>
+<img alt="How DLite finds plugins" class="align-center only-light" src="../_images/plugin-discovery-light.svg" />
+<img alt="How DLite finds plugins" class="align-center only-dark" src="../_images/plugin-discovery-dark.svg" />
+<p><em><strong>Figure.</strong> How DLite finds plugins.  The search paths are configured
+from default paths, environment variables, Python path variables and
+entry points.  When a plugin is requested by name, DLite looks it up
+in the search paths and loads it.</em></p>
 <p>The table below lists the lists the name of the environment variables and Python path variables corresponding to the different types of search paths.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -699,12 +741,12 @@ Let us assume you have a package with the following directory layout:</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="use-protocols.html"
+       href="work-with-collections.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Protocol plugins</p>
+        <p class="prev-next-title">Work with collections</p>
       </div>
     </a>
     <a class="right-next"

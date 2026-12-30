@@ -7,17 +7,22 @@ Reading error messages
 ----------------------
 Errors occuring in the C-code are written to standard errors as they happen, by default.
 An error happening deep inside a nested function may be appended to by the calling functions.
-For instance, if you try to read json input from an invalid path like "/", you may see the following error message printed to stderr:
+For instance, if you try to create an instance of a data model with one
+dimension, but give no dimensions, you will see the following error
+message printed to stderr:
 
-![Error message example](../_static/dlite-error.png)
+```text
+** DLiteValueError: ndims=0, but http://example.com/meta/0.1/Molecule has 1 dimension(s)
+ - DLiteParseError: http://example.com/meta/0.1/Molecule has 1 dimensions (0 given)
+```
 
-_**Figure.** Example of a colourised nested error message printed to standard error._
-
-The initial **DLiteOtherError** means that the inner nested function *cannot read from stream*. As a hint, it also asks whether *it is a regular file with read permissions?*
-The colon (:) followed by *Is a directory* is a system message that DLite appends.
-The next line is appended by the calling function.
-It tells that the file (or a directory in this case) that can't be read is "/".
-The last line assigns the type **DLiteStorageLoadError** to the error and tells us that it is a JSON file that can't be loaded.
+The first line is the error reported by the innermost function: the
+number of dimensions (`ndims=0`) doesn't match the data model.
+Each following line, starting with ` - `, is appended by a calling
+function and adds context.
+The last line also determines the type of the error, here
+**DLiteParseError**.
+In Python, this is the type of the raised exception.
 
 
 Python exceptions

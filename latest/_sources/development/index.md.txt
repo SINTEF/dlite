@@ -21,6 +21,7 @@ coding-guidelines
 code-changes
 testing
 contributing-docs
+figure-style
 python-limited-api
 docker-images
 release-process

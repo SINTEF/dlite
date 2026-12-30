@@ -30,7 +30,16 @@ holmes.save("json", "holmes.json", options="mode=w")
 
 See the [quickstart](get-started/quickstart.md) for the full example.
 
-![DLite overview](_static/overview.svg)
+```{image} figures/overview-light.svg
+:alt: DLite overview
+:class: only-light
+:align: center
+```
+```{image} figures/overview-dark.svg
+:alt: DLite overview
+:class: only-dark
+:align: center
+```
 
 ::::{grid} 1 2 2 3
 :gutter: 3

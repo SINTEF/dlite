@@ -55,6 +55,23 @@ how the properties of datamodels correspond to each other.  Combined
 with mapping functions, this allows new instances to be automatically
 instantiated from data described by other datamodels.
 
+```{image} ../figures/mappings-light.svg
+:alt: Property mappings
+:class: only-light
+:align: center
+```
+```{image} ../figures/mappings-dark.svg
+:alt: Property mappings
+:class: only-dark
+:align: center
+```
+
+_**Figure.** Property mappings.
+The properties of the source and target data models map to the same
+ontology concept.  DLite finds a mapping route from the source to the
+target property, which here includes a mapping function that converts
+between units._
+
 Property mappings require the optional dependencies in the `mappings`
 extra (most notably [tripper] and [pint]).  Install them with
 `pip install DLite-Python[mappings]`.

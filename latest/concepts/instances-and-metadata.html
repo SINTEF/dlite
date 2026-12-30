@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=ae45cf6b" />
+    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=c95853d3" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -213,6 +213,22 @@
       
       
         <div class="navbar-item">
+<div class="dropdown related-projects">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-label="Related projects">
+    Related projects
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="https://emmc-asbl.github.io/tripper/">
+      Tripper <span class="related-descr">triplestore wrapper for Python</span></a></li>
+    <li><a class="dropdown-item" href="https://emmo-repo.github.io/EMMOntoPy/">
+      EMMOntoPy <span class="related-descr">working with ontologies in Python</span></a></li>
+    <li><a class="dropdown-item" href="https://materialscommons.github.io/tablestack/">
+      TableStack <span class="related-descr">stacks of tables</span></a></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
 <div class="version-switcher__container dropdown pst-js-only">
   <button id="pst-version-switcher-button-2"
     type="button"
@@ -371,6 +387,22 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
+<div class="dropdown related-projects">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-label="Related projects">
+    Related projects
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="https://emmc-asbl.github.io/tripper/">
+      Tripper <span class="related-descr">triplestore wrapper for Python</span></a></li>
+    <li><a class="dropdown-item" href="https://emmo-repo.github.io/EMMOntoPy/">
+      EMMOntoPy <span class="related-descr">working with ontologies in Python</span></a></li>
+    <li><a class="dropdown-item" href="https://materialscommons.github.io/tablestack/">
+      TableStack <span class="related-descr">stacks of tables</span></a></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
 <div class="version-switcher__container dropdown pst-js-only">
   <button id="pst-version-switcher-button-3"
     type="button"
@@ -524,10 +556,13 @@ data models and the metadata hierarchy that describes them.
 See <a class="reference internal" href="architecture.html"><span class="std std-doc">Architecture</span></a> for an overview of the components of DLite.</p>
 <section id="datamodel-hierarchy">
 <h2>Datamodel hierarchy<a class="headerlink" href="#datamodel-hierarchy" title="Link to this heading">#</a></h2>
-<p><img alt="Datamodel hierarchy" src="../_images/datamodel-hierarchy.svg" /></p>
+<img alt="Datamodel hierarchy" class="align-center only-light" src="../_images/datamodel-hierarchy-light.svg" />
+<img alt="Datamodel hierarchy" class="align-center only-dark" src="../_images/datamodel-hierarchy-dark.svg" />
 <p><em><strong>Figure 1.</strong> Datamodel hierarchy.
-The instances colored orange are predefined, while the other may be defined by the user.
-Data instances 5 and 6 are what we normally will call a collection.</em></p>
+The meta-metadata (purple) and the Collection data model are predefined,
+while the other data models (blue) and data instances (green) may be
+defined by the user.
+The data instance <code class="docutils literal notranslate"><span class="pre">coll</span></code> is a collection.</em></p>
 <p>Figure 1 shows the datamodel hierarchy implemented in DLite.
 As a user, you will almost always deal with only data models or data
 instances, but the hierarchy gives DLite a strong and theoretically
@@ -570,6 +605,9 @@ dimensionality etc.
 Information about data is often called metadata.
 Formal metadata enables for the correct interpretation of a set of
 data, which otherwise would be unreadable.</p>
+<img alt="Anatomy of a data model" class="align-center only-light" src="../_images/datamodel-anatomy-light.svg" />
+<img alt="Anatomy of a data model" class="align-center only-dark" src="../_images/datamodel-anatomy-dark.svg" />
+<p><em><strong>Figure 2.</strong> Anatomy of a data model, written in YAML.</em></p>
 <p>An example of a data model is ‘Atom’, which can be defined as something
 that has a position, an atomic number (which characterizes the
 chemical element), mass, charge, etc.
@@ -617,12 +655,13 @@ resolves to their definition.</p>
 </section>
 <section id="data-model-semantics">
 <h2>Data model semantics<a class="headerlink" href="#data-model-semantics" title="Link to this heading">#</a></h2>
-<p><img alt="The datamodel of DLite." src="../_images/datamodel.svg" /></p>
-<p><em><strong>Figure 2</strong>. The DLite data model.</em></p>
+<img alt="The DLite data model" class="align-center only-light" src="../_images/datamodel-semantics-light.svg" />
+<img alt="The DLite data model" class="align-center only-dark" src="../_images/datamodel-semantics-dark.svg" />
+<p><em><strong>Figure 3</strong>. The DLite data model.</em></p>
 <p>The DLite data model is defined by the <a class="reference external" href="https://github.com/emmo-repo/datamodel">Datamodel ontology</a> and shown
-schematically in Figure 2.
-In orange we have the same hierarchy as shown in Figure 1, with <em>instance</em>
-as the most general concepts.</p>
+schematically in Figure 3.
+In the middle column we have the same hierarchy as shown in Figure 1,
+with <em>instance</em> as the most general concept.</p>
 <p>All data models and metadata have the following fields:</p>
 <ul class="simple">
 <li><p><em>uri</em>: URI that uniquely identifies the data model.</p></li>

@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=ae45cf6b" />
+    <link rel="stylesheet" type="text/css" href="../_static/dlite.css?v=c95853d3" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -213,6 +213,22 @@
       
       
         <div class="navbar-item">
+<div class="dropdown related-projects">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-label="Related projects">
+    Related projects
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="https://emmc-asbl.github.io/tripper/">
+      Tripper <span class="related-descr">triplestore wrapper for Python</span></a></li>
+    <li><a class="dropdown-item" href="https://emmo-repo.github.io/EMMOntoPy/">
+      EMMOntoPy <span class="related-descr">working with ontologies in Python</span></a></li>
+    <li><a class="dropdown-item" href="https://materialscommons.github.io/tablestack/">
+      TableStack <span class="related-descr">stacks of tables</span></a></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
 <div class="version-switcher__container dropdown pst-js-only">
   <button id="pst-version-switcher-button-2"
     type="button"
@@ -369,6 +385,22 @@
     
     
       <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="dropdown related-projects">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-label="Related projects">
+    Related projects
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="https://emmc-asbl.github.io/tripper/">
+      Tripper <span class="related-descr">triplestore wrapper for Python</span></a></li>
+    <li><a class="dropdown-item" href="https://emmo-repo.github.io/EMMOntoPy/">
+      EMMOntoPy <span class="related-descr">working with ontologies in Python</span></a></li>
+    <li><a class="dropdown-item" href="https://materialscommons.github.io/tablestack/">
+      TableStack <span class="related-descr">stacks of tables</span></a></li>
+  </ul>
+</div></div>
         
           <div class="navbar-item">
 <div class="version-switcher__container dropdown pst-js-only">
@@ -556,7 +588,8 @@ mixed freely: a <em>yaml</em> storage plugin can be combined with the <em>file</
 or a SFTP server, respectively.</p>
 <p>This separation of concerns reduces the number of plugins that has to be
 written from <em>N</em> formats × <em>M</em> transports to <em>N</em> + <em>M</em> plugins.</p>
-<p><img alt="DLite storage and protocol plugins." src="../_images/storage-protocol.png" /></p>
+<img alt="DLite storage and protocol plugins" class="align-center only-light" src="../_images/storage-protocol-light.svg" />
+<img alt="DLite storage and protocol plugins" class="align-center only-dark" src="../_images/storage-protocol-dark.svg" />
 <ul class="simple">
 <li><p>A <a class="reference internal" href="../how-to/use-storages.html"><span class="std std-doc">storage plugin</span></a> (driver) parses a byte sequence into instances and
 serialises instances back to bytes.  Examples: <code class="docutils literal notranslate"><span class="pre">json</span></code>, <code class="docutils literal notranslate"><span class="pre">yaml</span></code>, <code class="docutils literal notranslate"><span class="pre">csv</span></code>,
