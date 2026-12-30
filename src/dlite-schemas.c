@@ -347,7 +347,7 @@ static DLiteProperty collection_entity_properties[] = {
     1,                                         /* ndims */
     collection_entity_prop_relations_dims,     /* shape */
     NULL,                                      /* unit */
-    "Array of relations (s-p-o triples)."      /* description */
+    "Array of relations (s-p-o triples with an optional datatype)."  /* description */
   }
 };
 static struct _CollectionEntity {
