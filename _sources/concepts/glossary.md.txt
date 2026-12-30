@@ -122,8 +122,8 @@ protocol plugin
   [](../reference/protocol-plugins.md).
 
 relation
-  A subject-predicate-object triple, like in RDF.  Relations are
-  immutable.
+  A subject-predicate-object triple, like in RDF, with an optional
+  datatype for literal objects.  Relations are immutable.
 
 search path
   A list of directories, files, URLs or glob patterns where DLite looks

@@ -31,7 +31,7 @@ float     | dliteFloat     | 4, 8, {10, 12, 16}     | floating point            
 fixstring | dliteFixString | any                    | fix-sized NUL-terminated string  | string20, string4000, ...
 ref       | dliteRef       | sizeof(DLiteInstance*) | reference to another instance    | ref, http://onto-ns.com/meta/0.1/MyEntity
 string    | dliteStringPtr | sizeof(char *)         | pointer to NUL-terminated string | string
-relation  | dliteRelation  | sizeof(DLiteRelation)  | subject-predicate-object triplet | relation
+relation  | dliteRelation  | sizeof(DLiteRelation)  | subject-predicate-object triple, with optional datatype | relation
 dimension | dliteDimension | sizeof(DLiteDimension) | only intended for metadata       | dimension
 property  | dliteProperty  | sizeof(DLiteProperty)  | only intended for metadata       | property
 

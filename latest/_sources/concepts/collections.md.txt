@@ -13,7 +13,7 @@ DLite collections are implemented as a list of RDF relations using the vocabular
       relations:
         type: relation
         shape: [nrelations]
-        description: Array of relations (s-p-o triples).
+        description: Array of relations (s-p-o triples with an optional datatype).
 ```
 
 When instances are added to a collection, they are given a label local
