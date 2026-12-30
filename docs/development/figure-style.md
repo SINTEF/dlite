@@ -26,7 +26,8 @@ The script needs the draw.io desktop application.  Set the `DRAWIO`
 environment variable if its executable isn't called `drawio`.
 It removes the adaptive colours that draw.io adds to SVG exports, makes
 the dark version by swapping the dark and light shades of the palette
-and warns about colours that are not in the palette.
+(also in embedded icons) and warns about colours that are not in the
+palette.
 
 Commit both the source and the generated SVG files.
 The figures are not rendered when the documentation is built, so no
@@ -113,6 +114,44 @@ Shapes and text
 - **Labels:** turn off "Formatted Text" (`html=0`), such that draw.io
   exports plain SVG text.
 
+
+Icons
+-----
+Icons make the figures quicker to read.  They are monochrome and
+coloured with the palette, such that the build script can make the dark
+version of them too:
+
+- **On a main fill:** `#1e1f24`, like the text.  Put the icon to the
+  left of the label and centre the two together in the box.
+- **On the background**, e.g. before a frame title: the dark shade of
+  the frame's colour.
+
+The icons are in `docs/figures/src/icons/`:
+
+- `material-*.svg`: [Material Symbols] (outlined style) by Google,
+  licensed under Apache 2.0;
+- `simple-*.svg`: logos of programming languages from [Simple Icons],
+  licensed under CC0.  The logos are trademarks of their owners.
+
+To add an icon in draw.io, set the `fill` attribute of the icon's
+`<path>` to a colour of the palette and insert the file with
+*Arrange → Insert → Image*.  draw.io embeds it in the source.
+Use the same icon for the same thing in all figures:
+
+| Icon | Used for |
+|------|----------|
+| `data_object` | data instances, storage plugins (parse and serialise) |
+| `schema` | data models |
+| `account_tree` | entity schema |
+| `memory` | the DLite core |
+| `database`, `description` | storages, databases and files |
+| `sync_alt` | protocol plugins (transfer) |
+| `hub` | mappings |
+| `functions` | mapping functions |
+| `code`, `build` | language bindings, tools |
+| `stacks`, `label` | collections and their labels |
+| `python`, `c`, `fortran` | programming languages |
+
 Don't rely on colour alone to distinguish things.
 The weakest pairs for colour-blind readers are teal/grey and
 blue/purple, so use labels, shapes or line styles as well.
@@ -147,3 +186,5 @@ Small diagrams can also be drawn directly in the Markdown source with
 
 [draw.io]: https://app.diagrams.net/
 [Mermaid]: https://mermaid.js.org/
+[Material Symbols]: https://fonts.google.com/icons
+[Simple Icons]: https://simpleicons.org/

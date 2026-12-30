@@ -33,8 +33,13 @@ the dark version:
 Hence, the dark version is made by swapping the dark and light shades.
 Use only the colours of the palette and TEXT_ON_FILL in the sources;
 the script warns about other colours.
+
+Icons are embedded as SVG images (`data:image/svg+xml` URIs) coloured
+with the same palette.  Their colours are swapped and checked too.  The
+icons used are in `src/icons/`.
 """
 
+import base64
 import os
 import re
 import subprocess
@@ -74,6 +79,7 @@ for _dark, _main, _light in PALETTE.values():
     DARK_MAP[_light] = _dark
 
 HEX_RE = re.compile(r"#[0-9a-fA-F]{6}\b")
+IMAGE_RE = re.compile(r"data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)")
 
 
 def export_svg(src, dst):
@@ -110,16 +116,35 @@ def set_shadow(svg, version):
     )
 
 
+def embedded_svgs(svg):
+    """Return the decoded SVG images embedded in `svg`."""
+    return [base64.b64decode(b).decode() for b in IMAGE_RE.findall(svg)]
+
+
 def to_dark(svg):
-    """Return the dark version of `svg` by swapping dark and light shades."""
-    return HEX_RE.sub(
-        lambda m: DARK_MAP.get(m.group(0).lower(), m.group(0)), svg
-    )
+    """Return the dark version of `svg` by swapping dark and light shades.
+
+    Embedded SVG images are converted too.
+    """
+
+    def swap(text):
+        return HEX_RE.sub(
+            lambda m: DARK_MAP.get(m.group(0).lower(), m.group(0)), text
+        )
+
+    def swap_image(match):
+        image = swap(base64.b64decode(match.group(1)).decode())
+        return "data:image/svg+xml;base64," + base64.b64encode(
+            image.encode()
+        ).decode("ascii")
+
+    return swap(IMAGE_RE.sub(swap_image, svg))
 
 
 def check_colours(name, svg):
     """Warn about colours that are not in the palette."""
-    unknown = {c.lower() for c in HEX_RE.findall(svg)} - ALLOWED
+    texts = [svg, *embedded_svgs(svg)]
+    unknown = {c.lower() for t in texts for c in HEX_RE.findall(t)} - ALLOWED
     if unknown:
         print(
             f"warning: {name} uses colours not in the palette: "
