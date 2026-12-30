@@ -1,0 +1,67 @@
+<mxfile host="drawio">
+  <diagram name="storage-protocol" id="storage-protocol">
+    <mxGraphModel grid="1" gridSize="10" page="0" background="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" value="Application" style="rounded=1;arcSize=14;fillColor=#4872ae;strokeColor=#002855;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=left;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;spacingLeft=45;" vertex="1" parent="1">
+          <mxGeometry x="0" y="40" width="140" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="" style="shape=image;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgLTk2MCA5NjAgOTYwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxwYXRoIGZpbGw9IiMxZTFmMjQiIGQ9Ik0yNDAtMTYwcS0zMyAwLTU2LjUtMjMuNVQxNjAtMjQwcTAtMzMgMjMuNS01Ni41VDI0MC0zMjBxMzMgMCA1Ni41IDIzLjVUMzIwLTI0MHEwIDMzLTIzLjUgNTYuNVQyNDAtMTYwWm0yNDAgMHEtMzMgMC01Ni41LTIzLjVUNDAwLTI0MHEwLTMzIDIzLjUtNTYuNVQ0ODAtMzIwcTMzIDAgNTYuNSAyMy41VDU2MC0yNDBxMCAzMy0yMy41IDU2LjVUNDgwLTE2MFptMjQwIDBxLTMzIDAtNTYuNS0yMy41VDY0MC0yNDBxMC0zMyAyMy41LTU2LjVUNzIwLTMyMHEzMyAwIDU2LjUgMjMuNVQ4MDAtMjQwcTAgMzMtMjMuNSA1Ni41VDcyMC0xNjBaTTI0MC00MDBxLTMzIDAtNTYuNS0yMy41VDE2MC00ODBxMC0zMyAyMy41LTU2LjVUMjQwLTU2MHEzMyAwIDU2LjUgMjMuNVQzMjAtNDgwcTAgMzMtMjMuNSA1Ni41VDI0MC00MDBabTI0MCAwcS0zMyAwLTU2LjUtMjMuNVQ0MDAtNDgwcTAtMzMgMjMuNS01Ni41VDQ4MC01NjBxMzMgMCA1Ni41IDIzLjVUNTYwLTQ4MHEwIDMzLTIzLjUgNTYuNVQ0ODAtNDAwWm0yNDAgMHEtMzMgMC01Ni41LTIzLjVUNjQwLTQ4MHEwLTMzIDIzLjUtNTYuNVQ3MjAtNTYwcTMzIDAgNTYuNSAyMy41VDgwMC00ODBxMCAzMy0yMy41IDU2LjVUNzIwLTQwMFpNMjQwLTY0MHEtMzMgMC01Ni41LTIzLjVUMTYwLTcyMHEwLTMzIDIzLjUtNTYuNVQyNDAtODAwcTMzIDAgNTYuNSAyMy41VDMyMC03MjBxMCAzMy0yMy41IDU2LjVUMjQwLTY0MFptMjQwIDBxLTMzIDAtNTYuNS0yMy41VDQwMC03MjBxMC0zMyAyMy41LTU2LjVUNDgwLTgwMHEzMyAwIDU2LjUgMjMuNVQ1NjAtNzIwcTAgMzMtMjMuNSA1Ni41VDQ4MC02NDBabTI0MCAwcS0zMyAwLTU2LjUtMjMuNVQ2NDAtNzIwcTAtMzMgMjMuNS01Ni41VDcyMC04MDBxMzMgMCA1Ni41IDIzLjVUODAwLTcyMHEwIDMzLTIzLjUgNTYuNVQ3MjAtNjQwWiIvPjwvc3ZnPg==;aspect=fixed;imageAspect=1;html=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="62.5" width="19" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="Storage plugin&#10;json, yaml, bson, …" style="rounded=1;arcSize=14;fillColor=#cd854b;strokeColor=#804816;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=left;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;spacingLeft=34;" vertex="1" parent="1">
+          <mxGeometry x="230" y="40" width="170" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="" style="shape=image;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgLTk2MCA5NjAgOTYwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxwYXRoIGZpbGw9IiMxZTFmMjQiIGQ9Ik01NjAtMTYwdi04MGgxMjBxMTcgMCAyOC41LTExLjVUNzIwLTI4MHYtODBxMC0zOCAyMi02OXQ1OC00NHYtMTRxLTM2LTEzLTU4LTQ0dC0yMi02OXYtODBxMC0xNy0xMS41LTI4LjVUNjgwLTcyMEg1NjB2LTgwaDEyMHE1MCAwIDg1IDM1dDM1IDg1djgwcTAgMTcgMTEuNSAyOC41VDg0MC01NjBoNDB2MTYwaC00MHEtMTcgMC0yOC41IDExLjVUODAwLTM2MHY4MHEwIDUwLTM1IDg1dC04NSAzNUg1NjBabS0yODAgMHEtNTAgMC04NS0zNXQtMzUtODV2LTgwcTAtMTctMTEuNS0yOC41VDEyMC00MDBIODB2LTE2MGg0MHExNyAwIDI4LjUtMTEuNVQxNjAtNjAwdi04MHEwLTUwIDM1LTg1dDg1LTM1aDEyMHY4MEgyODBxLTE3IDAtMjguNSAxMS41VDI0MC02ODB2ODBxMCAzOC0yMiA2OXQtNTggNDR2MTRxMzYgMTMgNTggNDR0MjIgNjl2ODBxMCAxNyAxMS41IDI4LjVUMjgwLTI0MGgxMjB2ODBIMjgwWiIvPjwvc3ZnPg==;aspect=fixed;imageAspect=1;html=0;" vertex="1" parent="1">
+          <mxGeometry x="245" y="62.5" width="19" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="Protocol plugin&#10;file, http, sftp, zip" style="rounded=1;arcSize=14;fillColor=#2a9898;strokeColor=#005353;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;align=left;verticalAlign=middle;whiteSpace=nowrap;html=0;spacing=6;spacingLeft=43;" vertex="1" parent="1">
+          <mxGeometry x="490" y="40" width="170" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="" style="shape=image;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgLTk2MCA5NjAgOTYwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxwYXRoIGZpbGw9IiMxZTFmMjQiIGQ9Ik0yODAtMTIwIDgwLTMyMGwyMDAtMjAwIDU3IDU2LTEwNCAxMDRoNjA3djgwSDIzM2wxMDQgMTA0LTU3IDU2Wm00MDAtMzIwLTU3LTU2IDEwNC0xMDRIMTIwdi04MGg2MDdMNjIzLTc4NGw1Ny01NiAyMDAgMjAwLTIwMCAyMDBaIi8+PC9zdmc+;aspect=fixed;imageAspect=1;html=0;" vertex="1" parent="1">
+          <mxGeometry x="514" y="62.5" width="19" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="Resource&#10;file, web, database" style="shape=cylinder3;boundedLbl=1;size=10;fillColor=#81878d;strokeColor=#44484d;fontColor=#1e1f24;fontFamily=Helvetica;fontSize=13;strokeWidth=1.5;shadow=1;html=0;" vertex="1" parent="1">
+          <mxGeometry x="750" y="34" width="140" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="" style="endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;strokeColor=#44484d;strokeWidth=1.5;html=0;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="142" y="72.0" as="sourcePoint" />
+            <mxPoint x="228" y="72.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" value="instances" style="text;strokeColor=none;fillColor=none;fontColor=#44484d;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;fontStyle=0;html=0;" vertex="1" parent="1">
+          <mxGeometry x="142" y="46.0" width="86" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="" style="endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;strokeColor=#44484d;strokeWidth=1.5;html=0;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="402" y="72.0" as="sourcePoint" />
+            <mxPoint x="488" y="72.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c13" value="bytes" style="text;strokeColor=none;fillColor=none;fontColor=#44484d;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;fontStyle=0;html=0;" vertex="1" parent="1">
+          <mxGeometry x="402" y="46.0" width="86" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="" style="endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;strokeColor=#44484d;strokeWidth=1.5;html=0;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="662" y="72.0" as="sourcePoint" />
+            <mxPoint x="748" y="72.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" value="bytes" style="text;strokeColor=none;fillColor=none;fontColor=#44484d;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;fontStyle=0;html=0;" vertex="1" parent="1">
+          <mxGeometry x="662" y="46.0" width="86" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="parse and serialise" style="text;strokeColor=none;fillColor=none;fontColor=#804816;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;fontStyle=2;html=0;" vertex="1" parent="1">
+          <mxGeometry x="230" y="0" width="170" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="transfer" style="text;strokeColor=none;fillColor=none;fontColor=#005353;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;fontStyle=2;html=0;" vertex="1" parent="1">
+          <mxGeometry x="490" y="0" width="170" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="dlite.Instance.load(protocol=&quot;http&quot;, driver=&quot;yaml&quot;, location=url)" style="text;strokeColor=none;fillColor=none;fontColor=#44484d;fontFamily=Courier New;fontSize=13;align=center;verticalAlign=middle;fontStyle=0;html=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="130" width="890" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

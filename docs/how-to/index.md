@@ -11,6 +11,7 @@ define-a-datamodel
 use-storages
 use-mappings
 use-protocols
+work-with-collections
 search-paths
 examples
 ```

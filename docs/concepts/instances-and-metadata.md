@@ -8,11 +8,22 @@ See [](architecture.md) for an overview of the components of DLite.
 Datamodel hierarchy
 -------------------
 
-![Datamodel hierarchy](../_static/datamodel-hierarchy.svg)
+```{image} ../figures/datamodel-hierarchy-light.svg
+:alt: Datamodel hierarchy
+:class: only-light
+:align: center
+```
+```{image} ../figures/datamodel-hierarchy-dark.svg
+:alt: Datamodel hierarchy
+:class: only-dark
+:align: center
+```
 
 _**Figure 1.** Datamodel hierarchy.
-The instances colored orange are predefined, while the other may be defined by the user.
-Data instances 5 and 6 are what we normally will call a collection._
+The meta-metadata (purple) and the Collection data model are predefined,
+while the other data models (blue) and data instances (green) may be
+defined by the user.
+The data instance `coll` is a collection._
 
 Figure 1 shows the datamodel hierarchy implemented in DLite.
 As a user, you will almost always deal with only data models or data
@@ -65,6 +76,19 @@ Information about data is often called metadata.
 Formal metadata enables for the correct interpretation of a set of
 data, which otherwise would be unreadable.
 
+```{image} ../figures/datamodel-anatomy-light.svg
+:alt: Anatomy of a data model
+:class: only-light
+:align: center
+```
+```{image} ../figures/datamodel-anatomy-dark.svg
+:alt: Anatomy of a data model
+:class: only-dark
+:align: center
+```
+
+_**Figure 2.** Anatomy of a data model, written in YAML._
+
 An example of a data model is 'Atom', which can be defined as something
 that has a position, an atomic number (which characterizes the
 chemical element), mass, charge, etc.
@@ -113,14 +137,23 @@ resolves to their definition.
 
 Data model semantics
 --------------------
-![The datamodel of DLite.](../_static/datamodel.svg)
+```{image} ../figures/datamodel-semantics-light.svg
+:alt: The DLite data model
+:class: only-light
+:align: center
+```
+```{image} ../figures/datamodel-semantics-dark.svg
+:alt: The DLite data model
+:class: only-dark
+:align: center
+```
 
-_**Figure 2**. The DLite data model._
+_**Figure 3**. The DLite data model._
 
 The DLite data model is defined by the [Datamodel ontology] and shown
-schematically in Figure 2.
-In orange we have the same hierarchy as shown in Figure 1, with *instance*
-as the most general concepts.
+schematically in Figure 3.
+In the middle column we have the same hierarchy as shown in Figure 1,
+with *instance* as the most general concept.
 
 All data models and metadata have the following fields:
 - *uri*: URI that uniquely identifies the data model.

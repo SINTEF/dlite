@@ -150,6 +150,8 @@ html_title = "DLite"
 html_logo = "_static/logo.svg"
 html_favicon = "_static/favicon.ico"
 html_static_path = ["_static"]
+templates_path = ["_templates"]
+# dlite.css also loads the self-hosted Roboto fonts in _static/fonts/
 html_css_files = ["dlite.css"]
 
 # The CD workflow sets DOCS_VERSION to "latest" or to the release tag.
@@ -165,7 +167,12 @@ html_theme_options = {
             "icon": "fa-brands fa-python",
         },
     ],
-    "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
+    "navbar_end": [
+        "related-projects",
+        "version-switcher",
+        "theme-switcher",
+        "navbar-icon-links",
+    ],
     "switcher": {
         "json_url": "https://sintef.github.io/dlite/versions.json",
         "version_match": docs_version,

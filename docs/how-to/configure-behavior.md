@@ -15,10 +15,10 @@ If `DLITE_BEHAVIOR_<NAME>` is one of "false", ".false.", "off", "no" or 0, the b
 
 It is also possible to enable/disable all defined behavior changes by setting the environment variable `DLITE_BEHAVIOR`. This can be overwritten for individual behavior changes by setting `DLITE_BEHAVIOR_<NAME>`.
 
-Currently the different scheduled behavior changes are only documented in the [behavior table] in the source code.  In this table you can find a description of the behavior change `<NAME>` in addition to the version it was added, the version it will be turned on by default and the version it is planned for removal.
+The scheduled behavior changes are listed in the [behavior table], with
+the version each behavior was added in, the version from which it is
+enabled by default and the version in which the old behavior is planned
+to be removed.
 
 
-
-
-
-[behavior table]: https://github.com/SINTEF/dlite/blob/6f38fb49ea2dbb6252bf44cd6d239a6adff6050e/src/dlite-behavior.c#L23
+[behavior table]: ../reference/behavior-table.md
